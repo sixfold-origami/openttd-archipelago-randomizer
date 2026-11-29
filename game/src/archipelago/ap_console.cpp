@@ -10,6 +10,11 @@
 #include "../stdafx.h"
 #include "ap_console.h"
 #include "ap_dump.h"
+#include "ap_gui.h"
+#include "ap_missions.h"
+#include "ap_session.h"
+#include "ap_state.h"
+#include "../core/string_consumer.hpp"
 #include "../console_func.h"
 #include "../console_internal.h"
 
@@ -32,7 +37,51 @@ static bool ConApDumpGameData(std::span<std::string_view> argv)
 	return true;
 }
 
+static bool ConAp(std::span<std::string_view> argv)
+{
+	if (argv.size() < 2) {
+		IConsolePrint(CC_HELP, "Archipelago. Usage: 'ap connect [<server> <slot> [<password>]]', 'ap disconnect', 'ap status', 'ap say <text>', 'ap window', 'ap missions', 'ap buy <slot>'.");
+		return true;
+	}
+
+	std::string_view command = argv[1];
+	if (command == "connect") {
+		if (argv.size() >= 4) {
+			ApConnectionSettings &settings = ApGetConnectionSettings();
+			settings.server = argv[2];
+			settings.slot = argv[3];
+			settings.password = argv.size() >= 5 ? std::string(argv[4]) : std::string{};
+			ApSaveConnectionSettings();
+		}
+		ApConnect();
+	} else if (command == "disconnect") {
+		ApDisconnect();
+	} else if (command == "status") {
+		IConsolePrint(CC_INFO, "{}", ApGetStatusText());
+	} else if (command == "say") {
+		std::string text;
+		for (size_t i = 2; i < argv.size(); i++) text += (i > 2 ? " " : "") + std::string(argv[i]);
+		ApSay(text);
+	} else if (command == "window") {
+		ShowApWindow(argv.size() >= 3 ? ParseInteger<int>(argv[2]).value_or(-1) : -1);
+	} else if (command == "missions") {
+		for (const ApMission &m : _ap_state.slot_data.missions) {
+			ApProgress p = ApMissionProgress(m);
+			IConsolePrint(ApIsMissionDone(m) ? CC_INFO : CC_DEFAULT, "[{}] {}{}: {} / {}", m.tier, ApMissionText(m), ApIsTierOpen(m.tier) ? "" : " (locked)", p.current, p.target);
+		}
+	} else if (command == "buy" && argv.size() == 3) {
+		auto slot = ParseInteger<size_t>(argv[2]);
+		if (!slot.has_value() || *slot == 0) return false;
+		std::string error = ApBuyShopSlot(*slot - 1);
+		IConsolePrint(error.empty() ? CC_INFO : CC_ERROR, "{}", error.empty() ? std::string("Bought.") : error);
+	} else {
+		return false;
+	}
+	return true;
+}
+
 void ApRegisterConsoleCommands()
 {
+	IConsole::CmdRegister("ap", ConAp);
 	IConsole::CmdRegister("ap_dump_game_data", ConApDumpGameData);
 }

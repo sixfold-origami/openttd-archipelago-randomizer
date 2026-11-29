@@ -1,0 +1,84 @@
+/*
+ * This file is part of OpenTTD.
+ * OpenTTD is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 2.
+ * OpenTTD is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details. You should have received a copy of the GNU General Public License along with OpenTTD. If not, see <https://www.gnu.org/licenses/old-licenses/gpl-2.0>.
+ */
+
+/** @file ap_slot_data.cpp Parsing of the per-slot data the Archipelago world generates. */
+
+#include "../stdafx.h"
+#include "ap_slot_data.h"
+#include "../3rdparty/nlohmann/json.hpp"
+
+#include "../core/string_consumer.hpp"
+
+#include "../safeguards.h"
+
+using json = nlohmann::json;
+
+static VehicleType ParseVehicleType(const std::string &name)
+{
+	if (name == "train") return VEH_TRAIN;
+	if (name == "road") return VEH_ROAD;
+	if (name == "ship") return VEH_SHIP;
+	if (name == "aircraft") return VEH_AIRCRAFT;
+	throw std::runtime_error("unknown vehicle type " + name);
+}
+
+static ApEngineRef ParseEngineRef(const json &j)
+{
+	ApEngineRef ref;
+	ref.type = ParseVehicleType(j.at(0).get<std::string>());
+	ref.grfid = j.at(1).get<uint32_t>();
+	ref.local_id = j.at(2).get<uint16_t>();
+	return ref;
+}
+
+std::string ApParseSlotData(const std::string &text, ApSlotData &out)
+{
+	try {
+		json j = json::parse(text);
+		ApSlotData data;
+		data.version = j.at("version").get<int>();
+		if (data.version != AP_SLOT_DATA_VERSION) {
+			return "this seed was generated for slot data version " + fmt::format("{}", data.version) + ", but this game understands version " + fmt::format("{}", AP_SLOT_DATA_VERSION);
+		}
+		data.world_seed = j.at("world_seed").get<uint32_t>();
+		for (const auto &[key, value] : j.at("settings").items()) data.settings[key] = value.get<int64_t>();
+		data.vehicle_unlock_mode = j.at("vehicle_unlock_mode").get<std::string>();
+		data.wagons_free = j.at("wagons_free").get<bool>();
+		for (const auto &[item, chain] : j.at("chains").items()) {
+			auto &engines = data.chains[ParseInteger<int64_t>(item).value_or(0)];
+			for (const json &ref : chain) engines.push_back(ParseEngineRef(ref));
+		}
+		for (const auto &[item, ref] : j.at("engine_items").items()) data.engine_items[ParseInteger<int64_t>(item).value_or(0)] = ParseEngineRef(ref);
+		for (const auto &[item, amount] : j.at("cash_items").items()) data.cash_items[ParseInteger<int64_t>(item).value_or(0)] = amount.get<int64_t>();
+		for (const json &m : j.at("missions")) {
+			ApMission mission;
+			mission.location = m.at("location").get<int64_t>();
+			mission.tier = m.at("tier").get<std::string>();
+			mission.kind = m.at("kind").get<std::string>();
+			mission.amount = m.at("amount").get<int64_t>();
+			if (!m.at("cargo").is_null()) mission.cargo = m.at("cargo").get<std::string>();
+			data.missions.push_back(std::move(mission));
+		}
+		for (const auto &[tier, count] : j.at("tier_unlock_count").items()) data.tier_unlock_count[tier] = count.get<int>();
+		for (const json &s : j.at("shop")) data.shop.push_back({s.at("location").get<int64_t>(), s.at("price").get<int64_t>()});
+		data.shop_free_slots = j.at("shop_free_slots").get<int>();
+		data.shop_slots_per_mission = j.at("shop_slots_per_mission").get<int>();
+		const json &goal = j.at("goal");
+		data.goal.company_value = goal.at("company_value").get<int64_t>();
+		data.goal.town_population = goal.at("town_population").get<int64_t>();
+		data.goal.vehicle_count = goal.at("vehicle_count").get<int64_t>();
+		data.goal.cargo_delivered = goal.at("cargo_delivered").get<int64_t>();
+		data.goal.yearly_profit = goal.at("yearly_profit").get<int64_t>();
+		data.goal.missions = goal.at("missions").get<int64_t>();
+		data.starting_cash_bonus = j.at("starting_cash_bonus").get<int64_t>();
+		data.death_link = j.at("death_link").get<bool>();
+		out = std::move(data);
+		return {};
+	} catch (const std::exception &e) {
+		return std::string("malformed slot data: ") + e.what();
+	}
+}

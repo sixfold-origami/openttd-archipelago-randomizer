@@ -63,6 +63,8 @@
 
 #include "table/strings.h"
 
+#include "archipelago/ap_missions.h"
+
 #include "safeguards.h"
 
 /* Number of bits in the hash to use from each vehicle coord */
@@ -292,6 +294,8 @@ uint Vehicle::Crash(bool)
 {
 	assert(!this->vehstatus.Test(VehState::Crashed));
 	assert(this->Previous() == nullptr); // IsPrimaryVehicle fails for free-wagon-chains
+
+	if (this->IsPrimaryVehicle()) ApOnVehicleCrashed(this);
 
 	uint pass = 0;
 	/* Stop the vehicle. */

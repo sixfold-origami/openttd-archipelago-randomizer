@@ -40,6 +40,8 @@
 #include "table/strings.h"
 #include "table/sprites.h"
 
+#include "archipelago/ap_gui.h"
+
 #include "safeguards.h"
 
 
@@ -302,6 +304,10 @@ struct SelectGameWindow : public Window {
 					ShowGenerateLandscape();
 				}
 				break;
+			case WID_SGI_ARCHIPELAGO:
+				ShowApConnectWindow();
+				break;
+
 			case WID_SGI_LOAD_GAME:
 				_is_network_server = false;
 				ShowSaveLoadDialog(FT_SAVEGAME, SLO_LOAD);
@@ -346,6 +352,11 @@ static constexpr std::initializer_list<NWidgetPart> _nested_select_game_widgets 
 	NWidget(WWT_CAPTION, COLOUR_BROWN), SetStringTip(STR_INTRO_CAPTION),
 	NWidget(WWT_PANEL, COLOUR_BROWN),
 		NWidget(NWID_VERTICAL), SetPIP(0, WidgetDimensions::unscaled.vsep_wide, 0), SetPadding(WidgetDimensions::unscaled.sparse),
+
+			/* Archipelago */
+			NWidget(NWID_VERTICAL), SetPIP(0, WidgetDimensions::unscaled.vsep_normal, 0),
+				NWidget(WWT_PUSHIMGTEXTBTN, COLOUR_ORANGE, WID_SGI_ARCHIPELAGO), SetToolbarMinimalSize(1), SetSpriteStringTip(SPR_IMG_GOAL, STR_AP_INTRO_BUTTON, STR_AP_INTRO_BUTTON_TOOLTIP), SetAlignment(SA_LEFT | SA_VERT_CENTER), SetFill(1, 0),
+			EndContainer(),
 
 			/* Single player */
 			NWidget(NWID_VERTICAL), SetPIP(0, WidgetDimensions::unscaled.vsep_normal, 0),

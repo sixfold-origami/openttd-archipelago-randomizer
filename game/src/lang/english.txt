@@ -5976,3 +5976,45 @@ STR_BADGE_CONFIG_PREVIEW                                        :Preview Image
 STR_BADGE_CONFIG_NAME                                           :Name
 STR_BADGE_FILTER_ANY_LABEL                                      :Any {STRING}
 STR_BADGE_FILTER_IS_LABEL                                       :{STRING} is {STRING}
+
+# Archipelago
+STR_AP_INTRO_BUTTON                                             :Archipelago
+STR_AP_INTRO_BUTTON_TOOLTIP                                     :{BLACK}Connect to an Archipelago multiworld; your slot's world is created or resumed automatically
+STR_AP_MENU                                                     :Archipelago
+STR_AP_CONNECT_CAPTION                                          :{WHITE}Archipelago Connection
+STR_AP_SERVER                                                   :{BLACK}Server:
+STR_AP_SLOT                                                     :{BLACK}Slot name:
+STR_AP_PASSWORD                                                 :{BLACK}Password:
+STR_AP_SERVER_OSKTITLE                                          :Server address
+STR_AP_SLOT_OSKTITLE                                            :Slot name
+STR_AP_PASSWORD_OSKTITLE                                        :Password
+STR_AP_CONNECT                                                  :{BLACK}Connect
+STR_AP_CONNECT_TOOLTIP                                          :{BLACK}Connect to the server and start playing this slot
+STR_AP_DISCONNECT                                               :{BLACK}Disconnect
+STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}Stop talking to the server; the game keeps running and catches up when you reconnect
+STR_AP_WINDOW_CAPTION                                           :{WHITE}Archipelago
+STR_AP_TAB_MISSIONS                                             :{BLACK}Missions
+STR_AP_TAB_SHOP                                                 :{BLACK}Shop
+STR_AP_TAB_GOAL                                                 :{BLACK}Goal
+STR_AP_TAB_MESSAGES                                             :{BLACK}Messages
+STR_AP_TAB_CONNECTION                                           :{BLACK}Connection
+STR_AP_TAB_TOOLTIP                                              :{BLACK}Switch what the window shows
+STR_AP_FILTER_OSKTITLE                                          :Filter missions
+STR_AP_FILTER_TOOLTIP                                           :{BLACK}Only show missions whose description contains this text
+STR_AP_TIER_ALL                                                 :{BLACK}All tiers
+STR_AP_TIER_EASY                                                :{BLACK}Easy
+STR_AP_TIER_MEDIUM                                              :{BLACK}Medium
+STR_AP_TIER_HARD                                                :{BLACK}Hard
+STR_AP_TIER_EXTREME                                             :{BLACK}Extreme
+STR_AP_TIER_TOOLTIP                                             :{BLACK}Only show missions of one tier
+STR_AP_SHOW_DONE                                                :{BLACK}Completed
+STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}Also show missions that are already completed
+STR_AP_SHOW_LOCKED                                              :{BLACK}Locked
+STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}Also show missions of tiers that are not open yet
+STR_AP_CHAT_OSKTITLE                                            :Message
+STR_AP_CHAT_TOOLTIP                                             :{BLACK}Send a chat message or a command such as !hint to the multiworld
+STR_AP_SEND                                                     :{BLACK}Send
+STR_AP_SEND_TOOLTIP                                             :{BLACK}Send the message
+STR_AP_LIST_TOOLTIP                                             :{BLACK}Click a shop slot to buy it
+STR_AP_CANNOT_BUY                                               :{WHITE}Cannot buy this shop slot
+STR_AP_WINDOW_CAPTION_STATUS                                    :{WHITE}Archipelago - {RAW_STRING}

@@ -60,6 +60,8 @@
 #include "table/strings.h"
 #include "table/pricebase.h"
 
+#include "archipelago/ap_missions.h"
+
 #include "safeguards.h"
 
 
@@ -1074,6 +1076,7 @@ static uint DeliverGoodsToIndustry(const Station *st, CargoType cargo_type, uint
 
 		/* Update the cargo monitor. */
 		AddCargoDelivery(cargo_type, company, amount, {source, SourceType::Industry}, st, ind->index);
+		ApOnCargoDeliveredToIndustry(company, cargo_type, amount, ind->index);
 	}
 
 	return accepted;
@@ -1130,6 +1133,8 @@ static Money DeliverGoods(int num_pieces, CargoType cargo_type, StationID dest, 
 			default: profit *= 4; break;
 		}
 	}
+
+	ApOnCargoDelivered(company->index, cargo_type, accepted_total, st, src, profit);
 
 	return profit;
 }

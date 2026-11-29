@@ -1,0 +1,81 @@
+/*
+ * This file is part of OpenTTD.
+ * OpenTTD is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 2.
+ * OpenTTD is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details. You should have received a copy of the GNU General Public License along with OpenTTD. If not, see <https://www.gnu.org/licenses/old-licenses/gpl-2.0>.
+ */
+
+/** @file ap_state.h Archipelago progress that belongs to one game and is stored in its savegame. */
+
+#ifndef ARCHIPELAGO_AP_STATE_H
+#define ARCHIPELAGO_AP_STATE_H
+
+#include "ap_slot_data.h"
+
+#include <cstdint>
+#include <map>
+#include <set>
+#include <string>
+
+/** What a delivery statistic is counted against. */
+enum class ApStatScope : uint8_t {
+	Total, ///< Everything the company delivered.
+	Station, ///< Deliveries to one station.
+	Town, ///< Deliveries to stations belonging to one town.
+	ToIndustry, ///< Cargo handed to one industry.
+	FromIndustry, ///< Cargo that originated at one industry.
+};
+
+/** Running totals that missions and the goal are measured against. */
+struct ApStats {
+	std::map<uint64_t, uint64_t> deliveries; ///< Keyed by #ApStatKey.
+	int64_t income_total = 0; ///< Cargo income since the game started.
+	int64_t income_this_month = 0;
+	int64_t best_month_income = 0;
+	int rating_streak_75 = 0; ///< Consecutive months with a station rated at least 75%.
+	int rating_streak_90 = 0;
+	int best_rating_streak_75 = 0;
+	int best_rating_streak_90 = 0;
+};
+
+/** Build the key under which a delivery statistic is stored. */
+uint64_t ApStatKey(ApStatScope scope, uint32_t cargo_label, uint32_t id);
+
+/** All Archipelago state of the running game. */
+struct ApGameState {
+	bool active = false; ///< Whether the running game is an Archipelago game at all.
+	std::string seed; ///< The multiworld seed name, as reported by the server.
+	std::string slot; ///< Slot name.
+	std::string slot_data_json; ///< Kept verbatim so the game can be played without a connection.
+	ApSlotData slot_data; ///< Parsed from #slot_data_json.
+
+	int64_t items_applied = 0; ///< Number of received items already applied, in server order.
+	std::map<int64_t, int> item_counts; ///< Copies received of each item id.
+	std::set<int64_t> checked; ///< Locations completed, by us or as reported by the server.
+	std::set<int64_t> unsent; ///< Locations completed while the server could not be told.
+	std::map<int64_t, int32_t> mission_targets; ///< Town or industry a named mission was bound to.
+	bool goal_reached = false;
+	ApStats stats;
+};
+
+extern ApGameState _ap_state;
+
+/** Forget all Archipelago state, as for a game that is not an Archipelago game. */
+void ApResetState();
+
+std::string ApStateToJson();
+
+/**
+ * Restore state written by #ApStateToJson.
+ * @return An empty string on success, otherwise a description of the problem.
+ */
+std::string ApStateFromJson(const std::string &text);
+
+/** Number of copies received of an item. */
+inline int ApItemCount(int64_t item)
+{
+	auto it = _ap_state.item_counts.find(item);
+	return it == _ap_state.item_counts.end() ? 0 : it->second;
+}
+
+#endif /* ARCHIPELAGO_AP_STATE_H */

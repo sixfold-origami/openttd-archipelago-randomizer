@@ -93,6 +93,8 @@
 #	include <emscripten/html5.h>
 #endif
 
+#include "archipelago/ap_session.h"
+
 #include "safeguards.h"
 
 void CallLandscapeTick();
@@ -816,6 +818,8 @@ int openttd_main(std::span<std::string_view> arguments)
 
 void HandleExitGameRequest()
 {
+	ApSaveGame(false);
+
 	if (_game_mode == GM_MENU || _game_mode == GM_BOOTSTRAP) { // do not ask to quit on the main screen
 		_exit_game = true;
 	} else if (_settings_client.gui.autosave_on_exit) {
@@ -855,6 +859,8 @@ static void OnStartGame(bool dedicated_server)
 
 	/* Execute the game-start script */
 	IConsoleCmdExec("exec scripts/game_start.scr 0");
+
+	ApOnStartGame();
 }
 
 static void MakeNewGameDone()
@@ -1017,6 +1023,9 @@ static void UpdateSocialIntegration(GameMode game_mode)
 
 void SwitchToMode(SwitchMode new_mode)
 {
+	/* An Archipelago game keeps its own savegame current whenever it is left. */
+	if (new_mode != SM_SAVE_GAME) ApSaveGame(false);
+
 	/* If we are saving something, the network stays in its current state */
 	if (new_mode != SM_SAVE_GAME) {
 		/* If the network is active, make it not-active */
@@ -1372,6 +1381,8 @@ void GameLoop()
 
 	/* Check for UDP stuff */
 	if (_network_available) NetworkBackgroundLoop();
+
+	ApPoll();
 
 	DebugSendRemoteMessages();
 

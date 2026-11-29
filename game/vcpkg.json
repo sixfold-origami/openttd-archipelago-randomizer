@@ -46,6 +46,9 @@
       "name": "opusfile"
     },
     {
+      "name": "openssl"
+    },
+    {
       "name": "sdl2",
       "platform": "linux"
     },

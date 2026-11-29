@@ -732,6 +732,18 @@ enum WindowClass : uint16_t {
 	 */
 	WC_HELPWIN,
 
+	/**
+	 * Archipelago connection window; %Window numbers:
+	 *   - 0 = ApConnectWidgets
+	 */
+	WC_ARCHIPELAGO_CONNECT,
+
+	/**
+	 * Archipelago missions, shop, goal and messages; %Window numbers:
+	 *   - 0 = ApWindowWidgets
+	 */
+	WC_ARCHIPELAGO,
+
 	WC_INVALID = 0xFFFF, ///< Invalid window.
 };
 

@@ -34,6 +34,8 @@
 #include "newgrf_profiling.h"
 #include "3rdparty/monocypher/monocypher.h"
 
+#include "archipelago/ap_state.h"
+
 #include "safeguards.h"
 
 extern TileIndex _cur_tileloop_tile;
@@ -91,6 +93,8 @@ void GenerateSavegameId()
 
 void InitializeGame(uint size_x, uint size_y, bool reset_date, bool reset_settings)
 {
+	ApResetState();
+
 	/* Make sure there isn't any window that can influence anything
 	 * related to the new game we're about to start/load. */
 	UnInitWindowSystem();

@@ -1,0 +1,103 @@
+/*
+ * This file is part of OpenTTD.
+ * OpenTTD is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 2.
+ * OpenTTD is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details. You should have received a copy of the GNU General Public License along with OpenTTD. If not, see <https://www.gnu.org/licenses/old-licenses/gpl-2.0>.
+ */
+
+/** @file ap_state.cpp Archipelago progress that belongs to one game and is stored in its savegame. */
+
+#include "../stdafx.h"
+#include "ap_state.h"
+#include "../3rdparty/nlohmann/json.hpp"
+
+#include "../safeguards.h"
+
+using json = nlohmann::json;
+
+ApGameState _ap_state;
+
+uint64_t ApStatKey(ApStatScope scope, uint32_t cargo_label, uint32_t id)
+{
+	return (static_cast<uint64_t>(scope) << 56) | (static_cast<uint64_t>(cargo_label) << 24) | (id & 0xFFFFFF);
+}
+
+void ApResetState()
+{
+	_ap_state = ApGameState{};
+}
+
+std::string ApStateToJson()
+{
+	if (!_ap_state.active) return {};
+
+	const ApStats &s = _ap_state.stats;
+	json stats = {
+		{"deliveries", json::array()},
+		{"income_total", s.income_total},
+		{"income_this_month", s.income_this_month},
+		{"best_month_income", s.best_month_income},
+		{"rating_streak_75", s.rating_streak_75},
+		{"rating_streak_90", s.rating_streak_90},
+		{"best_rating_streak_75", s.best_rating_streak_75},
+		{"best_rating_streak_90", s.best_rating_streak_90},
+	};
+	for (const auto &[key, value] : s.deliveries) stats["deliveries"].push_back({key, value});
+
+	json item_counts = json::array();
+	for (const auto &[item, count] : _ap_state.item_counts) item_counts.push_back({item, count});
+	json targets = json::array();
+	for (const auto &[location, target] : _ap_state.mission_targets) targets.push_back({location, target});
+
+	json j = {
+		{"version", 1},
+		{"seed", _ap_state.seed},
+		{"slot", _ap_state.slot},
+		{"slot_data", _ap_state.slot_data_json},
+		{"items_applied", _ap_state.items_applied},
+		{"item_counts", item_counts},
+		{"checked", _ap_state.checked},
+		{"unsent", _ap_state.unsent},
+		{"mission_targets", targets},
+		{"goal_reached", _ap_state.goal_reached},
+		{"stats", stats},
+	};
+	return j.dump();
+}
+
+std::string ApStateFromJson(const std::string &text)
+{
+	ApResetState();
+	if (text.empty()) return {};
+
+	try {
+		json j = json::parse(text);
+		ApGameState state;
+		state.active = true;
+		state.seed = j.at("seed").get<std::string>();
+		state.slot = j.at("slot").get<std::string>();
+		state.slot_data_json = j.at("slot_data").get<std::string>();
+		std::string error = ApParseSlotData(state.slot_data_json, state.slot_data);
+		if (!error.empty()) return error;
+		state.items_applied = j.at("items_applied").get<int64_t>();
+		for (const json &pair : j.at("item_counts")) state.item_counts[pair.at(0).get<int64_t>()] = pair.at(1).get<int>();
+		state.checked = j.at("checked").get<std::set<int64_t>>();
+		state.unsent = j.at("unsent").get<std::set<int64_t>>();
+		for (const json &pair : j.at("mission_targets")) state.mission_targets[pair.at(0).get<int64_t>()] = pair.at(1).get<int32_t>();
+		state.goal_reached = j.at("goal_reached").get<bool>();
+
+		const json &stats = j.at("stats");
+		for (const json &pair : stats.at("deliveries")) state.stats.deliveries[pair.at(0).get<uint64_t>()] = pair.at(1).get<uint64_t>();
+		state.stats.income_total = stats.at("income_total").get<int64_t>();
+		state.stats.income_this_month = stats.at("income_this_month").get<int64_t>();
+		state.stats.best_month_income = stats.at("best_month_income").get<int64_t>();
+		state.stats.rating_streak_75 = stats.at("rating_streak_75").get<int>();
+		state.stats.rating_streak_90 = stats.at("rating_streak_90").get<int>();
+		state.stats.best_rating_streak_75 = stats.at("best_rating_streak_75").get<int>();
+		state.stats.best_rating_streak_90 = stats.at("best_rating_streak_90").get<int>();
+		_ap_state = std::move(state);
+		return {};
+	} catch (const std::exception &e) {
+		return std::string("corrupt Archipelago state in savegame: ") + e.what();
+	}
+}

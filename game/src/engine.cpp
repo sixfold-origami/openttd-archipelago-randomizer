@@ -37,6 +37,8 @@
 #include "table/strings.h"
 #include "table/engines.h"
 
+#include "archipelago/ap_items.h"
+
 #include "safeguards.h"
 
 EnginePool _engine_pool("Engine");
@@ -1150,6 +1152,9 @@ void CalendarEnginesMonthlyLoop()
 
 			/* Do not introduce invalid engines */
 			if (!e->IsEnabled()) continue;
+
+			/* In an Archipelago game engines are introduced by received items, not by date. */
+			if (ApIsActive()) continue;
 
 			if (!e->flags.Test(EngineFlag::Available) && TimerGameCalendar::date >= (e->intro_date + CalendarTime::DAYS_IN_YEAR)) {
 				/* Introduce it to all companies */
