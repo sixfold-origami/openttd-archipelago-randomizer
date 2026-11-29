@@ -52,6 +52,31 @@ class ShopSlots(Range):
     default = 40
 
 
+class EnableStars(Toggle):
+    """Scatter stars over the map that can be collected by clicking them. Each star is a location.
+    Three Progressive Star Visibility items make stars easier to spot: first yellow, then bright magenta,
+    and finally the Stars tab lists where every star on the map is. Stars are never required before the
+    first Star Visibility item has been found."""
+    display_name = "Enable Stars"
+    default = 1
+
+
+class StarCount(Range):
+    """How many star locations the seed contains."""
+    display_name = "Star Count"
+    range_start = 5
+    range_end = 500
+    default = 50
+
+
+class MaxActiveStars(Range):
+    """How many stars can be on the map at once. New stars appear each month until this many are out."""
+    display_name = "Max Active Stars"
+    range_start = 1
+    range_end = 50
+    default = 10
+
+
 class SpeedBoostCount(Range):
     """How many Speed Boost items are in the pool. Fast-forward starts at normal speed and each Speed Boost
     raises its limit by 10%. 0 leaves fast-forward unrestricted."""
@@ -655,6 +680,9 @@ class OpenTTDOptions(PerGameCommonOptions):
     mission_count: MissionCount
     mission_tier_unlock_count: MissionTierUnlockCount
     shop_slots: ShopSlots
+    enable_stars: EnableStars
+    star_count: StarCount
+    max_active_stars: MaxActiveStars
     speed_boost_count: SpeedBoostCount
     trap_count: TrapCount
     trap_breakdown_wave: TrapBreakdownWave
@@ -728,6 +756,7 @@ option_groups = [
         StartingVehicleType, StartingVehicleCount, StartingCashBonus,
     ]),
     OptionGroup("Items", [SpeedBoostCount]),
+    OptionGroup("Stars", [EnableStars, StarCount, MaxActiveStars]),
     OptionGroup("Traps", [
         TrapCount, TrapBreakdownWave, TrapRecession, TrapMaintenanceSurge, TrapSignalFailure, TrapFuelShortage,
         TrapBankLoan, TrapIndustryClosure, TrapLicenseRevoke,

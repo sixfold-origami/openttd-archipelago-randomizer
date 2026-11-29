@@ -6064,3 +6064,15 @@ STR_AP_NO_MESSAGES                                              :暂无消息。
 STR_AP_NOT_IN_GAME                                              :当前不是 Archipelago 游戏。请使用“连接”加入你的槽位。
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}打开 Archipelago 窗口：任务、商店、目标和消息
 STR_AP_SUMMARY                                                  :任务 {COMMA}/{COMMA}   商店 {COMMA}/{COMMA}   物品 {COMMA}
+STR_AP_TAB_STARS                                                :{BLACK}星星
+STR_AP_STARS_NONE                                               :这个种子没有星星。
+STR_AP_STARS_HEADER                                             :星星
+STR_AP_STARS_COLLECTED                                          :已收集
+STR_AP_STARS_ON_MAP                                             :地图上等待收集
+STR_AP_STARS_VISIBILITY_0                                       :星星在地图上是淡淡的轮廓；点击即可收集。星星可见度升级会让它们更容易被发现。
+STR_AP_STARS_VISIBILITY_1                                       :星星在地图上显示为黄色；点击即可收集。
+STR_AP_STARS_VISIBILITY_2                                       :星星在地图上显示为亮洋红色；点击即可收集。
+STR_AP_STARS_VISIBILITY_3                                       :地图上的所有星星都列在下方。点击一项即可前往，然后点击星星本身进行收集。
+STR_AP_STARS_LIST_HEADER                                        :地图上的星星
+STR_AP_STARS_NEAR_TOWN                                          :{TOWN}附近的星星
+STR_AP_STARS_SOMEWHERE                                          :星星

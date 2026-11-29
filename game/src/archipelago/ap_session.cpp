@@ -11,6 +11,7 @@
 #include "ap_session.h"
 #include "ap_items.h"
 #include "ap_missions.h"
+#include "ap_stars.h"
 #include "ap_state.h"
 #include "ap_world.h"
 #include "../3rdparty/nlohmann/json.hpp"
@@ -23,6 +24,7 @@
 #include "../saveload/saveload.h"
 #include "../timer/timer.h"
 #include "../timer/timer_game_realtime.h"
+#include "../viewport_func.h"
 #include "../window_func.h"
 
 #include <memory>
@@ -166,6 +168,7 @@ static void ApplyPendingItems()
 	while (_ap_state.items_applied < static_cast<int64_t>(_ap_received.size())) {
 		const apnet::NetworkItem &item = _ap_received[_ap_state.items_applied];
 		std::string effect = ApApplyItem(item.item);
+		if (item.item == _ap_state.slot_data.stars.visibility_item) ApMarkStarsDirty();
 		_ap_state.items_applied++;
 		changed = true;
 
@@ -234,6 +237,7 @@ void ApOnStartGame()
 	}
 	SyncWithServer();
 	ApMissionsOnStartGame();
+	ApTopUpStars();
 	ApSaveGame();
 	ApInvalidateWindows();
 }
@@ -316,6 +320,7 @@ static void OnLocationsChecked(const std::vector<int64_t> &locations)
 {
 	if (!ApIsLinkedToGame()) return;
 	_ap_state.checked.insert(locations.begin(), locations.end());
+	ApTopUpStars();
 	ApInvalidateWindows();
 }
 
@@ -405,9 +410,20 @@ const std::string &ApGetStatusText()
 }
 
 
+static std::optional<TileIndex> _ap_pending_scroll;
+
+void ApScrollToTileSoon(TileIndex tile)
+{
+	_ap_pending_scroll = tile;
+}
+
 void ApPoll()
 {
 	_ap_client_graveyard.reset();
+	if (_ap_pending_scroll.has_value() && _game_mode == GM_NORMAL) {
+		ScrollMainWindowToTile(*_ap_pending_scroll, true);
+		_ap_pending_scroll.reset();
+	}
 	if (_ap_client != nullptr) _ap_client->Poll();
 
 	if (_ap_death_link_pending_kill && ApIsActive()) {

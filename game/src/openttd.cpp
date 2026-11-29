@@ -857,10 +857,11 @@ static void OnStartGame(bool dedicated_server)
 
 	NetworkOnGameStart();
 
+	/* Archipelago state is in place before the game-start script runs, so scripts can rely on it. */
+	ApOnStartGame();
+
 	/* Execute the game-start script */
 	IConsoleCmdExec("exec scripts/game_start.scr 0");
-
-	ApOnStartGame();
 }
 
 static void MakeNewGameDone()

@@ -13,6 +13,8 @@
 #include "ap_gui.h"
 #include "ap_missions.h"
 #include "ap_session.h"
+#include "ap_stars.h"
+#include "../viewport_func.h"
 #include "ap_state.h"
 #include "../core/string_consumer.hpp"
 #include "../console_func.h"
@@ -40,7 +42,7 @@ static bool ConApDumpGameData(std::span<std::string_view> argv)
 static bool ConAp(std::span<std::string_view> argv)
 {
 	if (argv.size() < 2) {
-		IConsolePrint(CC_HELP, "Archipelago. Usage: 'ap connect [<server> <slot> [<password>]]', 'ap disconnect', 'ap status', 'ap say <text>', 'ap window', 'ap missions', 'ap buy <slot>'.");
+		IConsolePrint(CC_HELP, "Archipelago. Usage: 'ap connect [<server> <slot> [<password>]]', 'ap disconnect', 'ap status', 'ap say <text>', 'ap window [<tab>]', 'ap missions', 'ap buy <slot>', 'ap star <n>'.");
 		return true;
 	}
 
@@ -68,6 +70,16 @@ static bool ConAp(std::span<std::string_view> argv)
 		for (const ApMission &m : _ap_state.slot_data.missions) {
 			ApProgress p = ApMissionProgress(m);
 			IConsolePrint(ApIsMissionDone(m) ? CC_INFO : CC_DEFAULT, "[{}] {}{}: {} / {}", m.tier, ApMissionText(m), ApIsTierOpen(m.tier) ? "" : " (locked)", p.current, p.target);
+		}
+	} else if (command == "star" && argv.size() == 3) {
+		/* Jumping to stars is what the highest Star Visibility level allows in the Stars tab. */
+		auto index = ParseInteger<size_t>(argv[2]);
+		if (ApStarVisibility() < 3) {
+			IConsolePrint(CC_ERROR, "Stars can only be located with the third Star Visibility upgrade.");
+		} else if (!index.has_value() || *index == 0 || *index > _ap_state.stars.size()) {
+			IConsolePrint(CC_ERROR, "There are {} stars on the map.", _ap_state.stars.size());
+		} else {
+			ApScrollToTileSoon(TileIndex{_ap_state.stars[*index - 1].tile});
 		}
 	} else if (command == "buy" && argv.size() == 3) {
 		auto slot = ParseInteger<size_t>(argv[2]);

@@ -6065,3 +6065,15 @@ STR_AP_NO_MESSAGES                                              :아직 메시�
 STR_AP_NOT_IN_GAME                                              :Archipelago 게임이 아닙니다. "접속"을 눌러 슬롯에 참가하세요.
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Archipelago 창을 엽니다: 미션, 상점, 목표, 메시지
 STR_AP_SUMMARY                                                  :미션 {COMMA}/{COMMA}   상점 {COMMA}/{COMMA}   아이템 {COMMA}
+STR_AP_TAB_STARS                                                :{BLACK}별
+STR_AP_STARS_NONE                                               :이 시드에는 별이 없습니다.
+STR_AP_STARS_HEADER                                             :별
+STR_AP_STARS_COLLECTED                                          :수집함
+STR_AP_STARS_ON_MAP                                             :지도에서 대기 중
+STR_AP_STARS_VISIBILITY_0                                       :별은 지도에서 희미한 윤곽선으로 보입니다. 클릭하면 수집합니다. 별 시야 업그레이드로 더 쉽게 찾을 수 있습니다.
+STR_AP_STARS_VISIBILITY_1                                       :별은 지도에서 노란색으로 보입니다. 클릭하면 수집합니다.
+STR_AP_STARS_VISIBILITY_2                                       :별은 지도에서 밝은 자홍색으로 보입니다. 클릭하면 수집합니다.
+STR_AP_STARS_VISIBILITY_3                                       :지도에 있는 모든 별이 아래에 나열됩니다. 하나를 클릭하면 그곳으로 이동하며, 별을 직접 클릭하면 수집합니다.
+STR_AP_STARS_LIST_HEADER                                        :지도의 별
+STR_AP_STARS_NEAR_TOWN                                          :{TOWN} 근처의 별
+STR_AP_STARS_SOMEWHERE                                          :별

@@ -59,6 +59,13 @@ struct ApTimedEffects {
 	int license_revoke_type = -1; ///< VehicleType that cannot be bought while the licence is revoked.
 };
 
+/** A star waiting on the map to be collected. */
+struct ApStar {
+	int64_t location = 0;
+	uint32_t tile = 0;
+	uint8_t variant = 0; ///< Which of the star shapes is drawn.
+};
+
 /** All Archipelago state of the running game. */
 struct ApGameState {
 	bool active = false; ///< Whether the running game is an Archipelago game at all.
@@ -76,6 +83,7 @@ struct ApGameState {
 	ApStats stats;
 	std::map<int64_t, ApScoutInfo> scouts; ///< Kept so the shop can be shown before the server answers.
 	ApTimedEffects timed;
+	std::vector<ApStar> stars; ///< Stars on the map right now.
 };
 
 extern ApGameState _ap_state;

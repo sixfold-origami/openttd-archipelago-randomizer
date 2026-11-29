@@ -6065,3 +6065,15 @@ STR_AP_NO_MESSAGES                                              :Aucun message p
 STR_AP_NOT_IN_GAME                                              :Pas dans une partie Archipelago. Utilisez Connexion pour rejoindre votre slot.
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Ouvrir la fenêtre Archipelago{NBSP}: missions, boutique, objectif et messages
 STR_AP_SUMMARY                                                  :Missions {COMMA}/{COMMA}   Boutique {COMMA}/{COMMA}   Objets {COMMA}
+STR_AP_TAB_STARS                                                :{BLACK}Étoiles
+STR_AP_STARS_NONE                                               :Cette graine n'a pas d'étoiles.
+STR_AP_STARS_HEADER                                             :Étoiles
+STR_AP_STARS_COLLECTED                                          :Ramassées
+STR_AP_STARS_ON_MAP                                             :En attente sur la carte
+STR_AP_STARS_VISIBILITY_0                                       :Les étoiles sont de faibles contours sur la carte{NBSP}; cliquez dessus pour les ramasser. Les améliorations de visibilité les rendent plus faciles à repérer.
+STR_AP_STARS_VISIBILITY_1                                       :Les étoiles sont jaunes sur la carte{NBSP}; cliquez dessus pour les ramasser.
+STR_AP_STARS_VISIBILITY_2                                       :Les étoiles sont magenta vif sur la carte{NBSP}; cliquez dessus pour les ramasser.
+STR_AP_STARS_VISIBILITY_3                                       :Toutes les étoiles de la carte sont listées ci-dessous. Cliquez sur l'une d'elles pour y aller, puis sur l'étoile elle-même pour la ramasser.
+STR_AP_STARS_LIST_HEADER                                        :Étoiles sur la carte
+STR_AP_STARS_NEAR_TOWN                                          :Étoile près de {TOWN}
+STR_AP_STARS_SOMEWHERE                                          :Étoile

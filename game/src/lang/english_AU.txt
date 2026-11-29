@@ -6068,3 +6068,15 @@ STR_AP_GOAL_HELP                                                :Meet every targ
 STR_AP_NO_MESSAGES                                              :No messages yet.
 STR_AP_NOT_IN_GAME                                              :Not in an Archipelago game. Use Connection to join your slot.
 STR_AP_SUMMARY                                                  :Missions {COMMA}/{COMMA}   Shop {COMMA}/{COMMA}   Items {COMMA}
+STR_AP_TAB_STARS                                                :{BLACK}Stars
+STR_AP_STARS_NONE                                               :This seed has no stars.
+STR_AP_STARS_HEADER                                             :Stars
+STR_AP_STARS_COLLECTED                                          :Collected
+STR_AP_STARS_ON_MAP                                             :Waiting on the map
+STR_AP_STARS_VISIBILITY_0                                       :Stars are faint outlines on the map; click one to collect it. Star Visibility upgrades make them easier to spot.
+STR_AP_STARS_VISIBILITY_1                                       :Stars are yellow on the map; click one to collect it.
+STR_AP_STARS_VISIBILITY_2                                       :Stars are bright magenta on the map; click one to collect it.
+STR_AP_STARS_VISIBILITY_3                                       :Every star on the map is listed below. Click one to go there, then click the star itself to collect it.
+STR_AP_STARS_LIST_HEADER                                        :Stars on the map
+STR_AP_STARS_NEAR_TOWN                                          :Star near {TOWN}
+STR_AP_STARS_SOMEWHERE                                          :Star

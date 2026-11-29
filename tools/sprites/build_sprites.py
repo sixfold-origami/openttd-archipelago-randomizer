@@ -6,6 +6,7 @@ Every sprite gets an 8bpp version in the DOS palette, which base graphics requir
 at 1x, 2x and 4x so it stays sharp at every interface scale.
 """
 
+import math
 import subprocess
 import sys
 import tempfile
@@ -20,10 +21,19 @@ OUTPUT = HERE.parent.parent / "game" / "media" / "baseset" / "archipelago.grf"
 # Palette indices from here on are animated and must not be used for static pixels.
 PALETTE_ANIMATED_START = 0xE3
 
-# Order matters: a sprite's position is its offset from SPR_ARCHIPELAGO_BASE in the game.
-SPRITES = [
-    ("toolbar_logo", "archipelago_logo.png", 20),
+# Tile-sized sprites are drawn from a tile's northern corner, like ground sprites.
+TILE_W, TILE_H = 64, 31
+TILE_XOFS = -31
+
+# Star looks per Progressive Star Visibility level, as (fill, edge) target colours; None means no fill.
+STAR_LOOKS = [
+    (None, (16, 16, 16)),             # Level 0: a thin dark outline that is easy to overlook.
+    ((232, 184, 16), (184, 120, 24)), # Level 1: dull yellow with an amber edge.
+    ((252, 60, 252), (176, 32, 176)), # Level 2: bright magenta with a darker edge.
 ]
+STAR_VARIANTS = [(10, 4, 0.0, False), (9, 4, 18.0, False), (8, 3, -10.0, True)]  # outer, inner, rotation, sparkles
+STAR_CENTRE = (31, 18)
+SPARKLES = [(-14, -4), (14, -2), (-12, 6), (13, 7), (0, -12), (-6, -10), (7, -9), (-3, 10), (5, 10)]
 
 ZOOMS = [("ZOOM_LEVEL_NORMAL", 1), ("ZOOM_LEVEL_IN_2X", 2), ("ZOOM_LEVEL_IN_4X", 4)]
 
@@ -51,30 +61,84 @@ def to_8bpp(image: Image.Image, palette) -> Image.Image:
     return out
 
 
+def nearest(palette, rgb):
+    """The closest static, non-company palette index to an RGB colour."""
+    company = range(0xC6, 0xCE)
+    candidates = [i for i in range(1, PALETTE_ANIMATED_START) if i not in company]
+    return min(candidates, key=lambda i: sum((a - b) ** 2 for a, b in zip(palette[i], rgb)))
+
+
+def star_points(outer, inner, rotation):
+    cx, cy = STAR_CENTRE
+    points = []
+    for k in range(10):
+        radius = outer if k % 2 == 0 else inner
+        angle = math.radians(rotation) - math.pi / 2 + k * math.pi / 5
+        # Squash vertically so the star lies flat on the isometric tile.
+        points.append((cx + radius * math.cos(angle), cy + radius * math.sin(angle) * 0.5 * 1.4))
+    return points
+
+
+def draw_star(palette, look, variant) -> Image.Image:
+    from PIL import ImageDraw
+    fill_rgb, edge_rgb = STAR_LOOKS[look]
+    outer, inner, rotation, sparkles = STAR_VARIANTS[variant]
+    image = Image.new("P", (TILE_W, TILE_H), 0)
+    flat = []
+    for colour in palette:
+        flat.extend(colour)
+    image.putpalette(flat)
+    draw = ImageDraw.Draw(image)
+    edge = nearest(palette, edge_rgb)
+    fill = nearest(palette, fill_rgb) if fill_rgb is not None else None
+    draw.polygon(star_points(outer, inner, rotation), fill=fill, outline=edge)
+    if sparkles:
+        cx, cy = STAR_CENTRE
+        for dx, dy in SPARKLES:
+            image.putpixel((cx + dx, cy + dy // 2 + (dy > 0)), fill if fill is not None else edge)
+    return image
+
+
 def main() -> int:
     palette = dos_palette()
     with tempfile.TemporaryDirectory() as tmp_name:
         tmp = Path(tmp_name)
-        base_lines, alt_blocks = [], {zoom: [] for zoom, _ in ZOOMS}
-        for name, source, size in SPRITES:
-            image = Image.open(HERE / "src" / source).convert("RGBA")
-            to_8bpp(image.resize((size, size), Image.LANCZOS), palette).save(tmp / f"{name}_8.png")
-            base_lines.append(f'    [0, 0, {size}, {size}, 0, 0, "{name}_8.png"]')
-            for zoom, scale in ZOOMS:
-                px = size * scale
-                image.resize((px, px), Image.LANCZOS).save(tmp / f"{name}_32_{scale}x.png")
-                alt_blocks[zoom].append(f'    [0, 0, {px}, {px}, 0, 0, "{name}_32_{scale}x.png"]')
+        base_lines, alt_blocks, star_lines = [], {zoom: [] for zoom, _ in ZOOMS}, []
+        count = 0
+
+        # Sprite 0: the toolbar logo, with sharp 32bpp versions for every interface scale.
+        logo = Image.open(HERE / "src" / "archipelago_logo.png").convert("RGBA")
+        size = 20
+        to_8bpp(logo.resize((size, size), Image.LANCZOS), palette).save(tmp / "logo_8.png")
+        base_lines.append(f'    [0, 0, {size}, {size}, 0, 0, "logo_8.png"]')
+        for zoom, scale in ZOOMS:
+            px = size * scale
+            logo.resize((px, px), Image.LANCZOS).save(tmp / f"logo_32_{scale}x.png")
+            alt_blocks[zoom].append(f'    [0, 0, {px}, {px}, 0, 0, "logo_32_{scale}x.png"]')
+        count += 1
+
+        # Sprites 1-9: stars, three variants for each visibility look.
+        for look in range(len(STAR_LOOKS)):
+            for variant in range(len(STAR_VARIANTS)):
+                name = f"star_{look}_{variant}.png"
+                draw_star(palette, look, variant).save(tmp / name)
+                star_lines.append(f'    [0, 0, {TILE_W}, {TILE_H}, {TILE_XOFS}, 0, "{name}"]')
+                count += 1
 
         # The block's default file is required by nml but every sprite names its own file anyway.
-        nml_source = [f'base_graphics archipelago_sprites(0, "{SPRITES[0][0]}_8.png") {{', *base_lines, "}"]
+        # Alternative sprites must cover a whole block, so sprites without them get a block of their own.
+        nml_source = ['base_graphics archipelago_logo(0, "logo_8.png") {', *base_lines, "}"]
         for zoom, scale in ZOOMS:
-            nml_source += [f"alternative_sprites(archipelago_sprites, {zoom}, BIT_DEPTH_32BPP) {{", *alt_blocks[zoom], "}"]
+            nml_source += [f"alternative_sprites(archipelago_logo, {zoom}, BIT_DEPTH_32BPP) {{", *alt_blocks[zoom], "}"]
+        nml_source += [f'base_graphics archipelago_stars({len(base_lines)}, "star_0_0.png") {{', *star_lines, "}"]
         (tmp / "archipelago.nml").write_text("\n".join(nml_source) + "\n")
 
-        result = subprocess.run([sys.executable, "-m", "nml.main", "--quiet", "--grf", str(OUTPUT), "archipelago.nml"], cwd=tmp)
+        result = subprocess.run([sys.executable, "-W", "ignore", "-m", "nml.main", "--quiet", "--grf", str(OUTPUT), "archipelago.nml"], cwd=tmp)
         if result.returncode != 0:
             return result.returncode
-    print(f"wrote {OUTPUT} ({len(SPRITES)} sprites)")
+        for look in range(len(STAR_LOOKS)):
+            draw_star(palette, look, 0).convert("RGBA").resize((TILE_W * 4, TILE_H * 4), Image.NEAREST).save(HERE / f"preview_star_{look}.png")
+    print(f"wrote {OUTPUT} ({count} sprites)")
     return 0
 
 

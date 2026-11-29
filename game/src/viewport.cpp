@@ -99,6 +99,8 @@
 #include "table/strings.h"
 #include "table/string_colours.h"
 
+#include "archipelago/ap_stars.h"
+
 #include "safeguards.h"
 
 Point _tile_fract_coords;
@@ -1313,7 +1315,10 @@ static void ViewportAddLandscape()
 				_vd.last_foundation_child[1] = LAST_CHILD_NONE;
 
 				_tile_type_procs[tile_type]->draw_tile_proc(&_cur_ti);
-				if (_cur_ti.tile != INVALID_TILE) DrawTileSelection(&_cur_ti);
+				if (_cur_ti.tile != INVALID_TILE) {
+					DrawTileSelection(&_cur_ti);
+					ApDrawStarOverlay(&_cur_ti);
+				}
 			}
 		}
 	}
@@ -2467,8 +2472,11 @@ static bool CheckClickOnLandscape(const Viewport &vp, int x, int y)
 {
 	Point pt = TranslateXYToTileCoord(vp, x, y);
 
-	if (pt.x != -1) return ClickTile(TileVirtXY(pt.x, pt.y));
-	return true;
+	if (pt.x == -1) return true;
+	TileIndex tile = TileVirtXY(pt.x, pt.y);
+	/* An Archipelago star on the tile is collected instead of opening the tile's window. */
+	if (ApOnTileClicked(tile)) return true;
+	return ClickTile(tile);
 }
 
 static void PlaceObject()

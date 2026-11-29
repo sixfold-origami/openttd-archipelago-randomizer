@@ -12,6 +12,7 @@
 
 #include "ap_state.h"
 #include "net/ap_net.h"
+#include "../tile_type.h"
 
 #include <cstdint>
 #include <deque>
@@ -78,6 +79,9 @@ void ApLog(const std::string &text);
 
 /** Display name of a location in our own game, falling back to its id. */
 std::string ApGetOwnLocationName(int64_t location);
+
+/** Centre the main view on a tile at the next game loop, after anything else that positions it. */
+void ApScrollToTileSoon(TileIndex tile);
 
 /**
  * Save the running Archipelago game to its own savegame file; does nothing for other games.

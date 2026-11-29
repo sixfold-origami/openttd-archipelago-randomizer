@@ -15,6 +15,8 @@ add_files(
     ap_slot_data.h
     ap_state.cpp
     ap_state.h
+    ap_stars.cpp
+    ap_stars.h
     ap_state_sl.cpp
     ap_world.cpp
     ap_world.h

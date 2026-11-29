@@ -6065,3 +6065,15 @@ STR_AP_NO_MESSAGES                                              :Aún no hay men
 STR_AP_NOT_IN_GAME                                              :No estás en una partida de Archipelago. Usa Conexión para unirte a tu slot.
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Abrir la ventana de Archipelago: misiones, tienda, objetivo y mensajes
 STR_AP_SUMMARY                                                  :Misiones {COMMA}/{COMMA}   Tienda {COMMA}/{COMMA}   Objetos {COMMA}
+STR_AP_TAB_STARS                                                :{BLACK}Estrellas
+STR_AP_STARS_NONE                                               :Esta semilla no tiene estrellas.
+STR_AP_STARS_HEADER                                             :Estrellas
+STR_AP_STARS_COLLECTED                                          :Recogidas
+STR_AP_STARS_ON_MAP                                             :Esperando en el mapa
+STR_AP_STARS_VISIBILITY_0                                       :Las estrellas son contornos tenues en el mapa; haz clic en una para recogerla. Las mejoras de visibilidad las hacen más fáciles de ver.
+STR_AP_STARS_VISIBILITY_1                                       :Las estrellas son amarillas en el mapa; haz clic en una para recogerla.
+STR_AP_STARS_VISIBILITY_2                                       :Las estrellas son de color magenta intenso en el mapa; haz clic en una para recogerla.
+STR_AP_STARS_VISIBILITY_3                                       :Todas las estrellas del mapa aparecen abajo. Haz clic en una para ir allí y luego en la estrella para recogerla.
+STR_AP_STARS_LIST_HEADER                                        :Estrellas en el mapa
+STR_AP_STARS_NEAR_TOWN                                          :Estrella cerca de {TOWN}
+STR_AP_STARS_SOMEWHERE                                          :Estrella

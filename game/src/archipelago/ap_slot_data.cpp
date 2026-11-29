@@ -74,6 +74,10 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 		for (const json &s : j.at("shop")) data.shop.push_back({s.at("location").get<int64_t>(), s.at("price").get<int64_t>()});
 		data.shop_free_slots = j.at("shop_free_slots").get<int>();
 		data.shop_slots_per_mission = j.at("shop_slots_per_mission").get<int>();
+		const json &stars = j.at("stars");
+		data.stars.locations = stars.at("locations").get<std::vector<int64_t>>();
+		data.stars.visibility_item = stars.at("visibility_item").get<int64_t>();
+		data.stars.max_active = stars.at("max_active").get<int>();
 		const json &goal = j.at("goal");
 		data.goal.company_value = goal.at("company_value").get<int64_t>();
 		data.goal.town_population = goal.at("town_population").get<int64_t>();

@@ -18,6 +18,9 @@ ROLE_ITEM_ID_BASE = 100
 UTILITY_ITEM_ID_BASE = 1_000
 SPEED_BOOST_ITEM_ID = 1_100
 TRAP_ITEM_ID_BASE = 1_200
+STAR_VISIBILITY_ITEM_ID = 1_300
+STAR_VISIBILITY = "Progressive Star Visibility"
+STAR_VISIBILITY_LEVELS = 3
 ENGINE_ITEM_ID_BASE = 10_000  # + vehicle type index * 1000 + local id, for vanilla engines.
 
 
@@ -98,6 +101,7 @@ def _build_registry() -> Dict[str, int]:
 
     for item in EFFECT_ITEMS:
         add(item.name, item.item_id)
+    add(STAR_VISIBILITY, STAR_VISIBILITY_ITEM_ID)
     return registry
 
 

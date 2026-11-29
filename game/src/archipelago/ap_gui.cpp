@@ -12,6 +12,7 @@
 #include "ap_items.h"
 #include "ap_missions.h"
 #include "ap_session.h"
+#include "ap_stars.h"
 #include "ap_state.h"
 #include "../company_func.h"
 #include "../core/geometry_func.hpp"
@@ -21,6 +22,8 @@
 #include "../openttd.h"
 #include "../querystring_gui.h"
 #include "../strings_func.h"
+#include "../town.h"
+#include "../viewport_func.h"
 #include "../timer/timer.h"
 #include "../timer/timer_window.h"
 #include "../window_func.h"
@@ -121,6 +124,7 @@ struct ApLine {
 	int progress = -1; ///< Progress bar fill in permille, or -1 for no bar.
 	Colours bar_colour = COLOUR_GREEN;
 	int shop_index = -1;
+	uint32_t tile = UINT32_MAX; ///< Map tile the line points at, scrolled to when the line is clicked.
 };
 
 /** A logical line consisting of one run of text. */
@@ -148,6 +152,7 @@ struct ApRow {
 	int progress = -1;
 	Colours bar_colour = COLOUR_GREEN;
 	int shop_index = -1;
+	uint32_t tile = UINT32_MAX;
 	bool first = true; ///< Whether this is the first row of its logical line.
 };
 
@@ -176,6 +181,7 @@ static std::vector<ApRow> WrapLines(const std::vector<ApLine> &lines, int width,
 		row.progress = line.progress;
 		row.bar_colour = line.bar_colour;
 		row.shop_index = line.shop_index;
+		row.tile = line.tile;
 		int x = 0;
 		for (const ApSegment &segment : line.segments) {
 			size_t start = 0;
@@ -193,6 +199,7 @@ static std::vector<ApRow> WrapLines(const std::vector<ApLine> &lines, int width,
 					row = ApRow{};
 					row.style = line.style;
 					row.shop_index = line.shop_index;
+					row.tile = line.tile;
 					row.first = false;
 					x = indent;
 				}
@@ -365,6 +372,7 @@ enum ApWindowWidgets : WidgetID {
 	WID_APW_CAPTION,
 	WID_APW_TAB_MISSIONS,
 	WID_APW_TAB_SHOP,
+	WID_APW_TAB_STARS,
 	WID_APW_TAB_GOAL,
 	WID_APW_TAB_MESSAGES,
 	WID_APW_TAB_CONNECTION,
@@ -389,6 +397,7 @@ enum ApWindowWidgets : WidgetID {
 enum class ApTab : uint8_t {
 	Missions,
 	Shop,
+	Stars,
 	Goal,
 	Messages,
 };
@@ -437,6 +446,7 @@ struct ApWindow : Window {
 		this->tab = new_tab;
 		this->SetWidgetLoweredState(WID_APW_TAB_MISSIONS, new_tab == ApTab::Missions);
 		this->SetWidgetLoweredState(WID_APW_TAB_SHOP, new_tab == ApTab::Shop);
+		this->SetWidgetLoweredState(WID_APW_TAB_STARS, new_tab == ApTab::Stars);
 		this->SetWidgetLoweredState(WID_APW_TAB_GOAL, new_tab == ApTab::Goal);
 		this->SetWidgetLoweredState(WID_APW_TAB_MESSAGES, new_tab == ApTab::Messages);
 		this->GetWidget<NWidgetStacked>(WID_APW_TOP_SELECTION)->SetDisplayedPlane(new_tab == ApTab::Missions ? 0 : SZSP_HORIZONTAL);
@@ -532,6 +542,47 @@ struct ApWindow : Window {
 		return lines;
 	}
 
+	std::vector<ApLine> BuildStarLines() const
+	{
+		std::vector<ApLine> lines;
+		const ApStarsData &data = _ap_state.slot_data.stars;
+		if (data.locations.empty()) {
+			lines.push_back(TextLine(GetString(STR_AP_STARS_NONE), TC_GREY, ApLineStyle::Note));
+			return lines;
+		}
+
+		ApLine header = TextLine(GetString(STR_AP_STARS_HEADER), TC_GOLD, ApLineStyle::Header);
+		lines.push_back(std::move(header));
+		ApLine collected = TextLine(GetString(STR_AP_STARS_COLLECTED), TC_WHITE);
+		collected.right = FormatNumber(ApStarsCollected()) + " / " + FormatNumber(static_cast<int64_t>(data.locations.size()));
+		collected.right_colour = TC_LIGHT_BLUE;
+		collected.progress = Permille(ApStarsCollected(), static_cast<int64_t>(data.locations.size()));
+		collected.bar_colour = COLOUR_YELLOW;
+		lines.push_back(std::move(collected));
+		ApLine on_map = TextLine(GetString(STR_AP_STARS_ON_MAP), TC_WHITE);
+		on_map.right = FormatNumber(static_cast<int64_t>(_ap_state.stars.size()));
+		on_map.right_colour = TC_LIGHT_BLUE;
+		lines.push_back(std::move(on_map));
+
+		static const StringID hints[] = {STR_AP_STARS_VISIBILITY_0, STR_AP_STARS_VISIBILITY_1, STR_AP_STARS_VISIBILITY_2, STR_AP_STARS_VISIBILITY_3};
+		int level = std::min<int>(ApStarVisibility(), std::size(hints) - 1);
+		lines.push_back(TextLine(GetString(hints[level]), TC_GREY, ApLineStyle::Note));
+
+		if (level >= 3) {
+			lines.push_back(TextLine(GetString(STR_AP_STARS_LIST_HEADER), TC_GOLD, ApLineStyle::Header));
+			for (const ApStar &star : _ap_state.stars) {
+				TileIndex tile{star.tile};
+				const Town *town = ClosestTownFromTile(tile, UINT_MAX);
+				ApLine line = TextLine(town != nullptr ? GetString(STR_AP_STARS_NEAR_TOWN, town->index) : GetString(STR_AP_STARS_SOMEWHERE), TC_YELLOW);
+				line.tile = star.tile;
+				line.right = fmt::format("{}, {}", TileX(tile), TileY(tile));
+				line.right_colour = TC_GREY;
+				lines.push_back(std::move(line));
+			}
+		}
+		return lines;
+	}
+
 	std::vector<ApLine> BuildGoalLines() const
 	{
 		std::vector<ApLine> lines;
@@ -574,6 +625,7 @@ struct ApWindow : Window {
 			switch (this->tab) {
 				case ApTab::Missions: lines = this->BuildMissionLines(); break;
 				case ApTab::Shop: lines = this->BuildShopLines(); break;
+				case ApTab::Stars: lines = this->BuildStarLines(); break;
 				case ApTab::Goal: lines = this->BuildGoalLines(); break;
 				case ApTab::Messages: lines = this->BuildMessageLines(); break;
 			}
@@ -702,6 +754,7 @@ struct ApWindow : Window {
 		switch (widget) {
 			case WID_APW_TAB_MISSIONS: this->SetTab(ApTab::Missions); break;
 			case WID_APW_TAB_SHOP: this->SetTab(ApTab::Shop); break;
+			case WID_APW_TAB_STARS: this->SetTab(ApTab::Stars); break;
 			case WID_APW_TAB_GOAL: this->SetTab(ApTab::Goal); break;
 			case WID_APW_TAB_MESSAGES: this->SetTab(ApTab::Messages); break;
 			case WID_APW_TAB_CONNECTION: ShowApConnectWindow(); break;
@@ -725,9 +778,13 @@ struct ApWindow : Window {
 				break;
 
 			case WID_APW_LIST: {
-				if (this->tab != ApTab::Shop) break;
 				auto it = this->vscroll->GetScrolledItemFromWidget(this->rows, pt.y, this, WID_APW_LIST, WidgetDimensions::scaled.framerect.top);
-				if (it == this->rows.end() || it->shop_index < 0) break;
+				if (it == this->rows.end()) break;
+				if (it->tile != UINT32_MAX) {
+					ScrollMainWindowToTile(TileIndex{it->tile});
+					break;
+				}
+				if (this->tab != ApTab::Shop || it->shop_index < 0) break;
 				std::string error = ApBuyShopSlot(it->shop_index);
 				if (!error.empty()) {
 					ShowErrorMessage(GetEncodedString(STR_AP_CANNOT_BUY), GetEncodedString(STR_JUST_RAW_STRING, error), WL_INFO);
@@ -782,6 +839,7 @@ static constexpr std::initializer_list<NWidgetPart> _nested_ap_window_widgets = 
 		NWidget(NWID_HORIZONTAL, NWidContainerFlag::EqualSize), SetPadding(WidgetDimensions::unscaled.framerect), SetPIP(0, WidgetDimensions::unscaled.hsep_normal, 0),
 			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_MISSIONS), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_MISSIONS, STR_AP_TAB_TOOLTIP),
 			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_SHOP), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_SHOP, STR_AP_TAB_TOOLTIP),
+			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_STARS), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_STARS, STR_AP_TAB_TOOLTIP),
 			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_GOAL), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_GOAL, STR_AP_TAB_TOOLTIP),
 			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_MESSAGES), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_MESSAGES, STR_AP_TAB_TOOLTIP),
 			NWidget(WWT_PUSHTXTBTN, COLOUR_BROWN, WID_APW_TAB_CONNECTION), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_CONNECTION, STR_AP_TAB_TOOLTIP),
@@ -832,7 +890,7 @@ static WindowDesc _ap_window_desc(
 
 void ShowApWindow(int tab)
 {
-	if (_game_mode != GM_NORMAL || tab == 4) {
+	if (_game_mode != GM_NORMAL || tab == 5) {
 		ShowApConnectWindow();
 		return;
 	}

@@ -7,6 +7,8 @@ from .missions import MAX_MISSIONS_PER_TIER, TIERS, mission_location_name
 # Mission ids are 1000 * (tier index + 1) + mission number; shop ids start at SHOP_ID_BASE.
 SHOP_ID_BASE = 10_000
 MAX_SHOP_SLOTS = 2_000
+STAR_ID_BASE = 20_000
+MAX_STARS = 500
 
 # The first slots of the shop are open from the start; each completed mission opens this many more.
 SHOP_FREE_SLOTS = 10
@@ -17,6 +19,10 @@ def shop_location_name(number: int) -> str:
     return f"Shop Slot {number}"
 
 
+def star_location_name(number: int) -> str:
+    return f"Star {number}"
+
+
 def _build_registry() -> Dict[str, int]:
     registry: Dict[str, int] = {}
     for tier_index, tier in enumerate(TIERS):
@@ -24,6 +30,8 @@ def _build_registry() -> Dict[str, int]:
             registry[mission_location_name(tier, number)] = 1_000 * (tier_index + 1) + number
     for number in range(1, MAX_SHOP_SLOTS + 1):
         registry[shop_location_name(number)] = SHOP_ID_BASE + number
+    for number in range(1, MAX_STARS + 1):
+        registry[star_location_name(number)] = STAR_ID_BASE + number
     return registry
 
 

@@ -5644,3 +5644,15 @@ STR_AP_NO_MESSAGES                                              :メッセージ
 STR_AP_NOT_IN_GAME                                              :Archipelagoのゲーム中ではありません。「接続」からスロットに参加してください。
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Archipelagoウィンドウを開きます: ミッション、ショップ、目標、メッセージ
 STR_AP_SUMMARY                                                  :ミッション {COMMA}/{COMMA}   ショップ {COMMA}/{COMMA}   アイテム {COMMA}
+STR_AP_TAB_STARS                                                :{BLACK}スター
+STR_AP_STARS_NONE                                               :このシードにはスターがありません。
+STR_AP_STARS_HEADER                                             :スター
+STR_AP_STARS_COLLECTED                                          :収集済み
+STR_AP_STARS_ON_MAP                                             :マップ上で待機中
+STR_AP_STARS_VISIBILITY_0                                       :スターはマップ上にかすかな輪郭で表示されます。クリックで収集できます。スター可視化のアップグレードで見つけやすくなります。
+STR_AP_STARS_VISIBILITY_1                                       :スターはマップ上に黄色で表示されます。クリックで収集できます。
+STR_AP_STARS_VISIBILITY_2                                       :スターはマップ上に鮮やかなマゼンタで表示されます。クリックで収集できます。
+STR_AP_STARS_VISIBILITY_3                                       :マップ上のすべてのスターが下に表示されています。クリックで移動し、スター自体をクリックして収集してください。
+STR_AP_STARS_LIST_HEADER                                        :マップ上のスター
+STR_AP_STARS_NEAR_TOWN                                          :{TOWN}付近のスター
+STR_AP_STARS_SOMEWHERE                                          :スター

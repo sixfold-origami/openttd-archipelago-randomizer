@@ -57,6 +57,13 @@ struct ApEffect {
 	int percent = 0; ///< Percentage involved, where the effect has any.
 };
 
+/** Collectable stars on the map. */
+struct ApStarsData {
+	std::vector<int64_t> locations; ///< One location per star; empty when stars are off.
+	int64_t visibility_item = 0; ///< Progressive item that makes stars easier to find.
+	int max_active = 0; ///< Stars on the map at once.
+};
+
 /** Everything the game needs to know about the generated slot. */
 struct ApSlotData {
 	int version = 0;
@@ -73,6 +80,7 @@ struct ApSlotData {
 	std::vector<ApShopSlot> shop; ///< Cheapest first.
 	int shop_free_slots = 0;
 	int shop_slots_per_mission = 0;
+	ApStarsData stars;
 	ApGoal goal;
 	int64_t starting_cash_bonus = 0;
 	bool death_link = false;

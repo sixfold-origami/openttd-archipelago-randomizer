@@ -6064,3 +6064,15 @@ STR_AP_NO_MESSAGES                                              :Nog geen berich
 STR_AP_NOT_IN_GAME                                              :Geen Archipelago-spel. Gebruik Verbinding om je slot te betreden.
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Archipelago-venster openen: missies, winkel, doel en berichten
 STR_AP_SUMMARY                                                  :Missies {COMMA}/{COMMA}   Winkel {COMMA}/{COMMA}   Voorwerpen {COMMA}
+STR_AP_TAB_STARS                                                :{BLACK}Sterren
+STR_AP_STARS_NONE                                               :Deze seed heeft geen sterren.
+STR_AP_STARS_HEADER                                             :Sterren
+STR_AP_STARS_COLLECTED                                          :Verzameld
+STR_AP_STARS_ON_MAP                                             :Wachtend op de kaart
+STR_AP_STARS_VISIBILITY_0                                       :Sterren zijn vage omtrekken op de kaart; klik erop om ze te verzamelen. Sterzicht-upgrades maken ze makkelijker te vinden.
+STR_AP_STARS_VISIBILITY_1                                       :Sterren zijn geel op de kaart; klik erop om ze te verzamelen.
+STR_AP_STARS_VISIBILITY_2                                       :Sterren zijn fel magenta op de kaart; klik erop om ze te verzamelen.
+STR_AP_STARS_VISIBILITY_3                                       :Alle sterren op de kaart staan hieronder. Klik op een ster om erheen te gaan en klik dan op de ster zelf.
+STR_AP_STARS_LIST_HEADER                                        :Sterren op de kaart
+STR_AP_STARS_NEAR_TOWN                                          :Ster bij {TOWN}
+STR_AP_STARS_SOMEWHERE                                          :Ster

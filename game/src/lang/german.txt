@@ -6065,3 +6065,15 @@ STR_AP_NO_MESSAGES                                              :Noch keine Nach
 STR_AP_NOT_IN_GAME                                              :Kein Archipelago-Spiel. Über „Verbindung“ deinem Slot beitreten.
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Archipelago-Fenster öffnen: Missionen, Laden, Ziel und Nachrichten
 STR_AP_SUMMARY                                                  :Missionen {COMMA}/{COMMA}   Laden {COMMA}/{COMMA}   Gegenstände {COMMA}
+STR_AP_TAB_STARS                                                :{BLACK}Sterne
+STR_AP_STARS_NONE                                               :Dieser Seed hat keine Sterne.
+STR_AP_STARS_HEADER                                             :Sterne
+STR_AP_STARS_COLLECTED                                          :Eingesammelt
+STR_AP_STARS_ON_MAP                                             :Warten auf der Karte
+STR_AP_STARS_VISIBILITY_0                                       :Sterne sind schwache Umrisse auf der Karte; zum Einsammeln anklicken. Sternsicht-Upgrades machen sie leichter zu finden.
+STR_AP_STARS_VISIBILITY_1                                       :Sterne sind gelb auf der Karte; zum Einsammeln anklicken.
+STR_AP_STARS_VISIBILITY_2                                       :Sterne sind leuchtend magenta auf der Karte; zum Einsammeln anklicken.
+STR_AP_STARS_VISIBILITY_3                                       :Alle Sterne auf der Karte sind unten aufgelistet. Einen anklicken, um hinzuspringen, dann den Stern selbst anklicken.
+STR_AP_STARS_LIST_HEADER                                        :Sterne auf der Karte
+STR_AP_STARS_NEAR_TOWN                                          :Stern bei {TOWN}
+STR_AP_STARS_SOMEWHERE                                          :Stern

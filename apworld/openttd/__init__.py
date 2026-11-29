@@ -11,9 +11,10 @@ from Options import OptionError
 from worlds.AutoWorld import WebWorld, World
 
 from .data import LANDSCAPES, VEHICLE_TYPES, Engine, load_climate
-from .items import (EFFECT_ITEMS, GAME_NAME, ITEM_NAME_GROUPS, ITEM_NAME_TO_ID, SPEED_BOOST, TRAP_ITEMS, UTILITY_ITEMS,
-                    OpenTTDItem, classification_of)
-from .locations import LOCATION_NAME_TO_ID, SHOP_FREE_SLOTS, SHOP_SLOTS_PER_MISSION, shop_location_name
+from .items import (EFFECT_ITEMS, GAME_NAME, ITEM_NAME_GROUPS, ITEM_NAME_TO_ID, SPEED_BOOST, STAR_VISIBILITY,
+                    STAR_VISIBILITY_LEVELS, TRAP_ITEMS, UTILITY_ITEMS, OpenTTDItem, classification_of)
+from .locations import (LOCATION_NAME_TO_ID, SHOP_FREE_SLOTS, SHOP_SLOTS_PER_MISSION, shop_location_name,
+                        star_location_name)
 from .missions import TIERS, Mission, generate_missions, max_towns_on_map, tier_counts
 from .options import OpenTTDOptions, option_groups
 from .rules import (OpenTTDLogic, mission_rule, shop_rule, tier_done_item, victory_rule)
@@ -120,7 +121,7 @@ class OpenTTDWorld(World):
 
         # Every non-padding item needs a location; the shop grows to make room when the missions alone are too few.
         pool_size = sum(self._pool_counts().values())
-        shop_slots = max(self.options.shop_slots.value, pool_size - len(self.missions))
+        shop_slots = max(self.options.shop_slots.value, pool_size - len(self.missions) - self.star_count())
         low, high = SHOP_PRICE_RANGES[self.options.shop_price_tier.value]
         self.shop_prices = sorted(_round_price(math.exp(self.random.uniform(math.log(low), math.log(high))))
                                   for _ in range(shop_slots))
@@ -157,6 +158,9 @@ class OpenTTDWorld(World):
                     chosen.append(item)
         return chosen
 
+    def star_count(self) -> int:
+        return self.options.star_count.value if self.options.enable_stars.value else 0
+
     def _choose_traps(self) -> List[str]:
         """Draw the trap items, spread evenly over the traps the player enabled."""
         enabled = [item.name for option, item in TRAP_ITEMS.items() if getattr(self.options, option).value]
@@ -173,6 +177,8 @@ class OpenTTDWorld(World):
         counts.subtract(Counter(self.starting_items))
         counts[SPEED_BOOST.name] += self.options.speed_boost_count.value
         counts.update(self.trap_names)
+        if self.star_count() > 0:
+            counts[STAR_VISIBILITY] += STAR_VISIBILITY_LEVELS
         return {name: count for name, count in counts.items() if count > 0}
 
     def tier_gate_count(self, tier: str) -> int:
@@ -222,6 +228,13 @@ class OpenTTDWorld(World):
             location.access_rule = shop_rule(self, index, len(self.shop_prices))
             menu.locations.append(location)
 
+        # Stars can be collected without help, but are never required before they can be seen properly.
+        for number in range(1, self.star_count() + 1):
+            name = star_location_name(number)
+            location = OpenTTDLocation(self.player, name, LOCATION_NAME_TO_ID[name], menu)
+            location.access_rule = lambda state, player=self.player: state.has(STAR_VISIBILITY, player)
+            menu.locations.append(location)
+
         victory = OpenTTDLocation(self.player, "Victory", None, menu)
         victory.access_rule = victory_rule(self)
         victory.place_locked_item(self._create_event("Victory"))
@@ -241,7 +254,7 @@ class OpenTTDWorld(World):
         pool: List[Item] = []
         for name, count in self._pool_counts().items():
             pool.extend(self.create_item(name) for _ in range(count))
-        location_count = len(self.missions) + len(self.shop_prices)
+        location_count = len(self.missions) + len(self.shop_prices) + self.star_count()
         if len(pool) > location_count:
             raise RuntimeError(f"{self.player_name}: {len(pool)} items for {location_count} locations")
         pool.extend(self.create_filler() for _ in range(location_count - len(pool)))
@@ -272,6 +285,11 @@ class OpenTTDWorld(World):
                      for i, price in enumerate(self.shop_prices)],
             "shop_free_slots": SHOP_FREE_SLOTS,
             "shop_slots_per_mission": SHOP_SLOTS_PER_MISSION,
+            "stars": {
+                "locations": [LOCATION_NAME_TO_ID[star_location_name(n)] for n in range(1, self.star_count() + 1)],
+                "visibility_item": ITEM_NAME_TO_ID[STAR_VISIBILITY],
+                "max_active": self.options.max_active_stars.value,
+            },
             "goal": self.win_targets(),
             "starting_cash_bonus": STARTING_CASH_BONUS[self.options.starting_cash_bonus.value],
             "death_link": bool(self.options.death_link.value),

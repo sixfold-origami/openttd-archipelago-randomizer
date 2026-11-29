@@ -66,6 +66,11 @@ std::string ApStateToJson()
 		{"goal_reached", _ap_state.goal_reached},
 		{"stats", stats},
 		{"scouts", scouts},
+		{"stars", [] {
+			json stars = json::array();
+			for (const ApStar &star : _ap_state.stars) stars.push_back({star.location, star.tile, star.variant});
+			return stars;
+		}()},
 		{"timed", {
 			{"cargo_bonus_until", _ap_state.timed.cargo_bonus_until},
 			{"reliability_until", _ap_state.timed.reliability_until},
@@ -101,6 +106,10 @@ std::string ApStateFromJson(const std::string &text)
 
 		for (const json &s : j.value("scouts", json::array())) {
 			state.scouts[s.at(0).get<int64_t>()] = {s.at(1).get<std::string>(), s.at(2).get<std::string>(), s.at(3).get<unsigned>(), s.at(4).get<bool>()};
+		}
+
+		for (const json &s : j.value("stars", json::array())) {
+			state.stars.push_back({s.at(0).get<int64_t>(), s.at(1).get<uint32_t>(), s.at(2).get<uint8_t>()});
 		}
 
 		if (j.contains("timed")) {
