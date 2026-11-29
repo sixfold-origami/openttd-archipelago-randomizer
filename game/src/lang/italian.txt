@@ -5921,3 +5921,89 @@ STR_TOOLBAR_RAILTYPE_VELOCITY                                   :{STRING} ({VELO
 
 STR_BADGE_FILTER_ANY_LABEL                                      :Qualunque {STRING}
 STR_BADGE_FILTER_IS_LABEL                                       :{STRING} è {STRING}
+
+# Archipelago
+# Machine-drafted translation; needs review by a native speaker before release.
+STR_AP_INTRO_BUTTON_TOOLTIP                                     :{BLACK}Connettiti a un multimondo Archipelago; il mondo del tuo slot viene creato o ripreso automaticamente
+STR_AP_CONNECT_CAPTION                                          :{WHITE}Connessione Archipelago
+STR_AP_SERVER                                                   :{BLACK}Server:
+STR_AP_SLOT                                                     :{BLACK}Nome dello slot:
+STR_AP_PASSWORD                                                 :{BLACK}Password:
+STR_AP_SERVER_OSKTITLE                                          :Indirizzo del server
+STR_AP_SLOT_OSKTITLE                                            :Nome dello slot
+STR_AP_PASSWORD_OSKTITLE                                        :Password
+STR_AP_CONNECT                                                  :{BLACK}Connetti
+STR_AP_CONNECT_TOOLTIP                                          :{BLACK}Connettiti al server e inizia a giocare questo slot
+STR_AP_DISCONNECT                                               :{BLACK}Disconnetti
+STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}Disconnettiti dal server; la partita continua e si aggiorna quando ti riconnetti
+STR_AP_TAB_MISSIONS                                             :{BLACK}Missioni
+STR_AP_TAB_SHOP                                                 :{BLACK}Negozio
+STR_AP_TAB_GOAL                                                 :{BLACK}Obiettivo
+STR_AP_TAB_MESSAGES                                             :{BLACK}Messaggi
+STR_AP_TAB_CONNECTION                                           :{BLACK}Connessione
+STR_AP_TAB_TOOLTIP                                              :{BLACK}Cambia ciò che mostra la finestra
+STR_AP_FILTER_OSKTITLE                                          :Filtra missioni
+STR_AP_FILTER_TOOLTIP                                           :{BLACK}Mostra solo le missioni la cui descrizione contiene questo testo
+STR_AP_TIER_ALL                                                 :{BLACK}Tutti i livelli
+STR_AP_TIER_EASY                                                :{BLACK}Facile
+STR_AP_TIER_MEDIUM                                              :{BLACK}Medio
+STR_AP_TIER_HARD                                                :{BLACK}Difficile
+STR_AP_TIER_EXTREME                                             :{BLACK}Estremo
+STR_AP_TIER_TOOLTIP                                             :{BLACK}Mostra solo le missioni di un livello
+STR_AP_SHOW_DONE                                                :{BLACK}Completate
+STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}Mostra anche le missioni già completate
+STR_AP_SHOW_LOCKED                                              :{BLACK}Bloccate
+STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}Mostra anche le missioni dei livelli non ancora sbloccati
+STR_AP_CHAT_OSKTITLE                                            :Messaggio
+STR_AP_CHAT_TOOLTIP                                             :{BLACK}Invia un messaggio o un comando come !hint al multimondo
+STR_AP_SEND                                                     :{BLACK}Invia
+STR_AP_SEND_TOOLTIP                                             :{BLACK}Invia il messaggio
+STR_AP_LIST_TOOLTIP                                             :{BLACK}Fai clic su uno spazio del negozio per acquistarlo
+STR_AP_CANNOT_BUY                                               :{WHITE}Impossibile acquistare questo spazio del negozio
+STR_AP_MISSION_VEHICLES                                         :Avere {COMMA} veicol{P o i} in servizio
+STR_AP_MISSION_TRAINS                                           :Avere {COMMA} tren{P o i} in servizio
+STR_AP_MISSION_ROAD_VEHICLES                                    :Avere {COMMA} veicol{P o i} stradal{P e i} in servizio
+STR_AP_MISSION_SHIPS                                            :Avere {COMMA} nav{P e i} in servizio
+STR_AP_MISSION_AIRCRAFT                                         :Avere {COMMA} aeromobil{P e i} in servizio
+STR_AP_MISSION_TRAIN_STATIONS                                   :Avere {COMMA} stazion{P e i} ferroviari{P a e} in servizio
+STR_AP_MISSION_BUS_STOPS                                        :Avere {COMMA} stazion{P e i} degli autobus in servizio
+STR_AP_MISSION_TRUCK_STOPS                                      :Avere {COMMA} stazion{P e i} dei camion in servizio
+STR_AP_MISSION_HARBOURS                                         :Avere {COMMA} mol{P o i} in servizio
+STR_AP_MISSION_AIRPORTS                                         :Avere {COMMA} aeroport{P o i} in servizio
+STR_AP_MISSION_STATIONS                                         :Avere {COMMA} stazion{P e i} di qualsiasi tipo in servizio
+STR_AP_MISSION_TOWNS_SERVED                                     :Servire {COMMA} città divers{P a e}
+STR_AP_MISSION_RAIL_TOWNS                                       :Avere stazioni ferroviarie in {COMMA} città divers{P a e}
+STR_AP_MISSION_TRANSPORT                                        :Trasportare {CARGO_LONG}
+STR_AP_MISSION_DELIVER_TO_TOWN                                  :Consegnare {CARGO_LONG} a {TOWN}
+STR_AP_MISSION_DELIVER_TO_STATION                               :Consegnare {CARGO_LONG} a un'unica stazione
+STR_AP_MISSION_SUPPLY_INDUSTRY                                  :Fornire {CARGO_LONG} a {INDUSTRY}
+STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY                          :Trasportare {CARGO_LONG} da {INDUSTRY}
+STR_AP_MISSION_DELIVER_TO_TOWN_UNBOUND                          :Consegnare {CARGO_LONG} a una città scelta all'inizio della partita
+STR_AP_MISSION_SUPPLY_INDUSTRY_UNBOUND                          :Fornire {CARGO_LONG} a un'industria che non esiste ancora
+STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY_UNBOUND                  :Trasportare {CARGO_LONG} da un'industria che non esiste ancora
+STR_AP_MISSION_PROFIT_TOTAL                                     :Guadagnare {CURRENCY_LONG} in totale con le merci
+STR_AP_MISSION_PROFIT_MONTH                                     :Guadagnare {CURRENCY_LONG} con le merci in un solo mese
+STR_AP_MISSION_RATING_75                                        :Mantenere una stazione al 75% o più per {COMMA} mes{P e i} di fila
+STR_AP_MISSION_RATING_90                                        :Mantenere una stazione al 90% o più per {COMMA} mes{P e i} di fila
+STR_AP_GOAL_COMPANY_VALUE                                       :Valore della compagnia
+STR_AP_GOAL_TOWN_POPULATION                                     :Popolazione di tutte le città
+STR_AP_GOAL_VEHICLES                                            :Veicoli in servizio
+STR_AP_GOAL_CARGO                                               :Merci consegnate
+STR_AP_GOAL_YEARLY_PROFIT                                       :Profitto dell'ultimo anno
+STR_AP_GOAL_MISSIONS                                            :Missioni completate
+STR_AP_TIER_HEADER_EASY                                         :Missioni facili: {COMMA} su {COMMA} completate
+STR_AP_TIER_HEADER_MEDIUM                                       :Missioni medie: {COMMA} su {COMMA} completate
+STR_AP_TIER_HEADER_HARD                                         :Missioni difficili: {COMMA} su {COMMA} completate
+STR_AP_TIER_HEADER_EXTREME                                      :Missioni estreme: {COMMA} su {COMMA} completate
+STR_AP_TIER_LOCKED                                              :(bloccato: completa ancora {COMMA} mission{P e i} del livello precedente)
+STR_AP_MISSION_DONE                                             :completata
+STR_AP_NO_MISSIONS                                              :Nessuna missione corrispondente.
+STR_AP_SHOP_HELP                                                :Fai clic su uno spazio per acquistarlo. Le missioni completate sbloccano altri spazi.
+STR_AP_SHOP_MORE_SLOTS                                          :{COMMA} altr{P o i} spazi{P o ""} si sbloccher{P à anno} completando missioni.
+STR_AP_SHOP_FOR                                                 :per
+STR_AP_SHOP_UNSCOUTED                                           :(connettiti per vedere il contenuto)
+STR_AP_SHOP_BOUGHT                                              :acquistato
+STR_AP_GOAL_REACHED                                             :Obiettivo raggiunto!
+STR_AP_GOAL_HELP                                                :Soddisfa tutti gli obiettivi contemporaneamente per vincere.
+STR_AP_NO_MESSAGES                                              :Ancora nessun messaggio.
+STR_AP_NOT_IN_GAME                                              :Non sei in una partita Archipelago. Usa Connessione per entrare nel tuo slot.

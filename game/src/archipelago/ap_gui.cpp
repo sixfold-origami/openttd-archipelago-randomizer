@@ -333,7 +333,7 @@ enum class ApTab : uint8_t {
 };
 
 static const std::string TIER_KEYS[] = {"easy", "medium", "hard", "extreme"};
-static const char *const TIER_NAMES[] = {"Easy", "Medium", "Hard", "Extreme"};
+static const StringID TIER_HEADERS[] = {STR_AP_TIER_HEADER_EASY, STR_AP_TIER_HEADER_MEDIUM, STR_AP_TIER_HEADER_HARD, STR_AP_TIER_HEADER_EXTREME};
 static const StringID TIER_FILTER_STRINGS[] = {STR_AP_TIER_ALL, STR_AP_TIER_EASY, STR_AP_TIER_MEDIUM, STR_AP_TIER_HARD, STR_AP_TIER_EXTREME};
 
 struct ApWindow : Window {
@@ -387,11 +387,11 @@ struct ApWindow : Window {
 			for (const ApMission &m : _ap_state.slot_data.missions) total += m.tier == tier;
 			if (total == 0) continue;
 
-			std::string header = std::string(TIER_NAMES[t]) + " missions: " + fmt::format("{}", ApMissionsDone(tier)) + " of " + fmt::format("{}", total) + " completed";
+			std::string header = GetString(TIER_HEADERS[t], ApMissionsDone(tier), total);
 			if (!open && t > 0) {
 				auto it = _ap_state.slot_data.tier_unlock_count.find(TIER_KEYS[t - 1]);
 				int needed = (it == _ap_state.slot_data.tier_unlock_count.end() ? 0 : it->second) - ApMissionsDone(TIER_KEYS[t - 1]);
-				header += " (locked: complete " + fmt::format("{}", needed) + " more " + TIER_NAMES[t - 1] + " missions)";
+				header += " " + GetString(STR_AP_TIER_LOCKED, needed);
 			}
 			if (!open && !this->show_locked) {
 				lines.push_back(TextLine(header, TC_GOLD));
@@ -408,14 +408,14 @@ struct ApWindow : Window {
 
 				ApProgress p = ApMissionProgress(m);
 				TextColour colour = done ? TC_GREEN : (open ? TC_WHITE : TC_GREY);
-				std::string progress = done ? "  done" : "  (" + FormatNumber(std::min(p.current, p.target)) + " / " + FormatNumber(p.target) + ")";
+				std::string progress = done ? "  " + GetString(STR_AP_MISSION_DONE) : "  (" + FormatNumber(std::min(p.current, p.target)) + " / " + FormatNumber(p.target) + ")";
 				tier_lines.push_back({{{(done ? "[x] " : "[ ] ") + text, colour}, {progress, TC_LIGHT_BLUE}}});
 			}
 			if (tier_lines.empty() && !filter.empty()) continue;
 			lines.push_back(TextLine(header, TC_GOLD));
 			lines.insert(lines.end(), tier_lines.begin(), tier_lines.end());
 		}
-		if (lines.empty()) lines.push_back(TextLine("No missions match.", TC_GREY));
+		if (lines.empty()) lines.push_back(TextLine(GetString(STR_AP_NO_MISSIONS), TC_GREY));
 		return lines;
 	}
 
@@ -423,11 +423,11 @@ struct ApWindow : Window {
 	{
 		std::vector<ApLine> lines;
 		const auto &shop = _ap_state.slot_data.shop;
-		lines.push_back(TextLine("Click a slot to buy it. Completed missions open more slots.", TC_GOLD));
+		lines.push_back(TextLine(GetString(STR_AP_SHOP_HELP), TC_GOLD));
 		for (size_t i = 0; i < shop.size(); i++) {
 			if (!ApIsShopSlotVisible(i)) {
 				int remaining = static_cast<int>(shop.size() - i);
-				lines.push_back({{{fmt::format("{}", remaining) + " more slots open as you complete missions.", TC_GREY}}});
+				lines.push_back(TextLine(GetString(STR_AP_SHOP_MORE_SLOTS, remaining), TC_GREY));
 				break;
 			}
 			ApLine line;
@@ -436,12 +436,12 @@ struct ApWindow : Window {
 			line.segments.push_back({FormatMoney(shop[i].price) + "  ", bought ? TC_GREY : TC_WHITE});
 			if (const ApScoutInfo *scout = ApGetScout(shop[i].location); scout != nullptr) {
 				line.segments.push_back({scout->item_name, bought ? TC_GREY : ItemFlagsColour(scout->flags)});
-				line.segments.push_back({" for ", bought ? TC_GREY : TC_WHITE});
+				line.segments.push_back({" " + GetString(STR_AP_SHOP_FOR) + " ", bought ? TC_GREY : TC_WHITE});
 				line.segments.push_back({scout->player_name, bought ? TC_GREY : KindColour(scout->for_self ? apnet::TextKind::PlayerSelf : apnet::TextKind::PlayerOther)});
 			} else {
-				line.segments.push_back({"(connect to see what this holds)", TC_GREY});
+				line.segments.push_back({GetString(STR_AP_SHOP_UNSCOUTED), TC_GREY});
 			}
-			if (bought) line.segments.push_back({"  bought", TC_GREEN});
+			if (bought) line.segments.push_back({"  " + GetString(STR_AP_SHOP_BOUGHT), TC_GREEN});
 			lines.push_back(std::move(line));
 		}
 		return lines;
@@ -450,7 +450,7 @@ struct ApWindow : Window {
 	std::vector<ApLine> BuildGoalLines() const
 	{
 		std::vector<ApLine> lines;
-		lines.push_back(TextLine(_ap_state.goal_reached ? "Goal reached!" : "Meet every target at the same time to win.", TC_GOLD));
+		lines.push_back(TextLine(GetString(_ap_state.goal_reached ? STR_AP_GOAL_REACHED : STR_AP_GOAL_HELP), TC_GOLD));
 		for (const ApGoalPart &part : ApGoalProgress()) {
 			bool met = part.progress.current >= part.progress.target;
 			lines.push_back({{{part.name + ": ", TC_WHITE},
@@ -468,7 +468,7 @@ struct ApWindow : Window {
 			for (const apnet::TextPart &part : log.parts) line.segments.push_back({part.text, KindColour(part.kind, part.colour)});
 			lines.push_back(std::move(line));
 		}
-		if (lines.empty()) lines.push_back(TextLine("No messages yet.", TC_GREY));
+		if (lines.empty()) lines.push_back(TextLine(GetString(STR_AP_NO_MESSAGES), TC_GREY));
 		return lines;
 	}
 
@@ -480,7 +480,7 @@ struct ApWindow : Window {
 
 		std::vector<ApLine> lines;
 		if (!_ap_state.active && this->tab != ApTab::Messages) {
-			lines.push_back(TextLine("Not in an Archipelago game. Use Connection to join your slot.", TC_GREY));
+			lines.push_back(TextLine(GetString(STR_AP_NOT_IN_GAME), TC_GREY));
 		} else {
 			switch (this->tab) {
 				case ApTab::Missions: lines = this->BuildMissionLines(); break;

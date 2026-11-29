@@ -5556,3 +5556,89 @@ STR_BADGE_CONFIG_RESET                                          :リセット
 STR_BADGE_CONFIG_ICONS                                          :{WHITE}バッジのアイコン
 STR_BADGE_CONFIG_FILTERS                                        :{WHITE}バッジのフィルター
 STR_BADGE_CONFIG_NAME                                           :名前
+
+# Archipelago
+# Machine-drafted translation; needs review by a native speaker before release.
+STR_AP_INTRO_BUTTON_TOOLTIP                                     :{BLACK}Archipelagoのマルチワールドに接続します。スロットのワールドは自動的に作成または再開されます
+STR_AP_CONNECT_CAPTION                                          :{WHITE}Archipelago接続
+STR_AP_SERVER                                                   :{BLACK}サーバー:
+STR_AP_SLOT                                                     :{BLACK}スロット名:
+STR_AP_PASSWORD                                                 :{BLACK}パスワード:
+STR_AP_SERVER_OSKTITLE                                          :サーバーのアドレス
+STR_AP_SLOT_OSKTITLE                                            :スロット名
+STR_AP_PASSWORD_OSKTITLE                                        :パスワード
+STR_AP_CONNECT                                                  :{BLACK}接続
+STR_AP_CONNECT_TOOLTIP                                          :{BLACK}サーバーに接続してこのスロットをプレイします
+STR_AP_DISCONNECT                                               :{BLACK}切断
+STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}サーバーから切断します。ゲームは続行し、再接続すると同期されます
+STR_AP_TAB_MISSIONS                                             :{BLACK}ミッション
+STR_AP_TAB_SHOP                                                 :{BLACK}ショップ
+STR_AP_TAB_GOAL                                                 :{BLACK}目標
+STR_AP_TAB_MESSAGES                                             :{BLACK}メッセージ
+STR_AP_TAB_CONNECTION                                           :{BLACK}接続
+STR_AP_TAB_TOOLTIP                                              :{BLACK}ウィンドウの表示内容を切り替えます
+STR_AP_FILTER_OSKTITLE                                          :ミッションを絞り込む
+STR_AP_FILTER_TOOLTIP                                           :{BLACK}説明にこの文字列を含むミッションだけを表示します
+STR_AP_TIER_ALL                                                 :{BLACK}すべての難易度
+STR_AP_TIER_EASY                                                :{BLACK}簡単
+STR_AP_TIER_MEDIUM                                              :{BLACK}普通
+STR_AP_TIER_HARD                                                :{BLACK}難しい
+STR_AP_TIER_EXTREME                                             :{BLACK}極難
+STR_AP_TIER_TOOLTIP                                             :{BLACK}1つの難易度のミッションだけを表示します
+STR_AP_SHOW_DONE                                                :{BLACK}達成済み
+STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}達成済みのミッションも表示します
+STR_AP_SHOW_LOCKED                                              :{BLACK}ロック中
+STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}まだ解放されていない難易度のミッションも表示します
+STR_AP_CHAT_OSKTITLE                                            :メッセージ
+STR_AP_CHAT_TOOLTIP                                             :{BLACK}マルチワールドにチャットや !hint などのコマンドを送信します
+STR_AP_SEND                                                     :{BLACK}送信
+STR_AP_SEND_TOOLTIP                                             :{BLACK}メッセージを送信します
+STR_AP_LIST_TOOLTIP                                             :{BLACK}ショップの枠をクリックすると購入します
+STR_AP_CANNOT_BUY                                               :{WHITE}このショップ枠は購入できません
+STR_AP_MISSION_VEHICLES                                         :運行中の車両を{COMMA}両にする
+STR_AP_MISSION_TRAINS                                           :運行中の列車を{COMMA}編成にする
+STR_AP_MISSION_ROAD_VEHICLES                                    :運行中の道路車両を{COMMA}台にする
+STR_AP_MISSION_SHIPS                                            :運行中の船舶を{COMMA}隻にする
+STR_AP_MISSION_AIRCRAFT                                         :運行中の航空機を{COMMA}機にする
+STR_AP_MISSION_TRAIN_STATIONS                                   :稼働中の駅を{COMMA}か所にする
+STR_AP_MISSION_BUS_STOPS                                        :稼働中のバス停を{COMMA}か所にする
+STR_AP_MISSION_TRUCK_STOPS                                      :稼働中の荷役所を{COMMA}か所にする
+STR_AP_MISSION_HARBOURS                                         :稼働中の埠頭を{COMMA}か所にする
+STR_AP_MISSION_AIRPORTS                                         :稼働中の空港を{COMMA}か所にする
+STR_AP_MISSION_STATIONS                                         :稼働中の駅(種類を問わず)を{COMMA}か所にする
+STR_AP_MISSION_TOWNS_SERVED                                     :{COMMA}か所の異なる町で輸送サービスを行う
+STR_AP_MISSION_RAIL_TOWNS                                       :{COMMA}か所の異なる町に駅を持つ
+STR_AP_MISSION_TRANSPORT                                        :{CARGO_LONG}を輸送する
+STR_AP_MISSION_DELIVER_TO_TOWN                                  :{1:TOWN}へ{0:CARGO_LONG}を届ける
+STR_AP_MISSION_DELIVER_TO_STATION                               :1つの駅へ{CARGO_LONG}を届ける
+STR_AP_MISSION_SUPPLY_INDUSTRY                                  :{1:INDUSTRY}へ{0:CARGO_LONG}を供給する
+STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY                          :{1:INDUSTRY}から{0:CARGO_LONG}を輸送する
+STR_AP_MISSION_DELIVER_TO_TOWN_UNBOUND                          :ゲーム開始時に選ばれる町へ{CARGO_LONG}を届ける
+STR_AP_MISSION_SUPPLY_INDUSTRY_UNBOUND                          :まだ存在しない産業へ{CARGO_LONG}を供給する
+STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY_UNBOUND                  :まだ存在しない産業から{CARGO_LONG}を輸送する
+STR_AP_MISSION_PROFIT_TOTAL                                     :貨物輸送で合計{CURRENCY_LONG}を稼ぐ
+STR_AP_MISSION_PROFIT_MONTH                                     :貨物輸送で1か月に{CURRENCY_LONG}を稼ぐ
+STR_AP_MISSION_RATING_75                                        :駅の評価を75%以上に{COMMA}か月連続で保つ
+STR_AP_MISSION_RATING_90                                        :駅の評価を90%以上に{COMMA}か月連続で保つ
+STR_AP_GOAL_COMPANY_VALUE                                       :総資産
+STR_AP_GOAL_TOWN_POPULATION                                     :全町の人口
+STR_AP_GOAL_VEHICLES                                            :運行中の車両
+STR_AP_GOAL_CARGO                                               :輸送した貨物
+STR_AP_GOAL_YEARLY_PROFIT                                       :直近1年間の利益
+STR_AP_GOAL_MISSIONS                                            :達成したミッション
+STR_AP_TIER_HEADER_EASY                                         :簡単なミッション: {COMMA}/{COMMA}達成
+STR_AP_TIER_HEADER_MEDIUM                                       :普通のミッション: {COMMA}/{COMMA}達成
+STR_AP_TIER_HEADER_HARD                                         :難しいミッション: {COMMA}/{COMMA}達成
+STR_AP_TIER_HEADER_EXTREME                                      :極難ミッション: {COMMA}/{COMMA}達成
+STR_AP_TIER_LOCKED                                              :(ロック中: 前の難易度のミッションをあと{COMMA}個達成)
+STR_AP_MISSION_DONE                                             :達成
+STR_AP_NO_MISSIONS                                              :該当するミッションはありません。
+STR_AP_SHOP_HELP                                                :枠をクリックすると購入します。ミッションを達成すると枠が増えます。
+STR_AP_SHOP_MORE_SLOTS                                          :ミッションを達成すると、あと{COMMA}枠が解放されます。
+STR_AP_SHOP_FOR                                                 :→
+STR_AP_SHOP_UNSCOUTED                                           :(接続すると内容が表示されます)
+STR_AP_SHOP_BOUGHT                                              :購入済み
+STR_AP_GOAL_REACHED                                             :目標達成!
+STR_AP_GOAL_HELP                                                :すべての目標を同時に満たすと勝利です。
+STR_AP_NO_MESSAGES                                              :メッセージはまだありません。
+STR_AP_NOT_IN_GAME                                              :Archipelagoのゲーム中ではありません。「接続」からスロットに参加してください。

@@ -5977,3 +5977,89 @@ STR_BADGE_CONFIG_PREVIEW                                        :미리보기 �
 STR_BADGE_CONFIG_NAME                                           :이름
 STR_BADGE_FILTER_ANY_LABEL                                      :모든 {STRING}
 STR_BADGE_FILTER_IS_LABEL                                       :{STRING} = {STRING}
+
+# Archipelago
+# Machine-drafted translation; needs review by a native speaker before release.
+STR_AP_INTRO_BUTTON_TOOLTIP                                     :{BLACK}Archipelago 멀티월드에 접속합니다. 슬롯의 세계가 자동으로 생성되거나 이어서 진행됩니다
+STR_AP_CONNECT_CAPTION                                          :{WHITE}Archipelago 접속
+STR_AP_SERVER                                                   :{BLACK}서버:
+STR_AP_SLOT                                                     :{BLACK}슬롯 이름:
+STR_AP_PASSWORD                                                 :{BLACK}비밀번호:
+STR_AP_SERVER_OSKTITLE                                          :서버 주소
+STR_AP_SLOT_OSKTITLE                                            :슬롯 이름
+STR_AP_PASSWORD_OSKTITLE                                        :비밀번호
+STR_AP_CONNECT                                                  :{BLACK}접속
+STR_AP_CONNECT_TOOLTIP                                          :{BLACK}서버에 접속하여 이 슬롯을 플레이합니다
+STR_AP_DISCONNECT                                               :{BLACK}접속 끊기
+STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}서버와의 접속을 끊습니다. 게임은 계속 진행되며 다시 접속하면 동기화됩니다
+STR_AP_TAB_MISSIONS                                             :{BLACK}미션
+STR_AP_TAB_SHOP                                                 :{BLACK}상점
+STR_AP_TAB_GOAL                                                 :{BLACK}목표
+STR_AP_TAB_MESSAGES                                             :{BLACK}메시지
+STR_AP_TAB_CONNECTION                                           :{BLACK}접속
+STR_AP_TAB_TOOLTIP                                              :{BLACK}창에 표시할 내용을 바꿉니다
+STR_AP_FILTER_OSKTITLE                                          :미션 검색
+STR_AP_FILTER_TOOLTIP                                           :{BLACK}설명에 이 글자가 들어 있는 미션만 표시합니다
+STR_AP_TIER_ALL                                                 :{BLACK}모든 난이도
+STR_AP_TIER_EASY                                                :{BLACK}쉬움
+STR_AP_TIER_MEDIUM                                              :{BLACK}보통
+STR_AP_TIER_HARD                                                :{BLACK}어려움
+STR_AP_TIER_EXTREME                                             :{BLACK}극한
+STR_AP_TIER_TOOLTIP                                             :{BLACK}한 난이도의 미션만 표시합니다
+STR_AP_SHOW_DONE                                                :{BLACK}완료됨
+STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}이미 완료한 미션도 표시합니다
+STR_AP_SHOW_LOCKED                                              :{BLACK}잠김
+STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}아직 열리지 않은 난이도의 미션도 표시합니다
+STR_AP_CHAT_OSKTITLE                                            :메시지
+STR_AP_CHAT_TOOLTIP                                             :{BLACK}멀티월드에 채팅이나 !hint 같은 명령어를 보냅니다
+STR_AP_SEND                                                     :{BLACK}보내기
+STR_AP_SEND_TOOLTIP                                             :{BLACK}메시지를 보냅니다
+STR_AP_LIST_TOOLTIP                                             :{BLACK}상점 칸을 클릭하면 구매합니다
+STR_AP_CANNOT_BUY                                               :{WHITE}이 상점 칸을 구매할 수 없습니다
+STR_AP_MISSION_VEHICLES                                         :운행 중인 차량 {COMMA}대 보유하기
+STR_AP_MISSION_TRAINS                                           :운행 중인 열차 {COMMA}대 보유하기
+STR_AP_MISSION_ROAD_VEHICLES                                    :운행 중인 도로 차량 {COMMA}대 보유하기
+STR_AP_MISSION_SHIPS                                            :운행 중인 선박 {COMMA}척 보유하기
+STR_AP_MISSION_AIRCRAFT                                         :운행 중인 항공기 {COMMA}대 보유하기
+STR_AP_MISSION_TRAIN_STATIONS                                   :운영 중인 철도역 {COMMA}곳 보유하기
+STR_AP_MISSION_BUS_STOPS                                        :운영 중인 버스 정류장 {COMMA}곳 보유하기
+STR_AP_MISSION_TRUCK_STOPS                                      :운영 중인 트럭 적하장 {COMMA}곳 보유하기
+STR_AP_MISSION_HARBOURS                                         :운영 중인 항구 {COMMA}곳 보유하기
+STR_AP_MISSION_AIRPORTS                                         :운영 중인 공항 {COMMA}곳 보유하기
+STR_AP_MISSION_STATIONS                                         :종류에 상관없이 운영 중인 역 {COMMA}곳 보유하기
+STR_AP_MISSION_TOWNS_SERVED                                     :서로 다른 도시 {COMMA}곳에 서비스하기
+STR_AP_MISSION_RAIL_TOWNS                                       :서로 다른 도시 {COMMA}곳에 철도역 보유하기
+STR_AP_MISSION_TRANSPORT                                        :{CARGO_LONG} 수송하기
+STR_AP_MISSION_DELIVER_TO_TOWN                                  :{1:TOWN}에 {0:CARGO_LONG} 배달하기
+STR_AP_MISSION_DELIVER_TO_STATION                               :한 역에 {CARGO_LONG} 배달하기
+STR_AP_MISSION_SUPPLY_INDUSTRY                                  :{1:INDUSTRY}에 {0:CARGO_LONG} 공급하기
+STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY                          :{1:INDUSTRY}에서 {0:CARGO_LONG} 수송하기
+STR_AP_MISSION_DELIVER_TO_TOWN_UNBOUND                          :게임 시작 시 정해지는 도시에 {CARGO_LONG} 배달하기
+STR_AP_MISSION_SUPPLY_INDUSTRY_UNBOUND                          :아직 존재하지 않는 산업 시설에 {CARGO_LONG} 공급하기
+STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY_UNBOUND                  :아직 존재하지 않는 산업 시설에서 {CARGO_LONG} 수송하기
+STR_AP_MISSION_PROFIT_TOTAL                                     :화물 수송으로 총 {CURRENCY_LONG} 벌기
+STR_AP_MISSION_PROFIT_MONTH                                     :화물 수송으로 한 달에 {CURRENCY_LONG} 벌기
+STR_AP_MISSION_RATING_75                                        :한 역의 평가를 {COMMA}개월 연속 75% 이상으로 유지하기
+STR_AP_MISSION_RATING_90                                        :한 역의 평가를 {COMMA}개월 연속 90% 이상으로 유지하기
+STR_AP_GOAL_COMPANY_VALUE                                       :회사가치
+STR_AP_GOAL_TOWN_POPULATION                                     :모든 도시의 인구
+STR_AP_GOAL_VEHICLES                                            :운행 중인 차량
+STR_AP_GOAL_CARGO                                               :배달한 화물
+STR_AP_GOAL_YEARLY_PROFIT                                       :지난 1년간의 이익
+STR_AP_GOAL_MISSIONS                                            :완료한 미션
+STR_AP_TIER_HEADER_EASY                                         :쉬운 미션: {COMMA}/{COMMA} 완료
+STR_AP_TIER_HEADER_MEDIUM                                       :보통 미션: {COMMA}/{COMMA} 완료
+STR_AP_TIER_HEADER_HARD                                         :어려운 미션: {COMMA}/{COMMA} 완료
+STR_AP_TIER_HEADER_EXTREME                                      :극한 미션: {COMMA}/{COMMA} 완료
+STR_AP_TIER_LOCKED                                              :(잠김: 이전 난이도의 미션을 {COMMA}개 더 완료하세요)
+STR_AP_MISSION_DONE                                             :완료
+STR_AP_NO_MISSIONS                                              :일치하는 미션이 없습니다.
+STR_AP_SHOP_HELP                                                :칸을 클릭하면 구매합니다. 미션을 완료하면 더 많은 칸이 열립니다.
+STR_AP_SHOP_MORE_SLOTS                                          :미션을 완료하면 {COMMA}칸이 더 열립니다.
+STR_AP_SHOP_FOR                                                 :→
+STR_AP_SHOP_UNSCOUTED                                           :(접속하면 내용을 볼 수 있습니다)
+STR_AP_SHOP_BOUGHT                                              :구매함
+STR_AP_GOAL_REACHED                                             :목표 달성!
+STR_AP_GOAL_HELP                                                :모든 목표를 동시에 달성하면 승리합니다.
+STR_AP_NO_MESSAGES                                              :아직 메시지가 없습니다.
+STR_AP_NOT_IN_GAME                                              :Archipelago 게임이 아닙니다. "접속"을 눌러 슬롯에 참가하세요.

@@ -5976,3 +5976,89 @@ STR_BADGE_CONFIG_PREVIEW                                        :Voorbeeld
 STR_BADGE_CONFIG_NAME                                           :Naam
 STR_BADGE_FILTER_ANY_LABEL                                      :Willekeurige {STRING}
 STR_BADGE_FILTER_IS_LABEL                                       :{STRING} is {STRING}
+
+# Archipelago
+# Machine-drafted translation; needs review by a native speaker before release.
+STR_AP_INTRO_BUTTON_TOOLTIP                                     :{BLACK}Verbinden met een Archipelago-multiwereld; de wereld van je slot wordt automatisch aangemaakt of hervat
+STR_AP_CONNECT_CAPTION                                          :{WHITE}Archipelago-verbinding
+STR_AP_SERVER                                                   :{BLACK}Server:
+STR_AP_SLOT                                                     :{BLACK}Slotnaam:
+STR_AP_PASSWORD                                                 :{BLACK}Wachtwoord:
+STR_AP_SERVER_OSKTITLE                                          :Serveradres
+STR_AP_SLOT_OSKTITLE                                            :Slotnaam
+STR_AP_PASSWORD_OSKTITLE                                        :Wachtwoord
+STR_AP_CONNECT                                                  :{BLACK}Verbinden
+STR_AP_CONNECT_TOOLTIP                                          :{BLACK}Verbinden met de server en dit slot spelen
+STR_AP_DISCONNECT                                               :{BLACK}Verbreken
+STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}Verbinding met de server verbreken; het spel loopt door en haalt alles in zodra je opnieuw verbindt
+STR_AP_TAB_MISSIONS                                             :{BLACK}Missies
+STR_AP_TAB_SHOP                                                 :{BLACK}Winkel
+STR_AP_TAB_GOAL                                                 :{BLACK}Doel
+STR_AP_TAB_MESSAGES                                             :{BLACK}Berichten
+STR_AP_TAB_CONNECTION                                           :{BLACK}Verbinding
+STR_AP_TAB_TOOLTIP                                              :{BLACK}Kiezen wat het venster toont
+STR_AP_FILTER_OSKTITLE                                          :Missies filteren
+STR_AP_FILTER_TOOLTIP                                           :{BLACK}Alleen missies tonen waarvan de beschrijving deze tekst bevat
+STR_AP_TIER_ALL                                                 :{BLACK}Alle niveaus
+STR_AP_TIER_EASY                                                :{BLACK}Makkelijk
+STR_AP_TIER_MEDIUM                                              :{BLACK}Gemiddeld
+STR_AP_TIER_HARD                                                :{BLACK}Moeilijk
+STR_AP_TIER_EXTREME                                             :{BLACK}Extreem
+STR_AP_TIER_TOOLTIP                                             :{BLACK}Alleen missies van één niveau tonen
+STR_AP_SHOW_DONE                                                :{BLACK}Voltooid
+STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}Ook al voltooide missies tonen
+STR_AP_SHOW_LOCKED                                              :{BLACK}Vergrendeld
+STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}Ook missies tonen van niveaus die nog niet open zijn
+STR_AP_CHAT_OSKTITLE                                            :Bericht
+STR_AP_CHAT_TOOLTIP                                             :{BLACK}Een chatbericht of een opdracht zoals !hint naar de multiwereld sturen
+STR_AP_SEND                                                     :{BLACK}Versturen
+STR_AP_SEND_TOOLTIP                                             :{BLACK}Bericht versturen
+STR_AP_LIST_TOOLTIP                                             :{BLACK}Klik op een winkelplek om die te kopen
+STR_AP_CANNOT_BUY                                               :{WHITE}Deze winkelplek kan niet gekocht worden
+STR_AP_MISSION_VEHICLES                                         :{COMMA} voertuig{P "" en} in bedrijf hebben
+STR_AP_MISSION_TRAINS                                           :{COMMA} trein{P "" en} in bedrijf hebben
+STR_AP_MISSION_ROAD_VEHICLES                                    :{COMMA} wegvoertuig{P "" en} in bedrijf hebben
+STR_AP_MISSION_SHIPS                                            :{COMMA} {P schip schepen} in bedrijf hebben
+STR_AP_MISSION_AIRCRAFT                                         :{COMMA} vliegtuig{P "" en} in bedrijf hebben
+STR_AP_MISSION_TRAIN_STATIONS                                   :{COMMA} treinstation{P "" s} in gebruik hebben
+STR_AP_MISSION_BUS_STOPS                                        :{COMMA} busstation{P "" s} in gebruik hebben
+STR_AP_MISSION_TRUCK_STOPS                                      :{COMMA} vrachtwagenstation{P "" s} in gebruik hebben
+STR_AP_MISSION_HARBOURS                                         :{COMMA} haven{P "" s} in gebruik hebben
+STR_AP_MISSION_AIRPORTS                                         :{COMMA} vliegveld{P "" en} in gebruik hebben
+STR_AP_MISSION_STATIONS                                         :{COMMA} station{P "" s} van welk type dan ook in gebruik hebben
+STR_AP_MISSION_TOWNS_SERVED                                     :{COMMA} verschillende plaats{P "" en} bedienen
+STR_AP_MISSION_RAIL_TOWNS                                       :Treinstations hebben in {COMMA} verschillende plaats{P "" en}
+STR_AP_MISSION_TRANSPORT                                        :{CARGO_LONG} vervoeren
+STR_AP_MISSION_DELIVER_TO_TOWN                                  :{CARGO_LONG} afleveren in {TOWN}
+STR_AP_MISSION_DELIVER_TO_STATION                               :{CARGO_LONG} afleveren bij één station
+STR_AP_MISSION_SUPPLY_INDUSTRY                                  :{CARGO_LONG} leveren aan {INDUSTRY}
+STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY                          :{CARGO_LONG} vervoeren vanaf {INDUSTRY}
+STR_AP_MISSION_DELIVER_TO_TOWN_UNBOUND                          :{CARGO_LONG} afleveren in een plaats die bij de start van het spel wordt gekozen
+STR_AP_MISSION_SUPPLY_INDUSTRY_UNBOUND                          :{CARGO_LONG} leveren aan een industrie die nog niet bestaat
+STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY_UNBOUND                  :{CARGO_LONG} vervoeren vanaf een industrie die nog niet bestaat
+STR_AP_MISSION_PROFIT_TOTAL                                     :In totaal {CURRENCY_LONG} verdienen met vracht
+STR_AP_MISSION_PROFIT_MONTH                                     :{CURRENCY_LONG} verdienen met vracht in één maand
+STR_AP_MISSION_RATING_75                                        :Een station {COMMA} maand{P "" en} achter elkaar op 75% of hoger houden
+STR_AP_MISSION_RATING_90                                        :Een station {COMMA} maand{P "" en} achter elkaar op 90% of hoger houden
+STR_AP_GOAL_COMPANY_VALUE                                       :Bedrijfswaarde
+STR_AP_GOAL_TOWN_POPULATION                                     :Inwoners van alle plaatsen
+STR_AP_GOAL_VEHICLES                                            :Voertuigen in bedrijf
+STR_AP_GOAL_CARGO                                               :Afgeleverde vracht
+STR_AP_GOAL_YEARLY_PROFIT                                       :Winst over het afgelopen jaar
+STR_AP_GOAL_MISSIONS                                            :Voltooide missies
+STR_AP_TIER_HEADER_EASY                                         :Makkelijke missies: {COMMA} van {COMMA} voltooid
+STR_AP_TIER_HEADER_MEDIUM                                       :Gemiddelde missies: {COMMA} van {COMMA} voltooid
+STR_AP_TIER_HEADER_HARD                                         :Moeilijke missies: {COMMA} van {COMMA} voltooid
+STR_AP_TIER_HEADER_EXTREME                                      :Extreme missies: {COMMA} van {COMMA} voltooid
+STR_AP_TIER_LOCKED                                              :(vergrendeld: voltooi nog {COMMA} missie{P "" s} van het vorige niveau)
+STR_AP_MISSION_DONE                                             :voltooid
+STR_AP_NO_MISSIONS                                              :Geen missies gevonden.
+STR_AP_SHOP_HELP                                                :Klik op een plek om die te kopen. Voltooide missies maken meer plekken vrij.
+STR_AP_SHOP_MORE_SLOTS                                          :Nog {COMMA} plek{P "" ken} komen vrij naarmate je missies voltooit.
+STR_AP_SHOP_FOR                                                 :voor
+STR_AP_SHOP_UNSCOUTED                                           :(verbind om te zien wat hier ligt)
+STR_AP_SHOP_BOUGHT                                              :gekocht
+STR_AP_GOAL_REACHED                                             :Doel bereikt!
+STR_AP_GOAL_HELP                                                :Haal alle doelen tegelijk om te winnen.
+STR_AP_NO_MESSAGES                                              :Nog geen berichten.
+STR_AP_NOT_IN_GAME                                              :Geen Archipelago-spel. Gebruik Verbinding om je slot te betreden.

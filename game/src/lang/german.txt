@@ -5977,3 +5977,89 @@ STR_BADGE_CONFIG_PREVIEW                                        :Vorschaubild
 STR_BADGE_CONFIG_NAME                                           :Name
 STR_BADGE_FILTER_ANY_LABEL                                      :{G "Beliebiger" "Beliebige" "Beliebiges" "Beliebige"} {STRING}
 STR_BADGE_FILTER_IS_LABEL                                       :{STRING} ist {STRING}
+
+# Archipelago
+# Machine-drafted translation; needs review by a native speaker before release.
+STR_AP_INTRO_BUTTON_TOOLTIP                                     :{BLACK}Mit einer Archipelago-Multiwelt verbinden; die Welt deines Slots wird automatisch erstellt oder fortgesetzt
+STR_AP_CONNECT_CAPTION                                          :{WHITE}Archipelago-Verbindung
+STR_AP_SERVER                                                   :{BLACK}Server:
+STR_AP_SLOT                                                     :{BLACK}Slot-Name:
+STR_AP_PASSWORD                                                 :{BLACK}Passwort:
+STR_AP_SERVER_OSKTITLE                                          :Serveradresse
+STR_AP_SLOT_OSKTITLE                                            :Slot-Name
+STR_AP_PASSWORD_OSKTITLE                                        :Passwort
+STR_AP_CONNECT                                                  :{BLACK}Verbinden
+STR_AP_CONNECT_TOOLTIP                                          :{BLACK}Mit dem Server verbinden und diesen Slot spielen
+STR_AP_DISCONNECT                                               :{BLACK}Trennen
+STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}Verbindung zum Server trennen; das Spiel läuft weiter und holt alles nach, sobald du dich wieder verbindest
+STR_AP_TAB_MISSIONS                                             :{BLACK}Missionen
+STR_AP_TAB_SHOP                                                 :{BLACK}Laden
+STR_AP_TAB_GOAL                                                 :{BLACK}Ziel
+STR_AP_TAB_MESSAGES                                             :{BLACK}Nachrichten
+STR_AP_TAB_CONNECTION                                           :{BLACK}Verbindung
+STR_AP_TAB_TOOLTIP                                              :{BLACK}Wählen, was das Fenster anzeigt
+STR_AP_FILTER_OSKTITLE                                          :Missionen filtern
+STR_AP_FILTER_TOOLTIP                                           :{BLACK}Nur Missionen anzeigen, deren Beschreibung diesen Text enthält
+STR_AP_TIER_ALL                                                 :{BLACK}Alle Stufen
+STR_AP_TIER_EASY                                                :{BLACK}Leicht
+STR_AP_TIER_MEDIUM                                              :{BLACK}Mittel
+STR_AP_TIER_HARD                                                :{BLACK}Schwer
+STR_AP_TIER_EXTREME                                             :{BLACK}Extrem
+STR_AP_TIER_TOOLTIP                                             :{BLACK}Nur Missionen einer Stufe anzeigen
+STR_AP_SHOW_DONE                                                :{BLACK}Erledigt
+STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}Auch bereits erledigte Missionen anzeigen
+STR_AP_SHOW_LOCKED                                              :{BLACK}Gesperrt
+STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}Auch Missionen von Stufen anzeigen, die noch nicht freigeschaltet sind
+STR_AP_CHAT_OSKTITLE                                            :Nachricht
+STR_AP_CHAT_TOOLTIP                                             :{BLACK}Eine Chatnachricht oder einen Befehl wie !hint an die Multiwelt senden
+STR_AP_SEND                                                     :{BLACK}Senden
+STR_AP_SEND_TOOLTIP                                             :{BLACK}Nachricht senden
+STR_AP_LIST_TOOLTIP                                             :{BLACK}Auf einen Ladenplatz klicken, um ihn zu kaufen
+STR_AP_CANNOT_BUY                                               :{WHITE}Dieser Ladenplatz kann nicht gekauft werden
+STR_AP_MISSION_VEHICLES                                         :{COMMA} Fahrzeug{P "" e} in Betrieb haben
+STR_AP_MISSION_TRAINS                                           :{COMMA} Z{P ug üge} in Betrieb haben
+STR_AP_MISSION_ROAD_VEHICLES                                    :{COMMA} Straßenfahrzeug{P "" e} in Betrieb haben
+STR_AP_MISSION_SHIPS                                            :{COMMA} Schiff{P "" e} in Betrieb haben
+STR_AP_MISSION_AIRCRAFT                                         :{COMMA} Flugzeug{P "" e} in Betrieb haben
+STR_AP_MISSION_TRAIN_STATIONS                                   :{COMMA} Bahnh{P of öfe} in Betrieb haben
+STR_AP_MISSION_BUS_STOPS                                        :{COMMA} Bushaltestelle{P "" n} in Betrieb haben
+STR_AP_MISSION_TRUCK_STOPS                                      :{COMMA} Lkw-Ladepl{P atz ätze} in Betrieb haben
+STR_AP_MISSION_HARBOURS                                         :{COMMA} H{P afen äfen} in Betrieb haben
+STR_AP_MISSION_AIRPORTS                                         :{COMMA} Flugh{P afen äfen} in Betrieb haben
+STR_AP_MISSION_STATIONS                                         :{COMMA} Station{P "" en} beliebiger Art in Betrieb haben
+STR_AP_MISSION_TOWNS_SERVED                                     :{COMMA} verschiedene St{P adt ädte} bedienen
+STR_AP_MISSION_RAIL_TOWNS                                       :Bahnhöfe in {COMMA} verschiedenen St{P adt ädten} haben
+STR_AP_MISSION_TRANSPORT                                        :{CARGO_LONG} transportieren
+STR_AP_MISSION_DELIVER_TO_TOWN                                  :{CARGO_LONG} nach {TOWN} liefern
+STR_AP_MISSION_DELIVER_TO_STATION                               :{CARGO_LONG} an eine einzige Station liefern
+STR_AP_MISSION_SUPPLY_INDUSTRY                                  :{CARGO_LONG} an {INDUSTRY} liefern
+STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY                          :{CARGO_LONG} von {INDUSTRY} abtransportieren
+STR_AP_MISSION_DELIVER_TO_TOWN_UNBOUND                          :{CARGO_LONG} in eine Stadt liefern, die bei Spielbeginn gewählt wird
+STR_AP_MISSION_SUPPLY_INDUSTRY_UNBOUND                          :{CARGO_LONG} an eine Industrie liefern, die es noch nicht gibt
+STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY_UNBOUND                  :{CARGO_LONG} von einer Industrie abtransportieren, die es noch nicht gibt
+STR_AP_MISSION_PROFIT_TOTAL                                     :Insgesamt {CURRENCY_LONG} mit Fracht verdienen
+STR_AP_MISSION_PROFIT_MONTH                                     :{CURRENCY_LONG} mit Fracht in einem einzigen Monat verdienen
+STR_AP_MISSION_RATING_75                                        :Eine Station {COMMA} Monat{P "" e} in Folge mit mindestens 75% bewertet halten
+STR_AP_MISSION_RATING_90                                        :Eine Station {COMMA} Monat{P "" e} in Folge mit mindestens 90% bewertet halten
+STR_AP_GOAL_COMPANY_VALUE                                       :Firmenwert
+STR_AP_GOAL_TOWN_POPULATION                                     :Einwohner aller Städte
+STR_AP_GOAL_VEHICLES                                            :Fahrzeuge in Betrieb
+STR_AP_GOAL_CARGO                                               :Gelieferte Fracht
+STR_AP_GOAL_YEARLY_PROFIT                                       :Gewinn im letzten Jahr
+STR_AP_GOAL_MISSIONS                                            :Erledigte Missionen
+STR_AP_TIER_HEADER_EASY                                         :Leichte Missionen: {COMMA} von {COMMA} erledigt
+STR_AP_TIER_HEADER_MEDIUM                                       :Mittlere Missionen: {COMMA} von {COMMA} erledigt
+STR_AP_TIER_HEADER_HARD                                         :Schwere Missionen: {COMMA} von {COMMA} erledigt
+STR_AP_TIER_HEADER_EXTREME                                      :Extreme Missionen: {COMMA} von {COMMA} erledigt
+STR_AP_TIER_LOCKED                                              :(gesperrt: noch {COMMA} Mission{P "" en} der vorherigen Stufe erledigen)
+STR_AP_MISSION_DONE                                             :erledigt
+STR_AP_NO_MISSIONS                                              :Keine passenden Missionen.
+STR_AP_SHOP_HELP                                                :Auf einen Platz klicken, um ihn zu kaufen. Erledigte Missionen schalten weitere Plätze frei.
+STR_AP_SHOP_MORE_SLOTS                                          :{COMMA} weitere{P r ""} Pl{P atz ätze} werden mit erledigten Missionen freigeschaltet.
+STR_AP_SHOP_FOR                                                 :für
+STR_AP_SHOP_UNSCOUTED                                           :(verbinden, um den Inhalt zu sehen)
+STR_AP_SHOP_BOUGHT                                              :gekauft
+STR_AP_GOAL_REACHED                                             :Ziel erreicht!
+STR_AP_GOAL_HELP                                                :Erfülle alle Vorgaben gleichzeitig, um zu gewinnen.
+STR_AP_NO_MESSAGES                                              :Noch keine Nachrichten.
+STR_AP_NOT_IN_GAME                                              :Kein Archipelago-Spiel. Über „Verbindung“ deinem Slot beitreten.
