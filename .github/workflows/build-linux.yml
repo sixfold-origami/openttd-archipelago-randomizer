@@ -49,8 +49,8 @@ jobs:
         echo "VCPKG_COMMIT=$(git -C /vcpkg rev-parse HEAD)" >> "$GITHUB_ENV"
         mkdir -p /vcpkg-cache
 
-    - name: Cache vcpkg packages
-      uses: actions/cache@v4
+    - name: Restore vcpkg packages
+      uses: actions/cache/restore@v4
       with:
         path: /vcpkg-cache
         key: vcpkg-linux-${{ hashFiles('game/vcpkg.json') }}-${{ env.VCPKG_COMMIT }}
@@ -63,8 +63,17 @@ jobs:
         VERSION: ${{ inputs.version }}
         CMAKE_ARGS: -DCMAKE_TOOLCHAIN_FILE=/vcpkg/scripts/buildsystems/vcpkg.cmake
       run: |
+        cmake --version
         tools/write-ottdrev.sh "$VERSION" ${{ inputs.release && '1' || '0' }}
         tools/package-linux.sh build/release dist
+
+    # Saved even when a later step fails, so the slow dependency builds are never repeated.
+    - name: Save vcpkg packages
+      if: always()
+      uses: actions/cache/save@v4
+      with:
+        path: /vcpkg-cache
+        key: vcpkg-linux-${{ hashFiles('game/vcpkg.json') }}-${{ env.VCPKG_COMMIT }}
 
     - name: Upload
       uses: actions/upload-artifact@v5

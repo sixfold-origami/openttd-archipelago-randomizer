@@ -37,8 +37,8 @@ jobs:
         echo "VCPKG_BINARY_SOURCES=clear;files,$cache,readwrite" >> "$GITHUB_ENV"
         echo "VCPKG_COMMIT=$(git -C "$RUNNER_TEMP/vcpkg" rev-parse HEAD)" >> "$GITHUB_ENV"
 
-    - name: Cache vcpkg packages
-      uses: actions/cache@v4
+    - name: Restore vcpkg packages
+      uses: actions/cache/restore@v4
       with:
         path: ${{ runner.temp }}/vcpkg-cache
         key: vcpkg-windows-${{ hashFiles('game/vcpkg.json') }}-${{ env.VCPKG_COMMIT }}
@@ -71,6 +71,14 @@ jobs:
         (cd build && cpack)
         mkdir -p dist
         cp build/bundles/*.zip build/bundles/*.exe dist/
+
+    # Saved even when a later step fails, so the slow dependency builds are never repeated.
+    - name: Save vcpkg packages
+      if: always()
+      uses: actions/cache/save@v4
+      with:
+        path: ${{ runner.temp }}/vcpkg-cache
+        key: vcpkg-windows-${{ hashFiles('game/vcpkg.json') }}-${{ env.VCPKG_COMMIT }}
 
     - name: Upload
       uses: actions/upload-artifact@v5

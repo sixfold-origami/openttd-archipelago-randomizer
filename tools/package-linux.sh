@@ -21,7 +21,11 @@ cmake --build "$build" --target openttd
 # Packaging dependencies installs a flat, relocatable layout: binary, lib/, lang/, baseset/ and so on.
 rm -rf "$build/install" "$build/stage"
 # The dependency bundling step names the binary relative to the build directory, so install from there.
-(cd "$build" && DESTDIR="$build/install" cmake --install . --strip > /dev/null)
+(cd "$build" && DESTDIR="$build/install" cmake --install . --strip > "$build/install.log" 2>&1) || {
+	cat "$build/install.log" >&2
+	grep -n '' "$build/cmake_install.cmake" | sed -n '55,75p' >&2
+	exit 1
+}
 stage="$build/stage/openttd-archipelago"
 mkdir -p "$stage"
 cp -a "$build/install"/. "$stage"/
