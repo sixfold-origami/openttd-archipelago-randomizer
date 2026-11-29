@@ -1,0 +1,73 @@
+name: Build (Linux)
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+      release:
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  linux:
+    name: Linux
+    runs-on: ubuntu-latest
+    container:
+      # An old glibc (2.28) so the binary runs on nearly every current distribution, as upstream OpenTTD does.
+      image: quay.io/pypa/manylinux_2_28_x86_64
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v5
+      with:
+        fetch-depth: 0
+
+    - name: Install dependencies
+      run: |
+        git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+        # perl-IPC-Cmd, wget and zip are needed by vcpkg, autoconf-archive by ICU.
+        # The audio and video headers let vcpkg's SDL enable those backends; their libraries are not bundled.
+        yum install -y \
+          autoconf-archive perl-IPC-Cmd wget zip unzip \
+          alsa-lib-devel pulseaudio-libs-devel \
+          libX11-devel libXcursor-devel libXext-devel libXfixes-devel libXi-devel libxkbcommon-devel \
+          libXrandr-devel libXScrnSaver-devel mesa-libEGL-devel mesa-libGL-devel mesa-libGLES-devel \
+          wayland-devel wayland-protocols-devel
+        # aclocal only searches /usr/local/share/aclocal when it exists, but needs files from both.
+        cp /usr/share/aclocal/* /usr/local/share/aclocal/
+        pipx install ninja
+
+    - name: Setup vcpkg
+      run: |
+        git clone https://github.com/microsoft/vcpkg /vcpkg
+        /vcpkg/bootstrap-vcpkg.sh -disableMetrics
+        echo "VCPKG_BINARY_SOURCES=clear;files,/vcpkg-cache,readwrite" >> "$GITHUB_ENV"
+        echo "VCPKG_COMMIT=$(git -C /vcpkg rev-parse HEAD)" >> "$GITHUB_ENV"
+        mkdir -p /vcpkg-cache
+
+    - name: Cache vcpkg packages
+      uses: actions/cache@v4
+      with:
+        path: /vcpkg-cache
+        key: vcpkg-linux-${{ hashFiles('game/vcpkg.json') }}-${{ env.VCPKG_COMMIT }}
+        restore-keys: |
+          vcpkg-linux-${{ hashFiles('game/vcpkg.json') }}-
+          vcpkg-linux-
+
+    - name: Build
+      env:
+        VERSION: ${{ inputs.version }}
+        CMAKE_ARGS: -DCMAKE_TOOLCHAIN_FILE=/vcpkg/scripts/buildsystems/vcpkg.cmake
+      run: |
+        tools/write-ottdrev.sh "$VERSION" ${{ inputs.release && '1' || '0' }}
+        tools/package-linux.sh build/release dist
+
+    - name: Upload
+      uses: actions/upload-artifact@v5
+      with:
+        name: linux
+        path: dist/

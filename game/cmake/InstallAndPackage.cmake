@@ -132,13 +132,14 @@ endif()
 
 set(CPACK_SYSTEM_NAME "${ARCHITECTURE}")
 
-set(CPACK_PACKAGE_NAME "openttd")
-set(CPACK_PACKAGE_VENDOR "OpenTTD")
-set(CPACK_PACKAGE_DESCRIPTION "OpenTTD")
-set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "OpenTTD")
-set(CPACK_PACKAGE_HOMEPAGE_URL "https://www.openttd.org/")
-set(CPACK_PACKAGE_CONTACT "OpenTTD <info@openttd.org>")
-set(CPACK_PACKAGE_INSTALL_DIRECTORY "OpenTTD")
+# Archipelago builds use their own name throughout, so their installer never replaces or uninstalls OpenTTD.
+set(CPACK_PACKAGE_NAME "openttd-archipelago")
+set(CPACK_PACKAGE_VENDOR "OpenTTD Archipelago")
+set(CPACK_PACKAGE_DESCRIPTION "OpenTTD Archipelago")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "OpenTTD with an Archipelago multiworld randomizer client")
+set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/sixfold-origami/openttd-archipelago-randomizer")
+set(CPACK_PACKAGE_CONTACT "OpenTTD Archipelago <https://github.com/sixfold-origami/openttd-archipelago-randomizer>")
+set(CPACK_PACKAGE_INSTALL_DIRECTORY "OpenTTD Archipelago")
 set(CPACK_PACKAGE_CHECKSUM "SHA256")
 
 if((APPLE OR WIN32) AND EXISTS ${PANDOC_EXECUTABLE})
@@ -150,7 +151,7 @@ endif()
 
 set(CPACK_RESOURCE_FILE_README "${CMAKE_SOURCE_DIR}/README.md")
 set(CPACK_MONOLITHIC_INSTALL YES)
-set(CPACK_PACKAGE_EXECUTABLES "openttd;OpenTTD")
+set(CPACK_PACKAGE_EXECUTABLES "openttd;OpenTTD Archipelago")
 set(CPACK_STRIP_FILES YES)
 set(CPACK_OUTPUT_FILE_PREFIX "bundles")
 
@@ -161,9 +162,9 @@ if(APPLE)
     include(PackageBundle)
 
     if (APPLE_UNIVERSAL_PACKAGE)
-        set(CPACK_PACKAGE_FILE_NAME "openttd-#CPACK_PACKAGE_VERSION#-macos-universal")
+        set(CPACK_PACKAGE_FILE_NAME "openttd-archipelago-#CPACK_PACKAGE_VERSION#-macos-universal")
     else()
-        set(CPACK_PACKAGE_FILE_NAME "openttd-#CPACK_PACKAGE_VERSION#-macos-${CPACK_SYSTEM_NAME}")
+        set(CPACK_PACKAGE_FILE_NAME "openttd-archipelago-#CPACK_PACKAGE_VERSION#-macos-${CPACK_SYSTEM_NAME}")
     endif()
 elseif(WIN32)
     set(CPACK_GENERATOR "ZIP")
@@ -172,7 +173,7 @@ elseif(WIN32)
         include(PackageNSIS)
     endif()
 
-    set(CPACK_PACKAGE_FILE_NAME "openttd-#CPACK_PACKAGE_VERSION#-windows-${CPACK_SYSTEM_NAME}")
+    set(CPACK_PACKAGE_FILE_NAME "openttd-archipelago-#CPACK_PACKAGE_VERSION#-windows-${CPACK_SYSTEM_NAME}")
 
     if(DEFINED ENV{AZURE_CODESIGN_PROFILE_NAME})
       add_custom_command(TARGET openttd
@@ -238,7 +239,7 @@ elseif(UNIX)
         endif()
     endif()
 
-    set(CPACK_PACKAGE_FILE_NAME "openttd-#CPACK_PACKAGE_VERSION#-linux-${PLATFORM}-${CPACK_SYSTEM_NAME}")
+    set(CPACK_PACKAGE_FILE_NAME "openttd-archipelago-#CPACK_PACKAGE_VERSION#-linux-${PLATFORM}-${CPACK_SYSTEM_NAME}")
 
 else()
     message(FATAL_ERROR "Unknown OS found for packaging; please consider creating a Pull Request to add support for this OS.")

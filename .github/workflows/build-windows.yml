@@ -1,0 +1,79 @@
+name: Build (Windows)
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+      release:
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  windows:
+    name: Windows
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v5
+      with:
+        fetch-depth: 0
+
+    - name: Install dependencies
+      shell: bash
+      run: |
+        choco install -y --no-progress nsis
+
+    - name: Setup vcpkg
+      shell: bash
+      run: |
+        git clone https://github.com/microsoft/vcpkg "$RUNNER_TEMP/vcpkg"
+        "$RUNNER_TEMP/vcpkg/bootstrap-vcpkg.bat" -disableMetrics
+        cache="$(cygpath -w "$RUNNER_TEMP/vcpkg-cache")"
+        mkdir -p "$RUNNER_TEMP/vcpkg-cache"
+        echo "VCPKG_BINARY_SOURCES=clear;files,$cache,readwrite" >> "$GITHUB_ENV"
+        echo "VCPKG_COMMIT=$(git -C "$RUNNER_TEMP/vcpkg" rev-parse HEAD)" >> "$GITHUB_ENV"
+
+    - name: Cache vcpkg packages
+      uses: actions/cache@v4
+      with:
+        path: ${{ runner.temp }}/vcpkg-cache
+        key: vcpkg-windows-${{ hashFiles('game/vcpkg.json') }}-${{ env.VCPKG_COMMIT }}
+        restore-keys: |
+          vcpkg-windows-${{ hashFiles('game/vcpkg.json') }}-
+          vcpkg-windows-
+
+    - name: Setup MSVC
+      uses: ilammy/msvc-dev-cmd@v1
+      with:
+        arch: x64
+
+    - name: Build
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+      run: |
+        tools/write-ottdrev.sh "$VERSION" ${{ inputs.release && '1' || '0' }}
+        cmake -S game -B build -G Ninja \
+          -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+          -DCMAKE_TOOLCHAIN_FILE="$RUNNER_TEMP/vcpkg/scripts/buildsystems/vcpkg.cmake" \
+          -DVCPKG_TARGET_TRIPLET=x64-windows-static \
+          -DOPTION_USE_NSIS=ON
+        cmake --build build --target openttd
+
+    - name: Package
+      shell: bash
+      run: |
+        tools/fetch-opengfx.sh build/baseset
+        (cd build && cpack)
+        mkdir -p dist
+        cp build/bundles/*.zip build/bundles/*.exe dist/
+
+    - name: Upload
+      uses: actions/upload-artifact@v5
+      with:
+        name: windows
+        path: dist/

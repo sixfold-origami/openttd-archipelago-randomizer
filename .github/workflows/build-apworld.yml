@@ -1,0 +1,66 @@
+name: Build (apworld)
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+      release:
+        required: false
+        type: boolean
+        default: false
+
+env:
+  # The Archipelago release the world is tested and packed against.
+  ARCHIPELAGO_REF: "0.6.8"
+
+jobs:
+  apworld:
+    name: apworld
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v5
+      with:
+        path: openttd-archipelago
+
+    - name: Checkout Archipelago
+      uses: actions/checkout@v5
+      with:
+        repository: ArchipelagoMW/Archipelago
+        ref: ${{ env.ARCHIPELAGO_REF }}
+        path: Archipelago
+
+    - name: Setup Python
+      uses: actions/setup-python@v6
+      with:
+        python-version: "3.12"
+
+    - name: Install dependencies
+      working-directory: Archipelago
+      run: |
+        ln -s "$GITHUB_WORKSPACE/openttd-archipelago/apworld/openttd" worlds/openttd
+        python -m pip install --upgrade pip
+        pip install -r ci-requirements.txt
+        python ModuleUpdate.py --yes --force
+        python Launcher.py --update_settings
+
+    - name: Test
+      working-directory: Archipelago
+      run: |
+        pytest -n auto worlds/openttd/test test/general
+
+    - name: Build
+      env:
+        PYTHON: python
+        WORLD_VERSION: ${{ inputs.release && inputs.version || '' }}
+      run: |
+        openttd-archipelago/tools/build-apworld.sh Archipelago dist
+
+    - name: Upload
+      uses: actions/upload-artifact@v5
+      with:
+        name: apworld
+        path: dist/

@@ -11,9 +11,39 @@
 
 #include <apclient.hpp>
 
+#include <cstdlib>
+#include <filesystem>
 #include <list>
 
 namespace apnet {
+
+/**
+ * Find the system's bundle of trusted certificate authorities.
+ *
+ * Release builds link a static OpenSSL whose built-in search path points at the machine it was built on, so
+ * the usual distribution locations are checked instead. Windows reads its own certificate store, so this
+ * returns an empty string there.
+ */
+static std::string FindCaBundle()
+{
+#ifdef _WIN32
+	return {};
+#else
+	if (const char *env = std::getenv("SSL_CERT_FILE"); env != nullptr && *env != '\0') return env;
+	static const char *const candidates[] = {
+		"/etc/ssl/certs/ca-certificates.crt", // Debian, Ubuntu, Arch, Gentoo
+		"/etc/pki/tls/certs/ca-bundle.crt", // Fedora, RHEL
+		"/etc/ssl/ca-bundle.pem", // openSUSE
+		"/etc/ssl/cert.pem", // Alpine, macOS
+		"/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem", // Fedora, RHEL
+	};
+	std::error_code ec;
+	for (const char *path : candidates) {
+		if (std::filesystem::is_regular_file(path, ec)) return path;
+	}
+	return {};
+#endif
+}
 
 /** Receive every item, including our own finds and the starting inventory. */
 static constexpr int ITEMS_HANDLING_ALL = 0b111;
@@ -23,7 +53,7 @@ struct Client::Impl {
 	APClient client;
 
 	Impl(const std::string &uuid, const std::string &game, const std::string &uri, Callbacks cbs)
-		: callbacks(std::move(cbs)), client(uuid, game, uri)
+		: callbacks(std::move(cbs)), client(uuid, game, uri, FindCaBundle())
 	{
 		this->client.set_room_info_handler([this]() {
 			if (this->callbacks.on_room_info) this->callbacks.on_room_info();
