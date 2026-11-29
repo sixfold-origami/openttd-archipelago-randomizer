@@ -11,6 +11,7 @@ from Options import OptionError
 from worlds.AutoWorld import WebWorld, World
 
 from .data import LANDSCAPES, VEHICLE_TYPES, Engine, load_climate
+from .infrastructure import InfraPlan
 from .items import (EFFECT_ITEMS, GAME_NAME, ITEM_NAME_GROUPS, ITEM_NAME_TO_ID, SPEED_BOOST, STAR_VISIBILITY,
                     STAR_VISIBILITY_LEVELS, TRAP_ITEMS, UTILITY_ITEMS, OpenTTDItem, classification_of)
 from .locations import (LOCATION_NAME_TO_ID, SHOP_FREE_SLOTS, SHOP_SLOTS_PER_MISSION, ruin_location_name,
@@ -98,6 +99,7 @@ class OpenTTDWorld(World):
     topology_present = False
 
     unlocks: VehicleUnlocks
+    infra: InfraPlan
     logic: OpenTTDLogic
     missions: List[Mission]
     starting_items: List[str]
@@ -111,7 +113,15 @@ class OpenTTDWorld(World):
         mode = VEHICLE_MODES[self.options.vehicle_unlock_mode.value]
         wagons_free = not self.options.enable_wagon_unlocks.value
         self.unlocks = build_vehicle_unlocks(mode, climate, wagons_free, self.random)
-        self.logic = OpenTTDLogic(self.player, self.unlocks)
+        o = self.options
+        self.infra = InfraPlan(
+            rail_directions=bool(o.enable_rail_direction_unlocks.value), road_directions=bool(o.enable_road_direction_unlocks.value),
+            signals=bool(o.enable_signal_unlocks.value), bridges=bool(o.enable_bridge_unlocks.value),
+            tunnels=bool(o.enable_tunnel_unlocks.value), airports=bool(o.enable_airport_unlocks.value),
+            terraform=bool(o.enable_terraform_unlocks.value), town_actions=bool(o.enable_town_action_unlocks.value),
+            trees=o.tree_unlocks.current_key, landscape=o.landscape.value,
+        )
+        self.logic = OpenTTDLogic(self.player, self.unlocks, self.infra)
         self.world_seed = self.random.getrandbits(31)
 
         self.starting_items = self._choose_starting_items()
@@ -146,7 +156,11 @@ class OpenTTDWorld(World):
 
         for pick in range(self.options.starting_vehicle_count.value):
             vehicle_type = fixed_type or self.random.choice(usable_types)
-            candidates = [a for a in self.logic.carry_alternatives(vehicle_type, None) if extra_cost(a) > 0]
+            # The first vehicle has to be able to carry something; later ones are simply one more engine.
+            if pick == 0:
+                candidates = [a for a in self.logic.carry_alternatives(vehicle_type, None) if extra_cost(a) > 0]
+            else:
+                candidates = [a for a in self.logic.engine_alternatives(vehicle_type) if extra_cost(a) > 0]
             if pick == 0:
                 passenger = [a for a in self.logic.carry_alternatives(vehicle_type, "PASS") if extra_cost(a) > 0]
                 cheapest_any = min((extra_cost(a) for a in candidates), default=0)
@@ -199,6 +213,7 @@ class OpenTTDWorld(World):
         counts.update(self.trap_names)
         if self.star_count() > 0:
             counts[STAR_VISIBILITY] += STAR_VISIBILITY_LEVELS
+        counts.update(self.infra.counts)
         return {name: count for name, count in counts.items() if count > 0}
 
     def tier_gate_count(self, tier: str) -> int:
@@ -308,6 +323,7 @@ class OpenTTDWorld(World):
                              for item, e in self.unlocks.single_items.items()},
             "effects": {str(item.item_id): item.effect for item in EFFECT_ITEMS},
             "speed_boosts": self.options.speed_boost_count.value,
+            "infra": self.infra.slot_data(ITEM_NAME_TO_ID),
             "missions": [m.to_slot_data(LOCATION_NAME_TO_ID[m.location]) for m in self.missions],
             "tier_unlock_count": {tier: self.tier_gate_count(tier) for tier in TIERS},
             "shop": [{"location": LOCATION_NAME_TO_ID[shop_location_name(i + 1)], "price": price}

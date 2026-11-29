@@ -6027,3 +6027,4 @@ STR_AP_RUINS_EXCAVATED                                          :Scavate
 STR_AP_RUINS_HELP                                               :Le rovine si trovano vicino alle città. Consegna le merci richieste a una stazione che copre la rovina per scavarla. Fai clic su una rovina per raggiungerla.
 STR_AP_RUINS_NEAR_TOWN                                          :Rovina vicino a {TOWN}
 STR_AP_RUINS_SOMEWHERE                                          :Rovina
+STR_AP_ERROR_LOCKED                                             :{WHITE}Non ancora sbloccato; serve un oggetto di Archipelago

@@ -20,6 +20,8 @@
 
 #include "newgrf_class_func.h"
 
+#include "archipelago/ap_infra.h"
+
 #include "safeguards.h"
 
 /**
@@ -86,6 +88,8 @@ AirportSpec AirportSpec::specs[NUM_AIRPORTS]; ///< Airport specifications.
 bool AirportSpec::IsAvailable() const
 {
 	if (!this->enabled) return false;
+	/* In an Archipelago game an unlocked airport can be built whatever the year, and a locked one never. */
+	if (std::optional<bool> unlocked = ApIsAirportUnlocked(static_cast<uint8_t>(this - AirportSpec::Get(0))); unlocked.has_value()) return *unlocked;
 	if (TimerGameCalendar::year < this->min_year) return false;
 	if (_settings_game.station.never_expire_airports) return true;
 	return TimerGameCalendar::year <= this->max_year;

@@ -46,6 +46,8 @@
 #include "table/strings.h"
 #include "table/roadtypes.h"
 
+#include "archipelago/ap_infra.h"
+
 #include "safeguards.h"
 
 /** Helper type for lists/vectors of road vehicles */
@@ -598,6 +600,7 @@ static CommandCost CheckRoadSlope(Slope tileh, RoadBits *pieces, RoadBits existi
  */
 CommandCost CmdBuildRoad(DoCommandFlags flags, TileIndex tile, RoadBits pieces, RoadType rt, DisallowedRoadDirections toggle_drd, TownID town_id)
 {
+	if (!ApCanBuildRoad(rt, pieces)) return CommandCost(STR_AP_ERROR_LOCKED);
 	CompanyID company = _current_company;
 	CommandCost cost(EXPENSES_CONSTRUCTION);
 

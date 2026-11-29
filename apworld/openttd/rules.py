@@ -9,6 +9,7 @@ from BaseClasses import CollectionState
 from .data import WAGON_COMPATIBLE_LOCO_RAILTYPES, Engine, VEHICLE_TYPES
 from .missions import (MISSION_KINDS_BY_KEY, REQ_ANY, REQ_CARGO, REQ_CLASS, REQ_CLASS_CARGO, REQ_CLASS_FREIGHT,
                        TIERS, MissionKind)
+from .infrastructure import BRIDGE_ITEM, SIGNAL_ITEM, TERRAFORM_ITEM, TUNNEL_ITEM, InfraPlan
 from .vehicles import VehicleUnlocks
 
 if TYPE_CHECKING:
@@ -53,9 +54,10 @@ def _prune(alternatives: List[Dict[str, int]]) -> List[Alternative]:
 class OpenTTDLogic:
     """Computes what the player must hold to use vehicles for a purpose, given one seed's unlocks."""
 
-    def __init__(self, player: int, unlocks: VehicleUnlocks):
+    def __init__(self, player: int, unlocks: VehicleUnlocks, infra: InfraPlan):
         self.player = player
         self.unlocks = unlocks
+        self.infra = infra
         self.climate = unlocks.climate
 
         # Item names whose copies count toward the fleet size, overall and per vehicle class.
@@ -76,8 +78,14 @@ class OpenTTDLogic:
         self._freight_cache: Dict[str, Tuple[Alternative, ...]] = {}
 
     def _needs(self, engine: Engine) -> Dict[str, int]:
+        """What it takes to buy an engine and have somewhere to run it, apart from airports."""
         unlock = self.unlocks.unlock_for(engine)
-        return {} if unlock is None else {unlock[0]: unlock[1]}
+        needs = {} if unlock is None else {unlock[0]: unlock[1]}
+        if engine.type == "train":
+            needs = _merge(needs, self.infra.track_items(engine.railtype))
+        elif engine.type == "road":
+            needs = _merge(needs, self.infra.road_items(engine.is_tram))
+        return needs
 
     def carry_alternatives(self, vehicle_type: str, cargo: Optional[str]) -> Tuple[Alternative, ...]:
         """Ways to obtain a working vehicle of `vehicle_type` that carries `cargo` (any cargo when None)."""
@@ -93,7 +101,16 @@ class OpenTTDLogic:
 
         alternatives: List[Dict[str, int]] = []
         engines = [e for e in self.climate.engines if e.type == vehicle_type]
-        if vehicle_type != "train":
+        if vehicle_type == "aircraft":
+            for e in engines:
+                if not holds(e):
+                    continue
+                airports = self.infra.airports_for(e.is_helicopter, e.is_large)
+                if airports is None:
+                    alternatives.append(self._needs(e))
+                else:
+                    alternatives.extend(_merge(self._needs(e), {airport: 1}) for airport in airports)
+        elif vehicle_type != "train":
             alternatives = [self._needs(e) for e in engines if holds(e)]
         else:
             locos = [e for e in engines if e.is_locomotive]
@@ -105,6 +122,21 @@ class OpenTTDLogic:
                     if loco.railtype in WAGON_COMPATIBLE_LOCO_RAILTYPES.get(wagon.railtype or "RAIL", frozenset()):
                         alternatives.append(_merge(self._needs(loco), self._needs(wagon)))
         return tuple(_prune(alternatives))
+
+    def engine_alternatives(self, vehicle_type: str) -> List[Alternative]:
+        """What each engine of a class needs on its own, without pruning, so that every engine stays a choice."""
+        alternatives: List[Alternative] = []
+        for engine in self.climate.engines:
+            if engine.type != vehicle_type or engine.is_wagon:
+                continue
+            needs = self._needs(engine)
+            if vehicle_type == "aircraft":
+                airports = self.infra.airports_for(engine.is_helicopter, engine.is_large)
+                if airports is not None:
+                    alternatives.extend(frozenset(_merge(needs, {airport: 1}).items()) for airport in airports)
+                    continue
+            alternatives.append(frozenset(needs.items()))
+        return alternatives
 
     def freight_alternatives(self, vehicle_type: str) -> Tuple[Alternative, ...]:
         """Ways to obtain a working vehicle of `vehicle_type` that carries some freight."""
@@ -162,6 +194,32 @@ def all_of(*rules: Optional[Rule]) -> Rule:
     return lambda state: all(r(state) for r in active)
 
 
+def crossing_rule(world: "OpenTTDWorld") -> Optional[Rule]:
+    """A way across rivers and valleys: any bridge or a tunnel, whichever of them is locked."""
+    infra, player = world.logic.infra, world.player
+    if infra.bridges and infra.tunnels:
+        return lambda state: state.has(BRIDGE_ITEM, player) or state.has(TUNNEL_ITEM, player)
+    if infra.bridges:
+        return lambda state: state.has(BRIDGE_ITEM, player)
+    if infra.tunnels:
+        return lambda state: state.has(TUNNEL_ITEM, player)
+    return None
+
+
+def terraform_rule(world: "OpenTTDWorld") -> Optional[Rule]:
+    if not world.logic.infra.terraform:
+        return None
+    player = world.player
+    return lambda state: state.has(TERRAFORM_ITEM, player)
+
+
+def signal_rule(world: "OpenTTDWorld") -> Optional[Rule]:
+    if not world.logic.infra.signals:
+        return None
+    player = world.player
+    return lambda state: state.has(SIGNAL_ITEM, player)
+
+
 def tier_gate_rule(world: "OpenTTDWorld", tier: str) -> Optional[Rule]:
     """The player must complete some missions of the previous tier before this tier opens in game."""
     index = TIERS.index(tier)
@@ -187,11 +245,16 @@ def mission_rule(world: "OpenTTDWorld", tier: str, kind_key: str, cargo: Optiona
     class_rule = None
     if kind.requirement[0] in (REQ_CLASS, REQ_CLASS_CARGO, REQ_CLASS_FREIGHT):
         class_rule = logic.fleet_rule(share, kind.requirement[1])
+    tier_index = TIERS.index(tier)
+    trains = kind.requirement[0] == REQ_CLASS and kind.requirement[1] == "train"
     return all_of(
         logic.alternatives_rule(logic.requirement_alternatives(kind.requirement, cargo)),
         logic.fleet_rule(share),
         class_rule,
         tier_gate_rule(world, tier),
+        signal_rule(world) if trains and tier_index >= 1 else None,
+        crossing_rule(world) if tier_index >= 2 else None,
+        terraform_rule(world) if tier_index >= 3 else None,
     )
 
 
@@ -213,4 +276,6 @@ def victory_rule(world: "OpenTTDWorld") -> Rule:
         logic.fleet_rule(TIER_FLEET_SHARE["extreme"]),
         tier_gate_rule(world, "extreme"),
         missions_done_rule(world.player, world.win_missions_needed()),
+        crossing_rule(world),
+        terraform_rule(world),
     )

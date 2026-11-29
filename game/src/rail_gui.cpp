@@ -50,6 +50,8 @@
 
 #include "table/strings.h"
 
+#include "archipelago/ap_infra.h"
+
 #include "safeguards.h"
 
 
@@ -1623,6 +1625,13 @@ public:
 		this->LowerWidget((_cur_signal_variant == SIG_ELECTRIC ? WID_BS_ELECTRIC_NORM : WID_BS_SEMAPHORE_NORM) + _cur_signal_type);
 
 		this->SetWidgetLoweredState(WID_BS_CONVERT, _convert_signal_button);
+
+		/* Signal types that Archipelago items have not unlocked yet cannot be chosen. */
+		for (uint type = SIGTYPE_BLOCK; type < SIGTYPE_END; type++) {
+			bool locked = !ApCanBuildSignal(static_cast<SignalType>(type));
+			this->SetWidgetDisabledState(WID_BS_SEMAPHORE_NORM + type, locked);
+			this->SetWidgetDisabledState(WID_BS_ELECTRIC_NORM + type, locked);
+		}
 
 		this->SetWidgetDisabledState(WID_BS_DRAG_SIGNALS_DENSITY_DECREASE, _settings_client.gui.drag_signals_density == 1);
 		this->SetWidgetDisabledState(WID_BS_DRAG_SIGNALS_DENSITY_INCREASE, _settings_client.gui.drag_signals_density == 20);

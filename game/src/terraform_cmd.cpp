@@ -22,6 +22,8 @@
 
 #include "table/strings.h"
 
+#include "archipelago/ap_infra.h"
+
 #include "safeguards.h"
 
 /** Set of tiles. */
@@ -168,6 +170,7 @@ static std::tuple<CommandCost, TileIndex> TerraformTileHeight(TerraformerState *
  */
 std::tuple<CommandCost, Money, TileIndex> CmdTerraformLand(DoCommandFlags flags, TileIndex tile, Slope slope, bool dir_up)
 {
+	if (!ApCanTerraform()) return { CommandCost(STR_AP_ERROR_LOCKED), 0, INVALID_TILE };
 	CommandCost total_cost(EXPENSES_CONSTRUCTION);
 	int direction = (dir_up ? 1 : -1);
 	TerraformerState ts;

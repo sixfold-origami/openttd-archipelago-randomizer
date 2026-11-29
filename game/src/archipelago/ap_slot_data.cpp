@@ -74,6 +74,24 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 		for (const json &s : j.at("shop")) data.shop.push_back({s.at("location").get<int64_t>(), s.at("price").get<int64_t>()});
 		data.shop_free_slots = j.at("shop_free_slots").get<int>();
 		data.shop_slots_per_mission = j.at("shop_slots_per_mission").get<int>();
+		const json &infra = j.at("infra");
+		auto item_key = [](const std::string &key) { return ParseInteger<int64_t>(key).value_or(0); };
+		for (const auto &[item, v] : infra.at("rail_tracks").items()) data.infra.rail_tracks[item_key(item)] = {v.at(0).get<std::string>(), v.at(1).get<int>()};
+		for (const auto &[item, v] : infra.at("road_pieces").items()) data.infra.road_pieces[item_key(item)] = {v.at(0).get<bool>(), v.at(1).get<int>()};
+		if (!infra.at("signals").is_null()) {
+			data.infra.signals_item = infra.at("signals").at("item").get<int64_t>();
+			data.infra.signal_levels = infra.at("signals").at("levels").get<std::vector<std::vector<int>>>();
+		}
+		if (!infra.at("bridges").is_null()) {
+			data.infra.bridges_item = infra.at("bridges").at("item").get<int64_t>();
+			data.infra.bridge_order = infra.at("bridges").at("order").get<std::vector<int>>();
+		}
+		data.infra.tunnel_item = infra.at("tunnel_item").get<int64_t>();
+		data.infra.terraform_item = infra.at("terraform_item").get<int64_t>();
+		for (const auto &[item, v] : infra.at("airports").items()) data.infra.airports[item_key(item)] = v.get<int>();
+		for (const auto &[item, v] : infra.at("town_actions").items()) data.infra.town_actions[item_key(item)] = v.get<std::vector<int>>();
+		for (const auto &[item, v] : infra.at("trees").items()) data.infra.trees[item_key(item)] = v.get<std::vector<int>>();
+
 		const json &stars = j.at("stars");
 		data.stars.locations = stars.at("locations").get<std::vector<int64_t>>();
 		data.stars.visibility_item = stars.at("visibility_item").get<int64_t>();

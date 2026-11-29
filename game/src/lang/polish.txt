@@ -6523,3 +6523,4 @@ STR_AP_RUINS_EXCAVATED                                          :Odkopane
 STR_AP_RUINS_HELP                                               :Ruiny stoją w pobliżu miast. Dostarcz ładunki, których wymaga ruina, do stacji obejmującej ją swoim zasięgiem, aby ją odkopać. Kliknij ruinę, aby tam przejść.
 STR_AP_RUINS_NEAR_TOWN                                          :Ruina w pobliżu: {TOWN}
 STR_AP_RUINS_SOMEWHERE                                          :Ruina
+STR_AP_ERROR_LOCKED                                             :{WHITE}Jeszcze nie odblokowano; potrzebny jest przedmiot z Archipelago

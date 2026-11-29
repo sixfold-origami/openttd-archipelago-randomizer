@@ -6082,3 +6082,4 @@ STR_AP_RUINS_EXCAVATED                                          :Opgegraven
 STR_AP_RUINS_HELP                                               :Ruïnes staan bij plaatsen. Lever de gevraagde vracht af bij een station dat de ruïne bestrijkt om haar op te graven. Klik op een ruïne om erheen te gaan.
 STR_AP_RUINS_NEAR_TOWN                                          :Ruïne bij {TOWN}
 STR_AP_RUINS_SOMEWHERE                                          :Ruïne
+STR_AP_ERROR_LOCKED                                             :{WHITE}Nog niet vrijgespeeld; hiervoor is een Archipelago-voorwerp nodig

@@ -31,6 +31,8 @@
 #include "table/tree_land.h"
 #include "table/clear_land.h"
 
+#include "archipelago/ap_infra.h"
+
 #include "safeguards.h"
 
 /** Where to place trees while in-game? */
@@ -509,6 +511,10 @@ CommandCost CmdPlantTree(DoCommandFlags flags, TileIndex tile, TileIndex start_t
 	if (start_tile >= Map::Size()) return CMD_ERROR;
 	/* Check the tree type within the current climate */
 	if (tree_to_plant != TREE_INVALID && !IsInsideBS(tree_to_plant, _tree_base_by_landscape[to_underlying(_settings_game.game_creation.landscape)], _tree_count_by_landscape[to_underlying(_settings_game.game_creation.landscape)])) return CMD_ERROR;
+	if (tree_to_plant != TREE_INVALID && !ApCanPlantTree(tree_to_plant)) return CommandCost(STR_AP_ERROR_LOCKED);
+	/* With trees locked, random planting chooses among the unlocked trees only. */
+	std::vector<uint8_t> unlocked_trees = ApUnlockedTrees();
+	if (tree_to_plant == TREE_INVALID && ApAreTreesLocked() && unlocked_trees.empty()) return CommandCost(STR_AP_ERROR_LOCKED);
 
 	Company *c = (_game_mode != GM_EDITOR) ? Company::GetIfValid(_current_company) : nullptr;
 	int limit = (c == nullptr ? INT32_MAX : GB(c->tree_limit, 16, 16));
@@ -592,6 +598,9 @@ CommandCost CmdPlantTree(DoCommandFlags flags, TileIndex tile, TileIndex start_t
 				}
 
 				if (flags.Test(DoCommandFlag::Execute)) {
+					if (treetype == TREE_INVALID && !unlocked_trees.empty()) {
+						treetype = static_cast<TreeType>(unlocked_trees[RandomRange(static_cast<uint32_t>(unlocked_trees.size()))]);
+					}
 					if (treetype == TREE_INVALID) {
 						treetype = GetRandomTreeType(current_tile, GB(Random(), 24, 8));
 						if (treetype == TREE_INVALID) treetype = TREE_CACTUS;

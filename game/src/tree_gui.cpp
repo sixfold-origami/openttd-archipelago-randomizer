@@ -27,6 +27,8 @@
 #include "table/strings.h"
 #include "table/tree_land.h"
 
+#include "archipelago/ap_infra.h"
+
 #include "safeguards.h"
 
 void PlaceTreesRandomly();
@@ -150,6 +152,14 @@ public:
 			this->GetWidget<NWidgetStacked>(WID_BT_SE_PANE)->SetDisplayedPlane(SZSP_HORIZONTAL);
 		}
 		this->FinishInitNested(window_number);
+
+		/* Trees that Archipelago items have not unlocked yet cannot be chosen. */
+		const uint16_t base = _tree_base_by_landscape[to_underlying(_settings_game.game_creation.landscape)];
+		const uint16_t count = _tree_count_by_landscape[to_underlying(_settings_game.game_creation.landscape)];
+		for (uint16_t i = 0; i < count; i++) {
+			this->SetWidgetDisabledState(WID_BT_TYPE_BUTTON_FIRST + i, !ApCanPlantTree(static_cast<uint8_t>(base + i)));
+		}
+		this->SetWidgetDisabledState(WID_BT_TYPE_RANDOM, ApAreTreesLocked() && ApUnlockedTrees().empty());
 	}
 
 	void UpdateWidgetSize(WidgetID widget, Dimension &size, [[maybe_unused]] const Dimension &padding, [[maybe_unused]] Dimension &fill, [[maybe_unused]] Dimension &resize) override

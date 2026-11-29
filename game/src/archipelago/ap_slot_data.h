@@ -76,6 +76,21 @@ struct ApRuinsData {
 	int max_active = 0;
 };
 
+/** Infrastructure locked behind items; an empty map or a zero item means that part is not locked. */
+struct ApInfraData {
+	std::map<int64_t, std::pair<std::string, int>> rail_tracks; ///< Item to rail type label and Track.
+	std::map<int64_t, std::pair<bool, int>> road_pieces; ///< Item to whether it is tram track, and Axis.
+	int64_t signals_item = 0;
+	std::vector<std::vector<int>> signal_levels; ///< SignalTypes unlocked by each copy of the signals item.
+	int64_t bridges_item = 0;
+	std::vector<int> bridge_order; ///< BridgeTypes in the order copies of the bridge item unlock them.
+	int64_t tunnel_item = 0;
+	int64_t terraform_item = 0;
+	std::map<int64_t, int> airports; ///< Item to airport type.
+	std::map<int64_t, std::vector<int>> town_actions; ///< Item to TownActions.
+	std::map<int64_t, std::vector<int>> trees; ///< Item to tree types.
+};
+
 /** Everything the game needs to know about the generated slot. */
 struct ApSlotData {
 	int version = 0;
@@ -92,6 +107,7 @@ struct ApSlotData {
 	std::vector<ApShopSlot> shop; ///< Cheapest first.
 	int shop_free_slots = 0;
 	int shop_slots_per_mission = 0;
+	ApInfraData infra;
 	ApStarsData stars;
 	ApRuinsData ruins;
 	ApGoal goal;

@@ -6083,3 +6083,4 @@ STR_AP_RUINS_EXCAVATED                                          :Escavadas
 STR_AP_RUINS_HELP                                               :As ruínas ficam perto de localidades. Entrega a carga pedida numa estação que cubra a ruína para a escavar. Clica numa ruína para lá ires.
 STR_AP_RUINS_NEAR_TOWN                                          :Ruína perto de {TOWN}
 STR_AP_RUINS_SOMEWHERE                                          :Ruína
+STR_AP_ERROR_LOCKED                                             :{WHITE}Ainda não desbloqueado; é preciso um item do Archipelago

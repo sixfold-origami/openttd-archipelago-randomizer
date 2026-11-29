@@ -6083,3 +6083,4 @@ STR_AP_RUINS_EXCAVATED                                          :Fouillées
 STR_AP_RUINS_HELP                                               :Les ruines se trouvent près des villes. Livrez la cargaison demandée à une station qui couvre la ruine pour la fouiller. Cliquez sur une ruine pour y aller.
 STR_AP_RUINS_NEAR_TOWN                                          :Ruine près de {TOWN}
 STR_AP_RUINS_SOMEWHERE                                          :Ruine
+STR_AP_ERROR_LOCKED                                             :{WHITE}Pas encore débloqué{NBSP}; il faut un objet Archipelago

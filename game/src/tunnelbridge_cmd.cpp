@@ -44,6 +44,8 @@
 #include "table/strings.h"
 #include "table/bridge_land.h"
 
+#include "archipelago/ap_infra.h"
+
 #include "safeguards.h"
 
 BridgeSpec _bridge[MAX_BRIDGES]; ///< The specification of all bridges.
@@ -247,7 +249,12 @@ CommandCost CheckBridgeAvailability(BridgeType bridge_type, uint bridge_len, DoC
 	if (bridge_type >= MAX_BRIDGES) return CMD_ERROR;
 
 	const BridgeSpec *b = GetBridgeSpec(bridge_type);
-	if (b->avail_year > TimerGameCalendar::year) return CMD_ERROR;
+	/* In an Archipelago game an unlocked bridge can be built whatever the year, and a locked one never. */
+	if (std::optional<bool> unlocked = ApIsBridgeUnlocked(bridge_type); unlocked.has_value()) {
+		if (!*unlocked) return CommandCost(STR_AP_ERROR_LOCKED);
+	} else if (b->avail_year > TimerGameCalendar::year) {
+		return CMD_ERROR;
+	}
 
 	uint max = std::min(b->max_length, _settings_game.construction.max_bridge_length);
 
@@ -646,6 +653,7 @@ CommandCost CmdBuildBridge(DoCommandFlags flags, TileIndex tile_end, TileIndex t
  */
 CommandCost CmdBuildTunnel(DoCommandFlags flags, TileIndex start_tile, TransportType transport_type, uint8_t road_rail_type)
 {
+	if (!ApCanBuildTunnel()) return CommandCost(STR_AP_ERROR_LOCKED);
 	CompanyID company = _current_company;
 
 	RailType railtype = INVALID_RAILTYPE;

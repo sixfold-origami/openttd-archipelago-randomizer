@@ -8,6 +8,7 @@ from typing import Dict, List, Optional
 from BaseClasses import Item, ItemClassification
 
 from .data import VEHICLE_TYPES, EngineKey, all_climates
+from .infrastructure import INFRA_ITEMS
 from .vehicles import CLASS_ITEM_NAMES, role_item_name, role_of
 
 GAME_NAME = "OpenTTD"
@@ -102,6 +103,8 @@ def _build_registry() -> Dict[str, int]:
     for item in EFFECT_ITEMS:
         add(item.name, item.item_id)
     add(STAR_VISIBILITY, STAR_VISIBILITY_ITEM_ID)
+    for name, (item_id, _) in INFRA_ITEMS.items():
+        add(name, item_id)
     return registry
 
 
@@ -111,9 +114,14 @@ ITEM_NAME_GROUPS: Dict[str, set] = {
     "Vehicles": set(CLASS_ITEM_NAMES.values()),
     "Utilities": {item.name for item in UTILITY_ITEMS},
     "Traps": {item.name for item in TRAP_ITEMS.values()},
+    "Infrastructure": set(INFRA_ITEMS),
 }
 
 
 def classification_of(name: str) -> ItemClassification:
     effect = EFFECT_ITEMS_BY_NAME.get(name)
-    return effect.classification if effect is not None else ItemClassification.progression
+    if effect is not None:
+        return effect.classification
+    if name in INFRA_ITEMS:
+        return INFRA_ITEMS[name][1]
+    return ItemClassification.progression

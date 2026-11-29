@@ -77,6 +77,72 @@ class MaxActiveStars(Range):
     default = 10
 
 
+class EnableRailDirectionUnlocks(Toggle):
+    """Lock every track piece of every rail type (straight NE-SW, straight NW-SE and the four curves) behind its
+    own item. Mostly a challenge for the determined: you will spend a while unable to build curves."""
+    display_name = "Enable Rail Direction Unlocks"
+    default = 0
+
+
+class EnableRoadDirectionUnlocks(Toggle):
+    """Lock building road and tram pieces along each axis behind its own item."""
+    display_name = "Enable Road Direction Unlocks"
+    default = 0
+
+
+class EnableSignalUnlocks(Toggle):
+    """Lock signals behind Progressive Signals: block signals, then pre-signals, then path signals, then
+    one-way path signals. Train missions from the medium tier on expect at least block signals."""
+    display_name = "Enable Signal Unlocks"
+    default = 1
+
+
+class EnableBridgeUnlocks(Toggle):
+    """Lock bridges behind Progressive Bridge, which unlocks the bridge types one at a time from the simplest
+    up. Hard and extreme missions expect a bridge or a tunnel."""
+    display_name = "Enable Bridge Unlocks"
+    default = 1
+
+
+class EnableTunnelUnlocks(Toggle):
+    """Lock tunnels behind a Tunnel Construction item."""
+    display_name = "Enable Tunnel Unlocks"
+    default = 1
+
+
+class EnableAirportUnlocks(Toggle):
+    """Lock each airport type behind its own item. Aircraft only count in logic once an airport they can use
+    is unlocked: helicopters can use any, planes need a runway, and large planes need more than a small or
+    commuter airport."""
+    display_name = "Enable Airport Unlocks"
+    default = 1
+
+
+class EnableTerraformUnlocks(Toggle):
+    """Lock raising, lowering and levelling land behind a Terraforming item. Extreme missions expect it."""
+    display_name = "Enable Terraform Unlocks"
+    default = 1
+
+
+class EnableTownActionUnlocks(Toggle):
+    """Lock town actions behind three items: publicity (advertising and statues), development (funding
+    buildings and road reconstruction) and influence (exclusive rights and bribes)."""
+    display_name = "Enable Town Action Unlocks"
+    default = 1
+
+
+class TreeUnlocks(Choice):
+    """Lock planting trees.
+    Off: plant any tree.
+    Sets: unlock groups of related trees.
+    Full: every tree is its own item. Enjoy your birch saplings."""
+    display_name = "Tree Unlocks"
+    option_off = 0
+    option_sets = 1
+    option_full = 2
+    default = 0
+
+
 class RuinCount(Range):
     """How many ruins the seed contains. Ruins appear near towns and are excavated by delivering the cargo
     they ask for to a station that covers them. Each ruin is a location. 0 turns ruins off."""
@@ -716,6 +782,15 @@ class OpenTTDOptions(PerGameCommonOptions):
     enable_stars: EnableStars
     star_count: StarCount
     max_active_stars: MaxActiveStars
+    enable_rail_direction_unlocks: EnableRailDirectionUnlocks
+    enable_road_direction_unlocks: EnableRoadDirectionUnlocks
+    enable_signal_unlocks: EnableSignalUnlocks
+    enable_bridge_unlocks: EnableBridgeUnlocks
+    enable_tunnel_unlocks: EnableTunnelUnlocks
+    enable_airport_unlocks: EnableAirportUnlocks
+    enable_terraform_unlocks: EnableTerraformUnlocks
+    enable_town_action_unlocks: EnableTownActionUnlocks
+    tree_unlocks: TreeUnlocks
     ruin_count: RuinCount
     max_active_ruins: MaxActiveRuins
     ruin_cargo_types_min: RuinCargoTypesMin
@@ -793,6 +868,10 @@ option_groups = [
         StartingVehicleType, StartingVehicleCount, StartingCashBonus,
     ]),
     OptionGroup("Items", [SpeedBoostCount]),
+    OptionGroup("Infrastructure", [
+        EnableRailDirectionUnlocks, EnableRoadDirectionUnlocks, EnableSignalUnlocks, EnableBridgeUnlocks,
+        EnableTunnelUnlocks, EnableAirportUnlocks, EnableTerraformUnlocks, EnableTownActionUnlocks, TreeUnlocks,
+    ]),
     OptionGroup("Stars", [EnableStars, StarCount, MaxActiveStars]),
     OptionGroup("Ruins", [RuinCount, MaxActiveRuins, RuinCargoTypesMin, RuinCargoTypesMax]),
     OptionGroup("Traps", [

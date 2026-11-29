@@ -5,6 +5,8 @@ add_files(
     ap_dump.h
     ap_gui.cpp
     ap_gui.h
+    ap_infra.cpp
+    ap_infra.h
     ap_items.cpp
     ap_items.h
     ap_missions.cpp

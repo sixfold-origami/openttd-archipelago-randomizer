@@ -6083,3 +6083,4 @@ STR_AP_RUINS_EXCAVATED                                          :Ausgegraben
 STR_AP_RUINS_HELP                                               :Ruinen stehen in der Nähe von Städten. Liefere die gewünschte Fracht an eine Station, deren Einzugsgebiet die Ruine abdeckt, um sie auszugraben. Eine Ruine anklicken, um hinzuspringen.
 STR_AP_RUINS_NEAR_TOWN                                          :Ruine bei {TOWN}
 STR_AP_RUINS_SOMEWHERE                                          :Ruine
+STR_AP_ERROR_LOCKED                                             :{WHITE}Noch nicht freigeschaltet; dafür wird ein Archipelago-Gegenstand benötigt

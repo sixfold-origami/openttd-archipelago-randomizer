@@ -6083,3 +6083,4 @@ STR_AP_RUINS_EXCAVATED                                          :발굴함
 STR_AP_RUINS_HELP                                               :유적은 도시 근처에 있습니다. 유적을 포함하는 역에 요구하는 화물을 배달하면 발굴됩니다. 유적을 클릭하면 그곳으로 이동합니다.
 STR_AP_RUINS_NEAR_TOWN                                          :{TOWN} 근처의 유적
 STR_AP_RUINS_SOMEWHERE                                          :유적
+STR_AP_ERROR_LOCKED                                             :{WHITE}아직 잠겨 있습니다. Archipelago 아이템이 필요합니다
