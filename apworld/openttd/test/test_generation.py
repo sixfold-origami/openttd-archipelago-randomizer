@@ -7,6 +7,10 @@ class TestDefaults(OpenTTDTestBase):
     """The default options produce a seed that can be beaten (checked by the base class)."""
 
 
+class TestWideYearShuffle(OpenTTDTestBase):
+    options = {"vehicle_unlock_mode": "progressive_per_class", "progressive_year_shuffle": 50}
+
+
 class TestPerRole(OpenTTDTestBase):
     options = {"vehicle_unlock_mode": "progressive_per_role"}
 

@@ -26,6 +26,28 @@ class TestLargePlanesNeedLargeAirports(OpenTTDTestBase):
             self.assertNotIn("Heliport", alternative)
 
 
+class TestYearShuffleBounds(OpenTTDTestBase):
+    options = {"vehicle_unlock_mode": "progressive_per_class", "progressive_year_shuffle": 3}
+
+    def test_engines_stay_near_their_year(self) -> None:
+        """An engine never comes before another introduced more than twice the shuffle range later."""
+        limit = 2 * 3 * 365.25
+        for chain in self.world.unlocks.chains.values():
+            for i, earlier in enumerate(chain):
+                for later in chain[i + 1:]:
+                    self.assertLess(earlier.intro_date - later.intro_date, limit)
+
+    def test_shuffle_changes_order(self) -> None:
+        """Across the chains, at least one pair is out of strict historical order."""
+        for seed in range(5):
+            self.world_setup(seed)
+            swapped = any(a.intro_date > b.intro_date
+                          for chain in self.world.unlocks.chains.values() for a, b in zip(chain, chain[1:]))
+            if swapped:
+                return
+        self.fail("five seeds in a row kept strict historical order")
+
+
 class TestTierGates(OpenTTDTestBase):
     options = {"mission_tier_unlock_count": 5}
 

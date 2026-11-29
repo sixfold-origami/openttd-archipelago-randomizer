@@ -55,10 +55,21 @@ def _primary_cargo(engine: Engine) -> str:
     return min(engine.cargoes) if engine.cargoes else "NONE"
 
 
-def _ordered(engines: List[Engine], rng: random.Random) -> List[Engine]:
-    """Sort engines by introduction date, breaking ties at random so equal-date engines vary per seed."""
-    tiebreak = {e.key: rng.random() for e in engines}
-    return sorted(engines, key=lambda e: (e.intro_date, tiebreak[e.key]))
+DAYS_PER_YEAR = 365.25
+
+
+def _ordered(engines: List[Engine], rng: random.Random, shuffle_years: int = 0) -> List[Engine]:
+    """Sort engines by introduction date, optionally loosened by up to `shuffle_years` either way.
+
+    With no shuffle, ties are broken at random so equal-date engines vary per seed. With a shuffle, each
+    engine sorts as if introduced at a random date within that many years of its real one.
+    """
+    if shuffle_years <= 0:
+        tiebreak = {e.key: rng.random() for e in engines}
+        return sorted(engines, key=lambda e: (e.intro_date, tiebreak[e.key]))
+    spread = shuffle_years * DAYS_PER_YEAR
+    shifted = {e.key: e.intro_date + rng.uniform(-spread, spread) for e in engines}
+    return sorted(engines, key=lambda e: shifted[e.key])
 
 
 @dataclass
@@ -87,13 +98,15 @@ class VehicleUnlocks:
         return self.unlock_of.get(engine.key)
 
 
-def build_vehicle_unlocks(mode: str, climate: ClimateData, wagons_free: bool, rng: random.Random) -> VehicleUnlocks:
+def build_vehicle_unlocks(mode: str, climate: ClimateData, wagons_free: bool, rng: random.Random,
+                          year_shuffle: int = 0) -> VehicleUnlocks:
+    """Decide which items unlock which engines; `year_shuffle` loosens chain order in per-class mode only."""
     unlocks = VehicleUnlocks(mode, climate, wagons_free)
     engines = [e for e in climate.engines if not e.is_wagon]
 
     if mode == MODE_PER_CLASS:
         for vehicle_type, item in CLASS_ITEM_NAMES.items():
-            chain = _ordered([e for e in engines if e.type == vehicle_type], rng)
+            chain = _ordered([e for e in engines if e.type == vehicle_type], rng, year_shuffle)
             if chain:
                 unlocks.chains[item] = chain
     elif mode == MODE_PER_ROLE:

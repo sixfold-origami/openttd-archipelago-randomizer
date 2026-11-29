@@ -20,6 +20,16 @@ class VehicleUnlockMode(Choice):
     default = 0
 
 
+class ProgressiveYearShuffle(Range):
+    """Only used when Vehicle Unlock Mode is Progressive Per Class.
+    Loosens the historical order of each class's unlocks: every vehicle can arrive as if it had been introduced
+    up to this many years earlier or later than it really was. 0 keeps the strict historical order."""
+    display_name = "Progressive Year Shuffle"
+    range_start = 0
+    range_end = 50
+    default = 3
+
+
 class EnableWagonUnlocks(Toggle):
     """Lock every train wagon behind its own item. When off, all wagons are available from the start."""
     display_name = "Enable Wagon Unlocks"
@@ -796,6 +806,7 @@ class VehicleBreakdowns(Choice):
 @dataclass
 class OpenTTDOptions(PerGameCommonOptions):
     vehicle_unlock_mode: VehicleUnlockMode
+    progressive_year_shuffle: ProgressiveYearShuffle
     enable_wagon_unlocks: EnableWagonUnlocks
     mission_count: MissionCount
     mission_tier_unlock_count: MissionTierUnlockCount
@@ -887,7 +898,7 @@ class OpenTTDOptions(PerGameCommonOptions):
 
 option_groups = [
     OptionGroup("Randomizer", [
-        VehicleUnlockMode, EnableWagonUnlocks, MissionCount, MissionTierUnlockCount, ShopSlots, ShopPriceTier,
+        VehicleUnlockMode, ProgressiveYearShuffle, EnableWagonUnlocks, MissionCount, MissionTierUnlockCount, ShopSlots, ShopPriceTier,
         StartingVehicleType, StartingVehicleCount, StartingCashBonus,
     ]),
     OptionGroup("Items", [SpeedBoostCount]),
