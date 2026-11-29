@@ -68,6 +68,7 @@ std::string ApBuyShopSlot(size_t index);
 struct ApGoalPart {
 	std::string name;
 	ApProgress progress;
+	bool is_money = false; ///< Whether the amounts are money rather than counts.
 };
 
 std::vector<ApGoalPart> ApGoalProgress();

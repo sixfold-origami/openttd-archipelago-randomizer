@@ -245,54 +245,49 @@ ApProgress ApMissionProgress(const ApMission &m)
 	return p;
 }
 
-static std::string CargoName(const std::string &label)
-{
-	CargoType cargo = CargoFromLabel(label);
-	return IsValidCargoType(cargo) ? GetString(CargoSpec::Get(cargo)->name) : label;
-}
-
-static std::string FormatAmount(int64_t amount)
-{
-	std::string digits = fmt::format("{}", amount);
-	for (int i = static_cast<int>(digits.size()) - 3; i > 0; i -= 3) digits.insert(i, ",");
-	return digits;
-}
-
 std::string ApMissionText(const ApMission &m)
 {
-	const std::string a = FormatAmount(m.amount);
 	const std::string &k = m.kind;
-	std::string target = "a town or industry that does not exist yet";
-	if (auto bound = MissionTarget(m)) {
-		if (KindNeedsTown(k) && Town::IsValidID(*bound)) target = GetString(STR_TOWN_NAME, *bound);
-		if (KindNeedsIndustry(k) && Industry::IsValidID(*bound)) target = GetString(STR_INDUSTRY_NAME, *bound);
-	}
+	const int64_t a = m.amount;
 
-	if (k == "vehicles") return "Have " + a + " vehicles running";
-	if (k == "trains") return "Have " + a + " trains running";
-	if (k == "road_vehicles") return "Have " + a + " road vehicles running";
-	if (k == "ships") return "Have " + a + " ships running";
-	if (k == "aircraft") return "Have " + a + " aircraft running";
-	if (k == "train_stations") return "Have " + a + " train stations in service";
-	if (k == "bus_stops") return "Have " + a + " bus stations in service";
-	if (k == "truck_stops") return "Have " + a + " lorry stations in service";
-	if (k == "harbours") return "Have " + a + " docks in service";
-	if (k == "airports") return "Have " + a + " airports in service";
-	if (k == "stations") return "Have " + a + " stations of any kind in service";
-	if (k == "towns_served") return "Serve " + a + " different towns";
-	if (k == "rail_towns") return "Have train stations in " + a + " different towns";
-	if (k == "passengers") return "Transport " + a + " passengers";
-	if (k == "passengers_to_town") return "Deliver " + a + " passengers to " + target;
-	if (k == "mail_to_town") return "Deliver " + a + " bags of mail to " + target;
-	if (k == "profit_total") return "Earn £" + a + " from cargo in total";
-	if (k == "profit_month") return "Earn £" + a + " from cargo in a single month";
-	if (k == "rating_75_months") return "Keep a station rated 75% or better for " + a + " months in a row";
-	if (k == "rating_90_months") return "Keep a station rated 90% or better for " + a + " months in a row";
-	if (k == "cargo") return "Transport " + a + " units of " + CargoName(m.cargo);
-	if (k == "cargo_to_station") return "Deliver " + a + " units of " + CargoName(m.cargo) + " to a single station";
-	if (k == "cargo_to_industry") return "Supply " + a + " units of " + CargoName(m.cargo) + " to " + target;
-	if (k == "cargo_from_industry") return "Transport " + a + " units of " + CargoName(m.cargo) + " from " + target;
-	return k + " " + a;
+	if (k == "vehicles") return GetString(STR_AP_MISSION_VEHICLES, a);
+	if (k == "trains") return GetString(STR_AP_MISSION_TRAINS, a);
+	if (k == "road_vehicles") return GetString(STR_AP_MISSION_ROAD_VEHICLES, a);
+	if (k == "ships") return GetString(STR_AP_MISSION_SHIPS, a);
+	if (k == "aircraft") return GetString(STR_AP_MISSION_AIRCRAFT, a);
+	if (k == "train_stations") return GetString(STR_AP_MISSION_TRAIN_STATIONS, a);
+	if (k == "bus_stops") return GetString(STR_AP_MISSION_BUS_STOPS, a);
+	if (k == "truck_stops") return GetString(STR_AP_MISSION_TRUCK_STOPS, a);
+	if (k == "harbours") return GetString(STR_AP_MISSION_HARBOURS, a);
+	if (k == "airports") return GetString(STR_AP_MISSION_AIRPORTS, a);
+	if (k == "stations") return GetString(STR_AP_MISSION_STATIONS, a);
+	if (k == "towns_served") return GetString(STR_AP_MISSION_TOWNS_SERVED, a);
+	if (k == "rail_towns") return GetString(STR_AP_MISSION_RAIL_TOWNS, a);
+	if (k == "profit_total") return GetString(STR_AP_MISSION_PROFIT_TOTAL, Money(a));
+	if (k == "profit_month") return GetString(STR_AP_MISSION_PROFIT_MONTH, Money(a));
+	if (k == "rating_75_months") return GetString(STR_AP_MISSION_RATING_75, a);
+	if (k == "rating_90_months") return GetString(STR_AP_MISSION_RATING_90, a);
+
+	/* Everything else is about an amount of one cargo, which the game formats with the cargo's own units. */
+	CargoType cargo = CargoFromLabel(m.cargo);
+	if (!IsValidCargoType(cargo)) return GetString(STR_AP_MISSION_UNKNOWN, k + " " + m.cargo, a);
+	auto bound = MissionTarget(m);
+
+	if (k == "passengers" || k == "cargo") return GetString(STR_AP_MISSION_TRANSPORT, cargo, a);
+	if (k == "cargo_to_station") return GetString(STR_AP_MISSION_DELIVER_TO_STATION, cargo, a);
+	if (k == "passengers_to_town" || k == "mail_to_town") {
+		if (bound.has_value() && Town::IsValidID(*bound)) return GetString(STR_AP_MISSION_DELIVER_TO_TOWN, cargo, a, TownID(*bound));
+		return GetString(STR_AP_MISSION_DELIVER_TO_TOWN_UNBOUND, cargo, a);
+	}
+	if (k == "cargo_to_industry") {
+		if (bound.has_value() && Industry::IsValidID(*bound)) return GetString(STR_AP_MISSION_SUPPLY_INDUSTRY, cargo, a, IndustryID(*bound));
+		return GetString(STR_AP_MISSION_SUPPLY_INDUSTRY_UNBOUND, cargo, a);
+	}
+	if (k == "cargo_from_industry") {
+		if (bound.has_value() && Industry::IsValidID(*bound)) return GetString(STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY, cargo, a, IndustryID(*bound));
+		return GetString(STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY_UNBOUND, cargo, a);
+	}
+	return GetString(STR_AP_MISSION_UNKNOWN, k, a);
 }
 
 bool ApIsMissionDone(const ApMission &m)
@@ -350,12 +345,12 @@ std::vector<ApGoalPart> ApGoalProgress()
 	}
 
 	return {
-		{"Company value", {c == nullptr ? 0 : CalculateCompanyValue(c).base(), goal.company_value}},
-		{"Town population", {population, population_target}},
-		{"Vehicles running", {CountRunningVehicles(), goal.vehicle_count}},
-		{"Cargo delivered", {static_cast<int64_t>(delivered), goal.cargo_delivered}},
-		{"Profit over the last year", {yearly_profit, goal.yearly_profit}},
-		{"Missions completed", {ApMissionsDone(), goal.missions}},
+		{GetString(STR_AP_GOAL_COMPANY_VALUE), {c == nullptr ? 0 : CalculateCompanyValue(c).base(), goal.company_value}, true},
+		{GetString(STR_AP_GOAL_TOWN_POPULATION), {population, population_target}, false},
+		{GetString(STR_AP_GOAL_VEHICLES), {CountRunningVehicles(), goal.vehicle_count}, false},
+		{GetString(STR_AP_GOAL_CARGO), {static_cast<int64_t>(delivered), goal.cargo_delivered}, false},
+		{GetString(STR_AP_GOAL_YEARLY_PROFIT), {yearly_profit, goal.yearly_profit}, true},
+		{GetString(STR_AP_GOAL_MISSIONS), {ApMissionsDone(), goal.missions}, false},
 	};
 }
 

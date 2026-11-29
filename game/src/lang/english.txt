@@ -6018,3 +6018,37 @@ STR_AP_SEND_TOOLTIP                                             :{BLACK}Send the
 STR_AP_LIST_TOOLTIP                                             :{BLACK}Click a shop slot to buy it
 STR_AP_CANNOT_BUY                                               :{WHITE}Cannot buy this shop slot
 STR_AP_WINDOW_CAPTION_STATUS                                    :{WHITE}Archipelago - {RAW_STRING}
+STR_AP_MISSION_VEHICLES                                         :Have {COMMA} vehicle{P "" s} running
+STR_AP_MISSION_TRAINS                                           :Have {COMMA} train{P "" s} running
+STR_AP_MISSION_ROAD_VEHICLES                                    :Have {COMMA} road vehicle{P "" s} running
+STR_AP_MISSION_SHIPS                                            :Have {COMMA} ship{P "" s} running
+STR_AP_MISSION_AIRCRAFT                                         :Have {COMMA} aircraft running
+STR_AP_MISSION_TRAIN_STATIONS                                   :Have {COMMA} train station{P "" s} in service
+STR_AP_MISSION_BUS_STOPS                                        :Have {COMMA} bus station{P "" s} in service
+STR_AP_MISSION_TRUCK_STOPS                                      :Have {COMMA} lorry station{P "" s} in service
+STR_AP_MISSION_HARBOURS                                         :Have {COMMA} dock{P "" s} in service
+STR_AP_MISSION_AIRPORTS                                         :Have {COMMA} airport{P "" s} in service
+STR_AP_MISSION_STATIONS                                         :Have {COMMA} station{P "" s} of any kind in service
+STR_AP_MISSION_TOWNS_SERVED                                     :Serve {COMMA} different town{P "" s}
+STR_AP_MISSION_RAIL_TOWNS                                       :Have train stations in {COMMA} different town{P "" s}
+STR_AP_MISSION_TRANSPORT                                        :Transport {CARGO_LONG}
+STR_AP_MISSION_DELIVER_TO_TOWN                                  :Deliver {CARGO_LONG} to {TOWN}
+STR_AP_MISSION_DELIVER_TO_STATION                               :Deliver {CARGO_LONG} to a single station
+STR_AP_MISSION_SUPPLY_INDUSTRY                                  :Supply {CARGO_LONG} to {INDUSTRY}
+STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY                          :Transport {CARGO_LONG} from {INDUSTRY}
+STR_AP_MISSION_DELIVER_TO_TOWN_UNBOUND                          :Deliver {CARGO_LONG} to a town chosen when the game starts
+STR_AP_MISSION_SUPPLY_INDUSTRY_UNBOUND                          :Supply {CARGO_LONG} to an industry that does not exist yet
+STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY_UNBOUND                  :Transport {CARGO_LONG} from an industry that does not exist yet
+STR_AP_MISSION_PROFIT_TOTAL                                     :Earn {CURRENCY_LONG} from cargo in total
+STR_AP_MISSION_PROFIT_MONTH                                     :Earn {CURRENCY_LONG} from cargo in a single month
+STR_AP_MISSION_RATING_75                                        :Keep a station rated 75% or better for {COMMA} month{P "" s} in a row
+STR_AP_MISSION_RATING_90                                        :Keep a station rated 90% or better for {COMMA} month{P "" s} in a row
+STR_AP_MISSION_UNKNOWN                                          :{RAW_STRING} {COMMA}
+STR_AP_MONEY                                                    :{CURRENCY_LONG}
+STR_AP_NUMBER                                                   :{COMMA}
+STR_AP_GOAL_COMPANY_VALUE                                       :Company value
+STR_AP_GOAL_TOWN_POPULATION                                     :Population of all towns
+STR_AP_GOAL_VEHICLES                                            :Vehicles running
+STR_AP_GOAL_CARGO                                               :Cargo delivered
+STR_AP_GOAL_YEARLY_PROFIT                                       :Profit over the last year
+STR_AP_GOAL_MISSIONS                                            :Missions completed

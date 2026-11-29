@@ -170,11 +170,14 @@ static std::vector<ApRow> WrapLines(const std::vector<ApLine> &lines, int width)
 	return rows;
 }
 
-static std::string FormatMoneyAmount(int64_t amount)
+static std::string FormatNumber(int64_t amount)
 {
-	std::string digits = fmt::format("{}", amount < 0 ? -amount : amount);
-	for (int i = static_cast<int>(digits.size()) - 3; i > 0; i -= 3) digits.insert(i, ",");
-	return (amount < 0 ? "-" : "") + digits;
+	return GetString(STR_AP_NUMBER, amount);
+}
+
+static std::string FormatMoney(int64_t amount)
+{
+	return GetString(STR_AP_MONEY, Money(amount));
 }
 
 static bool ContainsIgnoringCase(const std::string &haystack, const std::string &needle)
@@ -404,7 +407,7 @@ struct ApWindow : Window {
 
 				ApProgress p = ApMissionProgress(m);
 				TextColour colour = done ? TC_GREEN : (open ? TC_WHITE : TC_GREY);
-				std::string progress = done ? "  done" : "  (" + FormatMoneyAmount(std::min(p.current, p.target)) + " / " + FormatMoneyAmount(p.target) + ")";
+				std::string progress = done ? "  done" : "  (" + FormatNumber(std::min(p.current, p.target)) + " / " + FormatNumber(p.target) + ")";
 				tier_lines.push_back({{{(done ? "[x] " : "[ ] ") + text, colour}, {progress, TC_LIGHT_BLUE}}});
 			}
 			if (tier_lines.empty() && !filter.empty()) continue;
@@ -429,7 +432,7 @@ struct ApWindow : Window {
 			ApLine line;
 			line.shop_index = static_cast<int>(i);
 			bool bought = ApIsShopSlotBought(i);
-			line.segments.push_back({"£" + FormatMoneyAmount(shop[i].price) + "  ", bought ? TC_GREY : TC_WHITE});
+			line.segments.push_back({FormatMoney(shop[i].price) + "  ", bought ? TC_GREY : TC_WHITE});
 			if (const ApScoutInfo *scout = ApGetScout(shop[i].location); scout != nullptr) {
 				line.segments.push_back({scout->item_name, bought ? TC_GREY : ItemFlagsColour(scout->flags)});
 				line.segments.push_back({" for ", bought ? TC_GREY : TC_WHITE});
@@ -450,7 +453,8 @@ struct ApWindow : Window {
 		for (const ApGoalPart &part : ApGoalProgress()) {
 			bool met = part.progress.current >= part.progress.target;
 			lines.push_back({{{part.name + ": ", TC_WHITE},
-					{FormatMoneyAmount(part.progress.current) + " / " + FormatMoneyAmount(part.progress.target), met ? TC_GREEN : TC_ORANGE}}});
+					{part.is_money ? FormatMoney(part.progress.current) + " / " + FormatMoney(part.progress.target)
+							: FormatNumber(part.progress.current) + " / " + FormatNumber(part.progress.target), met ? TC_GREEN : TC_ORANGE}}});
 		}
 		return lines;
 	}
