@@ -29,6 +29,7 @@ struct QueryString {
 	Textbuf text;
 	std::optional<std::string> orig{};
 	bool handled = false;
+	bool masked = false; ///< Draw every character as an asterisk, for passwords.
 
 	/**
 	 * Initialize string.

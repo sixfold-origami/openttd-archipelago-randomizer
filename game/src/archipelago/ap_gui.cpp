@@ -219,6 +219,7 @@ struct ApConnectWindow : Window {
 		this->server_editbox.ok_button = WID_APC_CONNECT;
 		this->slot_editbox.ok_button = WID_APC_CONNECT;
 		this->password_editbox.ok_button = WID_APC_CONNECT;
+		this->password_editbox.masked = true;
 		this->SetFocusedWidget(WID_APC_SLOT);
 		this->OnInvalidateData();
 	}
@@ -665,7 +666,7 @@ static WindowDesc _ap_window_desc(
 
 void ShowApWindow(int tab)
 {
-	if (_game_mode != GM_NORMAL) {
+	if (_game_mode != GM_NORMAL || tab == 4) {
 		ShowApConnectWindow();
 		return;
 	}

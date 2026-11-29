@@ -772,6 +772,18 @@ void QueryString::DrawEditBox(const Window *w, WidgetID wid) const
 	/* If we have a marked area, draw a background highlight. */
 	if (tb->marklength != 0) GfxFillRect(fr.left + tb->markxoffs, fr.top, fr.left + tb->markxoffs + tb->marklength - 1, fr.bottom, PC_GREY);
 
+	if (this->masked) {
+		/* Draw one asterisk per character and keep the caret after them, so the text itself is never shown. */
+		std::string mask(tb->chars - 1, '*');
+		DrawString(fr.left, fr.right, CentreBounds(fr.top, fr.bottom, GetCharacterHeight(FS_NORMAL)), mask, TC_YELLOW);
+		bool mask_focussed = w->IsWidgetGloballyFocused(wid) || IsOSKOpenedFor(w, wid);
+		if (mask_focussed && tb->caret) {
+			int mask_width = GetStringBoundingBox(mask).width;
+			DrawString(fr.left + mask_width, fr.left + mask_width + GetCaretWidth(), CentreBounds(fr.top, fr.bottom, GetCharacterHeight(FS_NORMAL)), "_", TC_WHITE);
+		}
+		return;
+	}
+
 	DrawString(fr.left, fr.right, CentreBounds(fr.top, fr.bottom, GetCharacterHeight(FS_NORMAL)), tb->GetText(), TC_YELLOW);
 	bool focussed = w->IsWidgetGloballyFocused(wid) || IsOSKOpenedFor(w, wid);
 	if (focussed && tb->caret) {
