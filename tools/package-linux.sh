@@ -14,14 +14,15 @@ name="openttd-archipelago-$version-linux-x86_64"
 
 # shellcheck disable=SC2086 # CMAKE_ARGS is a list of arguments.
 cmake -S "$root/game" -B "$build" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DOPTION_PACKAGE_DEPENDENCIES=ON \
-	-DCMAKE_INSTALL_PREFIX=/ ${CMAKE_ARGS:-}
+	${CMAKE_ARGS:-}
 cmake --build "$build" --target openttd
 "$root/tools/fetch-opengfx.sh" "$build/baseset"
 
 # Packaging dependencies installs a flat, relocatable layout: binary, lib/, lang/, baseset/ and so on.
 rm -rf "$build/install" "$build/stage"
 # The dependency bundling step names the binary relative to the build directory, so install from there.
-(cd "$build" && DESTDIR="$build/install" cmake --install . --strip > "$build/install.log" 2>&1) || {
+# Installing straight into a prefix, rather than "/" plus DESTDIR, matters: newer CMake turns "/" into "".
+(cd "$build" && cmake --install . --prefix "$build/install" --strip > "$build/install.log" 2>&1) || {
 	cat "$build/install.log" >&2
 	grep -n '' "$build/cmake_install.cmake" | sed -n '55,75p' >&2
 	exit 1
@@ -30,7 +31,7 @@ stage="$build/stage/openttd-archipelago"
 mkdir -p "$stage"
 cp -a "$build/install"/. "$stage"/
 # Desktop integration files belong to system installs, not to a relocatable folder.
-rm -rf "$stage/usr"
+rm -rf "$stage/usr" "$stage/share"
 
 mkdir -p "$out"
 tar -C "$build/stage" -cJf "$out/$name.tar.xz" openttd-archipelago
