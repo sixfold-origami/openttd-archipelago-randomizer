@@ -1,0 +1,673 @@
+"""Player options."""
+
+from dataclasses import dataclass
+
+from Options import Choice, DeathLink, OptionGroup, PerGameCommonOptions, Range, Toggle
+
+
+class VehicleUnlockMode(Choice):
+    """How vehicles are unlocked.
+
+    Progressive Per Class: one progressive item each for rail, road, ships and aircraft. Every copy unlocks the
+    next vehicle of that class in the order the vehicles were introduced historically.
+    Progressive Per Role: one progressive item per role (Bus, Coal Truck, Electric Engine, Ferry, Helicopter, ...).
+    Every copy unlocks the next vehicle of that role in historical order.
+    Individual: every vehicle is its own item, so any vehicle can show up at any time."""
+    display_name = "Vehicle Unlock Mode"
+    option_progressive_per_class = 0
+    option_progressive_per_role = 1
+    option_individual = 2
+    default = 0
+
+
+class EnableWagonUnlocks(Toggle):
+    """Lock every train wagon behind its own item. When off, all wagons are available from the start."""
+    display_name = "Enable Wagon Unlocks"
+    default = 0
+
+
+class MissionCount(Range):
+    """How many missions the seed contains, split across the easy, medium, hard and extreme tiers."""
+    display_name = "Mission Count"
+    range_start = 20
+    range_end = 400
+    default = 80
+
+
+class MissionTierUnlockCount(Range):
+    """How many missions of a tier must be completed before the next tier's missions open. 0 opens every tier
+    from the start."""
+    display_name = "Mission Tier Unlock Count"
+    range_start = 0
+    range_end = 20
+    default = 5
+
+
+class ShopSlots(Range):
+    """How many purchasable slots the shop has. The first ten are open from the start, and each completed
+    mission opens ten more. Raised automatically when the seed has more vehicle items than locations."""
+    display_name = "Shop Slots"
+    range_start = 0
+    range_end = 1000
+    default = 40
+
+
+class OpenTTDDeathLink(DeathLink):
+    """When one of your vehicles is destroyed, everyone with Death Link enabled is notified, and when someone
+    else dies, one of your vehicles is destroyed."""
+
+
+class StartingVehicleType(Choice):
+    """Which vehicle type you start with.
+    'any' picks randomly from all transport types.
+    For all options, Starting Vehicle Count controls how many vehicles you receive."""
+    display_name = "Starting Vehicle Type"
+    option_any           = 0
+    option_train         = 1
+    option_road_vehicle  = 2
+    option_aircraft      = 3
+    option_ship          = 4
+    default = 0
+
+
+class StartingVehicleCount(Range):
+    """How many starting vehicles to receive.
+    For 'any', vehicles are drawn from all transport types.
+    For a specific type, all vehicles come from that type."""
+    display_name = "Starting Vehicle Count"
+    range_start = 1
+    range_end   = 5
+    default     = 2
+
+
+class WinDifficulty(Choice):
+    """Overall win difficulty. Sets ALL six victory targets at once.
+    You must meet EVERY target simultaneously to win.
+
+    Casual:    Very forgiving — great for first-time players or short sessions.
+    Easy:      A relaxed challenge. Takes a few hours of play.
+    Normal:    The balanced default experience. Moderate effort required.
+    Medium:    Noticeably harder. Requires solid network planning.
+    Hard:      Serious challenge. Efficient routes and smart vehicle use needed.
+    Very Hard: Expert level. Requires optimised play throughout.
+    Extreme:   Near-maximum challenge. Marginal error tolerance.
+    Insane:    Almost nothing forgiven. For veteran players only.
+    Nutcase:   Maximum standard difficulty. Near-impossible on default map size.
+    Madness:   Absurd targets. Only for challenge runs with custom settings.
+    Custom:    Use the sliders below to set your own targets."""
+    display_name = "Win Difficulty"
+    option_casual    = 0
+    option_easy      = 1
+    option_normal    = 2
+    option_medium    = 3
+    option_hard      = 4
+    option_very_hard = 5
+    option_extreme   = 6
+    option_insane    = 7
+    option_nutcase   = 8
+    option_madness   = 9
+    option_custom    = 10
+    default = 2  # normal
+
+
+class WinCustomCompanyValue(Range):
+    """[Custom only] Target company value in pounds."""
+    display_name = "Custom: Target Company Value (GBP)"
+    range_start = 100_000
+    range_end   = 10_000_000_000
+    default     = 8_000_000
+
+
+class WinCustomTownPopulation(Range):
+    """[Custom only] Target total world population across all towns.
+    The game clamps this to 10,000 per town on the actual map, so a target
+    larger than the map can hold is reduced rather than left unreachable."""
+    display_name = "Custom: Target Town Population"
+    range_start = 1_000
+    range_end   = 5_000_000
+    default     = 100_000
+
+
+class WinCustomVehicleCount(Range):
+    """[Custom only] Target number of active vehicles you own simultaneously."""
+    display_name = "Custom: Target Vehicle Count"
+    range_start = 1
+    range_end   = 500
+    default     = 30
+
+
+class WinCustomCargoDelivered(Range):
+    """[Custom only] Total cumulative tons of cargo to deliver this session."""
+    display_name = "Custom: Target Cargo Delivered (tons)"
+    range_start = 1_000
+    range_end   = 500_000_000
+    default     = 120_000
+
+
+class WinCustomMonthlyProfit(Range):
+    """[Custom only] YEARLY net profit target in pounds — the net over the last
+    four completed quarters. The YAML key keeps its historical monthly name so
+    existing settings files stay valid; the number it sets is a yearly figure."""
+    display_name = "Custom: Target Yearly Profit (GBP)"
+    range_start = 1_000
+    range_end   = 100_000_000
+    default     = 1_000_000
+
+
+class WinCustomMissionsCompleted(Range):
+    """[Custom only] Number of missions that must be completed. Clamped to the number of missions in the seed."""
+    display_name = "Custom: Target Missions Completed"
+    range_start = 0
+    range_end   = 500
+    default     = 35
+
+
+class ShopPriceTier(Choice):
+    """
+    How expensive shop purchases are. Seven tiers from cheapest to most expensive.
+    Prices are drawn at random inside the chosen tier and then sorted, so the
+    shop opens with its cheapest slots and works up to its most expensive.
+
+    Tier 1: £10,000 – £500,000
+    Tier 2: £50,000 – £1,000,000
+    Tier 3: £100,000 – £5,000,000
+    Tier 4: £500,000 – £15,000,000
+    Tier 5: £1,000,000 – £50,000,000
+    Tier 6: £5,000,000 – £150,000,000
+    Tier 7: £10,000,000 – £500,000,000
+    """
+    display_name = "Shop Price Tier"
+    option_tier_1_10k_500k         = 0
+    option_tier_2_50k_1m           = 1
+    option_tier_3_100k_5m          = 2
+    option_tier_4_500k_15m         = 3
+    option_tier_5_1m_50m           = 4
+    option_tier_6_5m_150m          = 5
+    option_tier_7_10m_500m         = 6
+    default = 0
+
+
+class StartingCashBonus(Choice):
+    """Extra cash given to your company at the start of a session,
+    on top of whatever loan you take. Helps new players build their
+    first routes without going bankrupt.
+    None:        £0          (default — no bonus)
+    Small:       £50,000
+    Medium:      £200,000
+    Large:       £500,000
+    Very Large:  £2,000,000"""
+    display_name       = "Starting Cash Bonus"
+    option_none        = 0
+    option_small       = 1
+    option_medium      = 2
+    option_large       = 3
+    option_very_large  = 4
+    default = 0
+
+
+class StartYear(Range):
+    """The starting year for the game world. Default is 1950."""
+    display_name = "Start Year"
+    range_start = 1
+    range_end   = 5_000_000
+    default     = 1950
+
+
+class MapSizeX(Choice):
+    """Width of the generated map. Minimum 512 — smaller maps don't have enough towns and industries for named missions."""
+    display_name = "Map Width"
+    option_512  = 3
+    option_1024 = 4
+    option_2048 = 5
+    option_4096 = 6
+    default = 3  # 512
+
+    @property
+    def map_bits(self) -> int:
+        return self.value + 6
+
+
+class MapSizeY(Choice):
+    """Height of the generated map. Minimum 512 — smaller maps don't have enough towns and industries for named missions."""
+    display_name = "Map Height"
+    option_512  = 3
+    option_1024 = 4
+    option_2048 = 5
+    option_4096 = 6
+    default = 3  # 512
+
+    @property
+    def map_bits(self) -> int:
+        return self.value + 6
+
+
+class Landscape(Choice):
+    """The climate / landscape type for the game world."""
+    display_name  = "Landscape"
+    option_temperate = 0
+    option_arctic    = 1
+    option_tropical  = 2
+    option_toyland   = 3
+    default = 0
+
+
+class LandGenerator(Choice):
+    """Which terrain generator to use."""
+    display_name        = "Land Generator"
+    option_original     = 0
+    option_terragenesis = 1
+    default = 1
+
+
+class TerrainType(Choice):
+    """How mountainous the landscape is."""
+    display_name       = "Terrain Type"
+    option_very_flat   = 0
+    option_flat        = 1
+    option_hilly       = 2
+    option_mountainous = 3
+    option_alpinist    = 4
+    default = 1
+
+
+class SeaLevel(Choice):
+    """Amount of water on the map."""
+    display_name     = "Sea Level"
+    option_very_low  = 0
+    option_low       = 1
+    option_medium    = 2
+    option_high      = 3
+    default = 1
+
+
+class Rivers(Choice):
+    """Amount of rivers generated on the map."""
+    display_name  = "Rivers"
+    option_none     = 0
+    option_few      = 1
+    option_moderate = 2
+    option_many     = 3
+    default = 2
+
+
+class Smoothness(Choice):
+    """How smooth or rough the terrain is (TerraGenesis only)."""
+    display_name       = "Smoothness"
+    option_very_smooth = 0
+    option_smooth      = 1
+    option_rough       = 2
+    option_very_rough  = 3
+    default = 1
+
+
+class VarietyDistribution(Choice):
+    """How varied the terrain height distribution is."""
+    display_name     = "Variety Distribution"
+    option_none      = 0
+    option_very_low  = 1
+    option_low       = 2
+    option_medium    = 3
+    option_high      = 4
+    option_very_high = 5
+    default = 0
+
+
+class NumberOfTowns(Choice):
+    """How many towns are generated at game start."""
+    display_name     = "Number of Towns"
+    option_very_low  = 0
+    option_low       = 1
+    option_normal    = 2
+    option_high      = 3
+    default = 2
+
+
+class IndustryDensity(Choice):
+    """Number of industries generated at game start."""
+    display_name     = "Industry Density"
+    option_fund_only = 0
+    option_minimal   = 1
+    option_very_low  = 2
+    option_low       = 3
+    option_normal    = 4
+    option_high      = 5
+    default = 4
+
+
+class TownNames(Choice):
+    """Town name generator style."""
+    display_name          = "Town Names"
+    option_english        = 0
+    option_french         = 1
+    option_german         = 2
+    option_american       = 3
+    option_latin          = 4
+    option_silly          = 5
+    option_swedish        = 6
+    option_dutch          = 7
+    option_finnish        = 8
+    option_polish         = 9
+    option_slovak         = 10
+    option_norwegian      = 11
+    option_hungarian      = 12
+    option_austrian       = 13
+    option_romanian       = 14
+    option_czech          = 15
+    option_swiss          = 16
+    option_danish         = 17
+    option_turkish        = 18
+    option_italian        = 19
+    option_catalan        = 20
+    default = 0
+
+
+class InfiniteMoney(Toggle):
+    """Allow spending despite negative balance (cheat mode)."""
+    display_name = "Infinite Money"
+    default = 0
+
+
+class Inflation(Toggle):
+    """Enable inflation over time."""
+    display_name = "Inflation"
+    default = 0
+
+
+class MaxLoan(Range):
+    """Maximum initial loan available to the player, in pounds."""
+    display_name = "Maximum Initial Loan (£)"
+    range_start = 100_000
+    range_end   = 500_000_000
+    default     = 300_000
+
+
+class InfrastructureMaintenance(Toggle):
+    """Monthly maintenance fee for owned infrastructure."""
+    display_name = "Infrastructure Maintenance"
+    default = 0
+
+
+class VehicleCosts(Choice):
+    """Running cost multiplier for vehicles."""
+    display_name  = "Vehicle Running Costs"
+    option_low    = 0
+    option_medium = 1
+    option_high   = 2
+    default = 1
+
+
+class ConstructionCost(Choice):
+    """Construction cost multiplier."""
+    display_name  = "Construction Costs"
+    option_low    = 0
+    option_medium = 1
+    option_high   = 2
+    default = 1
+
+
+class EconomyType(Choice):
+    """Economy volatility type."""
+    display_name    = "Economy Type"
+    option_original = 0
+    option_smooth   = 1
+    option_frozen   = 2
+    default = 1
+
+
+class Bribe(Toggle):
+    """Allow bribing the local authority."""
+    display_name = "Allow Bribing"
+    default = 1
+
+
+class ExclusiveRights(Toggle):
+    """Allow buying exclusive transport rights."""
+    display_name = "Exclusive Rights"
+    default = 1
+
+
+class FundBuildings(Toggle):
+    """Allow funding new buildings in towns."""
+    display_name = "Fund Buildings"
+    default = 1
+
+
+class FundRoads(Toggle):
+    """Allow funding local road reconstruction."""
+    display_name = "Fund Roads"
+    default = 1
+
+
+class GiveMoney(Toggle):
+    """Allow giving money to other companies."""
+    display_name = "Give Money to Competitors"
+    default = 1
+
+
+class TownCargoScale(Range):
+    """Scale cargo production of towns (percent)."""
+    display_name = "Town Cargo Scale (%)"
+    range_start = 15
+    range_end   = 500
+    default     = 100
+
+
+class IndustryCargoScale(Range):
+    """Scale cargo production of industries (percent)."""
+    display_name = "Industry Cargo Scale (%)"
+    range_start = 15
+    range_end   = 500
+    default     = 100
+
+
+class MaxTrains(Range):
+    """Maximum number of trains per company."""
+    display_name = "Max Trains"
+    range_start = 0
+    range_end   = 65535
+    default     = 500
+
+
+class MaxRoadVehicles(Range):
+    """Maximum number of road vehicles per company."""
+    display_name = "Max Road Vehicles"
+    range_start = 0
+    range_end   = 65535
+    default     = 500
+
+
+class MaxAircraft(Range):
+    """Maximum number of aircraft per company."""
+    display_name = "Max Aircraft"
+    range_start = 0
+    range_end   = 65535
+    default     = 200
+
+
+class MaxShips(Range):
+    """Maximum number of ships per company."""
+    display_name = "Max Ships"
+    range_start = 0
+    range_end   = 65535
+    default     = 300
+
+
+class MaxTrainLength(Range):
+    """Maximum length for trains in tiles."""
+    display_name = "Max Train Length (tiles)"
+    range_start = 1
+    range_end   = 64
+    default     = 7
+
+
+class StationSpread(Range):
+    """How many tiles apart station parts may be and still join."""
+    display_name = "Station Spread (tiles)"
+    range_start = 4
+    range_end   = 64
+    default     = 12
+
+
+class RoadStopOnTownRoad(Toggle):
+    """Allow drive-through road stops on roads owned by towns."""
+    display_name = "Road Stops on Town Roads"
+    default = 1
+
+
+class RoadStopOnCompetitorRoad(Toggle):
+    """Allow drive-through road stops on roads owned by competitors."""
+    display_name = "Road Stops on Competitor Roads"
+    default = 1
+
+
+class CrossingWithCompetitor(Toggle):
+    """Allow level crossings with roads or rails owned by competitors."""
+    display_name = "Level Crossings with Competitors"
+    default = 1
+
+
+class RoadSide(Choice):
+    """Which side of the road vehicles drive on."""
+    display_name = "Drive Side"
+    option_left  = 0
+    option_right = 1
+    default = 1
+
+
+class TownGrowthRate(Choice):
+    """How fast towns grow."""
+    display_name     = "Town Growth Rate"
+    option_none      = 0
+    option_slow      = 1
+    option_normal    = 2
+    option_fast      = 3
+    option_very_fast = 4
+    default = 2
+
+
+class FoundTown(Choice):
+    """Whether players can found new towns."""
+    display_name          = "Town Founding"
+    option_forbidden      = 0
+    option_allowed        = 1
+    option_custom_layout  = 2
+    default = 0
+
+
+class AllowTownRoads(Toggle):
+    """Allow towns to build their own roads."""
+    display_name = "Towns Build Roads"
+    default = 1
+
+
+class Disasters(Toggle):
+    """Enable random disasters (floods, UFOs, etc.)."""
+    display_name = "Disasters"
+    default = 0
+
+
+class PlaneCrashes(Choice):
+    """Frequency of plane crashes."""
+    display_name   = "Plane Crashes"
+    option_none    = 0
+    option_reduced = 1
+    option_normal  = 2
+    default = 2
+
+
+class VehicleBreakdowns(Choice):
+    """Likelihood of vehicle breakdowns."""
+    display_name   = "Vehicle Breakdowns"
+    option_none    = 0
+    option_reduced = 1
+    option_normal  = 2
+    default = 1
+
+@dataclass
+class OpenTTDOptions(PerGameCommonOptions):
+    vehicle_unlock_mode: VehicleUnlockMode
+    enable_wagon_unlocks: EnableWagonUnlocks
+    mission_count: MissionCount
+    mission_tier_unlock_count: MissionTierUnlockCount
+    shop_slots: ShopSlots
+    death_link: OpenTTDDeathLink
+    starting_vehicle_type: StartingVehicleType
+    starting_vehicle_count: StartingVehicleCount
+    win_difficulty: WinDifficulty
+    win_custom_company_value: WinCustomCompanyValue
+    win_custom_town_population: WinCustomTownPopulation
+    win_custom_vehicle_count: WinCustomVehicleCount
+    win_custom_cargo_delivered: WinCustomCargoDelivered
+    win_custom_monthly_profit: WinCustomMonthlyProfit
+    win_custom_missions_completed: WinCustomMissionsCompleted
+    shop_price_tier: ShopPriceTier
+    starting_cash_bonus: StartingCashBonus
+    start_year: StartYear
+    map_size_x: MapSizeX
+    map_size_y: MapSizeY
+    landscape: Landscape
+    land_generator: LandGenerator
+    terrain_type: TerrainType
+    sea_level: SeaLevel
+    rivers: Rivers
+    smoothness: Smoothness
+    variety: VarietyDistribution
+    number_towns: NumberOfTowns
+    industry_density: IndustryDensity
+    town_names: TownNames
+    infinite_money: InfiniteMoney
+    inflation: Inflation
+    max_loan: MaxLoan
+    infrastructure_maintenance: InfrastructureMaintenance
+    vehicle_costs: VehicleCosts
+    construction_cost: ConstructionCost
+    economy_type: EconomyType
+    bribe: Bribe
+    exclusive_rights: ExclusiveRights
+    fund_buildings: FundBuildings
+    fund_roads: FundRoads
+    give_money: GiveMoney
+    town_cargo_scale: TownCargoScale
+    industry_cargo_scale: IndustryCargoScale
+    max_trains: MaxTrains
+    max_roadveh: MaxRoadVehicles
+    max_aircraft: MaxAircraft
+    max_ships: MaxShips
+    max_train_length: MaxTrainLength
+    station_spread: StationSpread
+    road_stop_on_town_road: RoadStopOnTownRoad
+    road_stop_on_competitor_road: RoadStopOnCompetitorRoad
+    crossing_with_competitor: CrossingWithCompetitor
+    road_side: RoadSide
+    town_growth_rate: TownGrowthRate
+    found_town: FoundTown
+    allow_town_roads: AllowTownRoads
+    disasters: Disasters
+    plane_crashes: PlaneCrashes
+    vehicle_breakdowns: VehicleBreakdowns
+
+
+option_groups = [
+    OptionGroup("Randomizer", [
+        VehicleUnlockMode, EnableWagonUnlocks, MissionCount, MissionTierUnlockCount, ShopSlots, ShopPriceTier,
+        StartingVehicleType, StartingVehicleCount, StartingCashBonus,
+    ]),
+    OptionGroup("Goal", [
+        WinDifficulty, WinCustomCompanyValue, WinCustomTownPopulation, WinCustomVehicleCount,
+        WinCustomCargoDelivered, WinCustomMonthlyProfit, WinCustomMissionsCompleted,
+    ]),
+    OptionGroup("World Generation", [
+        StartYear, MapSizeX, MapSizeY, Landscape, LandGenerator, TerrainType, SeaLevel, Rivers, Smoothness,
+        VarietyDistribution, NumberOfTowns, IndustryDensity, TownNames,
+    ]),
+    OptionGroup("Economy & Finance", [
+        InfiniteMoney, Inflation, MaxLoan, InfrastructureMaintenance, VehicleCosts, ConstructionCost, EconomyType,
+        Bribe, ExclusiveRights, FundBuildings, FundRoads, GiveMoney, TownCargoScale, IndustryCargoScale,
+    ]),
+    OptionGroup("Vehicles & Infrastructure", [
+        MaxTrains, MaxRoadVehicles, MaxAircraft, MaxShips, MaxTrainLength, StationSpread, RoadStopOnTownRoad,
+        RoadStopOnCompetitorRoad, CrossingWithCompetitor, RoadSide,
+    ]),
+    OptionGroup("Towns & Environment", [TownGrowthRate, FoundTown, AllowTownRoads]),
+    OptionGroup("Disasters & Accidents", [Disasters, PlaneCrashes, VehicleBreakdowns]),
+]

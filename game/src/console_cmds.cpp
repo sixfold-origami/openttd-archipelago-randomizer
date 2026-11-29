@@ -10,6 +10,7 @@
 #include "stdafx.h"
 #include "core/string_consumer.hpp"
 #include "console_internal.h"
+#include "archipelago/ap_console.h"
 #include "debug.h"
 #include "engine_func.h"
 #include "landscape.h"
@@ -3011,4 +3012,6 @@ void IConsoleStdLibRegister()
 	IConsole::CmdRegister("newgrf_profile",          ConNewGRFProfile,    ConHookNewGRFDeveloperTool);
 
 	IConsole::CmdRegister("dump_info",               ConDumpInfo);
+
+	ApRegisterConsoleCommands();
 }

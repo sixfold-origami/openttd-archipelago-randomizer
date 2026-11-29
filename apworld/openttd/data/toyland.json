@@ -1,0 +1,1678 @@
+{
+	"cargoes": [
+		{
+			"is_freight": false,
+			"label": "PASS",
+			"name": "Passengers",
+			"town_effect": 1
+		},
+		{
+			"is_freight": true,
+			"label": "SUGR",
+			"name": "Sugar",
+			"town_effect": 0
+		},
+		{
+			"is_freight": false,
+			"label": "MAIL",
+			"name": "Mail",
+			"town_effect": 2
+		},
+		{
+			"is_freight": true,
+			"label": "TOYS",
+			"name": "Toys",
+			"town_effect": 0
+		},
+		{
+			"is_freight": true,
+			"label": "BATT",
+			"name": "Batteries",
+			"town_effect": 0
+		},
+		{
+			"is_freight": true,
+			"label": "SWET",
+			"name": "Sweets",
+			"town_effect": 3
+		},
+		{
+			"is_freight": true,
+			"label": "TOFF",
+			"name": "Toffee",
+			"town_effect": 0
+		},
+		{
+			"is_freight": true,
+			"label": "COLA",
+			"name": "Cola",
+			"town_effect": 0
+		},
+		{
+			"is_freight": true,
+			"label": "CTCD",
+			"name": "Candyfloss",
+			"town_effect": 0
+		},
+		{
+			"is_freight": true,
+			"label": "BUBL",
+			"name": "Bubbles",
+			"town_effect": 0
+		},
+		{
+			"is_freight": true,
+			"label": "PLST",
+			"name": "Plastic",
+			"town_effect": 0
+		},
+		{
+			"is_freight": true,
+			"label": "FZDR",
+			"name": "Fizzy Drinks",
+			"town_effect": 5
+		}
+	],
+	"engines": [
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 710762,
+			"intro_year": 1946,
+			"is_wagon": false,
+			"local_id": 2,
+			"max_speed": 72,
+			"name": "Ploddyphut Choo-Choo",
+			"power": 400,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 712953,
+			"intro_year": 1952,
+			"is_wagon": false,
+			"local_id": 3,
+			"max_speed": 96,
+			"name": "Powernaut Choo-Choo",
+			"power": 900,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 718067,
+			"intro_year": 1966,
+			"is_wagon": false,
+			"local_id": 4,
+			"max_speed": 112,
+			"name": "MightyMover Choo-Choo",
+			"power": 1000,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 720258,
+			"intro_year": 1972,
+			"is_wagon": false,
+			"local_id": 5,
+			"max_speed": 120,
+			"name": "Ploddyphut Diesel",
+			"power": 1400,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 722085,
+			"intro_year": 1977,
+			"is_wagon": false,
+			"local_id": 6,
+			"max_speed": 152,
+			"name": "Powernaut Diesel",
+			"power": 2000,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 40,
+			"cargoes": [
+				"PASS"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 27,
+			"max_speed": 0,
+			"name": "Passenger Carriage",
+			"power": 0,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 30,
+			"cargoes": [
+				"MAIL"
+			],
+			"default_cargo": "MAIL",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 28,
+			"max_speed": 0,
+			"name": "Mail Van",
+			"power": 0,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 30,
+			"cargoes": [
+				"SUGR"
+			],
+			"default_cargo": "SUGR",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 44,
+			"max_speed": 0,
+			"name": "Sugar Truck",
+			"power": 0,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 30,
+			"cargoes": [
+				"CTCD"
+			],
+			"default_cargo": "CTCD",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 45,
+			"max_speed": 0,
+			"name": "Candyfloss Hopper",
+			"power": 0,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 30,
+			"cargoes": [
+				"TOFF"
+			],
+			"default_cargo": "TOFF",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 46,
+			"max_speed": 0,
+			"name": "Toffee Hopper",
+			"power": 0,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 20,
+			"cargoes": [
+				"BUBL"
+			],
+			"default_cargo": "BUBL",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 47,
+			"max_speed": 0,
+			"name": "Bubble Van",
+			"power": 0,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 25,
+			"cargoes": [
+				"COLA"
+			],
+			"default_cargo": "COLA",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 48,
+			"max_speed": 0,
+			"name": "Cola Tanker",
+			"power": 0,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 25,
+			"cargoes": [
+				"SWET"
+			],
+			"default_cargo": "SWET",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 49,
+			"max_speed": 0,
+			"name": "Sweet Van",
+			"power": 0,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 20,
+			"cargoes": [
+				"TOYS"
+			],
+			"default_cargo": "TOYS",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 50,
+			"max_speed": 0,
+			"name": "Toy Van",
+			"power": 0,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 22,
+			"cargoes": [
+				"BATT"
+			],
+			"default_cargo": "BATT",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 51,
+			"max_speed": 0,
+			"name": "Battery Truck",
+			"power": 0,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 25,
+			"cargoes": [
+				"FZDR"
+			],
+			"default_cargo": "FZDR",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 52,
+			"max_speed": 0,
+			"name": "Fizzy Drink Truck",
+			"power": 0,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 30,
+			"cargoes": [
+				"PLST"
+			],
+			"default_cargo": "PLST",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 53,
+			"max_speed": 0,
+			"name": "Plastic Truck",
+			"power": 0,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 730120,
+			"intro_year": 1999,
+			"is_wagon": false,
+			"local_id": 56,
+			"max_speed": 320,
+			"name": "Wizzowow Z99",
+			"power": 5000,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 45,
+			"cargoes": [
+				"PASS"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 57,
+			"max_speed": 0,
+			"name": "Passenger Carriage",
+			"power": 0,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 35,
+			"cargoes": [
+				"MAIL"
+			],
+			"default_cargo": "MAIL",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 58,
+			"max_speed": 0,
+			"name": "Mail Van",
+			"power": 0,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 35,
+			"cargoes": [
+				"SUGR"
+			],
+			"default_cargo": "SUGR",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 74,
+			"max_speed": 0,
+			"name": "Sugar Truck",
+			"power": 0,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 35,
+			"cargoes": [
+				"CTCD"
+			],
+			"default_cargo": "CTCD",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 75,
+			"max_speed": 0,
+			"name": "Candyfloss Hopper",
+			"power": 0,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 35,
+			"cargoes": [
+				"TOFF"
+			],
+			"default_cargo": "TOFF",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 76,
+			"max_speed": 0,
+			"name": "Toffee Hopper",
+			"power": 0,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 25,
+			"cargoes": [
+				"BUBL"
+			],
+			"default_cargo": "BUBL",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 77,
+			"max_speed": 0,
+			"name": "Bubble Van",
+			"power": 0,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 30,
+			"cargoes": [
+				"COLA"
+			],
+			"default_cargo": "COLA",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 78,
+			"max_speed": 0,
+			"name": "Cola Tanker",
+			"power": 0,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 30,
+			"cargoes": [
+				"SWET"
+			],
+			"default_cargo": "SWET",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 79,
+			"max_speed": 0,
+			"name": "Sweet Van",
+			"power": 0,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 25,
+			"cargoes": [
+				"TOYS"
+			],
+			"default_cargo": "TOYS",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 80,
+			"max_speed": 0,
+			"name": "Toy Van",
+			"power": 0,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 27,
+			"cargoes": [
+				"BATT"
+			],
+			"default_cargo": "BATT",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 81,
+			"max_speed": 0,
+			"name": "Battery Truck",
+			"power": 0,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 30,
+			"cargoes": [
+				"FZDR"
+			],
+			"default_cargo": "FZDR",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 82,
+			"max_speed": 0,
+			"name": "Fizzy Drink Truck",
+			"power": 0,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 35,
+			"cargoes": [
+				"PLST"
+			],
+			"default_cargo": "PLST",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 83,
+			"max_speed": 0,
+			"name": "Plastic Truck",
+			"power": 0,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 738156,
+			"intro_year": 2021,
+			"is_wagon": false,
+			"local_id": 88,
+			"max_speed": 480,
+			"name": "Wizzowow Rocketeer",
+			"power": 10000,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 47,
+			"cargoes": [
+				"PASS"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 89,
+			"max_speed": 0,
+			"name": "Passenger Carriage",
+			"power": 0,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 37,
+			"cargoes": [
+				"MAIL"
+			],
+			"default_cargo": "MAIL",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 90,
+			"max_speed": 0,
+			"name": "Mail Van",
+			"power": 0,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 37,
+			"cargoes": [
+				"SUGR"
+			],
+			"default_cargo": "SUGR",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 106,
+			"max_speed": 0,
+			"name": "Sugar Truck",
+			"power": 0,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 37,
+			"cargoes": [
+				"CTCD"
+			],
+			"default_cargo": "CTCD",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 107,
+			"max_speed": 0,
+			"name": "Candyfloss Hopper",
+			"power": 0,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 37,
+			"cargoes": [
+				"TOFF"
+			],
+			"default_cargo": "TOFF",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 108,
+			"max_speed": 0,
+			"name": "Toffee Hopper",
+			"power": 0,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 27,
+			"cargoes": [
+				"BUBL"
+			],
+			"default_cargo": "BUBL",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 109,
+			"max_speed": 0,
+			"name": "Bubble Van",
+			"power": 0,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 32,
+			"cargoes": [
+				"COLA"
+			],
+			"default_cargo": "COLA",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 110,
+			"max_speed": 0,
+			"name": "Cola Tanker",
+			"power": 0,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 32,
+			"cargoes": [
+				"SWET"
+			],
+			"default_cargo": "SWET",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 111,
+			"max_speed": 0,
+			"name": "Sweet Van",
+			"power": 0,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 27,
+			"cargoes": [
+				"TOYS"
+			],
+			"default_cargo": "TOYS",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 112,
+			"max_speed": 0,
+			"name": "Toy Van",
+			"power": 0,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 29,
+			"cargoes": [
+				"BATT"
+			],
+			"default_cargo": "BATT",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 113,
+			"max_speed": 0,
+			"name": "Battery Truck",
+			"power": 0,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 32,
+			"cargoes": [
+				"FZDR"
+			],
+			"default_cargo": "FZDR",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 114,
+			"max_speed": 0,
+			"name": "Fizzy Drink Truck",
+			"power": 0,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 37,
+			"cargoes": [
+				"PLST"
+			],
+			"default_cargo": "PLST",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 115,
+			"max_speed": 0,
+			"name": "Plastic Truck",
+			"power": 0,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 30,
+			"cargoes": [
+				"PASS"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 710397,
+			"intro_year": 1945,
+			"is_tram": false,
+			"local_id": 4,
+			"max_speed": 56,
+			"name": "Ploddyphut MkI Bus",
+			"power": 90,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 35,
+			"cargoes": [
+				"PASS"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 720258,
+			"intro_year": 1972,
+			"is_tram": false,
+			"local_id": 5,
+			"max_speed": 96,
+			"name": "Ploddyphut MkII Bus",
+			"power": 150,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 38,
+			"cargoes": [
+				"PASS"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 734138,
+			"intro_year": 2010,
+			"is_tram": false,
+			"local_id": 6,
+			"max_speed": 120,
+			"name": "Ploddyphut MkIII Bus",
+			"power": 250,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 22,
+			"cargoes": [
+				"MAIL"
+			],
+			"default_cargo": "MAIL",
+			"grfid": 0,
+			"intro_date": 706744,
+			"intro_year": 1935,
+			"is_tram": false,
+			"local_id": 13,
+			"max_speed": 48,
+			"name": "MightyMover Mail Truck",
+			"power": 120,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 28,
+			"cargoes": [
+				"MAIL"
+			],
+			"default_cargo": "MAIL",
+			"grfid": 0,
+			"intro_date": 722815,
+			"intro_year": 1979,
+			"is_tram": false,
+			"local_id": 14,
+			"max_speed": 88,
+			"name": "Powernaught Mail Truck",
+			"power": 220,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 30,
+			"cargoes": [
+				"MAIL"
+			],
+			"default_cargo": "MAIL",
+			"grfid": 0,
+			"intro_date": 737060,
+			"intro_year": 2018,
+			"is_tram": false,
+			"local_id": 15,
+			"max_speed": 112,
+			"name": "Wizzowow Mail Truck",
+			"power": 450,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 17,
+			"cargoes": [
+				"SUGR"
+			],
+			"default_cargo": "SUGR",
+			"grfid": 0,
+			"intro_date": 706744,
+			"intro_year": 1935,
+			"is_tram": false,
+			"local_id": 58,
+			"max_speed": 48,
+			"name": "MightyMover Sugar Truck",
+			"power": 120,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 19,
+			"cargoes": [
+				"SUGR"
+			],
+			"default_cargo": "SUGR",
+			"grfid": 0,
+			"intro_date": 720989,
+			"intro_year": 1974,
+			"is_tram": false,
+			"local_id": 59,
+			"max_speed": 88,
+			"name": "Powernaught Sugar Truck",
+			"power": 220,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 22,
+			"cargoes": [
+				"SUGR"
+			],
+			"default_cargo": "SUGR",
+			"grfid": 0,
+			"intro_date": 734503,
+			"intro_year": 2011,
+			"is_tram": false,
+			"local_id": 60,
+			"max_speed": 112,
+			"name": "Wizzowow Sugar Truck",
+			"power": 450,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 17,
+			"cargoes": [
+				"COLA"
+			],
+			"default_cargo": "COLA",
+			"grfid": 0,
+			"intro_date": 706744,
+			"intro_year": 1935,
+			"is_tram": false,
+			"local_id": 61,
+			"max_speed": 48,
+			"name": "MightyMover Cola Truck",
+			"power": 120,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 19,
+			"cargoes": [
+				"COLA"
+			],
+			"default_cargo": "COLA",
+			"grfid": 0,
+			"intro_date": 721354,
+			"intro_year": 1975,
+			"is_tram": false,
+			"local_id": 62,
+			"max_speed": 88,
+			"name": "Powernaught Cola Truck",
+			"power": 220,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 22,
+			"cargoes": [
+				"COLA"
+			],
+			"default_cargo": "COLA",
+			"grfid": 0,
+			"intro_date": 734868,
+			"intro_year": 2012,
+			"is_tram": false,
+			"local_id": 63,
+			"max_speed": 112,
+			"name": "Wizzowow Cola Truck",
+			"power": 450,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 17,
+			"cargoes": [
+				"CTCD"
+			],
+			"default_cargo": "CTCD",
+			"grfid": 0,
+			"intro_date": 706744,
+			"intro_year": 1935,
+			"is_tram": false,
+			"local_id": 64,
+			"max_speed": 48,
+			"name": "MightyMover Candyfloss Truck",
+			"power": 120,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 19,
+			"cargoes": [
+				"CTCD"
+			],
+			"default_cargo": "CTCD",
+			"grfid": 0,
+			"intro_date": 721719,
+			"intro_year": 1976,
+			"is_tram": false,
+			"local_id": 65,
+			"max_speed": 88,
+			"name": "Powernaught Candyfloss Truck",
+			"power": 220,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 22,
+			"cargoes": [
+				"CTCD"
+			],
+			"default_cargo": "CTCD",
+			"grfid": 0,
+			"intro_date": 735234,
+			"intro_year": 2013,
+			"is_tram": false,
+			"local_id": 66,
+			"max_speed": 112,
+			"name": "Wizzowow Candyfloss Truck",
+			"power": 450,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 17,
+			"cargoes": [
+				"TOFF"
+			],
+			"default_cargo": "TOFF",
+			"grfid": 0,
+			"intro_date": 706744,
+			"intro_year": 1935,
+			"is_tram": false,
+			"local_id": 67,
+			"max_speed": 48,
+			"name": "MightyMover Toffee Truck",
+			"power": 120,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 19,
+			"cargoes": [
+				"TOFF"
+			],
+			"default_cargo": "TOFF",
+			"grfid": 0,
+			"intro_date": 722085,
+			"intro_year": 1977,
+			"is_tram": false,
+			"local_id": 68,
+			"max_speed": 88,
+			"name": "Powernaught Toffee Truck",
+			"power": 220,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 22,
+			"cargoes": [
+				"TOFF"
+			],
+			"default_cargo": "TOFF",
+			"grfid": 0,
+			"intro_date": 735599,
+			"intro_year": 2014,
+			"is_tram": false,
+			"local_id": 69,
+			"max_speed": 112,
+			"name": "Wizzowow Toffee Truck",
+			"power": 450,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 17,
+			"cargoes": [
+				"TOYS"
+			],
+			"default_cargo": "TOYS",
+			"grfid": 0,
+			"intro_date": 706744,
+			"intro_year": 1935,
+			"is_tram": false,
+			"local_id": 70,
+			"max_speed": 48,
+			"name": "MightyMover Toy Van",
+			"power": 120,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 19,
+			"cargoes": [
+				"TOYS"
+			],
+			"default_cargo": "TOYS",
+			"grfid": 0,
+			"intro_date": 722450,
+			"intro_year": 1978,
+			"is_tram": false,
+			"local_id": 71,
+			"max_speed": 88,
+			"name": "Powernaught Toy Van",
+			"power": 220,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 22,
+			"cargoes": [
+				"TOYS"
+			],
+			"default_cargo": "TOYS",
+			"grfid": 0,
+			"intro_date": 735964,
+			"intro_year": 2015,
+			"is_tram": false,
+			"local_id": 72,
+			"max_speed": 112,
+			"name": "Wizzowow Toy Van",
+			"power": 450,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 17,
+			"cargoes": [
+				"SWET"
+			],
+			"default_cargo": "SWET",
+			"grfid": 0,
+			"intro_date": 706744,
+			"intro_year": 1935,
+			"is_tram": false,
+			"local_id": 73,
+			"max_speed": 48,
+			"name": "MightyMover Sweet Truck",
+			"power": 120,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 19,
+			"cargoes": [
+				"SWET"
+			],
+			"default_cargo": "SWET",
+			"grfid": 0,
+			"intro_date": 722815,
+			"intro_year": 1979,
+			"is_tram": false,
+			"local_id": 74,
+			"max_speed": 88,
+			"name": "Powernaught Sweet Truck",
+			"power": 220,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 22,
+			"cargoes": [
+				"SWET"
+			],
+			"default_cargo": "SWET",
+			"grfid": 0,
+			"intro_date": 736329,
+			"intro_year": 2016,
+			"is_tram": false,
+			"local_id": 75,
+			"max_speed": 112,
+			"name": "Wizzowow Sweet Truck",
+			"power": 450,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 17,
+			"cargoes": [
+				"BATT"
+			],
+			"default_cargo": "BATT",
+			"grfid": 0,
+			"intro_date": 706744,
+			"intro_year": 1935,
+			"is_tram": false,
+			"local_id": 76,
+			"max_speed": 48,
+			"name": "MightyMover Battery Truck",
+			"power": 120,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 19,
+			"cargoes": [
+				"BATT"
+			],
+			"default_cargo": "BATT",
+			"grfid": 0,
+			"intro_date": 721139,
+			"intro_year": 1974,
+			"is_tram": false,
+			"local_id": 77,
+			"max_speed": 88,
+			"name": "Powernaught Battery Truck",
+			"power": 220,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 22,
+			"cargoes": [
+				"BATT"
+			],
+			"default_cargo": "BATT",
+			"grfid": 0,
+			"intro_date": 736695,
+			"intro_year": 2017,
+			"is_tram": false,
+			"local_id": 78,
+			"max_speed": 112,
+			"name": "Wizzowow Battery Truck",
+			"power": 450,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 17,
+			"cargoes": [
+				"FZDR"
+			],
+			"default_cargo": "FZDR",
+			"grfid": 0,
+			"intro_date": 706744,
+			"intro_year": 1935,
+			"is_tram": false,
+			"local_id": 79,
+			"max_speed": 48,
+			"name": "MightyMover Fizzy Drink Truck",
+			"power": 120,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 19,
+			"cargoes": [
+				"FZDR"
+			],
+			"default_cargo": "FZDR",
+			"grfid": 0,
+			"intro_date": 721504,
+			"intro_year": 1975,
+			"is_tram": false,
+			"local_id": 80,
+			"max_speed": 88,
+			"name": "Powernaught Fizzy Drink Truck",
+			"power": 220,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 22,
+			"cargoes": [
+				"FZDR"
+			],
+			"default_cargo": "FZDR",
+			"grfid": 0,
+			"intro_date": 737060,
+			"intro_year": 2018,
+			"is_tram": false,
+			"local_id": 81,
+			"max_speed": 112,
+			"name": "Wizzowow Fizzy Drink Truck",
+			"power": 450,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 17,
+			"cargoes": [
+				"PLST"
+			],
+			"default_cargo": "PLST",
+			"grfid": 0,
+			"intro_date": 706744,
+			"intro_year": 1935,
+			"is_tram": false,
+			"local_id": 82,
+			"max_speed": 48,
+			"name": "MightyMover Plastic Truck",
+			"power": 120,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 19,
+			"cargoes": [
+				"PLST"
+			],
+			"default_cargo": "PLST",
+			"grfid": 0,
+			"intro_date": 721869,
+			"intro_year": 1976,
+			"is_tram": false,
+			"local_id": 83,
+			"max_speed": 88,
+			"name": "Powernaught Plastic Truck",
+			"power": 220,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 22,
+			"cargoes": [
+				"PLST"
+			],
+			"default_cargo": "PLST",
+			"grfid": 0,
+			"intro_date": 734138,
+			"intro_year": 2010,
+			"is_tram": false,
+			"local_id": 84,
+			"max_speed": 112,
+			"name": "Wizzowow Plastic Truck",
+			"power": 450,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 17,
+			"cargoes": [
+				"BUBL"
+			],
+			"default_cargo": "BUBL",
+			"grfid": 0,
+			"intro_date": 706744,
+			"intro_year": 1935,
+			"is_tram": false,
+			"local_id": 85,
+			"max_speed": 48,
+			"name": "MightyMover Bubble Truck",
+			"power": 120,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 19,
+			"cargoes": [
+				"BUBL"
+			],
+			"default_cargo": "BUBL",
+			"grfid": 0,
+			"intro_date": 722235,
+			"intro_year": 1977,
+			"is_tram": false,
+			"local_id": 86,
+			"max_speed": 88,
+			"name": "Powernaught Bubble Truck",
+			"power": 220,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 22,
+			"cargoes": [
+				"BUBL"
+			],
+			"default_cargo": "BUBL",
+			"grfid": 0,
+			"intro_date": 734288,
+			"intro_year": 2010,
+			"is_tram": false,
+			"local_id": 87,
+			"max_speed": 112,
+			"name": "Wizzowow Bubble Truck",
+			"power": 450,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 100,
+			"cargoes": [
+				"PASS"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 710852,
+			"intro_year": 1946,
+			"local_id": 5,
+			"max_speed": 32,
+			"name": "Chugger-Chug Passenger Ferry",
+			"type": "ship"
+		},
+		{
+			"capacity": 130,
+			"cargoes": [
+				"PASS"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 721809,
+			"intro_year": 1976,
+			"local_id": 6,
+			"max_speed": 64,
+			"name": "Shivershake Passenger Ferry",
+			"type": "ship"
+		},
+		{
+			"capacity": 160,
+			"cargoes": [
+				"SUGR",
+				"MAIL",
+				"TOYS",
+				"BATT",
+				"SWET",
+				"TOFF",
+				"COLA",
+				"CTCD",
+				"BUBL",
+				"PLST",
+				"FZDR"
+			],
+			"default_cargo": "SUGR",
+			"grfid": 0,
+			"intro_date": 710852,
+			"intro_year": 1946,
+			"local_id": 9,
+			"max_speed": 24,
+			"name": "MightyMover Cargo Ship",
+			"type": "ship"
+		},
+		{
+			"capacity": 190,
+			"cargoes": [
+				"SUGR",
+				"MAIL",
+				"TOYS",
+				"BATT",
+				"SWET",
+				"TOFF",
+				"COLA",
+				"CTCD",
+				"BUBL",
+				"PLST",
+				"FZDR"
+			],
+			"default_cargo": "SUGR",
+			"grfid": 0,
+			"intro_date": 723636,
+			"intro_year": 1981,
+			"local_id": 10,
+			"max_speed": 40,
+			"name": "Powernaut Cargo Ship",
+			"type": "ship"
+		},
+		{
+			"capacity": 25,
+			"cargoes": [
+				"PASS",
+				"MAIL",
+				"SWET"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 710487,
+			"intro_year": 1945,
+			"is_helicopter": false,
+			"is_large": false,
+			"local_id": 33,
+			"max_speed": 473,
+			"name": "Ploddyphut 100",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 60,
+			"cargoes": [
+				"PASS",
+				"MAIL",
+				"SWET"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 714139,
+			"intro_year": 1955,
+			"is_helicopter": false,
+			"is_large": false,
+			"local_id": 34,
+			"max_speed": 473,
+			"name": "Ploddyphut 500",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 90,
+			"cargoes": [
+				"PASS",
+				"MAIL",
+				"SWET"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 718157,
+			"intro_year": 1966,
+			"is_helicopter": false,
+			"is_large": false,
+			"local_id": 35,
+			"max_speed": 947,
+			"name": "Flashbang X1",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 200,
+			"cargoes": [
+				"PASS",
+				"MAIL",
+				"SWET"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 722540,
+			"intro_year": 1978,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 36,
+			"max_speed": 947,
+			"name": "Juggerplane M1",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 100,
+			"cargoes": [
+				"PASS",
+				"MAIL",
+				"SWET"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 725097,
+			"intro_year": 1985,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 37,
+			"max_speed": 2316,
+			"name": "Flashbang Wizzer",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 40,
+			"cargoes": [
+				"PASS",
+				"MAIL",
+				"SWET"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 714840,
+			"intro_year": 1957,
+			"is_helicopter": true,
+			"is_large": false,
+			"local_id": 40,
+			"max_speed": 320,
+			"name": "Powernaut Helicopter",
+			"type": "aircraft"
+		}
+	],
+	"landscape": "toyland"
+}
