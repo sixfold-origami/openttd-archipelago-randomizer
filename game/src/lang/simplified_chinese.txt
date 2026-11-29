@@ -6062,3 +6062,5 @@ STR_AP_GOAL_REACHED                                             :目标达成！
 STR_AP_GOAL_HELP                                                :同时满足所有目标即可获胜。
 STR_AP_NO_MESSAGES                                              :暂无消息。
 STR_AP_NOT_IN_GAME                                              :当前不是 Archipelago 游戏。请使用“连接”加入你的槽位。
+STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}打开 Archipelago 窗口：任务、商店、目标和消息
+STR_AP_SUMMARY                                                  :任务 {COMMA}/{COMMA}   商店 {COMMA}/{COMMA}   物品 {COMMA}

@@ -10,6 +10,7 @@
 #ifndef ARCHIPELAGO_AP_SESSION_H
 #define ARCHIPELAGO_AP_SESSION_H
 
+#include "ap_state.h"
 #include "net/ap_net.h"
 
 #include <cstdint>
@@ -29,14 +30,6 @@ struct ApConnectionSettings {
 	std::string server = "archipelago.gg:38281";
 	std::string slot;
 	std::string password;
-};
-
-/** What a scouted location holds, for showing in the shop. */
-struct ApScoutInfo {
-	std::string item_name;
-	std::string player_name;
-	unsigned flags = 0;
-	bool for_self = false;
 };
 
 /** One message from the server, split into coloured parts. */

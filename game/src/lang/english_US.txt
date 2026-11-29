@@ -6067,3 +6067,4 @@ STR_AP_GOAL_REACHED                                             :Goal reached!
 STR_AP_GOAL_HELP                                                :Meet every target at the same time to win.
 STR_AP_NO_MESSAGES                                              :No messages yet.
 STR_AP_NOT_IN_GAME                                              :Not in an Archipelago game. Use Connection to join your slot.
+STR_AP_SUMMARY                                                  :Missions {COMMA}/{COMMA}   Shop {COMMA}/{COMMA}   Items {COMMA}

@@ -41,6 +41,14 @@ struct ApStats {
 /** Build the key under which a delivery statistic is stored. */
 uint64_t ApStatKey(ApStatScope scope, uint32_t cargo_label, uint32_t id);
 
+/** What a scouted location holds, for showing in the shop. */
+struct ApScoutInfo {
+	std::string item_name;
+	std::string player_name;
+	unsigned flags = 0;
+	bool for_self = false;
+};
+
 /** All Archipelago state of the running game. */
 struct ApGameState {
 	bool active = false; ///< Whether the running game is an Archipelago game at all.
@@ -56,6 +64,7 @@ struct ApGameState {
 	std::map<int64_t, int32_t> mission_targets; ///< Town or industry a named mission was bound to.
 	bool goal_reached = false;
 	ApStats stats;
+	std::map<int64_t, ApScoutInfo> scouts; ///< Kept so the shop can be shown before the server answers.
 };
 
 extern ApGameState _ap_state;

@@ -6062,3 +6062,5 @@ STR_AP_GOAL_REACHED                                             :Doel bereikt!
 STR_AP_GOAL_HELP                                                :Haal alle doelen tegelijk om te winnen.
 STR_AP_NO_MESSAGES                                              :Nog geen berichten.
 STR_AP_NOT_IN_GAME                                              :Geen Archipelago-spel. Gebruik Verbinding om je slot te betreden.
+STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Archipelago-venster openen: missies, winkel, doel en berichten
+STR_AP_SUMMARY                                                  :Missies {COMMA}/{COMMA}   Winkel {COMMA}/{COMMA}   Voorwerpen {COMMA}

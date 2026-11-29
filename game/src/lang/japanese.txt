@@ -5642,3 +5642,5 @@ STR_AP_GOAL_REACHED                                             :目標達成!
 STR_AP_GOAL_HELP                                                :すべての目標を同時に満たすと勝利です。
 STR_AP_NO_MESSAGES                                              :メッセージはまだありません。
 STR_AP_NOT_IN_GAME                                              :Archipelagoのゲーム中ではありません。「接続」からスロットに参加してください。
+STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Archipelagoウィンドウを開きます: ミッション、ショップ、目標、メッセージ
+STR_AP_SUMMARY                                                  :ミッション {COMMA}/{COMMA}   ショップ {COMMA}/{COMMA}   アイテム {COMMA}

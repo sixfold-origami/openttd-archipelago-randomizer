@@ -64,7 +64,6 @@ static std::optional<ApPendingGame> _ap_pending;
 
 /** Every item the server has sent this connection, by index. */
 static std::vector<apnet::NetworkItem> _ap_received;
-static std::map<int64_t, ApScoutInfo> _ap_scouts;
 static std::deque<ApLogLine> _ap_log;
 static bool _ap_death_link_pending_kill = false;
 static double _ap_last_death_link_sent = 0;
@@ -308,7 +307,7 @@ static void OnLocationInfo(const std::vector<apnet::NetworkItem> &items)
 		info.player_name = _ap_client->GetPlayerAlias(item.player);
 		info.flags = item.flags;
 		info.for_self = item.player == _ap_client->GetPlayerNumber();
-		_ap_scouts[item.location] = std::move(info);
+		if (ApIsLinkedToGame()) _ap_state.scouts[item.location] = std::move(info);
 	}
 	ApInvalidateWindows();
 }
@@ -378,7 +377,6 @@ void ApConnect()
 	callbacks.on_disconnected = OnDisconnected;
 
 	_ap_received.clear();
-	_ap_scouts.clear();
 	_ap_status_text = "Connecting to " + _ap_settings.server + "...";
 	_ap_client = std::make_unique<apnet::Client>(_ap_uuid, AP_GAME_NAME, _ap_settings.server, std::move(callbacks));
 	ApInvalidateWindows();
@@ -458,8 +456,8 @@ void ApSendDeathLink(const std::string &cause)
 
 const ApScoutInfo *ApGetScout(int64_t location)
 {
-	auto it = _ap_scouts.find(location);
-	return it == _ap_scouts.end() ? nullptr : &it->second;
+	auto it = _ap_state.scouts.find(location);
+	return it == _ap_state.scouts.end() ? nullptr : &it->second;
 }
 
 std::string ApGetOwnLocationName(int64_t location)

@@ -6503,3 +6503,5 @@ STR_AP_GOAL_REACHED                                             :Cel osiągnięt
 STR_AP_GOAL_HELP                                                :Spełnij wszystkie warunki jednocześnie, aby wygrać.
 STR_AP_NO_MESSAGES                                              :Brak wiadomości.
 STR_AP_NOT_IN_GAME                                              :To nie jest gra Archipelago. Użyj przycisku Połączenie, aby dołączyć do swojego slotu.
+STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Otwórz okno Archipelago: misje, sklep, cel i wiadomości
+STR_AP_SUMMARY                                                  :Misje {COMMA}/{COMMA}   Sklep {COMMA}/{COMMA}   Przedmioty {COMMA}

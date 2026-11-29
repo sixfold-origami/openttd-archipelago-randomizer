@@ -6063,3 +6063,5 @@ STR_AP_GOAL_REACHED                                             :¡Objetivo alca
 STR_AP_GOAL_HELP                                                :Cumple todos los objetivos a la vez para ganar.
 STR_AP_NO_MESSAGES                                              :Aún no hay mensajes.
 STR_AP_NOT_IN_GAME                                              :No estás en una partida de Archipelago. Usa Conexión para unirte a tu slot.
+STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Abrir la ventana de Archipelago: misiones, tienda, objetivo y mensajes
+STR_AP_SUMMARY                                                  :Misiones {COMMA}/{COMMA}   Tienda {COMMA}/{COMMA}   Objetos {COMMA}

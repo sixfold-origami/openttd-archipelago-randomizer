@@ -46,6 +46,10 @@ std::string ApStateToJson()
 
 	json item_counts = json::array();
 	for (const auto &[item, count] : _ap_state.item_counts) item_counts.push_back({item, count});
+	json scouts = json::array();
+	for (const auto &[location, scout] : _ap_state.scouts) {
+		scouts.push_back({location, scout.item_name, scout.player_name, scout.flags, scout.for_self});
+	}
 	json targets = json::array();
 	for (const auto &[location, target] : _ap_state.mission_targets) targets.push_back({location, target});
 
@@ -61,6 +65,7 @@ std::string ApStateToJson()
 		{"mission_targets", targets},
 		{"goal_reached", _ap_state.goal_reached},
 		{"stats", stats},
+		{"scouts", scouts},
 	};
 	return j.dump();
 }
@@ -85,6 +90,10 @@ std::string ApStateFromJson(const std::string &text)
 		state.unsent = j.at("unsent").get<std::set<int64_t>>();
 		for (const json &pair : j.at("mission_targets")) state.mission_targets[pair.at(0).get<int64_t>()] = pair.at(1).get<int32_t>();
 		state.goal_reached = j.at("goal_reached").get<bool>();
+
+		for (const json &s : j.value("scouts", json::array())) {
+			state.scouts[s.at(0).get<int64_t>()] = {s.at(1).get<std::string>(), s.at(2).get<std::string>(), s.at(3).get<unsigned>(), s.at(4).get<bool>()};
+		}
 
 		const json &stats = j.at("stats");
 		for (const json &pair : stats.at("deliveries")) state.stats.deliveries[pair.at(0).get<uint64_t>()] = pair.at(1).get<uint64_t>();

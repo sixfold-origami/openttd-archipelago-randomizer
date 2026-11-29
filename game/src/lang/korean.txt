@@ -6063,3 +6063,5 @@ STR_AP_GOAL_REACHED                                             :목표 달성!
 STR_AP_GOAL_HELP                                                :모든 목표를 동시에 달성하면 승리합니다.
 STR_AP_NO_MESSAGES                                              :아직 메시지가 없습니다.
 STR_AP_NOT_IN_GAME                                              :Archipelago 게임이 아닙니다. "접속"을 눌러 슬롯에 참가하세요.
+STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Archipelago 창을 엽니다: 미션, 상점, 목표, 메시지
+STR_AP_SUMMARY                                                  :미션 {COMMA}/{COMMA}   상점 {COMMA}/{COMMA}   아이템 {COMMA}
