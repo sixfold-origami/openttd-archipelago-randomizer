@@ -1,0 +1,2321 @@
+{
+	"cargoes": [
+		{
+			"is_freight": true,
+			"label": "BEER",
+			"name": "Alcohol",
+			"town_effect": 0
+		},
+		{
+			"is_freight": true,
+			"label": "BEAN",
+			"name": "Beans",
+			"town_effect": 0
+		},
+		{
+			"is_freight": true,
+			"label": "CHEM",
+			"name": "Chemicals",
+			"town_effect": 0
+		},
+		{
+			"is_freight": true,
+			"label": "JAVA",
+			"name": "Coffee",
+			"town_effect": 0
+		},
+		{
+			"is_freight": true,
+			"label": "COPR",
+			"name": "Copper",
+			"town_effect": 0
+		},
+		{
+			"is_freight": true,
+			"label": "CORE",
+			"name": "Copper Ore",
+			"town_effect": 0
+		},
+		{
+			"is_freight": true,
+			"label": "ENSP",
+			"name": "Engineering Supplies",
+			"town_effect": 0
+		},
+		{
+			"is_freight": true,
+			"label": "FMSP",
+			"name": "Farm Supplies",
+			"town_effect": 0
+		},
+		{
+			"is_freight": true,
+			"label": "FISH",
+			"name": "Fish",
+			"town_effect": 0
+		},
+		{
+			"is_freight": true,
+			"label": "FOOD",
+			"name": "Food",
+			"town_effect": 0
+		},
+		{
+			"is_freight": true,
+			"label": "FRUT",
+			"name": "Fruit",
+			"town_effect": 0
+		},
+		{
+			"is_freight": true,
+			"label": "GOOD",
+			"name": "Goods",
+			"town_effect": 0
+		},
+		{
+			"is_freight": true,
+			"label": "GRAI",
+			"name": "Grain",
+			"town_effect": 0
+		},
+		{
+			"is_freight": true,
+			"label": "LVST",
+			"name": "Livestock",
+			"town_effect": 0
+		},
+		{
+			"is_freight": false,
+			"label": "MAIL",
+			"name": "Mail",
+			"town_effect": 2
+		},
+		{
+			"is_freight": true,
+			"label": "NITR",
+			"name": "Nitrates",
+			"town_effect": 0
+		},
+		{
+			"is_freight": true,
+			"label": "OIL_",
+			"name": "Oil",
+			"town_effect": 0
+		},
+		{
+			"is_freight": false,
+			"label": "PASS",
+			"name": "Passengers",
+			"town_effect": 1
+		},
+		{
+			"is_freight": true,
+			"label": "WOOL",
+			"name": "Wool",
+			"town_effect": 0
+		}
+	],
+	"engines": [
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": false,
+			"local_id": 0,
+			"max_speed": 64,
+			"name": "Kirby Paul Tank (Steam)",
+			"power": 300,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 706379,
+			"intro_year": 1934,
+			"is_wagon": false,
+			"local_id": 8,
+			"max_speed": 112,
+			"name": "Chaney 'Jubilee' (Steam)",
+			"power": 1000,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 706744,
+			"intro_year": 1935,
+			"is_wagon": false,
+			"local_id": 9,
+			"max_speed": 128,
+			"name": "Ginzu 'A4' (Steam)",
+			"power": 1200,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 713684,
+			"intro_year": 1954,
+			"is_wagon": false,
+			"local_id": 10,
+			"max_speed": 144,
+			"name": "SH '8P' (Steam)",
+			"power": 1600,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 76,
+			"cargoes": [
+				"BEER",
+				"BEAN",
+				"CHEM",
+				"JAVA",
+				"COPR",
+				"CORE",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FOOD",
+				"FRUT",
+				"GOOD",
+				"GRAI",
+				"LVST",
+				"MAIL",
+				"NITR",
+				"OIL_",
+				"PASS",
+				"WOOL"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 714414,
+			"intro_year": 1956,
+			"is_wagon": false,
+			"local_id": 11,
+			"max_speed": 112,
+			"name": "Manley-Morel DMU (Diesel)",
+			"power": 600,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 80,
+			"cargoes": [
+				"BEER",
+				"BEAN",
+				"CHEM",
+				"JAVA",
+				"COPR",
+				"CORE",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FOOD",
+				"FRUT",
+				"GOOD",
+				"GRAI",
+				"LVST",
+				"MAIL",
+				"NITR",
+				"OIL_",
+				"PASS",
+				"WOOL"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 724641,
+			"intro_year": 1984,
+			"is_wagon": false,
+			"local_id": 12,
+			"max_speed": 120,
+			"name": "'Dash' (Diesel)",
+			"power": 700,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 716241,
+			"intro_year": 1961,
+			"is_wagon": false,
+			"local_id": 13,
+			"max_speed": 128,
+			"name": "SH/Hendry '25' (Diesel)",
+			"power": 1250,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 715510,
+			"intro_year": 1959,
+			"is_wagon": false,
+			"local_id": 14,
+			"max_speed": 144,
+			"name": "UU '37' (Diesel)",
+			"power": 1750,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 716606,
+			"intro_year": 1962,
+			"is_wagon": false,
+			"local_id": 15,
+			"max_speed": 160,
+			"name": "Floss '47' (Diesel)",
+			"power": 2580,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 8,
+			"cargoes": [
+				"BEER",
+				"BEAN",
+				"CHEM",
+				"JAVA",
+				"COPR",
+				"CORE",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FOOD",
+				"FRUT",
+				"GOOD",
+				"GRAI",
+				"LVST",
+				"MAIL",
+				"NITR",
+				"OIL_",
+				"PASS",
+				"WOOL"
+			],
+			"default_cargo": "MAIL",
+			"grfid": 0,
+			"intro_date": 722085,
+			"intro_year": 1977,
+			"is_wagon": false,
+			"local_id": 22,
+			"max_speed": 200,
+			"name": "SH '125' (Diesel)",
+			"power": 4500,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 717702,
+			"intro_year": 1965,
+			"is_wagon": false,
+			"local_id": 23,
+			"max_speed": 160,
+			"name": "SH '30' (Electric)",
+			"power": 3600,
+			"railtypes": [
+				"ELRL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 720624,
+			"intro_year": 1973,
+			"is_wagon": false,
+			"local_id": 24,
+			"max_speed": 176,
+			"name": "SH '40' (Electric)",
+			"power": 5000,
+			"railtypes": [
+				"ELRL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 724641,
+			"intro_year": 1984,
+			"is_wagon": false,
+			"local_id": 25,
+			"max_speed": 240,
+			"name": "'T.I.M.' (Electric)",
+			"power": 7000,
+			"railtypes": [
+				"ELRL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 727563,
+			"intro_year": 1992,
+			"is_wagon": false,
+			"local_id": 26,
+			"max_speed": 264,
+			"name": "'AsiaStar' (Electric)",
+			"power": 8000,
+			"railtypes": [
+				"ELRL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 40,
+			"cargoes": [
+				"PASS"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 27,
+			"max_speed": 0,
+			"name": "Passenger Carriage",
+			"power": 0,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 30,
+			"cargoes": [
+				"MAIL"
+			],
+			"default_cargo": "MAIL",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 28,
+			"max_speed": 0,
+			"name": "Mail Van",
+			"power": 0,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 30,
+			"cargoes": [
+				"CORE",
+				"NITR"
+			],
+			"default_cargo": "CORE",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 29,
+			"max_speed": 0,
+			"name": "Coal Truck",
+			"power": 0,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 30,
+			"cargoes": [
+				"BEER",
+				"CHEM",
+				"FOOD",
+				"OIL_"
+			],
+			"default_cargo": "OIL_",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 30,
+			"max_speed": 0,
+			"name": "Oil Tanker",
+			"power": 0,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 25,
+			"cargoes": [
+				"LVST"
+			],
+			"default_cargo": "LVST",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 31,
+			"max_speed": 0,
+			"name": "Livestock Van",
+			"power": 0,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 25,
+			"cargoes": [
+				"BEAN",
+				"JAVA",
+				"COPR",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"WOOL"
+			],
+			"default_cargo": "GOOD",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 32,
+			"max_speed": 0,
+			"name": "Goods Van",
+			"power": 0,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 30,
+			"cargoes": [
+				"GRAI"
+			],
+			"default_cargo": "GRAI",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 33,
+			"max_speed": 0,
+			"name": "Grain Hopper",
+			"power": 0,
+			"railtypes": [
+				"RAIL"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 729755,
+			"intro_year": 1998,
+			"is_wagon": false,
+			"local_id": 54,
+			"max_speed": 304,
+			"name": "'X2001' (Electric)",
+			"power": 9000,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 50,
+			"cargoes": [
+				"BEER",
+				"BEAN",
+				"CHEM",
+				"JAVA",
+				"COPR",
+				"CORE",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FOOD",
+				"FRUT",
+				"GOOD",
+				"GRAI",
+				"LVST",
+				"MAIL",
+				"NITR",
+				"OIL_",
+				"PASS",
+				"WOOL"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 732312,
+			"intro_year": 2005,
+			"is_wagon": false,
+			"local_id": 55,
+			"max_speed": 336,
+			"name": "'Millennium Z1' (Electric)",
+			"power": 10000,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 45,
+			"cargoes": [
+				"PASS"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 57,
+			"max_speed": 0,
+			"name": "Passenger Carriage",
+			"power": 0,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 35,
+			"cargoes": [
+				"MAIL"
+			],
+			"default_cargo": "MAIL",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 58,
+			"max_speed": 0,
+			"name": "Mail Van",
+			"power": 0,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 35,
+			"cargoes": [
+				"CORE",
+				"NITR"
+			],
+			"default_cargo": "CORE",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 59,
+			"max_speed": 0,
+			"name": "Coal Truck",
+			"power": 0,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 35,
+			"cargoes": [
+				"BEER",
+				"CHEM",
+				"FOOD",
+				"OIL_"
+			],
+			"default_cargo": "OIL_",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 60,
+			"max_speed": 0,
+			"name": "Oil Tanker",
+			"power": 0,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 30,
+			"cargoes": [
+				"LVST"
+			],
+			"default_cargo": "LVST",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 61,
+			"max_speed": 0,
+			"name": "Livestock Van",
+			"power": 0,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 30,
+			"cargoes": [
+				"BEAN",
+				"JAVA",
+				"COPR",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"WOOL"
+			],
+			"default_cargo": "GOOD",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 62,
+			"max_speed": 0,
+			"name": "Goods Van",
+			"power": 0,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 35,
+			"cargoes": [
+				"GRAI"
+			],
+			"default_cargo": "GRAI",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 63,
+			"max_speed": 0,
+			"name": "Grain Hopper",
+			"power": 0,
+			"railtypes": [
+				"MONO"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 737790,
+			"intro_year": 2020,
+			"is_wagon": false,
+			"local_id": 84,
+			"max_speed": 400,
+			"name": "Lev1 'Leviathan' (Electric)",
+			"power": 10000,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 740712,
+			"intro_year": 2028,
+			"is_wagon": false,
+			"local_id": 85,
+			"max_speed": 448,
+			"name": "Lev2 'Cyclops' (Electric)",
+			"power": 12000,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 743269,
+			"intro_year": 2035,
+			"is_wagon": false,
+			"local_id": 86,
+			"max_speed": 480,
+			"name": "Lev3 'Pegasus' (Electric)",
+			"power": 15000,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 0,
+			"cargoes": [],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 744000,
+			"intro_year": 2037,
+			"is_wagon": false,
+			"local_id": 87,
+			"max_speed": 640,
+			"name": "Lev4 'Chimaera' (Electric)",
+			"power": 20000,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 47,
+			"cargoes": [
+				"PASS"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 89,
+			"max_speed": 0,
+			"name": "Passenger Carriage",
+			"power": 0,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 37,
+			"cargoes": [
+				"MAIL"
+			],
+			"default_cargo": "MAIL",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 90,
+			"max_speed": 0,
+			"name": "Mail Van",
+			"power": 0,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 37,
+			"cargoes": [
+				"CORE",
+				"NITR"
+			],
+			"default_cargo": "CORE",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 91,
+			"max_speed": 0,
+			"name": "Coal Truck",
+			"power": 0,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 37,
+			"cargoes": [
+				"BEER",
+				"CHEM",
+				"FOOD",
+				"OIL_"
+			],
+			"default_cargo": "OIL_",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 92,
+			"max_speed": 0,
+			"name": "Oil Tanker",
+			"power": 0,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 32,
+			"cargoes": [
+				"LVST"
+			],
+			"default_cargo": "LVST",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 93,
+			"max_speed": 0,
+			"name": "Livestock Van",
+			"power": 0,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 32,
+			"cargoes": [
+				"BEAN",
+				"JAVA",
+				"COPR",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"WOOL"
+			],
+			"default_cargo": "GOOD",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 94,
+			"max_speed": 0,
+			"name": "Goods Van",
+			"power": 0,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 37,
+			"cargoes": [
+				"GRAI"
+			],
+			"default_cargo": "GRAI",
+			"grfid": 0,
+			"intro_date": 703092,
+			"intro_year": 1925,
+			"is_wagon": true,
+			"local_id": 95,
+			"max_speed": 0,
+			"name": "Grain Hopper",
+			"power": 0,
+			"railtypes": [
+				"MGLV"
+			],
+			"type": "train"
+		},
+		{
+			"capacity": 31,
+			"cargoes": [
+				"PASS"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 704643,
+			"intro_year": 1929,
+			"is_tram": false,
+			"local_id": 0,
+			"max_speed": 56,
+			"name": "MPS Regal Bus",
+			"power": 90,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 35,
+			"cargoes": [
+				"PASS"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 717336,
+			"intro_year": 1964,
+			"is_tram": false,
+			"local_id": 1,
+			"max_speed": 88,
+			"name": "Hereford Leopard Bus",
+			"power": 120,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 37,
+			"cargoes": [
+				"PASS"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 725372,
+			"intro_year": 1986,
+			"is_tram": false,
+			"local_id": 2,
+			"max_speed": 112,
+			"name": "Foster Bus",
+			"power": 150,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 40,
+			"cargoes": [
+				"PASS"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 733407,
+			"intro_year": 2008,
+			"is_tram": false,
+			"local_id": 3,
+			"max_speed": 127,
+			"name": "Foster MkII Superbus",
+			"power": 250,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 20,
+			"cargoes": [
+				"CORE",
+				"NITR"
+			],
+			"default_cargo": "CORE",
+			"grfid": 0,
+			"intro_date": 706744,
+			"intro_year": 1935,
+			"is_tram": false,
+			"local_id": 7,
+			"max_speed": 48,
+			"name": "Balogh Coal Truck",
+			"power": 120,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 25,
+			"cargoes": [
+				"CORE",
+				"NITR"
+			],
+			"default_cargo": "CORE",
+			"grfid": 0,
+			"intro_date": 721354,
+			"intro_year": 1975,
+			"is_tram": false,
+			"local_id": 8,
+			"max_speed": 88,
+			"name": "Uhl Coal Truck",
+			"power": 220,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 28,
+			"cargoes": [
+				"CORE",
+				"NITR"
+			],
+			"default_cargo": "CORE",
+			"grfid": 0,
+			"intro_date": 735234,
+			"intro_year": 2013,
+			"is_tram": false,
+			"local_id": 9,
+			"max_speed": 112,
+			"name": "DW Coal Truck",
+			"power": 450,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 22,
+			"cargoes": [
+				"MAIL"
+			],
+			"default_cargo": "MAIL",
+			"grfid": 0,
+			"intro_date": 706744,
+			"intro_year": 1935,
+			"is_tram": false,
+			"local_id": 10,
+			"max_speed": 48,
+			"name": "MPS Mail Truck",
+			"power": 120,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 28,
+			"cargoes": [
+				"MAIL"
+			],
+			"default_cargo": "MAIL",
+			"grfid": 0,
+			"intro_date": 722815,
+			"intro_year": 1979,
+			"is_tram": false,
+			"local_id": 11,
+			"max_speed": 88,
+			"name": "Reynard Mail Truck",
+			"power": 220,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 30,
+			"cargoes": [
+				"MAIL"
+			],
+			"default_cargo": "MAIL",
+			"grfid": 0,
+			"intro_date": 737060,
+			"intro_year": 2018,
+			"is_tram": false,
+			"local_id": 12,
+			"max_speed": 112,
+			"name": "Perry Mail Truck",
+			"power": 450,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 21,
+			"cargoes": [
+				"BEER",
+				"CHEM",
+				"FOOD",
+				"OIL_"
+			],
+			"default_cargo": "OIL_",
+			"grfid": 0,
+			"intro_date": 706744,
+			"intro_year": 1935,
+			"is_tram": false,
+			"local_id": 16,
+			"max_speed": 48,
+			"name": "Witcombe Oil Tanker",
+			"power": 120,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 25,
+			"cargoes": [
+				"BEER",
+				"CHEM",
+				"FOOD",
+				"OIL_"
+			],
+			"default_cargo": "OIL_",
+			"grfid": 0,
+			"intro_date": 720624,
+			"intro_year": 1973,
+			"is_tram": false,
+			"local_id": 17,
+			"max_speed": 88,
+			"name": "Foster Oil Tanker",
+			"power": 220,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 27,
+			"cargoes": [
+				"BEER",
+				"CHEM",
+				"FOOD",
+				"OIL_"
+			],
+			"default_cargo": "OIL_",
+			"grfid": 0,
+			"intro_date": 732312,
+			"intro_year": 2005,
+			"is_tram": false,
+			"local_id": 18,
+			"max_speed": 112,
+			"name": "Perry Oil Tanker",
+			"power": 450,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 14,
+			"cargoes": [
+				"LVST"
+			],
+			"default_cargo": "LVST",
+			"grfid": 0,
+			"intro_date": 706744,
+			"intro_year": 1935,
+			"is_tram": false,
+			"local_id": 19,
+			"max_speed": 48,
+			"name": "Talbott Livestock Van",
+			"power": 120,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 16,
+			"cargoes": [
+				"LVST"
+			],
+			"default_cargo": "LVST",
+			"grfid": 0,
+			"intro_date": 723180,
+			"intro_year": 1980,
+			"is_tram": false,
+			"local_id": 20,
+			"max_speed": 88,
+			"name": "Uhl Livestock Van",
+			"power": 220,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 18,
+			"cargoes": [
+				"LVST"
+			],
+			"default_cargo": "LVST",
+			"grfid": 0,
+			"intro_date": 738521,
+			"intro_year": 2022,
+			"is_tram": false,
+			"local_id": 21,
+			"max_speed": 112,
+			"name": "Foster Livestock Van",
+			"power": 450,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 14,
+			"cargoes": [
+				"BEAN",
+				"JAVA",
+				"COPR",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"WOOL"
+			],
+			"default_cargo": "GOOD",
+			"grfid": 0,
+			"intro_date": 706744,
+			"intro_year": 1935,
+			"is_tram": false,
+			"local_id": 22,
+			"max_speed": 48,
+			"name": "Balogh Goods Truck",
+			"power": 120,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 16,
+			"cargoes": [
+				"BEAN",
+				"JAVA",
+				"COPR",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"WOOL"
+			],
+			"default_cargo": "GOOD",
+			"grfid": 0,
+			"intro_date": 720989,
+			"intro_year": 1974,
+			"is_tram": false,
+			"local_id": 23,
+			"max_speed": 88,
+			"name": "Craighead Goods Truck",
+			"power": 220,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 18,
+			"cargoes": [
+				"BEAN",
+				"JAVA",
+				"COPR",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"WOOL"
+			],
+			"default_cargo": "GOOD",
+			"grfid": 0,
+			"intro_date": 732312,
+			"intro_year": 2005,
+			"is_tram": false,
+			"local_id": 24,
+			"max_speed": 112,
+			"name": "Goss Goods Truck",
+			"power": 450,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 20,
+			"cargoes": [
+				"GRAI"
+			],
+			"default_cargo": "GRAI",
+			"grfid": 0,
+			"intro_date": 706744,
+			"intro_year": 1935,
+			"is_tram": false,
+			"local_id": 25,
+			"max_speed": 48,
+			"name": "Hereford Grain Truck",
+			"power": 120,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 25,
+			"cargoes": [
+				"GRAI"
+			],
+			"default_cargo": "GRAI",
+			"grfid": 0,
+			"intro_date": 722450,
+			"intro_year": 1978,
+			"is_tram": false,
+			"local_id": 26,
+			"max_speed": 88,
+			"name": "Thomas Grain Truck",
+			"power": 220,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 30,
+			"cargoes": [
+				"GRAI"
+			],
+			"default_cargo": "GRAI",
+			"grfid": 0,
+			"intro_date": 734138,
+			"intro_year": 2010,
+			"is_tram": false,
+			"local_id": 27,
+			"max_speed": 112,
+			"name": "Goss Grain Truck",
+			"power": 450,
+			"roadtype": "ROAD",
+			"type": "road"
+		},
+		{
+			"capacity": 220,
+			"cargoes": [
+				"BEER",
+				"CHEM",
+				"FOOD",
+				"OIL_"
+			],
+			"default_cargo": "OIL_",
+			"grfid": 0,
+			"intro_date": 704187,
+			"intro_year": 1928,
+			"local_id": 0,
+			"max_speed": 24,
+			"name": "MPS Oil Tanker",
+			"type": "ship"
+		},
+		{
+			"capacity": 350,
+			"cargoes": [
+				"BEER",
+				"CHEM",
+				"FOOD",
+				"OIL_"
+			],
+			"default_cargo": "OIL_",
+			"grfid": 0,
+			"intro_date": 718432,
+			"intro_year": 1967,
+			"local_id": 1,
+			"max_speed": 40,
+			"name": "CS-Inc. Oil Tanker",
+			"type": "ship"
+		},
+		{
+			"capacity": 100,
+			"cargoes": [
+				"PASS"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 703457,
+			"intro_year": 1926,
+			"local_id": 2,
+			"max_speed": 32,
+			"name": "MPS Passenger Ferry",
+			"type": "ship"
+		},
+		{
+			"capacity": 130,
+			"cargoes": [
+				"PASS"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 719893,
+			"intro_year": 1971,
+			"local_id": 3,
+			"max_speed": 64,
+			"name": "FFP Passenger Ferry",
+			"type": "ship"
+		},
+		{
+			"capacity": 100,
+			"cargoes": [
+				"PASS"
+			],
+			"default_cargo": "PASS",
+			"grfid": 0,
+			"intro_date": 718522,
+			"intro_year": 1967,
+			"local_id": 4,
+			"max_speed": 112,
+			"name": "Bakewell 300 Hovercraft",
+			"type": "ship"
+		},
+		{
+			"capacity": 160,
+			"cargoes": [
+				"BEAN",
+				"JAVA",
+				"COPR",
+				"CORE",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"GRAI",
+				"LVST",
+				"MAIL",
+				"NITR",
+				"WOOL"
+			],
+			"default_cargo": "GOOD",
+			"grfid": 0,
+			"intro_date": 703822,
+			"intro_year": 1927,
+			"local_id": 7,
+			"max_speed": 24,
+			"name": "Yate Cargo Ship",
+			"type": "ship"
+		},
+		{
+			"capacity": 190,
+			"cargoes": [
+				"BEAN",
+				"JAVA",
+				"COPR",
+				"CORE",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"GRAI",
+				"LVST",
+				"MAIL",
+				"NITR",
+				"WOOL"
+			],
+			"default_cargo": "GOOD",
+			"grfid": 0,
+			"intro_date": 720989,
+			"intro_year": 1974,
+			"local_id": 8,
+			"max_speed": 40,
+			"name": "Bakewell Cargo Ship",
+			"type": "ship"
+		},
+		{
+			"capacity": 7,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 704187,
+			"intro_year": 1928,
+			"is_helicopter": false,
+			"is_large": false,
+			"local_id": 0,
+			"max_speed": 473,
+			"name": "Sampson U52",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 18,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 711187,
+			"intro_year": 1947,
+			"is_helicopter": false,
+			"is_large": false,
+			"local_id": 1,
+			"max_speed": 473,
+			"name": "Coleman Count",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 25,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 713924,
+			"intro_year": 1954,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 2,
+			"max_speed": 947,
+			"name": "FFP Dart",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 30,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 718917,
+			"intro_year": 1968,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 3,
+			"max_speed": 2316,
+			"name": "Yate Haugan",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 9,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 706194,
+			"intro_year": 1933,
+			"is_helicopter": false,
+			"is_large": false,
+			"local_id": 4,
+			"max_speed": 473,
+			"name": "Bakewell Cotswald LB-3",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 58,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 714960,
+			"intro_year": 1957,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 5,
+			"max_speed": 947,
+			"name": "Bakewell Luckett LB-8",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 29,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 717606,
+			"intro_year": 1964,
+			"is_helicopter": false,
+			"is_large": false,
+			"local_id": 6,
+			"max_speed": 947,
+			"name": "Bakewell Luckett LB-9",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 45,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 722660,
+			"intro_year": 1978,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 7,
+			"max_speed": 947,
+			"name": "Bakewell Luckett LB80",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 65,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 719528,
+			"intro_year": 1970,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 8,
+			"max_speed": 947,
+			"name": "Bakewell Luckett LB-10",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 64,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 726498,
+			"intro_year": 1989,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 9,
+			"max_speed": 947,
+			"name": "Bakewell Luckett LB-11",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 26,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 716636,
+			"intro_year": 1962,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 10,
+			"max_speed": 947,
+			"name": "Yate Aerospace YAC 1-11",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 51,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 716726,
+			"intro_year": 1962,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 11,
+			"max_speed": 947,
+			"name": "Darwin 100",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 31,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 718217,
+			"intro_year": 1966,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 12,
+			"max_speed": 947,
+			"name": "Darwin 200",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 88,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 718492,
+			"intro_year": 1967,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 13,
+			"max_speed": 947,
+			"name": "Darwin 300",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 56,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 723636,
+			"intro_year": 1981,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 14,
+			"max_speed": 947,
+			"name": "Darwin 400",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 66,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 723606,
+			"intro_year": 1981,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 15,
+			"max_speed": 947,
+			"name": "Darwin 500",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 75,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 728474,
+			"intro_year": 1994,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 16,
+			"max_speed": 947,
+			"name": "Darwin 600",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 69,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 719253,
+			"intro_year": 1969,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 17,
+			"max_speed": 947,
+			"name": "Guru Galaxy",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 73,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 720258,
+			"intro_year": 1972,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 18,
+			"max_speed": 947,
+			"name": "Airtaxi A21",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 59,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 723666,
+			"intro_year": 1981,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 19,
+			"max_speed": 947,
+			"name": "Airtaxi A31",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 45,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 725737,
+			"intro_year": 1987,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 20,
+			"max_speed": 947,
+			"name": "Airtaxi A32",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 60,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 727989,
+			"intro_year": 1993,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 21,
+			"max_speed": 947,
+			"name": "Airtaxi A33",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 23,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 723270,
+			"intro_year": 1980,
+			"is_helicopter": false,
+			"is_large": false,
+			"local_id": 22,
+			"max_speed": 947,
+			"name": "Yate Aerospace YAe46",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 24,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 725372,
+			"intro_year": 1986,
+			"is_helicopter": false,
+			"is_large": false,
+			"local_id": 23,
+			"max_speed": 947,
+			"name": "Dinger 100",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 21,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 730575,
+			"intro_year": 2000,
+			"is_helicopter": false,
+			"is_large": false,
+			"local_id": 24,
+			"max_speed": 947,
+			"name": "AirTaxi A34-1000",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 24,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 736785,
+			"intro_year": 2017,
+			"is_helicopter": false,
+			"is_large": false,
+			"local_id": 25,
+			"max_speed": 947,
+			"name": "Yate Z-Shuttle",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 21,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 738246,
+			"intro_year": 2021,
+			"is_helicopter": false,
+			"is_large": false,
+			"local_id": 26,
+			"max_speed": 947,
+			"name": "Kelling K1",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 34,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 740072,
+			"intro_year": 2026,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 27,
+			"max_speed": 947,
+			"name": "Kelling K6",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 60,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 743359,
+			"intro_year": 2035,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 28,
+			"max_speed": 947,
+			"name": "Kelling K7",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 54,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 745916,
+			"intro_year": 2042,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 29,
+			"max_speed": 947,
+			"name": "Darwin 700",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 33,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 741533,
+			"intro_year": 2030,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 30,
+			"max_speed": 2316,
+			"name": "FFP Hyperdart 2",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 120,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 734958,
+			"intro_year": 2012,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 31,
+			"max_speed": 947,
+			"name": "Dinger 200",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 44,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 734228,
+			"intro_year": 2010,
+			"is_helicopter": false,
+			"is_large": true,
+			"local_id": 32,
+			"max_speed": 2316,
+			"name": "Dinger 1000",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 14,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 714840,
+			"intro_year": 1957,
+			"is_helicopter": true,
+			"is_large": false,
+			"local_id": 38,
+			"max_speed": 320,
+			"name": "Tricario Helicopter",
+			"type": "aircraft"
+		},
+		{
+			"capacity": 19,
+			"cargoes": [
+				"JAVA",
+				"ENSP",
+				"FMSP",
+				"FISH",
+				"FRUT",
+				"GOOD",
+				"MAIL",
+				"PASS"
+			],
+			"default_cargo": "JAVA",
+			"grfid": 0,
+			"intro_date": 729480,
+			"intro_year": 1997,
+			"is_helicopter": true,
+			"is_large": false,
+			"local_id": 39,
+			"max_speed": 512,
+			"name": "Guru X2 Helicopter",
+			"type": "aircraft"
+		}
+	],
+	"landscape": "temperate"
+}

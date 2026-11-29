@@ -251,7 +251,13 @@ static void StartSlotGame(ApPendingGame pending)
 	pending.create = !FioCheckFileExists(name, SAVE_DIR);
 
 	if (pending.create) {
-		ApApplyNewGameSettings(pending.slot_data);
+		std::string error = ApApplyNewGameSettings(pending.slot_data);
+		if (!error.empty()) {
+			_ap_status_text = "Cannot create the world: " + error;
+			ApLog(_ap_status_text);
+			ApInvalidateWindows();
+			return;
+		}
 		_switch_mode = SM_NEWGAME;
 	} else {
 		_file_to_saveload.SetMode(FIOS_TYPE_FILE, SLO_LOAD);

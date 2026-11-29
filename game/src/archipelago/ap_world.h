@@ -14,8 +14,11 @@
 
 #include <string>
 
-/** Configure the new-game settings to produce the world the slot describes. */
-void ApApplyNewGameSettings(const ApSlotData &data);
+/**
+ * Configure the new-game settings and NewGRFs to produce the world the slot describes.
+ * @return An empty string on success, otherwise why the world cannot be created.
+ */
+std::string ApApplyNewGameSettings(const ApSlotData &data);
 
 /** Force the settings every Archipelago game needs, whatever the save or slot says. */
 void ApEnforceGameSettings();

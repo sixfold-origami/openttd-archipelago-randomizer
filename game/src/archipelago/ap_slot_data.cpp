@@ -46,6 +46,7 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 		}
 		data.world_seed = j.at("world_seed").get<uint32_t>();
 		for (const auto &[key, value] : j.at("settings").items()) data.settings[key] = value.get<int64_t>();
+		data.firs_economy = j.value("firs_economy", -1);
 		data.vehicle_unlock_mode = j.at("vehicle_unlock_mode").get<std::string>();
 		data.wagons_free = j.at("wagons_free").get<bool>();
 		for (const auto &[item, chain] : j.at("chains").items()) {

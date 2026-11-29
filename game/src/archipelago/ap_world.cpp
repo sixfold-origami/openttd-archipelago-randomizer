@@ -87,7 +87,18 @@ static void WriteSetting(GameSettings &target, const char *name, int64_t value)
 	sd->AsIntSetting()->MakeValueValidAndWrite(&target, static_cast<int32_t>(clamped));
 }
 
-void ApApplyNewGameSettings(const ApSlotData &data)
+/** Find the bundled FIRS among the scanned NewGRFs. */
+static const GRFConfig *FindFirs()
+{
+	for (const auto &config : _all_grfs) {
+		std::string name = config->filename;
+		std::transform(name.begin(), name.end(), name.begin(), [](unsigned char c) { return std::tolower(c); });
+		if (name.ends_with("firs.grf")) return config.get();
+	}
+	return nullptr;
+}
+
+std::string ApApplyNewGameSettings(const ApSlotData &data)
 {
 	for (const ApSettingMapping &mapping : _ap_setting_mappings) {
 		auto it = data.settings.find(mapping.option);
@@ -97,8 +108,19 @@ void ApApplyNewGameSettings(const ApSlotData &data)
 	for (const auto &[name, value] : _ap_forced_settings) WriteSetting(_settings_newgame, name, value);
 	_settings_newgame.game_creation.generation_seed = data.world_seed;
 
-	/* The slot decides the NewGRFs; none are supported yet, so whatever the player had configured is dropped. */
+	/* The slot decides the NewGRFs, so whatever the player had configured is dropped. */
 	ClearGRFConfigList(_grfconfig_newgame);
+	if (data.firs_economy >= 0) {
+		const GRFConfig *firs = FindFirs();
+		if (firs == nullptr) return "this seed uses FIRS, but firs.grf was not found in the game's newgrf folder";
+		auto config = std::make_unique<GRFConfig>(*firs);
+		config->SetParameterDefaults();
+		if (config->param.empty()) config->param.resize(1);
+		/* FIRS chooses its economy with its first parameter. */
+		config->param[0] = static_cast<uint32_t>(data.firs_economy);
+		AppendToGRFConfigList(_grfconfig_newgame, std::move(config));
+	}
+	return {};
 }
 
 void ApEnforceGameSettings()

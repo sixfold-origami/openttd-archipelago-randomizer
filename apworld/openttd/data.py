@@ -134,5 +134,20 @@ def load_climate(landscape: str) -> ClimateData:
     return ClimateData(landscape, cargoes, engines)
 
 
+# FIRS economies by the value of FIRS's economy parameter; FIRS does not support Toyland.
+FIRS_ECONOMIES: Tuple[str, ...] = ("Temperate Basic", "Arctic Basic", "Tropic Basic", "Steeltown", "In A Hot Country")
+
+
+def data_name(landscape: str, firs_economy: Optional[int]) -> str:
+    """Name of the exported data set for a climate, with FIRS loaded at an economy or without it."""
+    return landscape if firs_economy is None else f"{landscape}_firs_{firs_economy}"
+
+
 def all_climates() -> List[ClimateData]:
-    return [load_climate(name) for name in LANDSCAPES]
+    """Every exported data set, vanilla and FIRS, so registries cover every possible seed."""
+    names = []
+    for landscape in LANDSCAPES:
+        names.append(landscape)
+        if landscape != "toyland":
+            names.extend(data_name(landscape, economy) for economy in range(len(FIRS_ECONOMIES)))
+    return [load_climate(name) for name in names]

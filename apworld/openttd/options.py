@@ -77,6 +77,27 @@ class MaxActiveStars(Range):
     default = 10
 
 
+class EnableFIRS(Toggle):
+    """Replace the industries and cargo with FIRS (Firs Industry Replacement Set), which ships with the game.
+    FIRS is not available on Toyland maps; there the option is ignored."""
+    display_name = "Enable FIRS Industries"
+    default = 0
+
+
+class FIRSEconomy(Choice):
+    """Which FIRS economy to use when FIRS is enabled.
+    Temperate Basic, Arctic Basic and Tropic Basic are simplified chains suited to their climates.
+    Steeltown is a heavy-industry economy built around steel. In A Hot Country is a tropical economy of
+    plantations and mines."""
+    display_name = "FIRS Economy"
+    option_temperate_basic = 0
+    option_arctic_basic = 1
+    option_tropic_basic = 2
+    option_steeltown = 3
+    option_in_a_hot_country = 4
+    default = 0
+
+
 class EnableRailDirectionUnlocks(Toggle):
     """Lock every track piece of every rail type (straight NE-SW, straight NW-SE and the four curves) behind its
     own item. Mostly a challenge for the determined: you will spend a while unable to build curves."""
@@ -782,6 +803,8 @@ class OpenTTDOptions(PerGameCommonOptions):
     enable_stars: EnableStars
     star_count: StarCount
     max_active_stars: MaxActiveStars
+    enable_firs: EnableFIRS
+    firs_economy: FIRSEconomy
     enable_rail_direction_unlocks: EnableRailDirectionUnlocks
     enable_road_direction_unlocks: EnableRoadDirectionUnlocks
     enable_signal_unlocks: EnableSignalUnlocks
@@ -882,6 +905,7 @@ option_groups = [
         WinDifficulty, WinCustomCompanyValue, WinCustomTownPopulation, WinCustomVehicleCount,
         WinCustomCargoDelivered, WinCustomMonthlyProfit, WinCustomMissionsCompleted,
     ]),
+    OptionGroup("Industries", [EnableFIRS, FIRSEconomy]),
     OptionGroup("World Generation", [
         StartYear, MapSizeX, MapSizeY, Landscape, LandGenerator, TerrainType, SeaLevel, Rivers, Smoothness,
         VarietyDistribution, NumberOfTowns, IndustryDensity, TownNames,

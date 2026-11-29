@@ -10,7 +10,7 @@ from BaseClasses import Item, ItemClassification, Location, Region, Tutorial
 from Options import OptionError
 from worlds.AutoWorld import WebWorld, World
 
-from .data import LANDSCAPES, VEHICLE_TYPES, Engine, load_climate
+from .data import LANDSCAPES, VEHICLE_TYPES, Engine, data_name, load_climate
 from .infrastructure import InfraPlan
 from .items import (EFFECT_ITEMS, GAME_NAME, ITEM_NAME_GROUPS, ITEM_NAME_TO_ID, SPEED_BOOST, STAR_VISIBILITY,
                     STAR_VISIBILITY_LEVELS, TRAP_ITEMS, UTILITY_ITEMS, OpenTTDItem, classification_of)
@@ -109,7 +109,11 @@ class OpenTTDWorld(World):
     ruins: List[List[Tuple[str, int]]]
 
     def generate_early(self) -> None:
-        climate = load_climate(LANDSCAPES[self.options.landscape.value])
+        landscape = LANDSCAPES[self.options.landscape.value]
+        self.firs_economy: Optional[int] = None
+        if self.options.enable_firs.value and landscape != "toyland":
+            self.firs_economy = self.options.firs_economy.value
+        climate = load_climate(data_name(landscape, self.firs_economy))
         mode = VEHICLE_MODES[self.options.vehicle_unlock_mode.value]
         wagons_free = not self.options.enable_wagon_unlocks.value
         self.unlocks = build_vehicle_unlocks(mode, climate, wagons_free, self.random)
@@ -315,6 +319,7 @@ class OpenTTDWorld(World):
             "version": SLOT_DATA_VERSION,
             "world_seed": self.world_seed,
             "settings": {name: getattr(self.options, name).value for name in WORLD_SETTING_OPTIONS},
+            "firs_economy": -1 if self.firs_economy is None else self.firs_economy,
             "vehicle_unlock_mode": self.unlocks.mode,
             "wagons_free": self.unlocks.wagons_free,
             "chains": {str(ITEM_NAME_TO_ID[item]): [engine_ref(e) for e in chain]

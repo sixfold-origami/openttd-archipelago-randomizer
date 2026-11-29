@@ -96,6 +96,7 @@ struct ApSlotData {
 	int version = 0;
 	uint32_t world_seed = 0;
 	std::map<std::string, int64_t> settings; ///< World options keyed by Archipelago option name.
+	int firs_economy = -1; ///< FIRS economy parameter, or -1 when FIRS is not used.
 	std::string vehicle_unlock_mode;
 	bool wagons_free = true;
 	std::map<int64_t, std::vector<ApEngineRef>> chains; ///< Progressive item id to the engines it unlocks, in order.
