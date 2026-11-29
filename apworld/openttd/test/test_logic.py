@@ -27,15 +27,18 @@ class TestLargePlanesNeedLargeAirports(OpenTTDTestBase):
 
 
 class TestYearShuffleBounds(OpenTTDTestBase):
-    options = {"vehicle_unlock_mode": "progressive_per_class", "progressive_year_shuffle": 3}
+    options = {"vehicle_unlock_mode": "progressive_per_class",
+               "progressive_year_shuffle": {"trains": 0, "road": 3, "aircraft": 10}}
 
     def test_engines_stay_near_their_year(self) -> None:
-        """An engine never comes before another introduced more than twice the shuffle range later."""
-        limit = 2 * 3 * 365.25
-        for chain in self.world.unlocks.chains.values():
+        """An engine never comes before another introduced more than twice its class's shuffle range later."""
+        years = {"Progressive Rail Vehicle": 0, "Progressive Road Vehicle": 3, "Progressive Aircraft": 10,
+                 "Progressive Ship": 5}  # Ships are left out of the options, so they use the default.
+        for item, chain in self.world.unlocks.chains.items():
+            limit = 2 * years[item] * 365.25 + 1
             for i, earlier in enumerate(chain):
                 for later in chain[i + 1:]:
-                    self.assertLess(earlier.intro_date - later.intro_date, limit)
+                    self.assertLess(earlier.intro_date - later.intro_date, limit, item)
 
     def test_shuffle_changes_order(self) -> None:
         """Across the chains, at least one pair is out of strict historical order."""

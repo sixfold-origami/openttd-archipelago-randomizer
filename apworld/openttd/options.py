@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from Options import Choice, DeathLink, OptionGroup, PerGameCommonOptions, Range, Toggle
+from Options import Choice, DeathLink, OptionCounter, OptionGroup, PerGameCommonOptions, Range, Toggle
 
 
 class VehicleUnlockMode(Choice):
@@ -20,14 +20,22 @@ class VehicleUnlockMode(Choice):
     default = 0
 
 
-class ProgressiveYearShuffle(Range):
+class ProgressiveYearShuffle(OptionCounter):
     """Only used when Vehicle Unlock Mode is Progressive Per Class.
     Loosens the historical order of each class's unlocks: every vehicle can arrive as if it had been introduced
-    up to this many years earlier or later than it really was. 0 keeps the strict historical order."""
+    up to this many years earlier or later than it really was. 0 keeps the strict historical order.
+    Each class has its own value because their vehicles are spaced differently: trains arrive every 6 to 7
+    years, aircraft every 2 to 3, and road vehicles in three bursts of about one a year."""
     display_name = "Progressive Year Shuffle"
-    range_start = 0
-    range_end = 50
-    default = 3
+    valid_keys = frozenset(["trains", "road", "ships", "aircraft"])
+    min = 0
+    max = 50
+    default = {"trains": 18, "road": 5, "ships": 5, "aircraft": 10}
+
+    def years_for(self, vehicle_type: str) -> int:
+        """The shuffle for one vehicle class (train, road, ship or aircraft), falling back to the default."""
+        key = {"train": "trains", "road": "road", "ship": "ships", "aircraft": "aircraft"}[vehicle_type]
+        return self.value.get(key, self.default[key])
 
 
 class EnableWagonUnlocks(Toggle):

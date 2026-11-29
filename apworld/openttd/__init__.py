@@ -116,8 +116,8 @@ class OpenTTDWorld(World):
         climate = load_climate(data_name(landscape, self.firs_economy))
         mode = VEHICLE_MODES[self.options.vehicle_unlock_mode.value]
         wagons_free = not self.options.enable_wagon_unlocks.value
-        self.unlocks = build_vehicle_unlocks(mode, climate, wagons_free, self.random,
-                                             self.options.progressive_year_shuffle.value)
+        year_shuffle = {t: self.options.progressive_year_shuffle.years_for(t) for t in VEHICLE_TYPES}
+        self.unlocks = build_vehicle_unlocks(mode, climate, wagons_free, self.random, year_shuffle)
         o = self.options
         self.infra = InfraPlan(
             rail_directions=bool(o.enable_rail_direction_unlocks.value), road_directions=bool(o.enable_road_direction_unlocks.value),

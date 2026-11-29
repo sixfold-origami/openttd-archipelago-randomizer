@@ -8,7 +8,8 @@ class TestDefaults(OpenTTDTestBase):
 
 
 class TestWideYearShuffle(OpenTTDTestBase):
-    options = {"vehicle_unlock_mode": "progressive_per_class", "progressive_year_shuffle": 50}
+    options = {"vehicle_unlock_mode": "progressive_per_class",
+               "progressive_year_shuffle": {"trains": 50, "road": 50, "ships": 50, "aircraft": 50}}
 
 
 class TestPerRole(OpenTTDTestBase):

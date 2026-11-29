@@ -99,14 +99,19 @@ class VehicleUnlocks:
 
 
 def build_vehicle_unlocks(mode: str, climate: ClimateData, wagons_free: bool, rng: random.Random,
-                          year_shuffle: int = 0) -> VehicleUnlocks:
-    """Decide which items unlock which engines; `year_shuffle` loosens chain order in per-class mode only."""
+                          year_shuffle: Optional[Dict[str, int]] = None) -> VehicleUnlocks:
+    """Decide which items unlock which engines.
+
+    `year_shuffle` maps a vehicle type (train, road, ship, aircraft) to how many years its chain order may be
+    loosened by; it only applies in per-class mode.
+    """
     unlocks = VehicleUnlocks(mode, climate, wagons_free)
     engines = [e for e in climate.engines if not e.is_wagon]
 
     if mode == MODE_PER_CLASS:
         for vehicle_type, item in CLASS_ITEM_NAMES.items():
-            chain = _ordered([e for e in engines if e.type == vehicle_type], rng, year_shuffle)
+            shuffle = (year_shuffle or {}).get(vehicle_type, 0)
+            chain = _ordered([e for e in engines if e.type == vehicle_type], rng, shuffle)
             if chain:
                 unlocks.chains[item] = chain
     elif mode == MODE_PER_ROLE:
