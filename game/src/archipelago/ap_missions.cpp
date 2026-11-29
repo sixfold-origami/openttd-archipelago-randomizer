@@ -10,6 +10,7 @@
 #include "../stdafx.h"
 #include "ap_missions.h"
 #include "ap_items.h"
+#include "ap_ruins.h"
 #include "ap_session.h"
 #include "ap_state.h"
 #include "../cargotype.h"
@@ -69,6 +70,8 @@ void ApOnCargoDelivered(CompanyID company, CargoType cargo, uint amount, const S
 	AddStat(ApStatScope::Station, label, st->index.base(), amount);
 	if (st->town != nullptr) AddStat(ApStatScope::Town, label, st->town->index.base(), amount);
 	if (source.type == SourceType::Industry && source.id != Source::Invalid) AddStat(ApStatScope::FromIndustry, label, source.id, amount);
+
+	ApOnRuinDelivery(cargo, amount, st);
 
 	_ap_state.stats.income_total += profit;
 	_ap_state.stats.income_this_month += profit;

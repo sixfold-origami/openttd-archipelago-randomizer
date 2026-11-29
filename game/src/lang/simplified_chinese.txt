@@ -6076,3 +6076,9 @@ STR_AP_STARS_VISIBILITY_3                                       :地图上的所
 STR_AP_STARS_LIST_HEADER                                        :地图上的星星
 STR_AP_STARS_NEAR_TOWN                                          :{TOWN}附近的星星
 STR_AP_STARS_SOMEWHERE                                          :星星
+STR_AP_TAB_RUINS                                                :{BLACK}遗迹
+STR_AP_RUINS_NONE                                               :这个种子没有遗迹。
+STR_AP_RUINS_EXCAVATED                                          :已发掘
+STR_AP_RUINS_HELP                                               :遗迹位于城镇附近。将它要求的货物运到覆盖该遗迹的车站即可发掘。点击遗迹可前往。
+STR_AP_RUINS_NEAR_TOWN                                          :{TOWN}附近的遗迹
+STR_AP_RUINS_SOMEWHERE                                          :遗迹

@@ -6077,3 +6077,9 @@ STR_AP_STARS_VISIBILITY_3                                       :Alle Sterne auf
 STR_AP_STARS_LIST_HEADER                                        :Sterne auf der Karte
 STR_AP_STARS_NEAR_TOWN                                          :Stern bei {TOWN}
 STR_AP_STARS_SOMEWHERE                                          :Stern
+STR_AP_TAB_RUINS                                                :{BLACK}Ruinen
+STR_AP_RUINS_NONE                                               :Dieser Seed hat keine Ruinen.
+STR_AP_RUINS_EXCAVATED                                          :Ausgegraben
+STR_AP_RUINS_HELP                                               :Ruinen stehen in der Nähe von Städten. Liefere die gewünschte Fracht an eine Station, deren Einzugsgebiet die Ruine abdeckt, um sie auszugraben. Eine Ruine anklicken, um hinzuspringen.
+STR_AP_RUINS_NEAR_TOWN                                          :Ruine bei {TOWN}
+STR_AP_RUINS_SOMEWHERE                                          :Ruine

@@ -9,6 +9,8 @@ add_files(
     ap_items.h
     ap_missions.cpp
     ap_missions.h
+    ap_ruins.cpp
+    ap_ruins.h
     ap_session.cpp
     ap_session.h
     ap_slot_data.cpp

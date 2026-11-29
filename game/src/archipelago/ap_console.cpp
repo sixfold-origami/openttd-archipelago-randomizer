@@ -42,7 +42,7 @@ static bool ConApDumpGameData(std::span<std::string_view> argv)
 static bool ConAp(std::span<std::string_view> argv)
 {
 	if (argv.size() < 2) {
-		IConsolePrint(CC_HELP, "Archipelago. Usage: 'ap connect [<server> <slot> [<password>]]', 'ap disconnect', 'ap status', 'ap say <text>', 'ap window [<tab>]', 'ap missions', 'ap buy <slot>', 'ap star <n>'.");
+		IConsolePrint(CC_HELP, "Archipelago. Usage: 'ap connect [<server> <slot> [<password>]]', 'ap disconnect', 'ap status', 'ap say <text>', 'ap window [<tab>]', 'ap missions', 'ap buy <slot>', 'ap star <n>', 'ap ruin <n>'.");
 		return true;
 	}
 
@@ -80,6 +80,13 @@ static bool ConAp(std::span<std::string_view> argv)
 			IConsolePrint(CC_ERROR, "There are {} stars on the map.", _ap_state.stars.size());
 		} else {
 			ApScrollToTileSoon(TileIndex{_ap_state.stars[*index - 1].tile});
+		}
+	} else if (command == "ruin" && argv.size() == 3) {
+		auto index = ParseInteger<size_t>(argv[2]);
+		if (!index.has_value() || *index == 0 || *index > _ap_state.ruins.size()) {
+			IConsolePrint(CC_ERROR, "There are {} ruins on the map.", _ap_state.ruins.size());
+		} else {
+			ApScrollToTileSoon(TileIndex{_ap_state.ruins[*index - 1].tile});
 		}
 	} else if (command == "buy" && argv.size() == 3) {
 		auto slot = ParseInteger<size_t>(argv[2]);

@@ -9,6 +9,8 @@ SHOP_ID_BASE = 10_000
 MAX_SHOP_SLOTS = 2_000
 STAR_ID_BASE = 20_000
 MAX_STARS = 500
+RUIN_ID_BASE = 30_000
+MAX_RUINS = 200
 
 # The first slots of the shop are open from the start; each completed mission opens this many more.
 SHOP_FREE_SLOTS = 10
@@ -23,6 +25,10 @@ def star_location_name(number: int) -> str:
     return f"Star {number}"
 
 
+def ruin_location_name(number: int) -> str:
+    return f"Ruin {number}"
+
+
 def _build_registry() -> Dict[str, int]:
     registry: Dict[str, int] = {}
     for tier_index, tier in enumerate(TIERS):
@@ -32,6 +38,8 @@ def _build_registry() -> Dict[str, int]:
         registry[shop_location_name(number)] = SHOP_ID_BASE + number
     for number in range(1, MAX_STARS + 1):
         registry[star_location_name(number)] = STAR_ID_BASE + number
+    for number in range(1, MAX_RUINS + 1):
+        registry[ruin_location_name(number)] = RUIN_ID_BASE + number
     return registry
 
 

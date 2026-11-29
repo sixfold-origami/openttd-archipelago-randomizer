@@ -78,6 +78,14 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 		data.stars.locations = stars.at("locations").get<std::vector<int64_t>>();
 		data.stars.visibility_item = stars.at("visibility_item").get<int64_t>();
 		data.stars.max_active = stars.at("max_active").get<int>();
+		const json &ruins = j.at("ruins");
+		for (const json &r : ruins.at("list")) {
+			ApRuinData ruin;
+			ruin.location = r.at("location").get<int64_t>();
+			for (const json &c : r.at("cargo")) ruin.cargo.emplace_back(c.at(0).get<std::string>(), c.at(1).get<int64_t>());
+			data.ruins.list.push_back(std::move(ruin));
+		}
+		data.ruins.max_active = ruins.at("max_active").get<int>();
 		const json &goal = j.at("goal");
 		data.goal.company_value = goal.at("company_value").get<int64_t>();
 		data.goal.town_population = goal.at("town_population").get<int64_t>();

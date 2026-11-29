@@ -6077,3 +6077,9 @@ STR_AP_STARS_VISIBILITY_3                                       :Todas as estrel
 STR_AP_STARS_LIST_HEADER                                        :Estrelas no mapa
 STR_AP_STARS_NEAR_TOWN                                          :Estrela perto de {TOWN}
 STR_AP_STARS_SOMEWHERE                                          :Estrela
+STR_AP_TAB_RUINS                                                :{BLACK}Ruínas
+STR_AP_RUINS_NONE                                               :Esta semente não tem ruínas.
+STR_AP_RUINS_EXCAVATED                                          :Escavadas
+STR_AP_RUINS_HELP                                               :As ruínas ficam perto das cidades. Entregue a carga pedida em uma estação que cubra a ruína para escavá-la. Clique em uma ruína para ir até ela.
+STR_AP_RUINS_NEAR_TOWN                                          :Ruína perto de {TOWN}
+STR_AP_RUINS_SOMEWHERE                                          :Ruína

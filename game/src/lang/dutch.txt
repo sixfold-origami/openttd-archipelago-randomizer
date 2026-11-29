@@ -6076,3 +6076,9 @@ STR_AP_STARS_VISIBILITY_3                                       :Alle sterren op
 STR_AP_STARS_LIST_HEADER                                        :Sterren op de kaart
 STR_AP_STARS_NEAR_TOWN                                          :Ster bij {TOWN}
 STR_AP_STARS_SOMEWHERE                                          :Ster
+STR_AP_TAB_RUINS                                                :{BLACK}Ruïnes
+STR_AP_RUINS_NONE                                               :Deze seed heeft geen ruïnes.
+STR_AP_RUINS_EXCAVATED                                          :Opgegraven
+STR_AP_RUINS_HELP                                               :Ruïnes staan bij plaatsen. Lever de gevraagde vracht af bij een station dat de ruïne bestrijkt om haar op te graven. Klik op een ruïne om erheen te gaan.
+STR_AP_RUINS_NEAR_TOWN                                          :Ruïne bij {TOWN}
+STR_AP_RUINS_SOMEWHERE                                          :Ruïne

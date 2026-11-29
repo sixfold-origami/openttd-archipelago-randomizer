@@ -6077,3 +6077,9 @@ STR_AP_STARS_VISIBILITY_3                                       :Toutes les éto
 STR_AP_STARS_LIST_HEADER                                        :Étoiles sur la carte
 STR_AP_STARS_NEAR_TOWN                                          :Étoile près de {TOWN}
 STR_AP_STARS_SOMEWHERE                                          :Étoile
+STR_AP_TAB_RUINS                                                :{BLACK}Ruines
+STR_AP_RUINS_NONE                                               :Cette graine n'a pas de ruines.
+STR_AP_RUINS_EXCAVATED                                          :Fouillées
+STR_AP_RUINS_HELP                                               :Les ruines se trouvent près des villes. Livrez la cargaison demandée à une station qui couvre la ruine pour la fouiller. Cliquez sur une ruine pour y aller.
+STR_AP_RUINS_NEAR_TOWN                                          :Ruine près de {TOWN}
+STR_AP_RUINS_SOMEWHERE                                          :Ruine

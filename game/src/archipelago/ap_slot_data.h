@@ -64,6 +64,18 @@ struct ApStarsData {
 	int max_active = 0; ///< Stars on the map at once.
 };
 
+/** One ruin and the cargo it needs before it can be excavated. */
+struct ApRuinData {
+	int64_t location = 0;
+	std::vector<std::pair<std::string, int64_t>> cargo; ///< Cargo label and amount needed.
+};
+
+/** Ruins that appear near towns. */
+struct ApRuinsData {
+	std::vector<ApRuinData> list;
+	int max_active = 0;
+};
+
 /** Everything the game needs to know about the generated slot. */
 struct ApSlotData {
 	int version = 0;
@@ -81,6 +93,7 @@ struct ApSlotData {
 	int shop_free_slots = 0;
 	int shop_slots_per_mission = 0;
 	ApStarsData stars;
+	ApRuinsData ruins;
 	ApGoal goal;
 	int64_t starting_cash_bonus = 0;
 	bool death_link = false;

@@ -66,6 +66,14 @@ struct ApStar {
 	uint8_t variant = 0; ///< Which of the star shapes is drawn.
 };
 
+/** A ruin standing on the map, with what has been delivered to it so far. */
+struct ApRuin {
+	int64_t location = 0;
+	uint32_t tile = 0;
+	uint8_t variant = 0;
+	std::vector<int64_t> delivered; ///< Per cargo, in the order of the slot data's requirements.
+};
+
 /** All Archipelago state of the running game. */
 struct ApGameState {
 	bool active = false; ///< Whether the running game is an Archipelago game at all.
@@ -84,6 +92,7 @@ struct ApGameState {
 	std::map<int64_t, ApScoutInfo> scouts; ///< Kept so the shop can be shown before the server answers.
 	ApTimedEffects timed;
 	std::vector<ApStar> stars; ///< Stars on the map right now.
+	std::vector<ApRuin> ruins; ///< Ruins on the map right now.
 };
 
 extern ApGameState _ap_state;

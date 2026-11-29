@@ -6021,3 +6021,9 @@ STR_AP_STARS_VISIBILITY_3                                       :Tutte le stelle
 STR_AP_STARS_LIST_HEADER                                        :Stelle sulla mappa
 STR_AP_STARS_NEAR_TOWN                                          :Stella vicino a {TOWN}
 STR_AP_STARS_SOMEWHERE                                          :Stella
+STR_AP_TAB_RUINS                                                :{BLACK}Rovine
+STR_AP_RUINS_NONE                                               :Questo seed non ha rovine.
+STR_AP_RUINS_EXCAVATED                                          :Scavate
+STR_AP_RUINS_HELP                                               :Le rovine si trovano vicino alle città. Consegna le merci richieste a una stazione che copre la rovina per scavarla. Fai clic su una rovina per raggiungerla.
+STR_AP_RUINS_NEAR_TOWN                                          :Rovina vicino a {TOWN}
+STR_AP_RUINS_SOMEWHERE                                          :Rovina

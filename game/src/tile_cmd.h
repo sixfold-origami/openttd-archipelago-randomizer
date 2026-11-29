@@ -16,6 +16,7 @@
 #include "cargo_type.h"
 #include "track_type.h"
 #include "tile_map.h"
+#include "archipelago/ap_ruins.h"
 #include "timer/timer_game_calendar.h"
 
 enum class VehicleEnterTileState : uint8_t {
@@ -177,9 +178,10 @@ void GetTileDesc(TileIndex tile, TileDesc &td);
 inline void AddAcceptedCargo(TileIndex tile, CargoArray &acceptance, CargoTypes *always_accepted)
 {
 	AddAcceptedCargoProc *proc = _tile_type_procs[GetTileType(tile)]->add_accepted_cargo_proc;
-	if (proc == nullptr) return;
 	CargoTypes dummy = 0; // use dummy bitmask so there don't need to be several 'always_accepted != nullptr' checks
-	proc(tile, acceptance, always_accepted == nullptr ? dummy : *always_accepted);
+	if (proc != nullptr) proc(tile, acceptance, always_accepted == nullptr ? dummy : *always_accepted);
+	/* An Archipelago ruin accepts the cargo it still needs, whatever the land under it is. */
+	ApAddRuinAcceptance(tile, acceptance, always_accepted == nullptr ? dummy : *always_accepted);
 }
 
 inline void AddProducedCargo(TileIndex tile, CargoArray &produced)

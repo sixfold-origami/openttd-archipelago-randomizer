@@ -66,6 +66,11 @@ std::string ApStateToJson()
 		{"goal_reached", _ap_state.goal_reached},
 		{"stats", stats},
 		{"scouts", scouts},
+		{"ruins", [] {
+			json ruins = json::array();
+			for (const ApRuin &ruin : _ap_state.ruins) ruins.push_back({ruin.location, ruin.tile, ruin.variant, ruin.delivered});
+			return ruins;
+		}()},
 		{"stars", [] {
 			json stars = json::array();
 			for (const ApStar &star : _ap_state.stars) stars.push_back({star.location, star.tile, star.variant});
@@ -108,6 +113,9 @@ std::string ApStateFromJson(const std::string &text)
 			state.scouts[s.at(0).get<int64_t>()] = {s.at(1).get<std::string>(), s.at(2).get<std::string>(), s.at(3).get<unsigned>(), s.at(4).get<bool>()};
 		}
 
+		for (const json &r : j.value("ruins", json::array())) {
+			state.ruins.push_back({r.at(0).get<int64_t>(), r.at(1).get<uint32_t>(), r.at(2).get<uint8_t>(), r.at(3).get<std::vector<int64_t>>()});
+		}
 		for (const json &s : j.value("stars", json::array())) {
 			state.stars.push_back({s.at(0).get<int64_t>(), s.at(1).get<uint32_t>(), s.at(2).get<uint8_t>()});
 		}

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 from collections import Counter
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from BaseClasses import Item, ItemClassification, Location, Region, Tutorial
 from Options import OptionError
@@ -13,11 +13,11 @@ from worlds.AutoWorld import WebWorld, World
 from .data import LANDSCAPES, VEHICLE_TYPES, Engine, load_climate
 from .items import (EFFECT_ITEMS, GAME_NAME, ITEM_NAME_GROUPS, ITEM_NAME_TO_ID, SPEED_BOOST, STAR_VISIBILITY,
                     STAR_VISIBILITY_LEVELS, TRAP_ITEMS, UTILITY_ITEMS, OpenTTDItem, classification_of)
-from .locations import (LOCATION_NAME_TO_ID, SHOP_FREE_SLOTS, SHOP_SLOTS_PER_MISSION, shop_location_name,
-                        star_location_name)
-from .missions import TIERS, Mission, generate_missions, max_towns_on_map, tier_counts
+from .locations import (LOCATION_NAME_TO_ID, SHOP_FREE_SLOTS, SHOP_SLOTS_PER_MISSION, ruin_location_name,
+                        shop_location_name, star_location_name)
+from .missions import MISSION_KINDS_BY_KEY, TIERS, Mission, generate_missions, max_towns_on_map, tier_counts
 from .options import OpenTTDOptions, option_groups
-from .rules import (OpenTTDLogic, mission_rule, shop_rule, tier_done_item, victory_rule)
+from .rules import (TIER_FLEET_SHARE, OpenTTDLogic, all_of, mission_rule, shop_rule, tier_done_item, victory_rule)
 from .vehicles import MODE_PER_CLASS, MODE_PER_ROLE, MODE_INDIVIDUAL, VehicleUnlocks, build_vehicle_unlocks
 
 SLOT_DATA_VERSION = 1
@@ -26,6 +26,9 @@ VEHICLE_MODES = (MODE_PER_CLASS, MODE_PER_ROLE, MODE_INDIVIDUAL)
 
 # Option value of StartingVehicleType mapped to a vehicle class; 0 ("any") picks at random.
 STARTING_VEHICLE_TYPES = {1: "train", 2: "road", 3: "aircraft", 4: "ship"}
+
+# Units of each cargo a ruin asks for, before rounding.
+RUIN_AMOUNT_RANGE = (300, 2_000)
 
 # Starting passenger service is preferred, unless it costs more than this many extra items compared to any cargo.
 STARTING_PASSENGER_MAX_EXTRA_COST = 1
@@ -101,6 +104,7 @@ class OpenTTDWorld(World):
     trap_names: List[str]
     shop_prices: List[int]
     world_seed: int
+    ruins: List[List[Tuple[str, int]]]
 
     def generate_early(self) -> None:
         climate = load_climate(LANDSCAPES[self.options.landscape.value])
@@ -118,10 +122,12 @@ class OpenTTDWorld(World):
                                           self.logic.is_feasible)
 
         self.trap_names = self._choose_traps()
+        self.ruins = self._generate_ruins(climate)
 
         # Every non-padding item needs a location; the shop grows to make room when the missions alone are too few.
         pool_size = sum(self._pool_counts().values())
-        shop_slots = max(self.options.shop_slots.value, pool_size - len(self.missions) - self.star_count())
+        other_locations = len(self.missions) + self.star_count() + len(self.ruins)
+        shop_slots = max(self.options.shop_slots.value, pool_size - other_locations)
         low, high = SHOP_PRICE_RANGES[self.options.shop_price_tier.value]
         self.shop_prices = sorted(_round_price(math.exp(self.random.uniform(math.log(low), math.log(high))))
                                   for _ in range(shop_slots))
@@ -157,6 +163,20 @@ class OpenTTDWorld(World):
                     owned[item] += 1
                     chosen.append(item)
         return chosen
+
+    def _generate_ruins(self, climate) -> List[List[Tuple[str, int]]]:
+        """Choose, for every ruin, the cargoes and amounts it needs before it can be excavated."""
+        candidates = [label for label in climate.cargoes if self.logic.is_feasible(MISSION_KINDS_BY_KEY["cargo"], label)]
+        if not candidates:
+            return []
+        low = self.options.ruin_cargo_types_min.value
+        high = max(low, self.options.ruin_cargo_types_max.value)
+        ruins = []
+        for _ in range(self.options.ruin_count.value):
+            count = min(len(candidates), self.random.randint(low, high))
+            cargoes = self.random.sample(candidates, count)
+            ruins.append([(label, round(self.random.randint(*RUIN_AMOUNT_RANGE), -1)) for label in cargoes])
+        return ruins
 
     def star_count(self) -> int:
         return self.options.star_count.value if self.options.enable_stars.value else 0
@@ -235,6 +255,15 @@ class OpenTTDWorld(World):
             location.access_rule = lambda state, player=self.player: state.has(STAR_VISIBILITY, player)
             menu.locations.append(location)
 
+        # A ruin needs a vehicle for each cargo it asks for, and a network about the size of a medium mission's.
+        for number, cargoes in enumerate(self.ruins, start=1):
+            name = ruin_location_name(number)
+            location = OpenTTDLocation(self.player, name, LOCATION_NAME_TO_ID[name], menu)
+            carry_rules = [self.logic.alternatives_rule(self.logic.requirement_alternatives(("cargo",), label))
+                           for label, _ in cargoes]
+            location.access_rule = all_of(*carry_rules, self.logic.fleet_rule(TIER_FLEET_SHARE["medium"]))
+            menu.locations.append(location)
+
         victory = OpenTTDLocation(self.player, "Victory", None, menu)
         victory.access_rule = victory_rule(self)
         victory.place_locked_item(self._create_event("Victory"))
@@ -254,7 +283,7 @@ class OpenTTDWorld(World):
         pool: List[Item] = []
         for name, count in self._pool_counts().items():
             pool.extend(self.create_item(name) for _ in range(count))
-        location_count = len(self.missions) + len(self.shop_prices) + self.star_count()
+        location_count = len(self.missions) + len(self.shop_prices) + self.star_count() + len(self.ruins)
         if len(pool) > location_count:
             raise RuntimeError(f"{self.player_name}: {len(pool)} items for {location_count} locations")
         pool.extend(self.create_filler() for _ in range(location_count - len(pool)))
@@ -289,6 +318,11 @@ class OpenTTDWorld(World):
                 "locations": [LOCATION_NAME_TO_ID[star_location_name(n)] for n in range(1, self.star_count() + 1)],
                 "visibility_item": ITEM_NAME_TO_ID[STAR_VISIBILITY],
                 "max_active": self.options.max_active_stars.value,
+            },
+            "ruins": {
+                "list": [{"location": LOCATION_NAME_TO_ID[ruin_location_name(n)], "cargo": [list(c) for c in cargoes]}
+                         for n, cargoes in enumerate(self.ruins, start=1)],
+                "max_active": self.options.max_active_ruins.value,
             },
             "goal": self.win_targets(),
             "starting_cash_bonus": STARTING_CASH_BONUS[self.options.starting_cash_bonus.value],

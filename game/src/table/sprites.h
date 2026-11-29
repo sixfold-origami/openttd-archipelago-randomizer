@@ -331,10 +331,12 @@ static const SpriteID SPR_BRIDGE_DECKS_ROAD = SPR_BRIDGE_DECKS_BASE + 18;
 
 /** Archipelago sprites, loaded from archipelago.grf; see tools/sprites in the Archipelago repository. */
 static constexpr SpriteID SPR_ARCHIPELAGO_BASE = SPR_BRIDGE_DECKS_BASE + BRIDGE_DECKS_SPRITE_COUNT;
-static constexpr uint16_t ARCHIPELAGO_SPRITE_COUNT = 10;
+static constexpr uint16_t ARCHIPELAGO_SPRITE_COUNT = 13;
 static constexpr SpriteID SPR_IMG_ARCHIPELAGO = SPR_ARCHIPELAGO_BASE + 0;
 /** Stars: three looks (by visibility level), each in three variants. */
 static constexpr SpriteID SPR_ARCHIPELAGO_STARS = SPR_ARCHIPELAGO_BASE + 1;
+/** Ruins, in three variants. */
+static constexpr SpriteID SPR_ARCHIPELAGO_RUINS = SPR_ARCHIPELAGO_BASE + 10;
 
 /* From where can we start putting NewGRFs? */
 static const SpriteID SPR_NEWGRFS_BASE = SPR_ARCHIPELAGO_BASE + ARCHIPELAGO_SPRITE_COUNT;

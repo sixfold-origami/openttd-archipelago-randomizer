@@ -11,6 +11,7 @@
 #include "ap_session.h"
 #include "ap_items.h"
 #include "ap_missions.h"
+#include "ap_ruins.h"
 #include "ap_stars.h"
 #include "ap_state.h"
 #include "ap_world.h"
@@ -238,6 +239,7 @@ void ApOnStartGame()
 	SyncWithServer();
 	ApMissionsOnStartGame();
 	ApTopUpStars();
+	ApTopUpRuins();
 	ApSaveGame();
 	ApInvalidateWindows();
 }
@@ -321,6 +323,7 @@ static void OnLocationsChecked(const std::vector<int64_t> &locations)
 	if (!ApIsLinkedToGame()) return;
 	_ap_state.checked.insert(locations.begin(), locations.end());
 	ApTopUpStars();
+	ApTopUpRuins();
 	ApInvalidateWindows();
 }
 

@@ -6077,3 +6077,9 @@ STR_AP_STARS_VISIBILITY_3                                       :지도에 있�
 STR_AP_STARS_LIST_HEADER                                        :지도의 별
 STR_AP_STARS_NEAR_TOWN                                          :{TOWN} 근처의 별
 STR_AP_STARS_SOMEWHERE                                          :별
+STR_AP_TAB_RUINS                                                :{BLACK}유적
+STR_AP_RUINS_NONE                                               :이 시드에는 유적이 없습니다.
+STR_AP_RUINS_EXCAVATED                                          :발굴함
+STR_AP_RUINS_HELP                                               :유적은 도시 근처에 있습니다. 유적을 포함하는 역에 요구하는 화물을 배달하면 발굴됩니다. 유적을 클릭하면 그곳으로 이동합니다.
+STR_AP_RUINS_NEAR_TOWN                                          :{TOWN} 근처의 유적
+STR_AP_RUINS_SOMEWHERE                                          :유적

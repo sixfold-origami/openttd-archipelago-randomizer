@@ -5656,3 +5656,9 @@ STR_AP_STARS_VISIBILITY_3                                       :マップ上の
 STR_AP_STARS_LIST_HEADER                                        :マップ上のスター
 STR_AP_STARS_NEAR_TOWN                                          :{TOWN}付近のスター
 STR_AP_STARS_SOMEWHERE                                          :スター
+STR_AP_TAB_RUINS                                                :{BLACK}遺跡
+STR_AP_RUINS_NONE                                               :このシードには遺跡がありません。
+STR_AP_RUINS_EXCAVATED                                          :発掘済み
+STR_AP_RUINS_HELP                                               :遺跡は町の近くにあります。遺跡を範囲に含む駅へ、求められた貨物を届けると発掘できます。クリックで遺跡へ移動します。
+STR_AP_RUINS_NEAR_TOWN                                          :{TOWN}付近の遺跡
+STR_AP_RUINS_SOMEWHERE                                          :遺跡

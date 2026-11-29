@@ -77,6 +77,39 @@ class MaxActiveStars(Range):
     default = 10
 
 
+class RuinCount(Range):
+    """How many ruins the seed contains. Ruins appear near towns and are excavated by delivering the cargo
+    they ask for to a station that covers them. Each ruin is a location. 0 turns ruins off."""
+    display_name = "Ruin Count"
+    range_start = 0
+    range_end = 200
+    default = 15
+
+
+class MaxActiveRuins(Range):
+    """How many ruins can be on the map at once."""
+    display_name = "Max Active Ruins"
+    range_start = 1
+    range_end = 10
+    default = 4
+
+
+class RuinCargoTypesMin(Range):
+    """The fewest different cargoes a ruin asks for."""
+    display_name = "Ruin Cargo Types (Min)"
+    range_start = 1
+    range_end = 4
+    default = 2
+
+
+class RuinCargoTypesMax(Range):
+    """The most different cargoes a ruin asks for."""
+    display_name = "Ruin Cargo Types (Max)"
+    range_start = 1
+    range_end = 4
+    default = 3
+
+
 class SpeedBoostCount(Range):
     """How many Speed Boost items are in the pool. Fast-forward starts at normal speed and each Speed Boost
     raises its limit by 10%. 0 leaves fast-forward unrestricted."""
@@ -683,6 +716,10 @@ class OpenTTDOptions(PerGameCommonOptions):
     enable_stars: EnableStars
     star_count: StarCount
     max_active_stars: MaxActiveStars
+    ruin_count: RuinCount
+    max_active_ruins: MaxActiveRuins
+    ruin_cargo_types_min: RuinCargoTypesMin
+    ruin_cargo_types_max: RuinCargoTypesMax
     speed_boost_count: SpeedBoostCount
     trap_count: TrapCount
     trap_breakdown_wave: TrapBreakdownWave
@@ -757,6 +794,7 @@ option_groups = [
     ]),
     OptionGroup("Items", [SpeedBoostCount]),
     OptionGroup("Stars", [EnableStars, StarCount, MaxActiveStars]),
+    OptionGroup("Ruins", [RuinCount, MaxActiveRuins, RuinCargoTypesMin, RuinCargoTypesMax]),
     OptionGroup("Traps", [
         TrapCount, TrapBreakdownWave, TrapRecession, TrapMaintenanceSurge, TrapSignalFailure, TrapFuelShortage,
         TrapBankLoan, TrapIndustryClosure, TrapLicenseRevoke,

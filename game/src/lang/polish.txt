@@ -6517,3 +6517,9 @@ STR_AP_STARS_VISIBILITY_3                                       :Wszystkie gwiaz
 STR_AP_STARS_LIST_HEADER                                        :Gwiazdy na mapie
 STR_AP_STARS_NEAR_TOWN                                          :Gwiazda w pobliżu: {TOWN}
 STR_AP_STARS_SOMEWHERE                                          :Gwiazda
+STR_AP_TAB_RUINS                                                :{BLACK}Ruiny
+STR_AP_RUINS_NONE                                               :Ten seed nie ma ruin.
+STR_AP_RUINS_EXCAVATED                                          :Odkopane
+STR_AP_RUINS_HELP                                               :Ruiny stoją w pobliżu miast. Dostarcz ładunki, których wymaga ruina, do stacji obejmującej ją swoim zasięgiem, aby ją odkopać. Kliknij ruinę, aby tam przejść.
+STR_AP_RUINS_NEAR_TOWN                                          :Ruina w pobliżu: {TOWN}
+STR_AP_RUINS_SOMEWHERE                                          :Ruina

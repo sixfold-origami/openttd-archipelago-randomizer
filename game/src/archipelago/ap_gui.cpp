@@ -12,8 +12,10 @@
 #include "ap_items.h"
 #include "ap_missions.h"
 #include "ap_session.h"
+#include "ap_ruins.h"
 #include "ap_stars.h"
 #include "ap_state.h"
+#include "../cargotype.h"
 #include "../company_func.h"
 #include "../core/geometry_func.hpp"
 #include "../error.h"
@@ -373,6 +375,7 @@ enum ApWindowWidgets : WidgetID {
 	WID_APW_TAB_MISSIONS,
 	WID_APW_TAB_SHOP,
 	WID_APW_TAB_STARS,
+	WID_APW_TAB_RUINS,
 	WID_APW_TAB_GOAL,
 	WID_APW_TAB_MESSAGES,
 	WID_APW_TAB_CONNECTION,
@@ -398,6 +401,7 @@ enum class ApTab : uint8_t {
 	Missions,
 	Shop,
 	Stars,
+	Ruins,
 	Goal,
 	Messages,
 };
@@ -447,6 +451,7 @@ struct ApWindow : Window {
 		this->SetWidgetLoweredState(WID_APW_TAB_MISSIONS, new_tab == ApTab::Missions);
 		this->SetWidgetLoweredState(WID_APW_TAB_SHOP, new_tab == ApTab::Shop);
 		this->SetWidgetLoweredState(WID_APW_TAB_STARS, new_tab == ApTab::Stars);
+		this->SetWidgetLoweredState(WID_APW_TAB_RUINS, new_tab == ApTab::Ruins);
 		this->SetWidgetLoweredState(WID_APW_TAB_GOAL, new_tab == ApTab::Goal);
 		this->SetWidgetLoweredState(WID_APW_TAB_MESSAGES, new_tab == ApTab::Messages);
 		this->GetWidget<NWidgetStacked>(WID_APW_TOP_SELECTION)->SetDisplayedPlane(new_tab == ApTab::Missions ? 0 : SZSP_HORIZONTAL);
@@ -583,6 +588,54 @@ struct ApWindow : Window {
 		return lines;
 	}
 
+	std::vector<ApLine> BuildRuinLines() const
+	{
+		std::vector<ApLine> lines;
+		const ApRuinsData &data = _ap_state.slot_data.ruins;
+		if (data.list.empty()) {
+			lines.push_back(TextLine(GetString(STR_AP_RUINS_NONE), TC_GREY, ApLineStyle::Note));
+			return lines;
+		}
+		ApLine excavated = TextLine(GetString(STR_AP_RUINS_EXCAVATED), TC_WHITE);
+		excavated.right = FormatNumber(ApRuinsExcavated()) + " / " + FormatNumber(static_cast<int64_t>(data.list.size()));
+		excavated.progress = Permille(ApRuinsExcavated(), static_cast<int64_t>(data.list.size()));
+		excavated.bar_colour = COLOUR_BROWN;
+		lines.push_back(std::move(excavated));
+		lines.push_back(TextLine(GetString(STR_AP_RUINS_HELP), TC_GREY, ApLineStyle::Note));
+
+		for (const ApRuin &ruin : _ap_state.ruins) {
+			const ApRuinData *ruin_data = nullptr;
+			for (const ApRuinData &d : data.list) {
+				if (d.location == ruin.location) ruin_data = &d;
+			}
+			if (ruin_data == nullptr) continue;
+			TileIndex tile{ruin.tile};
+			const Town *town = ClosestTownFromTile(tile, UINT_MAX);
+			ApLine header = TextLine(town != nullptr ? GetString(STR_AP_RUINS_NEAR_TOWN, town->index) : GetString(STR_AP_RUINS_SOMEWHERE), TC_GOLD, ApLineStyle::Header);
+			header.tile = ruin.tile;
+			lines.push_back(std::move(header));
+			for (size_t i = 0; i < ruin_data->cargo.size(); i++) {
+				int64_t needed = ruin_data->cargo[i].second;
+				int64_t delivered = i < ruin.delivered.size() ? ruin.delivered[i] : 0;
+				CargoLabel label{0};
+				uint32_t raw = 0;
+				for (size_t c = 0; c < 4; c++) raw = (raw << 8) | static_cast<uint8_t>(c < ruin_data->cargo[i].first.size() ? ruin_data->cargo[i].first[c] : ' ');
+				label = CargoLabel{raw};
+				CargoType cargo = GetCargoTypeByLabel(label);
+				std::string name = IsValidCargoType(cargo) ? GetString(CargoSpec::Get(cargo)->name) : ruin_data->cargo[i].first;
+				bool done = delivered >= needed;
+				ApLine line = TextLine(name, done ? TC_DARK_GREEN : TC_WHITE);
+				line.tile = ruin.tile;
+				line.right = FormatNumber(delivered) + " / " + FormatNumber(needed);
+				line.right_colour = done ? TC_GREEN : TC_LIGHT_BLUE;
+				line.progress = Permille(delivered, needed);
+				line.bar_colour = done ? COLOUR_DARK_GREEN : COLOUR_BROWN;
+				lines.push_back(std::move(line));
+			}
+		}
+		return lines;
+	}
+
 	std::vector<ApLine> BuildGoalLines() const
 	{
 		std::vector<ApLine> lines;
@@ -626,6 +679,7 @@ struct ApWindow : Window {
 				case ApTab::Missions: lines = this->BuildMissionLines(); break;
 				case ApTab::Shop: lines = this->BuildShopLines(); break;
 				case ApTab::Stars: lines = this->BuildStarLines(); break;
+				case ApTab::Ruins: lines = this->BuildRuinLines(); break;
 				case ApTab::Goal: lines = this->BuildGoalLines(); break;
 				case ApTab::Messages: lines = this->BuildMessageLines(); break;
 			}
@@ -755,6 +809,7 @@ struct ApWindow : Window {
 			case WID_APW_TAB_MISSIONS: this->SetTab(ApTab::Missions); break;
 			case WID_APW_TAB_SHOP: this->SetTab(ApTab::Shop); break;
 			case WID_APW_TAB_STARS: this->SetTab(ApTab::Stars); break;
+			case WID_APW_TAB_RUINS: this->SetTab(ApTab::Ruins); break;
 			case WID_APW_TAB_GOAL: this->SetTab(ApTab::Goal); break;
 			case WID_APW_TAB_MESSAGES: this->SetTab(ApTab::Messages); break;
 			case WID_APW_TAB_CONNECTION: ShowApConnectWindow(); break;
@@ -840,6 +895,7 @@ static constexpr std::initializer_list<NWidgetPart> _nested_ap_window_widgets = 
 			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_MISSIONS), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_MISSIONS, STR_AP_TAB_TOOLTIP),
 			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_SHOP), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_SHOP, STR_AP_TAB_TOOLTIP),
 			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_STARS), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_STARS, STR_AP_TAB_TOOLTIP),
+			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_RUINS), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_RUINS, STR_AP_TAB_TOOLTIP),
 			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_GOAL), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_GOAL, STR_AP_TAB_TOOLTIP),
 			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_MESSAGES), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_MESSAGES, STR_AP_TAB_TOOLTIP),
 			NWidget(WWT_PUSHTXTBTN, COLOUR_BROWN, WID_APW_TAB_CONNECTION), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_CONNECTION, STR_AP_TAB_TOOLTIP),
@@ -890,13 +946,20 @@ static WindowDesc _ap_window_desc(
 
 void ShowApWindow(int tab)
 {
-	if (_game_mode != GM_NORMAL || tab == 5) {
+	if (_game_mode != GM_NORMAL || tab == 6) {
 		ShowApConnectWindow();
 		return;
 	}
 	ApWindow *w = AllocateWindowDescFront<ApWindow>(_ap_window_desc, 0);
 	if (w == nullptr) w = dynamic_cast<ApWindow *>(FindWindowById(WC_ARCHIPELAGO, 0));
 	if (w != nullptr && tab >= 0 && tab <= static_cast<int>(ApTab::Messages)) w->SetTab(static_cast<ApTab>(tab));
+}
+
+bool ApOnRuinTileClicked(TileIndex tile)
+{
+	if (!ApIsRuinTile(tile)) return false;
+	ShowApWindow(static_cast<int>(ApTab::Ruins));
+	return true;
 }
 
 void ApInvalidateWindows()

@@ -99,6 +99,55 @@ def draw_star(palette, look, variant) -> Image.Image:
     return image
 
 
+# Ruins: broken stone pillars on a scatter of rubble, drawn standing on the tile like a small building.
+RUIN_W, RUIN_H = 64, 56
+RUIN_YOFS = -(RUIN_H - TILE_H)
+STONE_LIGHT, STONE_MID, STONE_DARK, MOSS = (188, 176, 152), (140, 130, 110), (92, 86, 74), (96, 116, 60)
+# Per variant: pillars as (x on tile, y on tile, width, height), all in sprite pixels from the tile's top corner.
+RUIN_VARIANTS = [
+    [(18, 14, 6, 18), (30, 18, 6, 11), (42, 13, 6, 22)],
+    [(22, 12, 8, 14), (38, 16, 6, 24)],
+    [(14, 16, 5, 9), (26, 10, 6, 20), (36, 20, 5, 7), (45, 15, 6, 15)],
+]
+
+
+def draw_ruin(palette, variant) -> Image.Image:
+    import random
+    from PIL import ImageDraw
+    rng = random.Random(variant)
+    image = Image.new("P", (RUIN_W, RUIN_H), 0)
+    flat = []
+    for colour in palette:
+        flat.extend(colour)
+    image.putpalette(flat)
+    draw = ImageDraw.Draw(image)
+    light, mid, dark, moss = (nearest(palette, c) for c in (STONE_LIGHT, STONE_MID, STONE_DARK, MOSS))
+    top = RUIN_H - TILE_H
+
+    # Rubble scattered over the diamond of the tile.
+    for _ in range(70):
+        x, y = rng.randint(8, 56), rng.randint(6, 26)
+        if abs(x - 32) / 32 + abs(y - 15.5) / 15.5 > 0.85:
+            continue
+        colour = rng.choice([light, mid, mid, dark, moss])
+        draw.rectangle([x, top + y, x + rng.randint(0, 1), top + y], fill=colour)
+
+    # Pillars, back to front so nearer ones overlap farther ones.
+    for x, y, w, h in sorted(RUIN_VARIANTS[variant], key=lambda p: p[1]):
+        base = top + y
+        half = w // 2
+        draw.rectangle([x, base - h, x + half - 1, base], fill=light)
+        draw.rectangle([x + half, base - h, x + w - 1, base], fill=dark)
+        # A broken, uneven top.
+        for i in range(w):
+            notch = rng.randint(0, 3)
+            draw.line([x + i, base - h, x + i, base - h + notch], fill=0)
+        draw.line([x, base - h + 3, x + w - 1, base - h + 3], fill=mid)
+        if rng.random() < 0.6:
+            draw.point((x + rng.randint(0, w - 1), base - rng.randint(1, h // 2)), fill=moss)
+    return image
+
+
 def main() -> int:
     palette = dos_palette()
     with tempfile.TemporaryDirectory() as tmp_name:
@@ -126,11 +175,20 @@ def main() -> int:
                 count += 1
 
         # The block's default file is required by nml but every sprite names its own file anyway.
+        # Sprites 10-12: ruins.
+        ruin_lines = []
+        for variant in range(len(RUIN_VARIANTS)):
+            name = f"ruin_{variant}.png"
+            draw_ruin(palette, variant).save(tmp / name)
+            ruin_lines.append(f'    [0, 0, {RUIN_W}, {RUIN_H}, {TILE_XOFS}, {RUIN_YOFS}, "{name}"]')
+            count += 1
+
         # Alternative sprites must cover a whole block, so sprites without them get a block of their own.
         nml_source = ['base_graphics archipelago_logo(0, "logo_8.png") {', *base_lines, "}"]
         for zoom, scale in ZOOMS:
             nml_source += [f"alternative_sprites(archipelago_logo, {zoom}, BIT_DEPTH_32BPP) {{", *alt_blocks[zoom], "}"]
         nml_source += [f'base_graphics archipelago_stars({len(base_lines)}, "star_0_0.png") {{', *star_lines, "}"]
+        nml_source += [f'base_graphics archipelago_ruins({len(base_lines) + len(star_lines)}, "ruin_0.png") {{', *ruin_lines, "}"]
         (tmp / "archipelago.nml").write_text("\n".join(nml_source) + "\n")
 
         result = subprocess.run([sys.executable, "-W", "ignore", "-m", "nml.main", "--quiet", "--grf", str(OUTPUT), "archipelago.nml"], cwd=tmp)
@@ -138,6 +196,8 @@ def main() -> int:
             return result.returncode
         for look in range(len(STAR_LOOKS)):
             draw_star(palette, look, 0).convert("RGBA").resize((TILE_W * 4, TILE_H * 4), Image.NEAREST).save(HERE / f"preview_star_{look}.png")
+        for variant in range(len(RUIN_VARIANTS)):
+            draw_ruin(palette, variant).convert("RGBA").resize((RUIN_W * 4, RUIN_H * 4), Image.NEAREST).save(HERE / f"preview_ruin_{variant}.png")
     print(f"wrote {OUTPUT} ({count} sprites)")
     return 0
 

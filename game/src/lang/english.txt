@@ -6081,3 +6081,9 @@ STR_AP_STARS_VISIBILITY_3                                       :Every star on t
 STR_AP_STARS_LIST_HEADER                                        :Stars on the map
 STR_AP_STARS_NEAR_TOWN                                          :Star near {TOWN}
 STR_AP_STARS_SOMEWHERE                                          :Star
+STR_AP_TAB_RUINS                                                :{BLACK}Ruins
+STR_AP_RUINS_NONE                                               :This seed has no ruins.
+STR_AP_RUINS_EXCAVATED                                          :Excavated
+STR_AP_RUINS_HELP                                               :Ruins stand near towns. Deliver the cargo each one asks for to a station that covers it to excavate it. Click a ruin to go there.
+STR_AP_RUINS_NEAR_TOWN                                          :Ruin near {TOWN}
+STR_AP_RUINS_SOMEWHERE                                          :Ruin
