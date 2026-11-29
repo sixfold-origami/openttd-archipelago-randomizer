@@ -11,6 +11,7 @@
 #include "fios.h"
 #include "newgrf.h"
 #include "3rdparty/md5/md5.h"
+#include "fileio_func.h"
 #include "fontcache.h"
 #include "gfx_func.h"
 #include "transparency.h"
@@ -194,6 +195,11 @@ static void LoadSpriteTables()
 			_landscape_spriteindexes[to_underlying(_settings_game.game_creation.landscape) - 1],
 			PAL_DOS != used_set->palette
 		);
+	}
+
+	/* The Archipelago sprites have their own range; a missing file only costs the icons. */
+	if (FioCheckFileExists("archipelago.grf", BASESET_DIR)) {
+		LoadGrfFile("archipelago.grf", SPR_ARCHIPELAGO_BASE, false);
 	}
 
 	/* Initialize the unicode to sprite mapping table */

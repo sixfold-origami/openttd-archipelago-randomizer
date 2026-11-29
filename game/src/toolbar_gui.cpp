@@ -1067,13 +1067,13 @@ static CallBackFunction PlaceLandBlockInfo()
 static CallBackFunction ToolbarHelpClick(Window *w)
 {
 	if (_settings_client.gui.newgrf_developer_tools) {
-		PopupMainToolbarMenu(w, _game_mode == GM_EDITOR ? (WidgetID)WID_TE_HELP : (WidgetID)WID_TN_HELP, {STR_AP_MENU, STR_ABOUT_MENU_LAND_BLOCK_INFO,
+		PopupMainToolbarMenu(w, _game_mode == GM_EDITOR ? (WidgetID)WID_TE_HELP : (WidgetID)WID_TN_HELP, {STR_ABOUT_MENU_LAND_BLOCK_INFO,
 				STR_ABOUT_MENU_HELP, STR_NULL, STR_ABOUT_MENU_TOGGLE_CONSOLE, STR_ABOUT_MENU_AI_DEBUG,
 				STR_ABOUT_MENU_SCREENSHOT, STR_ABOUT_MENU_SHOW_FRAMERATE, STR_ABOUT_MENU_ABOUT_OPENTTD,
 				STR_ABOUT_MENU_SPRITE_ALIGNER, STR_ABOUT_MENU_TOGGLE_BOUNDING_BOXES, STR_ABOUT_MENU_TOGGLE_DIRTY_BLOCKS,
 				STR_ABOUT_MENU_TOGGLE_WIDGET_OUTLINES});
 	} else {
-		PopupMainToolbarMenu(w, _game_mode == GM_EDITOR ? (WidgetID)WID_TE_HELP : (WidgetID)WID_TN_HELP, {STR_AP_MENU, STR_ABOUT_MENU_LAND_BLOCK_INFO,
+		PopupMainToolbarMenu(w, _game_mode == GM_EDITOR ? (WidgetID)WID_TE_HELP : (WidgetID)WID_TN_HELP, {STR_ABOUT_MENU_LAND_BLOCK_INFO,
 				STR_ABOUT_MENU_HELP, STR_NULL, STR_ABOUT_MENU_TOGGLE_CONSOLE, STR_ABOUT_MENU_AI_DEBUG,
 				STR_ABOUT_MENU_SCREENSHOT, STR_ABOUT_MENU_SHOW_FRAMERATE, STR_ABOUT_MENU_ABOUT_OPENTTD});
 	}
@@ -1156,13 +1156,6 @@ void SetStartingYear(TimerGameCalendar::Year year)
  */
 static CallBackFunction MenuClickHelp(int index)
 {
-	/* The Archipelago entry heads the menu; the vanilla entries follow it. */
-	if (index == 0) {
-		ShowApWindow();
-		return CBF_NONE;
-	}
-	index--;
-
 	switch (index) {
 		case  0: return PlaceLandBlockInfo();
 		case  1: ShowHelpWindow();                 break;
@@ -1176,6 +1169,14 @@ static CallBackFunction MenuClickHelp(int index)
 		case  9: ToggleDirtyBlocks();              break;
 		case 10: ToggleWidgetOutlines();           break;
 	}
+	return CBF_NONE;
+}
+
+/* --- Archipelago button --- */
+
+static CallBackFunction ToolbarArchipelagoClick(Window *)
+{
+	ShowApWindow();
 	return CBF_NONE;
 }
 
@@ -1539,7 +1540,7 @@ class NWidgetMainToolbarContainer : public NWidgetToolbarContainer {
 			WID_TN_SAVE,
 			WID_TN_SMALL_MAP,
 			WID_TN_TOWNS,
-			WID_TN_SUBSIDIES,
+			WID_TN_ARCHIPELAGO,
 			WID_TN_STATIONS,
 			WID_TN_FINANCES,
 			WID_TN_COMPANIES,
@@ -1572,7 +1573,7 @@ class NWidgetMainToolbarContainer : public NWidgetToolbarContainer {
 			WID_TN_SMALL_MAP,
 			WID_TN_SAVE,
 			WID_TN_TOWNS,
-			WID_TN_SUBSIDIES,
+			WID_TN_ARCHIPELAGO,
 			WID_TN_STATIONS,
 			WID_TN_FINANCES,
 			WID_TN_COMPANIES,
@@ -1605,7 +1606,7 @@ class NWidgetMainToolbarContainer : public NWidgetToolbarContainer {
 			WID_TN_FAST_FORWARD,
 			WID_TN_SAVE,
 			WID_TN_TOWNS,
-			WID_TN_SUBSIDIES,
+			WID_TN_ARCHIPELAGO,
 			WID_TN_STATIONS,
 			WID_TN_FINANCES,
 			WID_TN_COMPANIES,
@@ -1641,7 +1642,7 @@ class NWidgetMainToolbarContainer : public NWidgetToolbarContainer {
 			WID_TN_FAST_FORWARD,
 			WID_TN_SAVE,
 			WID_TN_SMALL_MAP,
-			WID_TN_SUBSIDIES,
+			WID_TN_ARCHIPELAGO,
 			WID_TN_TOWNS,
 			WID_TN_STATIONS,
 			WID_TN_FINANCES,
@@ -1680,7 +1681,7 @@ class NWidgetMainToolbarContainer : public NWidgetToolbarContainer {
 			WID_TN_SAVE,
 			WID_TN_SMALL_MAP,
 			WID_TN_TOWNS,
-			WID_TN_SUBSIDIES,
+			WID_TN_ARCHIPELAGO,
 			WID_TN_STATIONS,
 			WID_TN_GRAPHS,
 			WID_TN_TRAINS,
@@ -1700,7 +1701,7 @@ class NWidgetMainToolbarContainer : public NWidgetToolbarContainer {
 			WID_TN_SETTINGS,
 			WID_TN_SMALL_MAP,
 			WID_TN_TOWNS,
-			WID_TN_SUBSIDIES,
+			WID_TN_ARCHIPELAGO,
 			WID_TN_TRAINS,
 			WID_TN_ROADVEHS,
 			WID_TN_SHIPS,
@@ -1741,7 +1742,7 @@ class NWidgetMainToolbarContainer : public NWidgetToolbarContainer {
 			WID_TN_SETTINGS,
 			WID_TN_SMALL_MAP,
 			WID_TN_TOWNS,
-			WID_TN_SUBSIDIES,
+			WID_TN_ARCHIPELAGO,
 			WID_TN_TRAINS,
 			WID_TN_ROADVEHS,
 			WID_TN_SHIPS,
@@ -1808,7 +1809,8 @@ class NWidgetMainToolbarContainer : public NWidgetToolbarContainer {
 			WID_TN_LANDSCAPE,
 			WID_TN_MUSIC_SOUND,
 			WID_TN_MESSAGES,
-			WID_TN_HELP
+			WID_TN_HELP,
+			WID_TN_ARCHIPELAGO
 		};
 
 		/* If at least BIGGEST_ARRANGEMENT fit, just spread all the buttons nicely */
@@ -1981,6 +1983,7 @@ static ToolbarButtonProc * const _toolbar_button_procs[] = {
 	ToolbarMusicClick,
 	ToolbarNewspaperClick,
 	ToolbarHelpClick,
+	ToolbarArchipelagoClick,
 	ToolbarSwitchClick,
 };
 
@@ -2199,6 +2202,7 @@ static constexpr std::tuple<WidgetID, WidgetType, SpriteID> _toolbar_button_spri
 	{WID_TN_MUSIC_SOUND,  WWT_IMGBTN,     SPR_IMG_MUSIC},
 	{WID_TN_MESSAGES,     WWT_IMGBTN,     SPR_IMG_MESSAGES},
 	{WID_TN_HELP,         WWT_IMGBTN,     SPR_IMG_QUERY},
+	{WID_TN_ARCHIPELAGO,  WWT_PUSHIMGBTN, SPR_IMG_ARCHIPELAGO},
 	{WID_TN_SWITCH_BAR,   WWT_IMGBTN,     SPR_IMG_SWITCH_TOOLBAR},
 };
 

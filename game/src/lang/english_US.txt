@@ -5980,7 +5980,6 @@ STR_BADGE_FILTER_IS_LABEL                                       :{STRING} is {ST
 # Archipelago
 STR_AP_INTRO_BUTTON                                             :Archipelago
 STR_AP_INTRO_BUTTON_TOOLTIP                                     :{BLACK}Connect to an Archipelago multiworld; your slot's world is created or resumed automatically
-STR_AP_MENU                                                     :Archipelago
 STR_AP_CONNECT_CAPTION                                          :{WHITE}Archipelago Connection
 STR_AP_SERVER                                                   :{BLACK}Server:
 STR_AP_SLOT                                                     :{BLACK}Slot name:

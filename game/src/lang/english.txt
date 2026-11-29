@@ -413,6 +413,7 @@ STR_TOOLBAR_TOOLTIP_LANDSCAPING                                 :{BLACK}Open lan
 STR_TOOLBAR_TOOLTIP_SHOW_SOUND_MUSIC_WINDOW                     :{BLACK}Open sound/music window
 STR_TOOLBAR_TOOLTIP_SHOW_LAST_MESSAGE_NEWS                      :{BLACK}Open last message/news report, messages history or delete all messages
 STR_TOOLBAR_TOOLTIP_LAND_BLOCK_INFORMATION                      :{BLACK}Open land information, screenshot menu, OpenTTD credits, or developer tools
+STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Open the Archipelago window: missions, shop, goal and messages
 STR_TOOLBAR_TOOLTIP_SWITCH_TOOLBAR                              :{BLACK}Switch toolbars
 
 # Extra tooltips for the scenario editor toolbar
@@ -5980,7 +5981,6 @@ STR_BADGE_FILTER_IS_LABEL                                       :{STRING} is {ST
 # Archipelago
 STR_AP_INTRO_BUTTON                                             :Archipelago
 STR_AP_INTRO_BUTTON_TOOLTIP                                     :{BLACK}Connect to an Archipelago multiworld; your slot's world is created or resumed automatically
-STR_AP_MENU                                                     :Archipelago
 STR_AP_CONNECT_CAPTION                                          :{WHITE}Archipelago Connection
 STR_AP_SERVER                                                   :{BLACK}Server:
 STR_AP_SLOT                                                     :{BLACK}Slot name:
