@@ -3577,6 +3577,18 @@ static CommandCost TownActionFundBuildings(Town *t, DoCommandFlags flags)
 }
 
 /**
+ * Start a town's building programme as if it had been funded, without cost or permission checks.
+ * @param t The town that should grow.
+ */
+void FundTownBuildingsForArchipelago(Town *t)
+{
+	TownActionFundBuildings(t, DoCommandFlag::Execute);
+	t->fund_buildings_months = 3;
+	UpdateTownGrowth(t);
+	SetWindowDirty(WC_TOWN_VIEW, t->index);
+}
+
+/**
  * Perform the "buy exclusive transport rights" town action.
  * @param t The town to buy exclusivity in.
  * @param flags Type of operation.

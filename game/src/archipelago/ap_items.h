@@ -10,6 +10,8 @@
 #ifndef ARCHIPELAGO_AP_ITEMS_H
 #define ARCHIPELAGO_AP_ITEMS_H
 
+#include "../company_type.h"
+#include "../economy_type.h"
 #include "../engine_type.h"
 
 #include <cstdint>
@@ -30,5 +32,17 @@ void ApRefreshEngineAvailability();
 
 /** Whether an engine has been unlocked by received items. */
 bool ApIsEngineUnlocked(EngineID engine);
+
+/** Cargo payment after any active Archipelago bonus. */
+Money ApAdjustCargoProfit(Money profit);
+
+/** Whether a company's ground vehicles are slowed by a fuel shortage. */
+bool ApIsFuelShortage(Owner owner);
+
+/**
+ * The fastest fast-forward the received Speed Boosts allow, in percent.
+ * @return The limit, or 0 when fast-forward is not restricted.
+ */
+uint ApFastForwardLimit();
 
 #endif /* ARCHIPELAGO_AP_ITEMS_H */

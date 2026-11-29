@@ -11,8 +11,8 @@ from Options import OptionError
 from worlds.AutoWorld import WebWorld, World
 
 from .data import LANDSCAPES, VEHICLE_TYPES, Engine, load_climate
-from .items import (CASH_ITEMS, FILLER_ITEM_NAMES, GAME_NAME, ITEM_NAME_GROUPS, ITEM_NAME_TO_ID, OpenTTDItem,
-                    cash_item, classification_of)
+from .items import (EFFECT_ITEMS, GAME_NAME, ITEM_NAME_GROUPS, ITEM_NAME_TO_ID, SPEED_BOOST, TRAP_ITEMS, UTILITY_ITEMS,
+                    OpenTTDItem, classification_of)
 from .locations import LOCATION_NAME_TO_ID, SHOP_FREE_SLOTS, SHOP_SLOTS_PER_MISSION, shop_location_name
 from .missions import TIERS, Mission, generate_missions, max_towns_on_map, tier_counts
 from .options import OpenTTDOptions, option_groups
@@ -97,6 +97,7 @@ class OpenTTDWorld(World):
     logic: OpenTTDLogic
     missions: List[Mission]
     starting_items: List[str]
+    trap_names: List[str]
     shop_prices: List[int]
     world_seed: int
 
@@ -115,7 +116,9 @@ class OpenTTDWorld(World):
         self.missions = generate_missions(self.random, climate, self.options.mission_count.value, max_towns,
                                           self.logic.is_feasible)
 
-        # Every vehicle item needs a location; the shop grows to make room when the missions alone are too few.
+        self.trap_names = self._choose_traps()
+
+        # Every non-padding item needs a location; the shop grows to make room when the missions alone are too few.
         pool_size = sum(self._pool_counts().values())
         shop_slots = max(self.options.shop_slots.value, pool_size - len(self.missions))
         low, high = SHOP_PRICE_RANGES[self.options.shop_price_tier.value]
@@ -154,9 +157,22 @@ class OpenTTDWorld(World):
                     chosen.append(item)
         return chosen
 
+    def _choose_traps(self) -> List[str]:
+        """Draw the trap items, spread evenly over the traps the player enabled."""
+        enabled = [item.name for option, item in TRAP_ITEMS.items() if getattr(self.options, option).value]
+        if not enabled:
+            return []
+        count = self.options.trap_count.value
+        traps = [enabled[i % len(enabled)] for i in range(count)]
+        self.random.shuffle(traps)
+        return traps
+
     def _pool_counts(self) -> Dict[str, int]:
+        """Every item the pool must contain, apart from the utility items that pad it to the location count."""
         counts = Counter(self.unlocks.item_counts())
         counts.subtract(Counter(self.starting_items))
+        counts[SPEED_BOOST.name] += self.options.speed_boost_count.value
+        counts.update(self.trap_names)
         return {name: count for name, count in counts.items() if count > 0}
 
     def tier_gate_count(self, tier: str) -> int:
@@ -232,7 +248,7 @@ class OpenTTDWorld(World):
         self.multiworld.itempool.extend(pool)
 
     def get_filler_item_name(self) -> str:
-        return self.random.choice(FILLER_ITEM_NAMES)
+        return self.random.choices([u.name for u in UTILITY_ITEMS], weights=[u.weight for u in UTILITY_ITEMS])[0]
 
     def fill_slot_data(self) -> Dict[str, Any]:
         def engine_ref(engine: Engine) -> List[Any]:
@@ -248,7 +264,8 @@ class OpenTTDWorld(World):
                        for item, chain in self.unlocks.chains.items()},
             "engine_items": {str(ITEM_NAME_TO_ID[item]): engine_ref(e)
                              for item, e in self.unlocks.single_items.items()},
-            "cash_items": {str(ITEM_NAME_TO_ID[c.name]): c.amount for c in CASH_ITEMS},
+            "effects": {str(item.item_id): item.effect for item in EFFECT_ITEMS},
+            "speed_boosts": self.options.speed_boost_count.value,
             "missions": [m.to_slot_data(LOCATION_NAME_TO_ID[m.location]) for m in self.missions],
             "tier_unlock_count": {tier: self.tier_gate_count(tier) for tier in TIERS},
             "shop": [{"location": LOCATION_NAME_TO_ID[shop_location_name(i + 1)], "price": price}

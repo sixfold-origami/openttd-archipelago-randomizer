@@ -11,6 +11,7 @@
 #define GROUND_VEHICLE_HPP
 
 #include "vehicle_base.h"
+#include "archipelago/ap_items.h"
 #include "vehicle_gui.h"
 #include "landscape.h"
 #include "window_func.h"
@@ -364,6 +365,8 @@ protected:
 	 */
 	inline uint DoUpdateSpeed(uint accel, int min_speed, int max_speed)
 	{
+		/* An Archipelago fuel shortage halves the top speed. */
+		if (ApIsFuelShortage(this->owner)) max_speed = std::max(min_speed, max_speed / 2);
 		uint spd = this->subspeed + accel;
 		this->subspeed = (uint8_t)spd;
 

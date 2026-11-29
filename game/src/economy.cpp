@@ -60,6 +60,7 @@
 #include "table/strings.h"
 #include "table/pricebase.h"
 
+#include "archipelago/ap_items.h"
 #include "archipelago/ap_missions.h"
 
 #include "safeguards.h"
@@ -1134,6 +1135,7 @@ static Money DeliverGoods(int num_pieces, CargoType cargo_type, StationID dest, 
 		}
 	}
 
+	profit = ApAdjustCargoProfit(profit);
 	ApOnCargoDelivered(company->index, cargo_type, accepted_total, st, src, profit);
 
 	return profit;

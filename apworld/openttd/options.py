@@ -52,6 +52,71 @@ class ShopSlots(Range):
     default = 40
 
 
+class SpeedBoostCount(Range):
+    """How many Speed Boost items are in the pool. Fast-forward starts at normal speed and each Speed Boost
+    raises its limit by 10%. 0 leaves fast-forward unrestricted."""
+    display_name = "Speed Boost Count"
+    range_start = 0
+    range_end = 20
+    default = 20
+
+
+class TrapCount(Range):
+    """How many trap items are in the pool, drawn evenly from the traps enabled below."""
+    display_name = "Trap Count"
+    range_start = 0
+    range_end = 100
+    default = 10
+
+
+class TrapBreakdownWave(Toggle):
+    """Trap: every vehicle breaks down."""
+    display_name = "Trap: Breakdown Wave"
+    default = 1
+
+
+class TrapRecession(Toggle):
+    """Trap: half of your money disappears, or your debt grows when you have none."""
+    display_name = "Trap: Recession"
+    default = 0
+
+
+class TrapMaintenanceSurge(Toggle):
+    """Trap: an emergency maintenance bill of one tenth of your company value."""
+    display_name = "Trap: Maintenance Surge"
+    default = 1
+
+
+class TrapSignalFailure(Toggle):
+    """Trap: every train breaks down."""
+    display_name = "Trap: Signal Failure"
+    default = 1
+
+
+class TrapFuelShortage(Toggle):
+    """Trap: road vehicles and trains run at half speed for 30 days."""
+    display_name = "Trap: Fuel Shortage"
+    default = 1
+
+
+class TrapBankLoan(Toggle):
+    """Trap: the bank forces its maximum loan on you, on top of what you already owe."""
+    display_name = "Trap: Bank Loan"
+    default = 0
+
+
+class TrapIndustryClosure(Toggle):
+    """Trap: one of the industries you serve announces its closure."""
+    display_name = "Trap: Industry Closure"
+    default = 0
+
+
+class TrapLicenseRevoke(Toggle):
+    """Trap: one vehicle type cannot be bought for a year. Vehicles you own keep running."""
+    display_name = "Trap: Vehicle License Revoke"
+    default = 0
+
+
 class OpenTTDDeathLink(DeathLink):
     """When one of your vehicles is destroyed, everyone with Death Link enabled is notified, and when someone
     else dies, one of your vehicles is destroyed."""
@@ -590,6 +655,16 @@ class OpenTTDOptions(PerGameCommonOptions):
     mission_count: MissionCount
     mission_tier_unlock_count: MissionTierUnlockCount
     shop_slots: ShopSlots
+    speed_boost_count: SpeedBoostCount
+    trap_count: TrapCount
+    trap_breakdown_wave: TrapBreakdownWave
+    trap_recession: TrapRecession
+    trap_maintenance_surge: TrapMaintenanceSurge
+    trap_signal_failure: TrapSignalFailure
+    trap_fuel_shortage: TrapFuelShortage
+    trap_bank_loan: TrapBankLoan
+    trap_industry_closure: TrapIndustryClosure
+    trap_license_revoke: TrapLicenseRevoke
     death_link: OpenTTDDeathLink
     starting_vehicle_type: StartingVehicleType
     starting_vehicle_count: StartingVehicleCount
@@ -651,6 +726,11 @@ option_groups = [
     OptionGroup("Randomizer", [
         VehicleUnlockMode, EnableWagonUnlocks, MissionCount, MissionTierUnlockCount, ShopSlots, ShopPriceTier,
         StartingVehicleType, StartingVehicleCount, StartingCashBonus,
+    ]),
+    OptionGroup("Items", [SpeedBoostCount]),
+    OptionGroup("Traps", [
+        TrapCount, TrapBreakdownWave, TrapRecession, TrapMaintenanceSurge, TrapSignalFailure, TrapFuelShortage,
+        TrapBankLoan, TrapIndustryClosure, TrapLicenseRevoke,
     ]),
     OptionGroup("Goal", [
         WinDifficulty, WinCustomCompanyValue, WinCustomTownPopulation, WinCustomVehicleCount,

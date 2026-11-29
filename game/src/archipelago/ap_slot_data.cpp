@@ -53,7 +53,14 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 			for (const json &ref : chain) engines.push_back(ParseEngineRef(ref));
 		}
 		for (const auto &[item, ref] : j.at("engine_items").items()) data.engine_items[ParseInteger<int64_t>(item).value_or(0)] = ParseEngineRef(ref);
-		for (const auto &[item, amount] : j.at("cash_items").items()) data.cash_items[ParseInteger<int64_t>(item).value_or(0)] = amount.get<int64_t>();
+		for (const auto &[item, effect] : j.at("effects").items()) {
+			ApEffect &e = data.effects[ParseInteger<int64_t>(item).value_or(0)];
+			e.type = effect.at("type").get<std::string>();
+			e.amount = effect.value("amount", int64_t{0});
+			e.days = effect.value("days", 0);
+			e.percent = effect.value("percent", 0);
+		}
+		data.speed_boosts = j.at("speed_boosts").get<int>();
 		for (const json &m : j.at("missions")) {
 			ApMission mission;
 			mission.location = m.at("location").get<int64_t>();

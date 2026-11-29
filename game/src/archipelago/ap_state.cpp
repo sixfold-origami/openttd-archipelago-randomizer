@@ -66,6 +66,14 @@ std::string ApStateToJson()
 		{"goal_reached", _ap_state.goal_reached},
 		{"stats", stats},
 		{"scouts", scouts},
+		{"timed", {
+			{"cargo_bonus_until", _ap_state.timed.cargo_bonus_until},
+			{"reliability_until", _ap_state.timed.reliability_until},
+			{"station_boost_until", _ap_state.timed.station_boost_until},
+			{"fuel_shortage_until", _ap_state.timed.fuel_shortage_until},
+			{"license_revoke_until", _ap_state.timed.license_revoke_until},
+			{"license_revoke_type", _ap_state.timed.license_revoke_type},
+		}},
 	};
 	return j.dump();
 }
@@ -93,6 +101,16 @@ std::string ApStateFromJson(const std::string &text)
 
 		for (const json &s : j.value("scouts", json::array())) {
 			state.scouts[s.at(0).get<int64_t>()] = {s.at(1).get<std::string>(), s.at(2).get<std::string>(), s.at(3).get<unsigned>(), s.at(4).get<bool>()};
+		}
+
+		if (j.contains("timed")) {
+			const json &t = j.at("timed");
+			state.timed.cargo_bonus_until = t.value("cargo_bonus_until", 0);
+			state.timed.reliability_until = t.value("reliability_until", 0);
+			state.timed.station_boost_until = t.value("station_boost_until", 0);
+			state.timed.fuel_shortage_until = t.value("fuel_shortage_until", 0);
+			state.timed.license_revoke_until = t.value("license_revoke_until", 0);
+			state.timed.license_revoke_type = t.value("license_revoke_type", -1);
 		}
 
 		const json &stats = j.at("stats");

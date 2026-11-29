@@ -29,6 +29,8 @@
 #include "table/sprites.h"
 #include "table/control_codes.h"
 
+#include "archipelago/ap_items.h"
+
 #include "safeguards.h"
 
 uint8_t _dirkeys;        ///< 1 = left, 2 = up, 4 = right, 8 = down
@@ -1859,6 +1861,10 @@ void ChangeGameSpeed(bool enable_fast_forward)
 {
 	if (enable_fast_forward) {
 		_game_speed = _settings_client.gui.fast_forward_speed_limit;
+		/* Archipelago Speed Boosts cap fast-forward; 0 is the setting's "unlimited". */
+		if (uint limit = ApFastForwardLimit(); limit != 0) {
+			_game_speed = _game_speed == 0 ? limit : std::min<uint>(_game_speed, limit);
+		}
 	} else {
 		_game_speed = 100;
 	}

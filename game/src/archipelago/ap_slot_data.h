@@ -49,6 +49,14 @@ struct ApGoal {
 	int64_t missions = 0;
 };
 
+/** What a non-vehicle item does when it is received. */
+struct ApEffect {
+	std::string type; ///< For example "cash", "recession" or "speed_boost".
+	int64_t amount = 0; ///< Money involved, where the effect has any.
+	int days = 0; ///< How long the effect lasts, for timed effects.
+	int percent = 0; ///< Percentage involved, where the effect has any.
+};
+
 /** Everything the game needs to know about the generated slot. */
 struct ApSlotData {
 	int version = 0;
@@ -58,7 +66,8 @@ struct ApSlotData {
 	bool wagons_free = true;
 	std::map<int64_t, std::vector<ApEngineRef>> chains; ///< Progressive item id to the engines it unlocks, in order.
 	std::map<int64_t, ApEngineRef> engine_items; ///< Item id to the single engine it unlocks.
-	std::map<int64_t, int64_t> cash_items; ///< Item id to the amount of money it pays.
+	std::map<int64_t, ApEffect> effects; ///< Item id to what the item does, for items that are not vehicles.
+	int speed_boosts = 0; ///< Speed Boost items in the pool; 0 means fast-forward is not restricted.
 	std::vector<ApMission> missions;
 	std::map<std::string, int> tier_unlock_count; ///< Missions of a tier needed before the next tier opens.
 	std::vector<ApShopSlot> shop; ///< Cheapest first.

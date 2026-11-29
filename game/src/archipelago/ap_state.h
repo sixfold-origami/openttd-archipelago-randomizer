@@ -49,6 +49,16 @@ struct ApScoutInfo {
 	bool for_self = false;
 };
 
+/** Effects of received items that last for a while; dates are economy dates, 0 when not active. */
+struct ApTimedEffects {
+	int32_t cargo_bonus_until = 0;
+	int32_t reliability_until = 0;
+	int32_t station_boost_until = 0;
+	int32_t fuel_shortage_until = 0;
+	int32_t license_revoke_until = 0;
+	int license_revoke_type = -1; ///< VehicleType that cannot be bought while the licence is revoked.
+};
+
 /** All Archipelago state of the running game. */
 struct ApGameState {
 	bool active = false; ///< Whether the running game is an Archipelago game at all.
@@ -65,6 +75,7 @@ struct ApGameState {
 	bool goal_reached = false;
 	ApStats stats;
 	std::map<int64_t, ApScoutInfo> scouts; ///< Kept so the shop can be shown before the server answers.
+	ApTimedEffects timed;
 };
 
 extern ApGameState _ap_state;
