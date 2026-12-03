@@ -6,10 +6,9 @@ import random
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
-from .data import ClimateData, Engine, EngineKey, RAILTYPE_NAMES, all_climates
+from .data import ClimateData, Engine, EngineKey, all_climates
 
 MODE_PER_CLASS = "progressive_per_class"
-MODE_PER_ROLE = "progressive_per_role"
 MODE_INDIVIDUAL = "individual"
 
 CLASS_ITEM_NAMES: Dict[str, str] = {
@@ -21,39 +20,6 @@ CLASS_ITEM_NAMES: Dict[str, str] = {
 
 # An (item name, copies needed) pair: the engine is buildable once the player holds that many copies.
 Unlock = Tuple[str, int]
-
-
-def role_of(engine: Engine, climate: ClimateData) -> str:
-    """Name the role an engine fills, which groups it into one progressive chain in per-role mode."""
-    if engine.type == "train":
-        return f"{RAILTYPE_NAMES.get(engine.railtype or 'RAIL', 'Rail')} Engine"
-    if engine.type == "road":
-        cargo = _primary_cargo(engine)
-        if engine.is_tram:
-            return "Passenger Tram" if cargo == "PASS" else f"{climate.cargo_name(cargo)} Tram"
-        return "Bus" if cargo == "PASS" else f"{climate.cargo_name(cargo)} Truck"
-    if engine.type == "ship":
-        cargo = _primary_cargo(engine)
-        if cargo == "PASS":
-            return "Ferry"
-        if cargo == "OIL_":
-            return "Tanker"
-        return "Cargo Ship"
-    if engine.is_helicopter:
-        return "Helicopter"
-    return "Large Aircraft" if engine.is_large else "Small Aircraft"
-
-
-def role_item_name(role: str) -> str:
-    return f"Progressive {role}"
-
-
-def _primary_cargo(engine: Engine) -> str:
-    """The cargo an engine is best known for, preferring passengers when it can take them."""
-    if "PASS" in engine.cargoes:
-        return "PASS"
-    return min(engine.cargoes) if engine.cargoes else "NONE"
-
 
 DAYS_PER_YEAR = 365.25
 
@@ -72,24 +38,32 @@ def _ordered(engines: List[Engine], rng: random.Random, shuffle_years: int = 0) 
     return sorted(engines, key=lambda e: shifted[e.key])
 
 
+def split_into_tiers(engines: List[Engine], tier_count: int) -> List[List[Engine]]:
+    """Split an ordered list into `tier_count` consecutive tiers whose sizes differ by at most one.
+
+    The count is capped at the number of engines, so no tier is ever empty.
+    """
+    count = max(1, min(tier_count, len(engines)))
+    return [engines[len(engines) * i // count:len(engines) * (i + 1) // count] for i in range(count)]
+
+
 @dataclass
 class VehicleUnlocks:
     """The complete mapping from items to engines for one seed.
 
-    `chains` lists, for each progressive item, the engines it unlocks in order; the game unlocks the first N
-    engines of a chain once it has received N copies of the item.
+    `chains` lists, for each progressive item, the tiers of engines it unlocks in order; the game unlocks the
+    first N tiers of a chain once it has received N copies of the item. Wagons are never locked.
     """
 
     mode: str
     climate: ClimateData
-    wagons_free: bool
-    chains: Dict[str, List[Engine]] = field(default_factory=dict)
+    chains: Dict[str, List[List[Engine]]] = field(default_factory=dict)
     single_items: Dict[str, Engine] = field(default_factory=dict)
     unlock_of: Dict[EngineKey, Unlock] = field(default_factory=dict)
 
     def item_counts(self) -> Dict[str, int]:
         """How many copies of each vehicle item belong in the pool (before starting items are taken out)."""
-        counts = {name: len(chain) for name, chain in self.chains.items()}
+        counts = {name: len(tiers) for name, tiers in self.chains.items()}
         counts.update({name: 1 for name in self.single_items})
         return counts
 
@@ -98,42 +72,35 @@ class VehicleUnlocks:
         return self.unlock_of.get(engine.key)
 
 
-def build_vehicle_unlocks(mode: str, climate: ClimateData, wagons_free: bool, rng: random.Random,
-                          year_shuffle: Optional[Dict[str, int]] = None) -> VehicleUnlocks:
+def build_vehicle_unlocks(mode: str, climate: ClimateData, rng: random.Random,
+                          year_shuffle: Optional[Dict[str, int]] = None,
+                          tier_counts: Optional[Dict[str, int]] = None) -> VehicleUnlocks:
     """Decide which items unlock which engines.
 
     `year_shuffle` maps a vehicle type (train, road, ship, aircraft) to how many years its chain order may be
-    loosened by; it only applies in per-class mode.
+    loosened by, and `tier_counts` to how many copies its progressive item has; both only apply in per-class
+    mode. A class without a tier count gets one tier per engine.
     """
-    unlocks = VehicleUnlocks(mode, climate, wagons_free)
+    unlocks = VehicleUnlocks(mode, climate)
     engines = [e for e in climate.engines if not e.is_wagon]
 
     if mode == MODE_PER_CLASS:
         for vehicle_type, item in CLASS_ITEM_NAMES.items():
-            shuffle = (year_shuffle or {}).get(vehicle_type, 0)
-            chain = _ordered([e for e in engines if e.type == vehicle_type], rng, shuffle)
-            if chain:
-                unlocks.chains[item] = chain
-    elif mode == MODE_PER_ROLE:
-        by_role: Dict[str, List[Engine]] = {}
-        for engine in engines:
-            by_role.setdefault(role_item_name(role_of(engine, climate)), []).append(engine)
-        for item, members in sorted(by_role.items()):
-            unlocks.chains[item] = _ordered(members, rng)
+            members = [e for e in engines if e.type == vehicle_type]
+            if not members:
+                continue
+            chain = _ordered(members, rng, (year_shuffle or {}).get(vehicle_type, 0))
+            unlocks.chains[item] = split_into_tiers(chain, (tier_counts or {}).get(vehicle_type, len(chain)))
     elif mode == MODE_INDIVIDUAL:
         for engine in engines:
             unlocks.single_items[engine.item_name] = engine
     else:
         raise ValueError(f"unknown vehicle unlock mode {mode!r}")
 
-    # Wagons are never part of a progressive chain; when they are locked, each one is its own item.
-    if not wagons_free:
-        for wagon in climate.wagons:
-            unlocks.single_items[wagon.item_name] = wagon
-
-    for item, chain in unlocks.chains.items():
-        for position, engine in enumerate(chain):
-            unlocks.unlock_of[engine.key] = (item, position + 1)
+    for item, tiers in unlocks.chains.items():
+        for position, tier in enumerate(tiers):
+            for engine in tier:
+                unlocks.unlock_of[engine.key] = (item, position + 1)
     for item, engine in unlocks.single_items.items():
         unlocks.unlock_of[engine.key] = (item, 1)
     return unlocks
@@ -144,7 +111,6 @@ def all_vehicle_item_names() -> List[str]:
     names = set(CLASS_ITEM_NAMES.values())
     for climate in all_climates():
         for engine in climate.engines:
-            names.add(engine.item_name)
             if not engine.is_wagon:
-                names.add(role_item_name(role_of(engine, climate)))
+                names.add(engine.item_name)
     return sorted(names)

@@ -4,19 +4,22 @@ from dataclasses import dataclass
 
 from Options import Choice, DeathLink, OptionCounter, OptionGroup, PerGameCommonOptions, Range, Toggle
 
+from .items import TRAP_ITEMS
+
+# Option keys of the per-class counters, by vehicle type.
+CLASS_OPTION_KEYS = {"train": "trains", "road": "road", "ship": "ships", "aircraft": "aircraft"}
+
 
 class VehicleUnlockMode(Choice):
     """How vehicles are unlocked.
 
-    Progressive Per Class: one progressive item each for rail, road, ships and aircraft. Every copy unlocks the
-    next vehicle of that class in the order the vehicles were introduced historically.
-    Progressive Per Role: one progressive item per role (Bus, Coal Truck, Electric Engine, Ferry, Helicopter, ...).
-    Every copy unlocks the next vehicle of that role in historical order.
-    Individual: every vehicle is its own item, so any vehicle can show up at any time."""
+    Progressive Per Class gives one progressive item each for rail, road, ships and aircraft, and every copy
+    unlocks the next vehicles of that class in historical order; Individual makes every vehicle its own item.
+    Train wagons are always available. Vehicles added by NewGRFs unlock with the base game vehicle of their class
+    that is closest to them in introduction date."""
     display_name = "Vehicle Unlock Mode"
     option_progressive_per_class = 0
-    option_progressive_per_role = 1
-    option_individual = 2
+    option_individual = 1
     default = 0
 
 
@@ -34,14 +37,34 @@ class ProgressiveYearShuffle(OptionCounter):
 
     def years_for(self, vehicle_type: str) -> int:
         """The shuffle for one vehicle class (train, road, ship or aircraft), falling back to the default."""
-        key = {"train": "trains", "road": "road", "ship": "ships", "aircraft": "aircraft"}[vehicle_type]
+        key = CLASS_OPTION_KEYS[vehicle_type]
         return self.value.get(key, self.default[key])
 
 
-class EnableWagonUnlocks(Toggle):
-    """Lock every train wagon behind its own item. When off, all wagons are available from the start."""
-    display_name = "Enable Wagon Unlocks"
+class ProgressiveItemCountPreset(Choice):
+    """How many copies of each progressive vehicle item there are, when Vehicle Unlock Mode is Progressive Per Class.
+
+    Base Game gives one copy per base game vehicle of the class. Cargolock gives 5 rail, 4 road, 4 aircraft and
+    3 ship copies, as in the OpenTTD Cargolock randomizer, and Custom uses Progressive Item Counts. With fewer
+    copies than vehicles, each copy unlocks several vehicles at once."""
+    display_name = "Progressive Item Count Preset"
+    option_base_game = 0
+    option_cargolock = 1
+    option_custom = 2
     default = 0
+
+    CARGOLOCK = {"trains": 5, "road": 4, "ships": 3, "aircraft": 4}
+
+
+class ProgressiveItemCounts(OptionCounter):
+    """How many copies of each class's progressive vehicle item there are, when the preset is Custom.
+
+    A count above the number of base game vehicles in the class is lowered to that number."""
+    display_name = "Progressive Item Counts"
+    valid_keys = frozenset(CLASS_OPTION_KEYS.values())
+    min = 1
+    max = 500
+    default = {"trains": 20, "road": 20, "ships": 7, "aircraft": 20}
 
 
 class MissionCount(Range):
@@ -62,8 +85,9 @@ class MissionTierUnlockCount(Range):
 
 
 class ShopSlots(Range):
-    """How many purchasable slots the shop has. The first ten are open from the start, and each completed
-    mission opens ten more. Raised automatically when the seed has more vehicle items than locations."""
+    """How many purchasable slots the shop has. Some slots are open from the start, and more open with each
+    completed mission until the whole shop is open once a quarter of the missions are done. Raised
+    automatically when the seed has more items than locations."""
     display_name = "Shop Slots"
     range_start = 0
     range_end = 1000
@@ -215,69 +239,127 @@ class RuinCargoTypesMax(Range):
     default = 3
 
 
-class SpeedBoostCount(Range):
-    """How many Speed Boost items are in the pool. Fast-forward starts at normal speed and each Speed Boost
-    raises its limit by 10%. 0 leaves fast-forward unrestricted."""
-    display_name = "Speed Boost Count"
-    range_start = 0
-    range_end = 20
-    default = 20
-
-
-class TrapCount(Range):
-    """How many trap items are in the pool, drawn evenly from the traps enabled below."""
-    display_name = "Trap Count"
+class TrapFrequency(Range):
+    """The percentage of filler items that are replaced by traps."""
+    display_name = "Trap Frequency"
     range_start = 0
     range_end = 100
     default = 10
 
 
-class TrapBreakdownWave(Toggle):
-    """Trap: every vehicle breaks down."""
-    display_name = "Trap: Breakdown Wave"
+class TrapWeights(OptionCounter):
+    """How often each trap is picked when a filler item becomes a trap.
+
+    0 turns a trap off. The disaster traps are the game's own disasters, which only strike when they find a
+    target."""
+    display_name = "Trap Weights"
+    valid_keys = frozenset(item.name for item in TRAP_ITEMS)
+    min = 0
+    max = 100
+    default = {item.name: item.weight for item in TRAP_ITEMS}
+
+
+class RecessionMonths(Range):
+    """How many months a Recession lasts."""
+    display_name = "Recession Months"
+    range_start = 1
+    range_end = 24
+    default = 3
+
+
+class RecessionPaymentPercent(Range):
+    """The percentage of the normal cargo payment that is paid during a Recession."""
+    display_name = "Recession Payment Percent"
+    range_start = 50
+    range_end = 95
+    default = 70
+
+
+class MaintenanceSurgePercent(Range):
+    """By how many percent a Maintenance Surge raises operating costs."""
+    display_name = "Maintenance Surge Percent"
+    range_start = 1
+    range_end = 100
+    default = 4
+
+
+class MaintenanceSurgeMonths(Range):
+    """How many months a Maintenance Surge lasts."""
+    display_name = "Maintenance Surge Months"
+    range_start = 1
+    range_end = 24
+    default = 3
+
+
+class FuelShortageDays(Range):
+    """How many days a Fuel Shortage lasts."""
+    display_name = "Fuel Shortage Days"
+    range_start = 1
+    range_end = 365
+    default = 30
+
+
+class BreakdownCrisisMonths(Range):
+    """How many months a Breakdown Crisis lasts."""
+    display_name = "Breakdown Crisis Months"
+    range_start = 1
+    range_end = 24
+    default = 3
+
+
+class IndustryStrikeMonths(Range):
+    """How many months an Industry Strike lasts."""
+    display_name = "Industry Strike Months"
+    range_start = 1
+    range_end = 24
+    default = 3
+
+
+class ProductRecallPercent(Range):
+    """The percentage of the vehicles you could buy that a Product Recall takes off the market."""
+    display_name = "Product Recall Percent"
+    range_start = 1
+    range_end = 100
+    default = 50
+
+
+class ProductRecallMonths(Range):
+    """How many months a Product Recall lasts."""
+    display_name = "Product Recall Months"
+    range_start = 1
+    range_end = 24
+    default = 6
+
+
+class HighDemandMonths(Range):
+    """How many months a High Demand Period lasts. A High Demand Period and a Recession cancel each other out."""
+    display_name = "High Demand Months"
+    range_start = 1
+    range_end = 24
+    default = 6
+
+
+class HighDemandPaymentPercent(Range):
+    """The percentage of the normal cargo payment that is paid during a High Demand Period."""
+    display_name = "High Demand Payment Percent"
+    range_start = 110
+    range_end = 300
+    default = 150
+
+
+class IndustryBoostMonths(Range):
+    """How many months an Industry Boost keeps an industry at its highest production."""
+    display_name = "Industry Boost Months"
+    range_start = 1
+    range_end = 24
+    default = 3
+
+
+class Cargosanity(Toggle):
+    """Lock every cargo behind its own item: vehicles will not load a cargo until it is unlocked. You start
+    with a cargo your starting vehicles can carry."""
+    display_name = "Cargosanity"
     default = 1
-
-
-class TrapRecession(Toggle):
-    """Trap: half of your money disappears, or your debt grows when you have none."""
-    display_name = "Trap: Recession"
-    default = 0
-
-
-class TrapMaintenanceSurge(Toggle):
-    """Trap: an emergency maintenance bill of one tenth of your company value."""
-    display_name = "Trap: Maintenance Surge"
-    default = 1
-
-
-class TrapSignalFailure(Toggle):
-    """Trap: every train breaks down."""
-    display_name = "Trap: Signal Failure"
-    default = 1
-
-
-class TrapFuelShortage(Toggle):
-    """Trap: road vehicles and trains run at half speed for 30 days."""
-    display_name = "Trap: Fuel Shortage"
-    default = 1
-
-
-class TrapBankLoan(Toggle):
-    """Trap: the bank forces its maximum loan on you, on top of what you already owe."""
-    display_name = "Trap: Bank Loan"
-    default = 0
-
-
-class TrapIndustryClosure(Toggle):
-    """Trap: one of the industries you serve announces its closure."""
-    display_name = "Trap: Industry Closure"
-    default = 0
-
-
-class TrapLicenseRevoke(Toggle):
-    """Trap: one vehicle type cannot be bought for a year. Vehicles you own keep running."""
-    display_name = "Trap: Vehicle License Revoke"
-    default = 0
 
 
 class OpenTTDDeathLink(DeathLink):
@@ -815,7 +897,9 @@ class VehicleBreakdowns(Choice):
 class OpenTTDOptions(PerGameCommonOptions):
     vehicle_unlock_mode: VehicleUnlockMode
     progressive_year_shuffle: ProgressiveYearShuffle
-    enable_wagon_unlocks: EnableWagonUnlocks
+    progressive_item_count_preset: ProgressiveItemCountPreset
+    progressive_item_counts: ProgressiveItemCounts
+    cargosanity: Cargosanity
     mission_count: MissionCount
     mission_tier_unlock_count: MissionTierUnlockCount
     shop_slots: ShopSlots
@@ -837,16 +921,20 @@ class OpenTTDOptions(PerGameCommonOptions):
     max_active_ruins: MaxActiveRuins
     ruin_cargo_types_min: RuinCargoTypesMin
     ruin_cargo_types_max: RuinCargoTypesMax
-    speed_boost_count: SpeedBoostCount
-    trap_count: TrapCount
-    trap_breakdown_wave: TrapBreakdownWave
-    trap_recession: TrapRecession
-    trap_maintenance_surge: TrapMaintenanceSurge
-    trap_signal_failure: TrapSignalFailure
-    trap_fuel_shortage: TrapFuelShortage
-    trap_bank_loan: TrapBankLoan
-    trap_industry_closure: TrapIndustryClosure
-    trap_license_revoke: TrapLicenseRevoke
+    trap_frequency: TrapFrequency
+    trap_weights: TrapWeights
+    recession_months: RecessionMonths
+    recession_payment_percent: RecessionPaymentPercent
+    maintenance_surge_percent: MaintenanceSurgePercent
+    maintenance_surge_months: MaintenanceSurgeMonths
+    fuel_shortage_days: FuelShortageDays
+    breakdown_crisis_months: BreakdownCrisisMonths
+    industry_strike_months: IndustryStrikeMonths
+    product_recall_percent: ProductRecallPercent
+    product_recall_months: ProductRecallMonths
+    high_demand_months: HighDemandMonths
+    high_demand_payment_percent: HighDemandPaymentPercent
+    industry_boost_months: IndustryBoostMonths
     death_link: OpenTTDDeathLink
     starting_vehicle_type: StartingVehicleType
     starting_vehicle_count: StartingVehicleCount
@@ -906,10 +994,11 @@ class OpenTTDOptions(PerGameCommonOptions):
 
 option_groups = [
     OptionGroup("Randomizer", [
-        VehicleUnlockMode, ProgressiveYearShuffle, EnableWagonUnlocks, MissionCount, MissionTierUnlockCount, ShopSlots, ShopPriceTier,
+        VehicleUnlockMode, ProgressiveYearShuffle, ProgressiveItemCountPreset, ProgressiveItemCounts, Cargosanity,
+        MissionCount, MissionTierUnlockCount, ShopSlots, ShopPriceTier,
         StartingVehicleType, StartingVehicleCount, StartingCashBonus,
     ]),
-    OptionGroup("Items", [SpeedBoostCount]),
+    OptionGroup("Items", [HighDemandMonths, HighDemandPaymentPercent, IndustryBoostMonths]),
     OptionGroup("Infrastructure", [
         EnableRailDirectionUnlocks, EnableRoadDirectionUnlocks, EnableSignalUnlocks, EnableBridgeUnlocks,
         EnableTunnelUnlocks, EnableAirportUnlocks, EnableTerraformUnlocks, EnableTownActionUnlocks, TreeUnlocks,
@@ -917,8 +1006,9 @@ option_groups = [
     OptionGroup("Stars", [EnableStars, StarCount, MaxActiveStars]),
     OptionGroup("Ruins", [RuinCount, MaxActiveRuins, RuinCargoTypesMin, RuinCargoTypesMax]),
     OptionGroup("Traps", [
-        TrapCount, TrapBreakdownWave, TrapRecession, TrapMaintenanceSurge, TrapSignalFailure, TrapFuelShortage,
-        TrapBankLoan, TrapIndustryClosure, TrapLicenseRevoke,
+        TrapFrequency, TrapWeights, RecessionMonths, RecessionPaymentPercent, MaintenanceSurgePercent,
+        MaintenanceSurgeMonths, FuelShortageDays, BreakdownCrisisMonths, IndustryStrikeMonths, ProductRecallPercent,
+        ProductRecallMonths,
     ]),
     OptionGroup("Goal", [
         WinDifficulty, WinCustomCompanyValue, WinCustomTownPopulation, WinCustomVehicleCount,

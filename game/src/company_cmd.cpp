@@ -44,6 +44,8 @@
 
 #include "widgets/statusbar_widget.h"
 
+#include "archipelago/ap_items.h"
+
 #include "table/strings.h"
 #include "table/company_face.h"
 
@@ -281,8 +283,11 @@ bool CheckCompanyHasMoney(CommandCost &cost)
  * @param c Company to pay the bill.
  * @param cost Money to pay.
  */
-static void SubtractMoneyFromAnyCompany(Company *c, const CommandCost &cost)
+static void SubtractMoneyFromAnyCompany(Company *c, const CommandCost &original)
 {
+	/* Running costs are adjusted in SubtractMoneyFromCompanyFract, before they lose their fraction. */
+	const CommandCost cost = original.GetExpensesType() == EXPENSES_PROPERTY
+			? CommandCost(EXPENSES_PROPERTY, ApAdjustOperatingCost(c->index, original.GetCost())) : original;
 	if (cost.GetCost() == 0) return;
 	assert(cost.GetExpensesType() != INVALID_EXPENSES);
 
@@ -325,7 +330,7 @@ void SubtractMoneyFromCompanyFract(CompanyID company, const CommandCost &cst)
 {
 	Company *c = Company::Get(company);
 	uint8_t m = c->money_fraction;
-	Money cost = cst.GetCost();
+	Money cost = ApAdjustOperatingCost(company, cst.GetCost());
 
 	c->money_fraction = m - (uint8_t)cost;
 	cost >>= 8;

@@ -10,9 +10,11 @@
 #ifndef ARCHIPELAGO_AP_ITEMS_H
 #define ARCHIPELAGO_AP_ITEMS_H
 
+#include "../cargo_type.h"
 #include "../company_type.h"
 #include "../economy_type.h"
 #include "../engine_type.h"
+#include "../industry_type.h"
 
 #include <cstdint>
 #include <string>
@@ -33,16 +35,19 @@ void ApRefreshEngineAvailability();
 /** Whether an engine has been unlocked by received items. */
 bool ApIsEngineUnlocked(EngineID engine);
 
-/** Cargo payment after any active Archipelago bonus. */
+/** Cargo payment after any active Recession or High Demand Period. */
 Money ApAdjustCargoProfit(Money profit);
+
+/** A company's running or maintenance cost after any active Maintenance Surge. */
+Money ApAdjustOperatingCost(CompanyID company, Money cost);
 
 /** Whether a company's ground vehicles are slowed by a fuel shortage. */
 bool ApIsFuelShortage(Owner owner);
 
-/**
- * The fastest fast-forward the received Speed Boosts allow, in percent.
- * @return The limit, or 0 when fast-forward is not restricted.
- */
-uint ApFastForwardLimit();
+/** Whether a company's vehicles may load a cargo, which cargosanity forbids until its item arrives. */
+bool ApMayLoadCargo(Owner owner, CargoType cargo);
+
+/** Whether an industry's production is held by an Industry Strike or Boost, so it must not change. */
+bool ApIsIndustryHeld(IndustryID industry);
 
 #endif /* ARCHIPELAGO_AP_ITEMS_H */

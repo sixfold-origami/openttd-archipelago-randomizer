@@ -48,10 +48,12 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 		for (const auto &[key, value] : j.at("settings").items()) data.settings[key] = value.get<int64_t>();
 		data.firs_economy = j.value("firs_economy", -1);
 		data.vehicle_unlock_mode = j.at("vehicle_unlock_mode").get<std::string>();
-		data.wagons_free = j.at("wagons_free").get<bool>();
 		for (const auto &[item, chain] : j.at("chains").items()) {
-			auto &engines = data.chains[ParseInteger<int64_t>(item).value_or(0)];
-			for (const json &ref : chain) engines.push_back(ParseEngineRef(ref));
+			auto &tiers = data.chains[ParseInteger<int64_t>(item).value_or(0)];
+			for (const json &tier : chain) {
+				auto &engines = tiers.emplace_back();
+				for (const json &ref : tier) engines.push_back(ParseEngineRef(ref));
+			}
 		}
 		for (const auto &[item, ref] : j.at("engine_items").items()) data.engine_items[ParseInteger<int64_t>(item).value_or(0)] = ParseEngineRef(ref);
 		for (const auto &[item, effect] : j.at("effects").items()) {
@@ -59,9 +61,12 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 			e.type = effect.at("type").get<std::string>();
 			e.amount = effect.value("amount", int64_t{0});
 			e.days = effect.value("days", 0);
+			e.months = effect.value("months", 0);
 			e.percent = effect.value("percent", 0);
+			e.index = effect.value("index", 0);
 		}
-		data.speed_boosts = j.at("speed_boosts").get<int>();
+		data.cargosanity = j.at("cargosanity").get<bool>();
+		for (const auto &[item, label] : j.at("cargo_items").items()) data.cargo_items[ParseInteger<int64_t>(item).value_or(0)] = label.get<std::string>();
 		for (const json &m : j.at("missions")) {
 			ApMission mission;
 			mission.location = m.at("location").get<int64_t>();
@@ -72,9 +77,7 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 			data.missions.push_back(std::move(mission));
 		}
 		for (const auto &[tier, count] : j.at("tier_unlock_count").items()) data.tier_unlock_count[tier] = count.get<int>();
-		for (const json &s : j.at("shop")) data.shop.push_back({s.at("location").get<int64_t>(), s.at("price").get<int64_t>()});
-		data.shop_free_slots = j.at("shop_free_slots").get<int>();
-		data.shop_slots_per_mission = j.at("shop_slots_per_mission").get<int>();
+		for (const json &s : j.at("shop")) data.shop.push_back({s.at("location").get<int64_t>(), s.at("price").get<int64_t>(), s.at("missions").get<int>()});
 		const json &infra = j.at("infra");
 		auto item_key = [](const std::string &key) { return ParseInteger<int64_t>(key).value_or(0); };
 		for (const auto &[item, v] : infra.at("rail_tracks").items()) data.infra.rail_tracks[item_key(item)] = {v.at(0).get<std::string>(), v.at(1).get<int>()};

@@ -923,6 +923,15 @@ static const Disaster _disasters[] = {
 	{Disaster_CoalMine_Init,        TimerGameCalendar::Year{1950}, TimerGameCalendar::Year{1985}}, // coalmine
 };
 
+/**
+ * Start one disaster right away, whatever the year or settings.
+ * @param index The disaster's position in the disaster table; disasters without a target do nothing.
+ */
+void TriggerDisasterForArchipelago(uint index)
+{
+	if (index < std::size(_disasters)) _disasters[index].init_proc();
+}
+
 static void DoDisaster()
 {
 	std::vector<DisasterInitProc *> available_disasters;

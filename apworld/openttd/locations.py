@@ -12,10 +12,6 @@ MAX_STARS = 500
 RUIN_ID_BASE = 30_000
 MAX_RUINS = 200
 
-# The first slots of the shop are open from the start; each completed mission opens this many more.
-SHOP_FREE_SLOTS = 10
-SHOP_SLOTS_PER_MISSION = 10
-
 
 def shop_location_name(number: int) -> str:
     return f"Shop Slot {number}"

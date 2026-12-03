@@ -364,10 +364,7 @@ std::vector<ApGoalPart> ApGoalProgress()
 bool ApIsShopSlotVisible(size_t index)
 {
 	const ApSlotData &data = _ap_state.slot_data;
-	if (index < static_cast<size_t>(data.shop_free_slots)) return true;
-	if (data.shop_slots_per_mission <= 0) return false;
-	int needed = static_cast<int>((index - data.shop_free_slots) / data.shop_slots_per_mission) + 1;
-	return ApMissionsDone() >= needed;
+	return index < data.shop.size() && ApMissionsDone() >= data.shop[index].missions;
 }
 
 bool ApIsShopSlotBought(size_t index)

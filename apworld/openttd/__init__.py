@@ -12,18 +12,22 @@ from worlds.AutoWorld import WebWorld, World
 
 from .data import LANDSCAPES, VEHICLE_TYPES, Engine, data_name, load_climate
 from .infrastructure import InfraPlan
-from .items import (EFFECT_ITEMS, GAME_NAME, ITEM_NAME_GROUPS, ITEM_NAME_TO_ID, SPEED_BOOST, STAR_VISIBILITY,
-                    STAR_VISIBILITY_LEVELS, TRAP_ITEMS, UTILITY_ITEMS, OpenTTDItem, classification_of)
-from .locations import (LOCATION_NAME_TO_ID, SHOP_FREE_SLOTS, SHOP_SLOTS_PER_MISSION, ruin_location_name,
-                        shop_location_name, star_location_name)
-from .missions import MISSION_KINDS_BY_KEY, TIERS, Mission, generate_missions, max_towns_on_map, tier_counts
-from .options import OpenTTDOptions, option_groups
-from .rules import (TIER_FLEET_SHARE, OpenTTDLogic, all_of, mission_rule, shop_rule, tier_done_item, victory_rule)
-from .vehicles import MODE_PER_CLASS, MODE_PER_ROLE, MODE_INDIVIDUAL, VehicleUnlocks, build_vehicle_unlocks
+from .items import (EFFECT_ITEMS, GAME_NAME, ITEM_NAME_GROUPS, ITEM_NAME_TO_ID, STAR_VISIBILITY, STAR_VISIBILITY_LEVELS,
+                    TRAP_ITEMS, UTILITY_ITEMS, EffectItem, OpenTTDItem, classification_of)
+from .locations import LOCATION_NAME_TO_ID, ruin_location_name, shop_location_name, star_location_name
+from .missions import MISSION_KINDS_BY_KEY, REQ_CARGO, TIERS, Mission, generate_missions, max_towns_on_map
+from .options import CLASS_OPTION_KEYS, OpenTTDOptions, ProgressiveItemCountPreset, option_groups
+from .rules import (TIER_FLEET_SHARE, OpenTTDLogic, all_of, deliverable_event, mission_rule, shop_rule, tier_done_item,
+                    victory_rule)
+from .vehicles import MODE_PER_CLASS, MODE_INDIVIDUAL, VehicleUnlocks, build_vehicle_unlocks
 
-SLOT_DATA_VERSION = 1
+SLOT_DATA_VERSION = 2
 
-VEHICLE_MODES = (MODE_PER_CLASS, MODE_PER_ROLE, MODE_INDIVIDUAL)
+# Keyed by the VehicleUnlockMode option value.
+VEHICLE_MODES = {0: MODE_PER_CLASS, 1: MODE_INDIVIDUAL}
+
+# The whole shop is open once this share of the missions is complete.
+SHOP_FULLY_OPEN_MISSION_SHARE = 0.25
 
 # Option value of StartingVehicleType mapped to a vehicle class; 0 ("any") picks at random.
 STARTING_VEHICLE_TYPES = {1: "train", 2: "road", 3: "aircraft", 4: "ship"}
@@ -105,6 +109,7 @@ class OpenTTDWorld(World):
     starting_items: List[str]
     trap_names: List[str]
     shop_prices: List[int]
+    cargo_items: List[str]
     world_seed: int
     ruins: List[List[Tuple[str, int]]]
 
@@ -115,9 +120,8 @@ class OpenTTDWorld(World):
             self.firs_economy = self.options.firs_economy.value
         climate = load_climate(data_name(landscape, self.firs_economy))
         mode = VEHICLE_MODES[self.options.vehicle_unlock_mode.value]
-        wagons_free = not self.options.enable_wagon_unlocks.value
         year_shuffle = {t: self.options.progressive_year_shuffle.years_for(t) for t in VEHICLE_TYPES}
-        self.unlocks = build_vehicle_unlocks(mode, climate, wagons_free, self.random, year_shuffle)
+        self.unlocks = build_vehicle_unlocks(mode, climate, self.random, year_shuffle, self._tier_counts())
         o = self.options
         self.infra = InfraPlan(
             rail_directions=bool(o.enable_rail_direction_unlocks.value), road_directions=bool(o.enable_road_direction_unlocks.value),
@@ -126,8 +130,10 @@ class OpenTTDWorld(World):
             terraform=bool(o.enable_terraform_unlocks.value), town_actions=bool(o.enable_town_action_unlocks.value),
             trees=o.tree_unlocks.current_key, landscape=o.landscape.value,
         )
-        self.logic = OpenTTDLogic(self.player, self.unlocks, self.infra)
+        self.logic = OpenTTDLogic(self.player, self.unlocks, self.infra, bool(o.cargosanity.value))
         self.world_seed = self.random.getrandbits(31)
+        self.cargo_items = sorted({self.logic.cargo_item(label) for label in self.logic.deliverable_cargoes}
+                                  if o.cargosanity.value else set())
 
         self.starting_items = self._choose_starting_items()
 
@@ -136,23 +142,34 @@ class OpenTTDWorld(World):
         self.missions = generate_missions(self.random, climate, self.options.mission_count.value, max_towns,
                                           self.logic.is_feasible)
 
-        self.trap_names = self._choose_traps()
         self.ruins = self._generate_ruins(climate)
 
         # Every non-padding item needs a location; the shop grows to make room when the missions alone are too few.
+        self.trap_names = []
         pool_size = sum(self._pool_counts().values())
         other_locations = len(self.missions) + self.star_count() + len(self.ruins)
         shop_slots = max(self.options.shop_slots.value, pool_size - other_locations)
         low, high = SHOP_PRICE_RANGES[self.options.shop_price_tier.value]
         self.shop_prices = sorted(_round_price(math.exp(self.random.uniform(math.log(low), math.log(high))))
                                   for _ in range(shop_slots))
+        self.trap_names = self._choose_traps(other_locations + shop_slots - pool_size)
+
+    def _tier_counts(self) -> Optional[Dict[str, int]]:
+        """Copies of each class's progressive item, or None for one copy per vehicle."""
+        preset = self.options.progressive_item_count_preset.value
+        if preset == ProgressiveItemCountPreset.option_base_game:
+            return None
+        values = (ProgressiveItemCountPreset.CARGOLOCK if preset == ProgressiveItemCountPreset.option_cargolock
+                  else self.options.progressive_item_counts.value)
+        default = self.options.progressive_item_counts.default
+        return {t: values.get(key, default[key]) for t, key in CLASS_OPTION_KEYS.items()}
 
     def _choose_starting_items(self) -> List[str]:
         """Pick items that give the player `starting_vehicle_count` usable vehicles, preferring passenger service."""
         owned: Counter = Counter()
         chosen: List[str] = []
         fixed_type = STARTING_VEHICLE_TYPES.get(self.options.starting_vehicle_type.value)
-        usable_types = [t for t in VEHICLE_TYPES if self.logic.carry_alternatives(t, None)]
+        usable_types = [t for t in VEHICLE_TYPES if self.logic.starter_alternatives(t)]
         if fixed_type is not None and fixed_type not in usable_types:
             raise OptionError(f"{self.player_name}: no {fixed_type} vehicles exist in this climate")
 
@@ -163,10 +180,10 @@ class OpenTTDWorld(World):
             vehicle_type = fixed_type or self.random.choice(usable_types)
             # The first vehicle has to be able to carry something; later ones are simply one more engine.
             if pick == 0:
-                candidates = [a for a in self.logic.carry_alternatives(vehicle_type, None) if extra_cost(a) > 0]
+                candidates = [a for a in self.logic.starter_alternatives(vehicle_type) if extra_cost(a) > 0]
             else:
                 candidates = [a for a in self.logic.engine_alternatives(vehicle_type) if extra_cost(a) > 0]
-            if pick == 0:
+            if pick == 0 and "PASS" in self.logic.primary_cargoes:
                 passenger = [a for a in self.logic.carry_alternatives(vehicle_type, "PASS") if extra_cost(a) > 0]
                 cheapest_any = min((extra_cost(a) for a in candidates), default=0)
                 cheapest_passenger = [a for a in passenger
@@ -200,21 +217,20 @@ class OpenTTDWorld(World):
     def star_count(self) -> int:
         return self.options.star_count.value if self.options.enable_stars.value else 0
 
-    def _choose_traps(self) -> List[str]:
-        """Draw the trap items, spread evenly over the traps the player enabled."""
-        enabled = [item.name for option, item in TRAP_ITEMS.items() if getattr(self.options, option).value]
-        if not enabled:
+    def _choose_traps(self, filler_count: int) -> List[str]:
+        """Turn a share of the filler into traps, drawn by the trap weights."""
+        weights = {item.name: self.options.trap_weights.value.get(item.name, 0) for item in TRAP_ITEMS}
+        names = [name for name, weight in weights.items() if weight > 0]
+        count = round(max(0, filler_count) * self.options.trap_frequency.value / 100)
+        if not names or count <= 0:
             return []
-        count = self.options.trap_count.value
-        traps = [enabled[i % len(enabled)] for i in range(count)]
-        self.random.shuffle(traps)
-        return traps
+        return self.random.choices(names, weights=[weights[n] for n in names], k=count)
 
     def _pool_counts(self) -> Dict[str, int]:
         """Every item the pool must contain, apart from the utility items that pad it to the location count."""
         counts = Counter(self.unlocks.item_counts())
+        counts.update(self.cargo_items)
         counts.subtract(Counter(self.starting_items))
-        counts[SPEED_BOOST.name] += self.options.speed_boost_count.value
         counts.update(self.trap_names)
         if self.star_count() > 0:
             counts[STAR_VISIBILITY] += STAR_VISIBILITY_LEVELS
@@ -226,10 +242,17 @@ class OpenTTDWorld(World):
         return min(self.options.mission_tier_unlock_count.value, sum(1 for m in self.missions if m.tier == tier))
 
     def shop_missions_needed(self, index: int) -> int:
-        """Completed missions needed before shop slot `index` (cheapest first) becomes visible."""
-        if index < SHOP_FREE_SLOTS:
-            return 0
-        return (index - SHOP_FREE_SLOTS) // SHOP_SLOTS_PER_MISSION + 1
+        """Completed missions needed before shop slot `index` (cheapest first) becomes visible.
+
+        A first share of the slots is open from the start, and the rest open in even steps with each completed
+        mission until the whole shop is open.
+        """
+        slots = len(self.shop_prices)
+        full = max(1, math.ceil(len(self.missions) * SHOP_FULLY_OPEN_MISSION_SHARE))
+        for done in range(full):
+            if slots * (done + 1) // (full + 1) > index:
+                return done
+        return full
 
     def win_targets(self) -> Dict[str, int]:
         if self.options.win_difficulty.value == WIN_DIFFICULTY_CUSTOM:
@@ -250,6 +273,14 @@ class OpenTTDWorld(World):
     def create_regions(self) -> None:
         menu = Region("Menu", self.player, self.multiworld)
         self.multiworld.regions.append(menu)
+
+        # Events mark each cargo that can be produced and carried, which many other rules build on.
+        for label in sorted(self.logic.deliverable_cargoes):
+            name = deliverable_event(self.logic.cargo_item(label))
+            event = OpenTTDLocation(self.player, name, None, menu)
+            event.access_rule = self.logic.deliverable_rule(label)
+            event.place_locked_item(self._create_event(name))
+            menu.locations.append(event)
 
         for mission in self.missions:
             location = OpenTTDLocation(self.player, mission.location, LOCATION_NAME_TO_ID[mission.location], menu)
@@ -279,8 +310,7 @@ class OpenTTDWorld(World):
         for number, cargoes in enumerate(self.ruins, start=1):
             name = ruin_location_name(number)
             location = OpenTTDLocation(self.player, name, LOCATION_NAME_TO_ID[name], menu)
-            carry_rules = [self.logic.alternatives_rule(self.logic.requirement_alternatives(("cargo",), label))
-                           for label, _ in cargoes]
+            carry_rules = [self.logic.requirement_rule((REQ_CARGO,), label) for label, _ in cargoes]
             location.access_rule = all_of(*carry_rules, self.logic.fleet_rule(TIER_FLEET_SHARE["medium"]))
             menu.locations.append(location)
 
@@ -312,6 +342,21 @@ class OpenTTDWorld(World):
     def get_filler_item_name(self) -> str:
         return self.random.choices([u.name for u in UTILITY_ITEMS], weights=[u.weight for u in UTILITY_ITEMS])[0]
 
+    def _effect(self, item: EffectItem) -> Dict[str, object]:
+        """What the game should do for an effect item, with the durations and strengths set by the options."""
+        o = self.options
+        params: Dict[str, Dict[str, int]] = {
+            "recession": {"months": o.recession_months.value, "percent": o.recession_payment_percent.value},
+            "maintenance_surge": {"months": o.maintenance_surge_months.value, "percent": o.maintenance_surge_percent.value},
+            "fuel_shortage": {"days": o.fuel_shortage_days.value},
+            "breakdown_crisis": {"months": o.breakdown_crisis_months.value},
+            "industry_strike": {"months": o.industry_strike_months.value},
+            "product_recall": {"months": o.product_recall_months.value, "percent": o.product_recall_percent.value},
+            "high_demand": {"months": o.high_demand_months.value, "percent": o.high_demand_payment_percent.value},
+            "industry_boost": {"months": o.industry_boost_months.value},
+        }
+        return {**item.effect, **params.get(str(item.effect["type"]), {})}
+
     def fill_slot_data(self) -> Dict[str, Any]:
         def engine_ref(engine: Engine) -> List[Any]:
             return [engine.type, engine.grfid, engine.local_id]
@@ -322,20 +367,20 @@ class OpenTTDWorld(World):
             "settings": {name: getattr(self.options, name).value for name in WORLD_SETTING_OPTIONS},
             "firs_economy": -1 if self.firs_economy is None else self.firs_economy,
             "vehicle_unlock_mode": self.unlocks.mode,
-            "wagons_free": self.unlocks.wagons_free,
-            "chains": {str(ITEM_NAME_TO_ID[item]): [engine_ref(e) for e in chain]
-                       for item, chain in self.unlocks.chains.items()},
+            "chains": {str(ITEM_NAME_TO_ID[item]): [[engine_ref(e) for e in tier] for tier in tiers]
+                       for item, tiers in self.unlocks.chains.items()},
             "engine_items": {str(ITEM_NAME_TO_ID[item]): engine_ref(e)
                              for item, e in self.unlocks.single_items.items()},
-            "effects": {str(item.item_id): item.effect for item in EFFECT_ITEMS},
-            "speed_boosts": self.options.speed_boost_count.value,
+            "effects": {str(item.item_id): self._effect(item) for item in EFFECT_ITEMS},
+            "cargosanity": bool(self.options.cargosanity.value),
+            "cargo_items": {str(ITEM_NAME_TO_ID[self.logic.cargo_item(label)]): label
+                            for label in sorted(self.logic.deliverable_cargoes)},
             "infra": self.infra.slot_data(ITEM_NAME_TO_ID),
             "missions": [m.to_slot_data(LOCATION_NAME_TO_ID[m.location]) for m in self.missions],
             "tier_unlock_count": {tier: self.tier_gate_count(tier) for tier in TIERS},
-            "shop": [{"location": LOCATION_NAME_TO_ID[shop_location_name(i + 1)], "price": price}
+            "shop": [{"location": LOCATION_NAME_TO_ID[shop_location_name(i + 1)], "price": price,
+                      "missions": self.shop_missions_needed(i)}
                      for i, price in enumerate(self.shop_prices)],
-            "shop_free_slots": SHOP_FREE_SLOTS,
-            "shop_slots_per_mission": SHOP_SLOTS_PER_MISSION,
             "stars": {
                 "locations": [LOCATION_NAME_TO_ID[star_location_name(n)] for n in range(1, self.star_count() + 1)],
                 "visibility_item": ITEM_NAME_TO_ID[STAR_VISIBILITY],

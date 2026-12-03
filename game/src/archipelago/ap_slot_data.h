@@ -37,6 +37,7 @@ struct ApMission {
 struct ApShopSlot {
 	int64_t location = 0;
 	int64_t price = 0;
+	int missions = 0; ///< Completed missions needed before the slot can be seen.
 };
 
 /** Targets that must all be met at once to win. */
@@ -51,10 +52,12 @@ struct ApGoal {
 
 /** What a non-vehicle item does when it is received. */
 struct ApEffect {
-	std::string type; ///< For example "cash", "recession" or "speed_boost".
+	std::string type; ///< For example "cash", "recession" or "disaster".
 	int64_t amount = 0; ///< Money involved, where the effect has any.
-	int days = 0; ///< How long the effect lasts, for timed effects.
+	int days = 0; ///< How long the effect lasts, for effects timed in days.
+	int months = 0; ///< How long the effect lasts, for effects timed in months.
 	int percent = 0; ///< Percentage involved, where the effect has any.
+	int index = 0; ///< Which one of several, such as the game's disaster number.
 };
 
 /** Collectable stars on the map. */
@@ -98,16 +101,14 @@ struct ApSlotData {
 	std::map<std::string, int64_t> settings; ///< World options keyed by Archipelago option name.
 	int firs_economy = -1; ///< FIRS economy parameter, or -1 when FIRS is not used.
 	std::string vehicle_unlock_mode;
-	bool wagons_free = true;
-	std::map<int64_t, std::vector<ApEngineRef>> chains; ///< Progressive item id to the engines it unlocks, in order.
+	std::map<int64_t, std::vector<std::vector<ApEngineRef>>> chains; ///< Progressive item id to the tiers of engines its copies unlock, in order.
 	std::map<int64_t, ApEngineRef> engine_items; ///< Item id to the single engine it unlocks.
 	std::map<int64_t, ApEffect> effects; ///< Item id to what the item does, for items that are not vehicles.
-	int speed_boosts = 0; ///< Speed Boost items in the pool; 0 means fast-forward is not restricted.
+	bool cargosanity = false; ///< Whether cargo cannot be loaded until its item is received.
+	std::map<int64_t, std::string> cargo_items; ///< Item id to the label of the cargo it unlocks.
 	std::vector<ApMission> missions;
 	std::map<std::string, int> tier_unlock_count; ///< Missions of a tier needed before the next tier opens.
 	std::vector<ApShopSlot> shop; ///< Cheapest first.
-	int shop_free_slots = 0;
-	int shop_slots_per_mission = 0;
 	ApInfraData infra;
 	ApStarsData stars;
 	ApRuinsData ruins;
@@ -117,7 +118,7 @@ struct ApSlotData {
 };
 
 /** The slot data version this build understands. */
-static constexpr int AP_SLOT_DATA_VERSION = 1;
+static constexpr int AP_SLOT_DATA_VERSION = 2;
 
 /**
  * Parse slot data as sent by the server.

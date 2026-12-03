@@ -77,12 +77,19 @@ std::string ApStateToJson()
 			return stars;
 		}()},
 		{"timed", {
-			{"cargo_bonus_until", _ap_state.timed.cargo_bonus_until},
 			{"reliability_until", _ap_state.timed.reliability_until},
 			{"station_boost_until", _ap_state.timed.station_boost_until},
 			{"fuel_shortage_until", _ap_state.timed.fuel_shortage_until},
-			{"license_revoke_until", _ap_state.timed.license_revoke_until},
-			{"license_revoke_type", _ap_state.timed.license_revoke_type},
+			{"payment_until", _ap_state.timed.payment_until},
+			{"payment_percent", _ap_state.timed.payment_percent},
+			{"costs_until", _ap_state.timed.costs_until},
+			{"costs_percent", _ap_state.timed.costs_percent},
+			{"breakdowns_until", _ap_state.timed.breakdowns_until},
+			{"breakdowns_saved", _ap_state.timed.breakdowns_saved},
+			{"strike", {_ap_state.timed.strike.until, _ap_state.timed.strike.industry, _ap_state.timed.strike.saved_level}},
+			{"boost", {_ap_state.timed.boost.until, _ap_state.timed.boost.industry, _ap_state.timed.boost.saved_level}},
+			{"recall_until", _ap_state.timed.recall_until},
+			{"recalled", _ap_state.timed.recalled},
 		}},
 	};
 	return j.dump();
@@ -122,12 +129,24 @@ std::string ApStateFromJson(const std::string &text)
 
 		if (j.contains("timed")) {
 			const json &t = j.at("timed");
-			state.timed.cargo_bonus_until = t.value("cargo_bonus_until", 0);
 			state.timed.reliability_until = t.value("reliability_until", 0);
 			state.timed.station_boost_until = t.value("station_boost_until", 0);
 			state.timed.fuel_shortage_until = t.value("fuel_shortage_until", 0);
-			state.timed.license_revoke_until = t.value("license_revoke_until", 0);
-			state.timed.license_revoke_type = t.value("license_revoke_type", -1);
+			state.timed.payment_until = t.value("payment_until", 0);
+			state.timed.payment_percent = t.value("payment_percent", 100);
+			state.timed.costs_until = t.value("costs_until", 0);
+			state.timed.costs_percent = t.value("costs_percent", 0);
+			state.timed.breakdowns_until = t.value("breakdowns_until", 0);
+			state.timed.breakdowns_saved = t.value("breakdowns_saved", -1);
+			auto read_override = [&t](const char *key, ApIndustryOverride &out) {
+				if (!t.contains(key)) return;
+				const json &o = t.at(key);
+				out = {o.at(0).get<int32_t>(), o.at(1).get<int32_t>(), o.at(2).get<uint8_t>()};
+			};
+			read_override("strike", state.timed.strike);
+			read_override("boost", state.timed.boost);
+			state.timed.recall_until = t.value("recall_until", 0);
+			state.timed.recalled = t.value("recalled", std::vector<uint16_t>{});
 		}
 
 		const json &stats = j.at("stats");

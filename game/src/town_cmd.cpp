@@ -3579,6 +3579,32 @@ static CommandCost TownActionFundBuildings(Town *t, DoCommandFlags flags)
 }
 
 /**
+ * Build a company's statue in a town, without cost or permission checks.
+ * @param t The town.
+ * @param company The company honoured by the statue.
+ * @return Whether a statue was built.
+ */
+bool BuildStatueForArchipelago(Town *t, CompanyID company)
+{
+	if (t->statues.Test(company)) return false;
+	Backup<CompanyID> cur_company(_current_company, company);
+	bool built = TownActionBuildStatue(t, DoCommandFlag::Execute).Succeeded() && t->statues.Test(company);
+	cur_company.Restore();
+	SetWindowDirty(WC_TOWN_VIEW, t->index);
+	return built;
+}
+
+/**
+ * Start a town's road reconstruction, without cost or permission checks.
+ * @param t The town whose roads are rebuilt.
+ */
+void RebuildTownRoadsForArchipelago(Town *t)
+{
+	t->road_build_months = 6;
+	SetWindowDirty(WC_TOWN_VIEW, t->index);
+}
+
+/**
  * Start a town's building programme as if it had been funded, without cost or permission checks.
  * @param t The town that should grow.
  */

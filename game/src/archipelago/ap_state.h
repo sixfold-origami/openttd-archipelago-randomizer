@@ -49,14 +49,28 @@ struct ApScoutInfo {
 	bool for_self = false;
 };
 
+/** An industry whose production level was changed for a while, to be put back afterwards. */
+struct ApIndustryOverride {
+	int32_t until = 0;
+	int32_t industry = -1; ///< IndustryID, or -1 when there is none.
+	uint8_t saved_level = 0; ///< Production level to restore.
+};
+
 /** Effects of received items that last for a while; dates are economy dates, 0 when not active. */
 struct ApTimedEffects {
-	int32_t cargo_bonus_until = 0;
 	int32_t reliability_until = 0;
 	int32_t station_boost_until = 0;
 	int32_t fuel_shortage_until = 0;
-	int32_t license_revoke_until = 0;
-	int license_revoke_type = -1; ///< VehicleType that cannot be bought while the licence is revoked.
+	int32_t payment_until = 0;
+	int payment_percent = 100; ///< Cargo payment during a Recession or High Demand Period.
+	int32_t costs_until = 0;
+	int costs_percent = 0; ///< Extra operating costs during a Maintenance Surge.
+	int32_t breakdowns_until = 0;
+	int breakdowns_saved = -1; ///< Breakdown setting to restore when a Breakdown Crisis ends.
+	ApIndustryOverride strike; ///< Industry Strike.
+	ApIndustryOverride boost; ///< Industry Boost.
+	int32_t recall_until = 0;
+	std::vector<uint16_t> recalled; ///< EngineIDs off the market during a Product Recall.
 };
 
 /** A star waiting on the map to be collected. */

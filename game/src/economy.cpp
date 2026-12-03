@@ -1462,7 +1462,7 @@ struct FinalizeRefitAction
 	 */
 	bool operator()(Vehicle *v)
 	{
-		if (this->do_reserve) {
+		if (this->do_reserve && ApMayLoadCargo(v->owner, v->cargo_type)) {
 			this->st->goods[v->cargo_type].GetOrCreateData().cargo.Reserve(v->cargo_cap - v->cargo.RemainingCount(),
 					&v->cargo, this->next_station, v->GetCargoTile());
 		}
@@ -1553,7 +1553,7 @@ struct ReserveCargoAction {
 
 	bool operator()(Vehicle *v)
 	{
-		if (v->cargo_cap > v->cargo.RemainingCount() && MayLoadUnderExclusiveRights(st, v)) {
+		if (v->cargo_cap > v->cargo.RemainingCount() && MayLoadUnderExclusiveRights(st, v) && ApMayLoadCargo(v->owner, v->cargo_type)) {
 			st->goods[v->cargo_type].GetOrCreateData().cargo.Reserve(v->cargo_cap - v->cargo.RemainingCount(),
 					&v->cargo, next_station, v->GetCargoTile());
 		}
@@ -1775,7 +1775,8 @@ static void LoadUnloadVehicle(Vehicle *front)
 		/* Capacity available for loading more cargo. */
 		uint cap_left = v->cargo_cap - v->cargo.StoredCount();
 
-		if (cap_left > 0) {
+		/* Under Archipelago cargosanity, cargo that is still locked is never loaded. */
+		if (cap_left > 0 && ApMayLoadCargo(v->owner, v->cargo_type)) {
 			/* If vehicle can load cargo, reset time_since_pickup. */
 			ge->time_since_pickup = 0;
 
