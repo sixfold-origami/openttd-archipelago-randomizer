@@ -34,6 +34,7 @@
 #include "../core/random_func.hpp"
 #include "../gfx_func.h"
 #include "../industry.h"
+#include "../industrytype.h"
 #include "../station_base.h"
 #include "../timer/timer.h"
 #include "../timer/timer_game_economy.h"
@@ -621,6 +622,29 @@ bool ApMayLoadCargo(Owner owner, CargoType cargo)
 	}
 	/* Cargo the slot has no item for can never be unlocked, so it is never locked either. */
 	return !known;
+}
+
+bool ApIsIndustryUnservable(const Industry *industry)
+{
+	if (!ApIsActive() || !_ap_state.slot_data.cargosanity) return false;
+	/* Processing industries are served by delivering to them, the others by picking up from them. */
+	bool processing = GetIndustrySpec(industry->type)->life_type.Test(IndustryLifeType::Processing);
+	bool any_cargo = false;
+	auto servable = [&](CargoType cargo) {
+		if (!IsValidCargoType(cargo)) return false;
+		any_cargo = true;
+		return ApMayLoadCargo(_local_company, cargo);
+	};
+	if (processing) {
+		for (const auto &a : industry->accepted) {
+			if (servable(a.cargo)) return false;
+		}
+	} else {
+		for (const auto &p : industry->produced) {
+			if (servable(p.cargo)) return false;
+		}
+	}
+	return any_cargo;
 }
 
 bool ApIsIndustryHeld(IndustryID industry)

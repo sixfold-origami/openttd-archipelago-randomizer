@@ -50,4 +50,7 @@ bool ApMayLoadCargo(Owner owner, CargoType cargo);
 /** Whether an industry's production is held by an Industry Strike or Boost, so it must not change. */
 bool ApIsIndustryHeld(IndustryID industry);
 
+/** Whether cargosanity keeps the player from serving an industry at all, because all its relevant cargo is locked. */
+bool ApIsIndustryUnservable(const Industry *industry);
+
 #endif /* ARCHIPELAGO_AP_ITEMS_H */

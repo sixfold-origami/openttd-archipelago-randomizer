@@ -2876,6 +2876,14 @@ static void ChangeIndustryProduction(Industry *i, bool monthly)
 	/* An Archipelago strike or boost holds the industry's production until it ends. */
 	if (ApIsIndustryHeld(i->index)) return;
 
+	/* Under Archipelago cargosanity, an industry the player cannot serve yet neither declines nor closes. */
+	IndustryControlFlags ctlflags = i->ctlflags;
+	if (ApIsIndustryUnservable(i)) {
+		ctlflags.Set({IndustryControlFlag::NoClosure, IndustryControlFlag::NoProductionDecrease});
+		/* Its abandonment clock stands still too, so it does not close the moment it becomes servable. */
+		if (GetIndustrySpec(i->type)->life_type.Test(IndustryLifeType::Processing)) i->last_prod_year = TimerGameEconomy::year;
+	}
+
 	StringID str = STR_NULL;
 	bool closeit = false;
 	const IndustrySpec *indspec = GetIndustrySpec(i->type);
@@ -2938,9 +2946,11 @@ static void ChangeIndustryProduction(Industry *i, bool monthly)
 				}
 			}
 		} else if (_settings_game.economy.type == ET_SMOOTH) {
-			closeit = !i->ctlflags.Any({IndustryControlFlag::NoClosure, IndustryControlFlag::NoProductionDecrease});
+			closeit = !ctlflags.Any({IndustryControlFlag::NoClosure, IndustryControlFlag::NoProductionDecrease});
 			for (auto &p : i->produced) {
 				if (!IsValidCargoType(p.cargo)) continue;
+				/* Cargo still locked by Archipelago cargosanity cannot be transported, so it does not decline either. */
+				if (!ApMayLoadCargo(_local_company, p.cargo)) continue;
 				uint32_t r = Random();
 				int old_prod, new_prod, percent;
 				/* If over 60% is transported, mult is 1, else mult is -1. */
@@ -2971,8 +2981,8 @@ static void ChangeIndustryProduction(Industry *i, bool monthly)
 				}
 
 				/* If override flags are set, prevent actually changing production if any was decided on */
-				if (i->ctlflags.Test(IndustryControlFlag::NoProductionDecrease) && new_prod < old_prod) continue;
-				if (i->ctlflags.Test(IndustryControlFlag::NoProductionIncrease) && new_prod > old_prod) continue;
+				if (ctlflags.Test(IndustryControlFlag::NoProductionDecrease) && new_prod < old_prod) continue;
+				if (ctlflags.Test(IndustryControlFlag::NoProductionIncrease) && new_prod > old_prod) continue;
 
 				/* Do not stop closing the industry when it has the lowest possible production rate */
 				if (new_prod == old_prod && old_prod > 1) {
@@ -2994,9 +3004,9 @@ static void ChangeIndustryProduction(Industry *i, bool monthly)
 	}
 
 	/* If override flags are set, prevent actually changing production if any was decided on */
-	if (i->ctlflags.Test(IndustryControlFlag::NoProductionDecrease) && (div > 0 || increment < 0)) return;
-	if (i->ctlflags.Test(IndustryControlFlag::NoProductionIncrease) && (mul > 0 || increment > 0)) return;
-	if (i->ctlflags.Test(IndustryControlFlag::ExternalProdLevel)) {
+	if (ctlflags.Test(IndustryControlFlag::NoProductionDecrease) && (div > 0 || increment < 0)) return;
+	if (ctlflags.Test(IndustryControlFlag::NoProductionIncrease) && (mul > 0 || increment > 0)) return;
+	if (ctlflags.Test(IndustryControlFlag::ExternalProdLevel)) {
 		div = 0;
 		mul = 0;
 		increment = 0;
@@ -3042,7 +3052,7 @@ static void ChangeIndustryProduction(Industry *i, bool monthly)
 	if (recalculate_multipliers) i->RecomputeProductionMultipliers();
 
 	/* Close if needed and allowed */
-	if (closeit && !CheckIndustryCloseDownProtection(i->type) && !i->ctlflags.Test(IndustryControlFlag::NoClosure)) {
+	if (closeit && !CheckIndustryCloseDownProtection(i->type) && !ctlflags.Test(IndustryControlFlag::NoClosure)) {
 		i->prod_level = PRODLEVEL_CLOSURE;
 		SetWindowDirty(WC_INDUSTRY_VIEW, i->index);
 		str = indspec->closure_text;
