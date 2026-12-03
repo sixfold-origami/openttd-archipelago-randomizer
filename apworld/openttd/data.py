@@ -1,4 +1,5 @@
-"""Static game data (engines and cargoes per climate), as exported by the game's `ap_dump_game_data` command."""
+"""Static game data (engines, cargoes and industries per climate), as exported by the game's `ap_dump_game_data`
+command."""
 
 from __future__ import annotations
 
@@ -39,6 +40,21 @@ class Cargo:
     name: str
     is_freight: bool
     town_effect: int
+    town_produced: bool
+
+
+@dataclass(frozen=True)
+class Industry:
+    """One industry type: what it produces, and what it needs delivered to produce it.
+
+    Processing industries only produce from cargo delivered to them; the others produce on their own, even
+    when they also accept cargo.
+    """
+
+    name: str
+    produces: FrozenSet[str]
+    accepts: FrozenSet[str]
+    processing: bool
 
 
 @dataclass(frozen=True)
@@ -85,11 +101,12 @@ class Engine:
 
 @dataclass(frozen=True)
 class ClimateData:
-    """Every engine and cargo available in one climate."""
+    """Every engine, cargo and industry available in one climate."""
 
     landscape: str
     cargoes: Dict[str, Cargo]
     engines: Tuple[Engine, ...]
+    industries: Tuple[Industry, ...]
 
     def engines_of_type(self, vehicle_type: str, include_wagons: bool = False) -> List[Engine]:
         return [e for e in self.engines if e.type == vehicle_type and (include_wagons or not e.is_wagon)]
@@ -129,9 +146,12 @@ def load_climate(landscape: str) -> ClimateData:
     if raw_bytes is None:
         raise FileNotFoundError(f"missing game data for {landscape}")
     raw = json.loads(raw_bytes)
-    cargoes = {c["label"]: Cargo(c["label"], c["name"], bool(c["is_freight"]), int(c["town_effect"])) for c in raw["cargoes"]}
+    cargoes = {c["label"]: Cargo(c["label"], c["name"], bool(c["is_freight"]), int(c["town_effect"]),
+                                 bool(c["town_produced"])) for c in raw["cargoes"]}
     engines = tuple(_parse_engine(e) for e in raw["engines"])
-    return ClimateData(landscape, cargoes, engines)
+    industries = tuple(Industry(i["name"], frozenset(i["produces"]), frozenset(i["accepts"]), bool(i["processing"]))
+                       for i in raw["industries"])
+    return ClimateData(landscape, cargoes, engines, industries)
 
 
 # FIRS economies by the value of FIRS's economy parameter; FIRS does not support Toyland.

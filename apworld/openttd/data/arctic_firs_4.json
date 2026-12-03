@@ -4,175 +4,204 @@
 			"is_freight": true,
 			"label": "GRVL",
 			"name": "Aggregates",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "BEER",
 			"name": "Alcohol",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "BDMT",
 			"name": "Building Materials",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "CASS",
 			"name": "Cassava",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "CHEM",
 			"name": "Chemicals",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "CLAY",
 			"name": "Clay",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "JAVA",
 			"name": "Coffee",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "COPR",
 			"name": "Copper",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "CORE",
 			"name": "Copper Ore",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "DIAM",
 			"name": "Diamonds",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "EOIL",
 			"name": "Edible Oil",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "ENSP",
 			"name": "Engineering Supplies",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "FMSP",
 			"name": "Farm Supplies",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "FOOD",
 			"name": "Food",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "FRUT",
 			"name": "Fruit",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "GOOD",
 			"name": "Goods",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "LVST",
 			"name": "Livestock",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "WOOD",
 			"name": "Logs",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": false,
 			"label": "MAIL",
 			"name": "Mail",
-			"town_effect": 2
+			"town_effect": 2,
+			"town_produced": true
 		},
 		{
 			"is_freight": true,
 			"label": "MAIZ",
 			"name": "Maize",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "MNO2",
 			"name": "Manganese",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "NUTS",
 			"name": "Nuts",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "OIL_",
 			"name": "Oil",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": false,
 			"label": "PASS",
 			"name": "Passengers",
-			"town_effect": 1
+			"town_effect": 1,
+			"town_produced": true
 		},
 		{
 			"is_freight": true,
 			"label": "PETR",
 			"name": "Petroleum Fuels",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "PHOS",
 			"name": "Phosphate",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "RUBR",
 			"name": "Rubber",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "SAND",
 			"name": "Sand",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "WDPR",
 			"name": "Timber",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		}
 	],
 	"engines": [
@@ -2621,6 +2650,336 @@
 			"max_speed": 512,
 			"name": "Guru X2 Helicopter",
 			"type": "aircraft"
+		}
+	],
+	"industries": [
+		{
+			"accepts": [
+				"FMSP"
+			],
+			"name": "Arable Farm",
+			"processing": false,
+			"produces": [
+				"CASS",
+				"NUTS"
+			]
+		},
+		{
+			"accepts": [
+				"COPR",
+				"FRUT",
+				"WDPR"
+			],
+			"name": "Port",
+			"processing": false,
+			"produces": [
+				"GOOD",
+				"ENSP"
+			]
+		},
+		{
+			"accepts": [
+				"MNO2",
+				"PHOS",
+				"BDMT"
+			],
+			"name": "Wharf",
+			"processing": false,
+			"produces": [
+				"CHEM",
+				"FMSP"
+			]
+		},
+		{
+			"accepts": [
+				"ENSP"
+			],
+			"name": "Quarry",
+			"processing": false,
+			"produces": [
+				"SAND",
+				"GRVL"
+			]
+		},
+		{
+			"accepts": [
+				"FMSP"
+			],
+			"name": "Forest",
+			"processing": false,
+			"produces": [
+				"WOOD"
+			]
+		},
+		{
+			"accepts": [
+				"WOOD"
+			],
+			"name": "Sawmill",
+			"processing": true,
+			"produces": [
+				"WDPR"
+			]
+		},
+		{
+			"accepts": [
+				"ENSP"
+			],
+			"name": "Phosphate Mine",
+			"processing": false,
+			"produces": [
+				"PHOS",
+				"CLAY"
+			]
+		},
+		{
+			"accepts": [
+				"ENSP"
+			],
+			"name": "Oil Wells",
+			"processing": false,
+			"produces": [
+				"OIL_"
+			]
+		},
+		{
+			"accepts": [
+				"SAND",
+				"CHEM"
+			],
+			"name": "Glass Works",
+			"processing": true,
+			"produces": [
+				"BDMT",
+				"GOOD"
+			]
+		},
+		{
+			"accepts": [
+				"FMSP"
+			],
+			"name": "Farm",
+			"processing": false,
+			"produces": [
+				"MAIZ",
+				"LVST"
+			]
+		},
+		{
+			"accepts": [
+				"FMSP"
+			],
+			"name": "Fruit Plantation",
+			"processing": false,
+			"produces": [
+				"FRUT"
+			]
+		},
+		{
+			"accepts": [
+				"CASS",
+				"MAIZ"
+			],
+			"name": "Flour Mill",
+			"processing": true,
+			"produces": [
+				"FOOD"
+			]
+		},
+		{
+			"accepts": [
+				"FRUT",
+				"MAIZ"
+			],
+			"name": "Brewery",
+			"processing": true,
+			"produces": [
+				"BEER"
+			]
+		},
+		{
+			"accepts": [
+				"LVST"
+			],
+			"name": "Stockyard",
+			"processing": true,
+			"produces": [
+				"FOOD"
+			]
+		},
+		{
+			"accepts": [
+				"WDPR",
+				"CHEM"
+			],
+			"name": "Timber Yard",
+			"processing": true,
+			"produces": [
+				"BDMT"
+			]
+		},
+		{
+			"accepts": [
+				"FMSP"
+			],
+			"name": "Coffee Estate",
+			"processing": false,
+			"produces": [
+				"JAVA",
+				"FRUT"
+			]
+		},
+		{
+			"accepts": [
+				"DIAM",
+				"JAVA",
+				"RUBR"
+			],
+			"name": "Trading Post",
+			"processing": false,
+			"produces": [
+				"ENSP",
+				"FMSP"
+			]
+		},
+		{
+			"accepts": [
+				"FMSP"
+			],
+			"name": "Rubber Plantation",
+			"processing": false,
+			"produces": [
+				"RUBR"
+			]
+		},
+		{
+			"accepts": [
+				"NUTS",
+				"FRUT"
+			],
+			"name": "Food Processing Plant",
+			"processing": true,
+			"produces": [
+				"EOIL",
+				"FOOD"
+			]
+		},
+		{
+			"accepts": [
+				"GOOD",
+				"BDMT"
+			],
+			"name": "Hardware Store",
+			"processing": false,
+			"produces": []
+		},
+		{
+			"accepts": [
+				"FOOD",
+				"BEER",
+				"PASS"
+			],
+			"name": "Hotel",
+			"processing": false,
+			"produces": [
+				"PASS"
+			]
+		},
+		{
+			"accepts": [
+				"FOOD",
+				"GOOD",
+				"PETR"
+			],
+			"name": "Petrol Station",
+			"processing": false,
+			"produces": []
+		},
+		{
+			"accepts": [
+				"FOOD",
+				"GOOD",
+				"BEER"
+			],
+			"name": "General Store",
+			"processing": false,
+			"produces": []
+		},
+		{
+			"accepts": [
+				"BDMT"
+			],
+			"name": "Builders Yard",
+			"processing": false,
+			"produces": []
+		},
+		{
+			"accepts": [
+				"ENSP"
+			],
+			"name": "Copper Ore Mine",
+			"processing": false,
+			"produces": [
+				"CORE"
+			]
+		},
+		{
+			"accepts": [
+				"CORE",
+				"CHEM"
+			],
+			"name": "Copper Smelter",
+			"processing": true,
+			"produces": [
+				"COPR"
+			]
+		},
+		{
+			"accepts": [
+				"PETR",
+				"CLAY",
+				"GRVL"
+			],
+			"name": "Cement Plant",
+			"processing": true,
+			"produces": [
+				"BDMT"
+			]
+		},
+		{
+			"accepts": [
+				"BDMT",
+				"PETR",
+				"GOOD"
+			],
+			"name": "Supply Yard",
+			"processing": true,
+			"produces": [
+				"ENSP",
+				"FMSP"
+			]
+		},
+		{
+			"accepts": [
+				"EOIL",
+				"OIL_"
+			],
+			"name": "Liquids Terminal",
+			"processing": false,
+			"produces": [
+				"CHEM",
+				"PETR"
+			]
+		},
+		{
+			"accepts": [
+				"ENSP"
+			],
+			"name": "Manganese Mine",
+			"processing": false,
+			"produces": [
+				"MNO2"
+			]
 		}
 	],
 	"landscape": "arctic"

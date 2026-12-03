@@ -4,67 +4,78 @@
 			"is_freight": false,
 			"label": "PASS",
 			"name": "Passengers",
-			"town_effect": 1
+			"town_effect": 1,
+			"town_produced": true
 		},
 		{
 			"is_freight": true,
 			"label": "COAL",
 			"name": "Coal",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": false,
 			"label": "MAIL",
 			"name": "Mail",
-			"town_effect": 2
+			"town_effect": 2,
+			"town_produced": true
 		},
 		{
 			"is_freight": true,
 			"label": "OIL_",
 			"name": "Oil",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "LVST",
 			"name": "Livestock",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "GOOD",
 			"name": "Goods",
-			"town_effect": 3
+			"town_effect": 3,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "GRAI",
 			"name": "Grain",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "WOOD",
 			"name": "Wood",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "IORE",
 			"name": "Iron Ore",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "STEL",
 			"name": "Steel",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "VALU",
 			"name": "Valuables",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		}
 	],
 	"engines": [
@@ -2439,6 +2450,118 @@
 			"max_speed": 512,
 			"name": "Guru X2 Helicopter",
 			"type": "aircraft"
+		}
+	],
+	"industries": [
+		{
+			"accepts": [],
+			"name": "Coal Mine",
+			"processing": false,
+			"produces": [
+				"COAL"
+			]
+		},
+		{
+			"accepts": [
+				"COAL"
+			],
+			"name": "Power Station",
+			"processing": false,
+			"produces": []
+		},
+		{
+			"accepts": [
+				"WOOD"
+			],
+			"name": "Sawmill",
+			"processing": true,
+			"produces": [
+				"GOOD"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Forest",
+			"processing": false,
+			"produces": [
+				"WOOD"
+			]
+		},
+		{
+			"accepts": [
+				"OIL_"
+			],
+			"name": "Oil Refinery",
+			"processing": true,
+			"produces": [
+				"GOOD"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Oil Rig",
+			"processing": false,
+			"produces": [
+				"OIL_",
+				"PASS"
+			]
+		},
+		{
+			"accepts": [
+				"LVST",
+				"GRAI",
+				"STEL"
+			],
+			"name": "Factory",
+			"processing": true,
+			"produces": [
+				"GOOD"
+			]
+		},
+		{
+			"accepts": [
+				"IORE"
+			],
+			"name": "Steel Mill",
+			"processing": true,
+			"produces": [
+				"STEL"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Farm",
+			"processing": false,
+			"produces": [
+				"GRAI",
+				"LVST"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Oil Wells",
+			"processing": false,
+			"produces": [
+				"OIL_"
+			]
+		},
+		{
+			"accepts": [
+				"VALU"
+			],
+			"name": "Bank",
+			"processing": false,
+			"produces": [
+				"VALU"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Iron Ore Mine",
+			"processing": false,
+			"produces": [
+				"IORE"
+			]
 		}
 	],
 	"landscape": "temperate"

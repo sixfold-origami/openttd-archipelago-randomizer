@@ -4,115 +4,134 @@
 			"is_freight": true,
 			"label": "NH3_",
 			"name": "Ammonia",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "ENSP",
 			"name": "Engineering Supplies",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "BOOM",
 			"name": "Explosives",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "FMSP",
 			"name": "Farm Supplies",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "FERT",
 			"name": "Fertiliser",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "FISH",
 			"name": "Fish",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "FOOD",
 			"name": "Food",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "KAOL",
 			"name": "China Clay",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "WOOD",
 			"name": "Logs",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": false,
 			"label": "MAIL",
 			"name": "Mail",
-			"town_effect": 2
+			"town_effect": 2,
+			"town_produced": true
 		},
 		{
 			"is_freight": true,
 			"label": "PAPR",
 			"name": "Paper",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": false,
 			"label": "PASS",
 			"name": "Passengers",
-			"town_effect": 1
+			"town_effect": 1,
+			"town_produced": true
 		},
 		{
 			"is_freight": true,
 			"label": "PEAT",
 			"name": "Peat",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "PHOS",
 			"name": "Phosphate",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "POTA",
 			"name": "Potash",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "PORE",
 			"name": "Pyrite Ore",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "SULP",
 			"name": "Sulphur",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "WDPR",
 			"name": "Timber",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "ZINC",
 			"name": "Zinc",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		}
 	],
 	"engines": [
@@ -2097,5 +2116,6 @@
 			"type": "aircraft"
 		}
 	],
+	"industries": [],
 	"landscape": "tropic"
 }

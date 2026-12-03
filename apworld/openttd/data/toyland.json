@@ -4,73 +4,85 @@
 			"is_freight": false,
 			"label": "PASS",
 			"name": "Passengers",
-			"town_effect": 1
+			"town_effect": 1,
+			"town_produced": true
 		},
 		{
 			"is_freight": true,
 			"label": "SUGR",
 			"name": "Sugar",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": false,
 			"label": "MAIL",
 			"name": "Mail",
-			"town_effect": 2
+			"town_effect": 2,
+			"town_produced": true
 		},
 		{
 			"is_freight": true,
 			"label": "TOYS",
 			"name": "Toys",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "BATT",
 			"name": "Batteries",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "SWET",
 			"name": "Sweets",
-			"town_effect": 3
+			"town_effect": 3,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "TOFF",
 			"name": "Toffee",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "COLA",
 			"name": "Cola",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "CTCD",
 			"name": "Candyfloss",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "BUBL",
 			"name": "Bubbles",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "PLST",
 			"name": "Plastic",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "FZDR",
 			"name": "Fizzy Drinks",
-			"town_effect": 5
+			"town_effect": 5,
+			"town_produced": false
 		}
 	],
 	"engines": [
@@ -1672,6 +1684,106 @@
 			"max_speed": 320,
 			"name": "Powernaut Helicopter",
 			"type": "aircraft"
+		}
+	],
+	"industries": [
+		{
+			"accepts": [],
+			"name": "Candyfloss Forest",
+			"processing": false,
+			"produces": [
+				"CTCD"
+			]
+		},
+		{
+			"accepts": [
+				"SUGR",
+				"TOFF",
+				"CTCD"
+			],
+			"name": "Sweet Factory",
+			"processing": true,
+			"produces": [
+				"SWET"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Battery Farm",
+			"processing": false,
+			"produces": [
+				"BATT"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Cola Wells",
+			"processing": false,
+			"produces": [
+				"COLA"
+			]
+		},
+		{
+			"accepts": [
+				"TOYS"
+			],
+			"name": "Toy Shop",
+			"processing": false,
+			"produces": []
+		},
+		{
+			"accepts": [
+				"PLST",
+				"BATT"
+			],
+			"name": "Toy Factory",
+			"processing": true,
+			"produces": [
+				"TOYS"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Plastic Fountains",
+			"processing": false,
+			"produces": [
+				"PLST"
+			]
+		},
+		{
+			"accepts": [
+				"COLA",
+				"BUBL"
+			],
+			"name": "Fizzy Drink Factory",
+			"processing": true,
+			"produces": [
+				"FZDR"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Bubble Generator",
+			"processing": false,
+			"produces": [
+				"BUBL"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Toffee Quarry",
+			"processing": false,
+			"produces": [
+				"TOFF"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Sugar Mine",
+			"processing": false,
+			"produces": [
+				"SUGR"
+			]
 		}
 	],
 	"landscape": "toyland"

@@ -4,73 +4,85 @@
 			"is_freight": false,
 			"label": "PASS",
 			"name": "Passengers",
-			"town_effect": 1
+			"town_effect": 1,
+			"town_produced": true
 		},
 		{
 			"is_freight": true,
 			"label": "RUBR",
 			"name": "Rubber",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": false,
 			"label": "MAIL",
 			"name": "Mail",
-			"town_effect": 2
+			"town_effect": 2,
+			"town_produced": true
 		},
 		{
 			"is_freight": true,
 			"label": "OIL_",
 			"name": "Oil",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "FRUT",
 			"name": "Fruit",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "GOOD",
 			"name": "Goods",
-			"town_effect": 3
+			"town_effect": 3,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "MAIZ",
 			"name": "Maize",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "WOOD",
 			"name": "Wood",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "CORE",
 			"name": "Copper Ore",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "WATR",
 			"name": "Water",
-			"town_effect": 4
+			"town_effect": 4,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "DIAM",
 			"name": "Diamonds",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "FOOD",
 			"name": "Food",
-			"town_effect": 5
+			"town_effect": 5,
+			"town_produced": false
 		}
 	],
 	"engines": [
@@ -2453,6 +2465,121 @@
 			"max_speed": 512,
 			"name": "Guru X2 Helicopter",
 			"type": "aircraft"
+		}
+	],
+	"industries": [
+		{
+			"accepts": [
+				"OIL_"
+			],
+			"name": "Oil Refinery",
+			"processing": true,
+			"produces": [
+				"GOOD"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Copper Ore Mine",
+			"processing": false,
+			"produces": [
+				"CORE"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Oil Wells",
+			"processing": false,
+			"produces": [
+				"OIL_"
+			]
+		},
+		{
+			"accepts": [
+				"FRUT",
+				"MAIZ"
+			],
+			"name": "Food Processing Plant",
+			"processing": true,
+			"produces": [
+				"FOOD"
+			]
+		},
+		{
+			"accepts": [
+				"DIAM"
+			],
+			"name": "Bank",
+			"processing": false,
+			"produces": []
+		},
+		{
+			"accepts": [],
+			"name": "Diamond Mine",
+			"processing": false,
+			"produces": [
+				"DIAM"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Fruit Plantation",
+			"processing": false,
+			"produces": [
+				"FRUT"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Rubber Plantation",
+			"processing": false,
+			"produces": [
+				"RUBR"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Water Supply",
+			"processing": false,
+			"produces": [
+				"WATR"
+			]
+		},
+		{
+			"accepts": [
+				"WATR"
+			],
+			"name": "Water Tower",
+			"processing": false,
+			"produces": []
+		},
+		{
+			"accepts": [
+				"RUBR",
+				"CORE",
+				"WOOD"
+			],
+			"name": "Factory",
+			"processing": true,
+			"produces": [
+				"GOOD"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Farm",
+			"processing": false,
+			"produces": [
+				"MAIZ"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Lumber Mill",
+			"processing": false,
+			"produces": [
+				"WOOD"
+			]
 		}
 	],
 	"landscape": "tropic"

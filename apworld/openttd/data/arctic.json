@@ -4,67 +4,78 @@
 			"is_freight": false,
 			"label": "PASS",
 			"name": "Passengers",
-			"town_effect": 1
+			"town_effect": 1,
+			"town_produced": true
 		},
 		{
 			"is_freight": true,
 			"label": "COAL",
 			"name": "Coal",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": false,
 			"label": "MAIL",
 			"name": "Mail",
-			"town_effect": 2
+			"town_effect": 2,
+			"town_produced": true
 		},
 		{
 			"is_freight": true,
 			"label": "OIL_",
 			"name": "Oil",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "LVST",
 			"name": "Livestock",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "GOOD",
 			"name": "Goods",
-			"town_effect": 3
+			"town_effect": 3,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "WHEA",
 			"name": "Wheat",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "WOOD",
 			"name": "Wood",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "PAPR",
 			"name": "Paper",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "GOLD",
 			"name": "Gold",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "FOOD",
 			"name": "Food",
-			"town_effect": 5
+			"town_effect": 5,
+			"town_produced": false
 		}
 	],
 	"engines": [
@@ -2336,6 +2347,106 @@
 			"max_speed": 512,
 			"name": "Guru X2 Helicopter",
 			"type": "aircraft"
+		}
+	],
+	"industries": [
+		{
+			"accepts": [],
+			"name": "Coal Mine",
+			"processing": false,
+			"produces": [
+				"COAL"
+			]
+		},
+		{
+			"accepts": [
+				"COAL"
+			],
+			"name": "Power Station",
+			"processing": false,
+			"produces": []
+		},
+		{
+			"accepts": [],
+			"name": "Forest",
+			"processing": false,
+			"produces": [
+				"WOOD"
+			]
+		},
+		{
+			"accepts": [
+				"OIL_"
+			],
+			"name": "Oil Refinery",
+			"processing": true,
+			"produces": [
+				"GOOD"
+			]
+		},
+		{
+			"accepts": [
+				"PAPR"
+			],
+			"name": "Printing Works",
+			"processing": true,
+			"produces": [
+				"GOOD"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Farm",
+			"processing": false,
+			"produces": [
+				"WHEA",
+				"LVST"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Oil Wells",
+			"processing": false,
+			"produces": [
+				"OIL_"
+			]
+		},
+		{
+			"accepts": [
+				"LVST",
+				"WHEA"
+			],
+			"name": "Food Processing Plant",
+			"processing": true,
+			"produces": [
+				"FOOD"
+			]
+		},
+		{
+			"accepts": [
+				"WOOD"
+			],
+			"name": "Paper Mill",
+			"processing": true,
+			"produces": [
+				"PAPR"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Gold Mine",
+			"processing": false,
+			"produces": [
+				"GOLD"
+			]
+		},
+		{
+			"accepts": [
+				"GOLD"
+			],
+			"name": "Bank",
+			"processing": false,
+			"produces": []
 		}
 	],
 	"landscape": "arctic"

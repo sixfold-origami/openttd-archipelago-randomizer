@@ -4,373 +4,435 @@
 			"is_freight": true,
 			"label": "ACID",
 			"name": "Acid",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "GRVL",
 			"name": "Aggregates",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "ALUM",
 			"name": "Aluminium",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "CBLK",
 			"name": "Carbon Black",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "CSTI",
 			"name": "Cast Iron",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "CMNT",
 			"name": "Cement",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "FOOD",
 			"name": "Food",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "CHLO",
 			"name": "Chlorine",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "SOAP",
 			"name": "Cleaning Agents",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "COAL",
 			"name": "Coal",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "CTAR",
 			"name": "Coal Tar",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "COKE",
 			"name": "Coke",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "CCPR",
 			"name": "Concrete Products",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "POWR",
 			"name": "Electrical Parts",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "ENSP",
 			"name": "Engineering Supplies",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "FMSP",
 			"name": "Farm Supplies",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "FEAL",
 			"name": "Ferroalloys",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "FOCA",
 			"name": "Forgings & Castings",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "GLAS",
 			"name": "Glass",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "GOOD",
 			"name": "Goods",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "HWAR",
 			"name": "Hardware",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "IORE",
 			"name": "Iron Ore",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "LIME",
 			"name": "Limestone",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "LYE_",
 			"name": "Sodium Hydroxide",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": false,
 			"label": "MAIL",
 			"name": "Mail",
-			"town_effect": 2
+			"town_effect": 2,
+			"town_produced": true
 		},
 		{
 			"is_freight": true,
 			"label": "N7__",
 			"name": "Nitrogen",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "O2__",
 			"name": "Oxygen",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "COAT",
 			"name": "Paints & Coatings",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": false,
 			"label": "PASS",
 			"name": "Passengers",
-			"town_effect": 1
+			"town_effect": 1,
+			"town_produced": true
 		},
 		{
 			"is_freight": true,
 			"label": "IRON",
 			"name": "Pig Iron",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "POTA",
 			"name": "Potash",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "PPWK",
 			"name": "Storage Tanks & Pipework",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "PLNT",
 			"name": "Plant & Machinery",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "PUMP",
 			"name": "Pumps & Valves",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "QLME",
 			"name": "Quicklime",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "RBAR",
 			"name": "Rebar",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "RUBR",
 			"name": "Rubber",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "SALT",
 			"name": "Salt",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "SAND",
 			"name": "Sand",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "SCMT",
 			"name": "Scrap Metal",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "SEAL",
 			"name": "Seals, Hoses & Belts",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "SLAG",
 			"name": "Slag",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "SASH",
 			"name": "Soda Ash",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "STBL",
 			"name": "Billets & Blooms",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "STIG",
 			"name": "Steel Ingots",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "STBR",
 			"name": "Merchant Bar",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "STPP",
 			"name": "Steel Pipe",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "STPL",
 			"name": "Steel Plate",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "STSH",
 			"name": "Steel Sheet & Strip",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "STSL",
 			"name": "Steel Slab",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "STTB",
 			"name": "Steel Tube",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "STWR",
 			"name": "Steel Wire Rod",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "STSW",
 			"name": "Structural Steel",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "SULP",
 			"name": "Sulphur",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "TYCO",
 			"name": "Tyre Cord",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "TYRE",
 			"name": "Tyres",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "VEHI",
 			"name": "Vehicles",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "VBOD",
 			"name": "Vehicle Bodies",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "VENG",
 			"name": "Engines & Driveline",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "VPTS",
 			"name": "Vehicle Parts",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "WELD",
 			"name": "Welding Consumables",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "ZINC",
 			"name": "Zinc",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		}
 	],
 	"engines": [
@@ -2935,6 +2997,559 @@
 			"max_speed": 512,
 			"name": "Guru X2 Helicopter",
 			"type": "aircraft"
+		}
+	],
+	"industries": [
+		{
+			"accepts": [
+				"STSH",
+				"POWR",
+				"PUMP",
+				"COAT",
+				"SEAL"
+			],
+			"name": "Appliance Factory",
+			"processing": true,
+			"produces": [
+				"GOOD",
+				"PLNT",
+				"ENSP"
+			]
+		},
+		{
+			"accepts": [
+				"ENSP"
+			],
+			"name": "Coal Mine",
+			"processing": false,
+			"produces": [
+				"COAL"
+			]
+		},
+		{
+			"accepts": [
+				"FOOD",
+				"LYE_",
+				"CMNT",
+				"HWAR",
+				"PPWK",
+				"VEHI",
+				"GOOD"
+			],
+			"name": "Port",
+			"processing": false,
+			"produces": [
+				"ENSP",
+				"POWR",
+				"COAT",
+				"SOAP"
+			]
+		},
+		{
+			"accepts": [
+				"FOOD",
+				"POTA",
+				"CHLO",
+				"CMNT",
+				"PLNT",
+				"STIG",
+				"STPL"
+			],
+			"name": "Wharf",
+			"processing": false,
+			"produces": [
+				"RUBR",
+				"FEAL",
+				"ALUM",
+				"ZINC"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Cryo Plant",
+			"processing": false,
+			"produces": [
+				"O2__",
+				"N7__",
+				"WELD"
+			]
+		},
+		{
+			"accepts": [
+				"ENSP"
+			],
+			"name": "Iron Ore Mine",
+			"processing": false,
+			"produces": [
+				"IORE"
+			]
+		},
+		{
+			"accepts": [
+				"IORE",
+				"COKE",
+				"LIME"
+			],
+			"name": "Blast Furnace",
+			"processing": true,
+			"produces": [
+				"IRON",
+				"CSTI",
+				"SLAG"
+			]
+		},
+		{
+			"accepts": [
+				"IRON",
+				"FEAL",
+				"QLME",
+				"O2__"
+			],
+			"name": "Basic Oxygen Furnace",
+			"processing": true,
+			"produces": [
+				"STBL",
+				"STSL",
+				"STIG",
+				"SLAG"
+			]
+		},
+		{
+			"accepts": [
+				"ENSP"
+			],
+			"name": "Quarry",
+			"processing": false,
+			"produces": [
+				"SAND",
+				"LIME",
+				"GRVL"
+			]
+		},
+		{
+			"accepts": [
+				"ENSP"
+			],
+			"name": "Dredging Site",
+			"processing": false,
+			"produces": [
+				"GRVL"
+			]
+		},
+		{
+			"accepts": [
+				"SAND",
+				"SASH",
+				"LIME",
+				"N7__"
+			],
+			"name": "Glass Works",
+			"processing": true,
+			"produces": [
+				"GLAS"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Scrap Yard",
+			"processing": false,
+			"produces": [
+				"SCMT"
+			]
+		},
+		{
+			"accepts": [
+				"FMSP"
+			],
+			"name": "Farm",
+			"processing": false,
+			"produces": [
+				"FOOD"
+			]
+		},
+		{
+			"accepts": [
+				"VEHI"
+			],
+			"name": "Vehicle Distributor",
+			"processing": false,
+			"produces": []
+		},
+		{
+			"accepts": [
+				"COAT",
+				"STPL",
+				"VENG",
+				"VPTS",
+				"WELD"
+			],
+			"name": "Tracked Vehicle Factory",
+			"processing": true,
+			"produces": [
+				"PLNT",
+				"ENSP",
+				"VEHI",
+				"FMSP"
+			]
+		},
+		{
+			"accepts": [
+				"ENSP"
+			],
+			"name": "Limestone Mine",
+			"processing": false,
+			"produces": [
+				"LIME"
+			]
+		},
+		{
+			"accepts": [
+				"HWAR"
+			],
+			"name": "Hardware Store",
+			"processing": false,
+			"produces": []
+		},
+		{
+			"accepts": [
+				"FOOD",
+				"GOOD"
+			],
+			"name": "General Store",
+			"processing": false,
+			"produces": []
+		},
+		{
+			"accepts": [
+				"GLAS",
+				"TYRE",
+				"VBOD",
+				"VENG",
+				"VPTS"
+			],
+			"name": "Assembly Plant",
+			"processing": true,
+			"produces": [
+				"VEHI",
+				"ENSP",
+				"FMSP"
+			]
+		},
+		{
+			"accepts": [
+				"PPWK",
+				"STSW",
+				"CCPR",
+				"GLAS",
+				"HWAR",
+				"PLNT"
+			],
+			"name": "Builders Yard",
+			"processing": false,
+			"produces": []
+		},
+		{
+			"accepts": [
+				"RUBR",
+				"CBLK",
+				"SULP",
+				"TYCO"
+			],
+			"name": "Tyre Plant",
+			"processing": true,
+			"produces": [
+				"TYRE"
+			]
+		},
+		{
+			"accepts": [
+				"ENSP"
+			],
+			"name": "Potash Mine",
+			"processing": false,
+			"produces": [
+				"POTA",
+				"SALT",
+				"FMSP"
+			]
+		},
+		{
+			"accepts": [
+				"STSL",
+				"WELD"
+			],
+			"name": "Plate Mill",
+			"processing": true,
+			"produces": [
+				"STPL",
+				"STSW"
+			]
+		},
+		{
+			"accepts": [
+				"COAL"
+			],
+			"name": "Coke Oven",
+			"processing": true,
+			"produces": [
+				"COKE",
+				"CTAR",
+				"SULP"
+			]
+		},
+		{
+			"accepts": [
+				"SCMT",
+				"FEAL",
+				"QLME",
+				"O2__"
+			],
+			"name": "Electric Arc Furnace",
+			"processing": true,
+			"produces": [
+				"STBL",
+				"STSL",
+				"STIG",
+				"SLAG"
+			]
+		},
+		{
+			"accepts": [
+				"SLAG"
+			],
+			"name": "Slag Grinding Plant",
+			"processing": true,
+			"produces": [
+				"CMNT",
+				"FMSP"
+			]
+		},
+		{
+			"accepts": [
+				"CSTI",
+				"ALUM",
+				"SEAL",
+				"SAND"
+			],
+			"name": "Engine Plant",
+			"processing": true,
+			"produces": [
+				"VENG"
+			]
+		},
+		{
+			"accepts": [
+				"CTAR"
+			],
+			"name": "Carbon Black Plant",
+			"processing": true,
+			"produces": [
+				"CBLK"
+			]
+		},
+		{
+			"accepts": [
+				"ENSP"
+			],
+			"name": "Soda Ash Mine",
+			"processing": false,
+			"produces": [
+				"SASH",
+				"SALT"
+			]
+		},
+		{
+			"accepts": [
+				"SALT"
+			],
+			"name": "Chlor-alkali Plant",
+			"processing": true,
+			"produces": [
+				"ACID",
+				"CHLO",
+				"LYE_"
+			]
+		},
+		{
+			"accepts": [
+				"STBR",
+				"STTB",
+				"STWR",
+				"FOCA",
+				"POWR",
+				"WELD",
+				"SEAL"
+			],
+			"name": "Precision Parts Plant",
+			"processing": true,
+			"produces": [
+				"VPTS",
+				"PUMP"
+			]
+		},
+		{
+			"accepts": [
+				"STBL"
+			],
+			"name": "Section & Bar Mill",
+			"processing": true,
+			"produces": [
+				"STSW",
+				"STBR",
+				"RBAR",
+				"ENSP"
+			]
+		},
+		{
+			"accepts": [
+				"STSH",
+				"COAT",
+				"WELD"
+			],
+			"name": "Body Plant",
+			"processing": true,
+			"produces": [
+				"VBOD"
+			]
+		},
+		{
+			"accepts": [
+				"LIME"
+			],
+			"name": "Lime Kiln",
+			"processing": true,
+			"produces": [
+				"QLME",
+				"FMSP"
+			]
+		},
+		{
+			"accepts": [
+				"STSH",
+				"STWR",
+				"STBR",
+				"FOCA",
+				"CSTI",
+				"ALUM"
+			],
+			"name": "Metal Works",
+			"processing": true,
+			"produces": [
+				"HWAR",
+				"GOOD",
+				"ENSP"
+			]
+		},
+		{
+			"accepts": [
+				"STBL",
+				"ACID",
+				"SOAP"
+			],
+			"name": "Tube & Pipe Mill",
+			"processing": true,
+			"produces": [
+				"STTB",
+				"STPP"
+			]
+		},
+		{
+			"accepts": [
+				"STIG",
+				"SAND",
+				"SOAP"
+			],
+			"name": "Steel Forge & Foundry",
+			"processing": true,
+			"produces": [
+				"FOCA",
+				"ENSP"
+			]
+		},
+		{
+			"accepts": [
+				"STBL",
+				"SOAP"
+			],
+			"name": "Wire Rod Mill",
+			"processing": true,
+			"produces": [
+				"STWR",
+				"RBAR",
+				"TYCO",
+				"WELD"
+			]
+		},
+		{
+			"accepts": [
+				"STSL",
+				"ACID",
+				"ZINC"
+			],
+			"name": "Strip Mill",
+			"processing": true,
+			"produces": [
+				"STSH",
+				"STPL"
+			]
+		},
+		{
+			"accepts": [
+				"STPP",
+				"STPL",
+				"PUMP",
+				"COAT",
+				"WELD"
+			],
+			"name": "Pipe Shop",
+			"processing": true,
+			"produces": [
+				"PPWK",
+				"ENSP",
+				"FMSP"
+			]
+		},
+		{
+			"accepts": [
+				"CMNT",
+				"GRVL",
+				"RBAR"
+			],
+			"name": "Concrete Plant",
+			"processing": true,
+			"produces": [
+				"CCPR",
+				"ENSP"
+			]
+		},
+		{
+			"accepts": [
+				"RUBR",
+				"CBLK",
+				"SULP"
+			],
+			"name": "Elastomer Products Plant",
+			"processing": true,
+			"produces": [
+				"SEAL"
+			]
+		},
+		{
+			"accepts": [
+				"STSW",
+				"POWR",
+				"FOCA",
+				"PUMP",
+				"VENG",
+				"STSH"
+			],
+			"name": "Power Systems Factory",
+			"processing": true,
+			"produces": [
+				"PLNT",
+				"ENSP",
+				"FMSP"
+			]
 		}
 	],
 	"landscape": "temperate"

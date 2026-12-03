@@ -13,6 +13,7 @@
 #include "../articulated_vehicles.h"
 #include "../cargotype.h"
 #include "../engine_base.h"
+#include "../industrytype.h"
 #include "../rail.h"
 #include "../road.h"
 #include "../settings_type.h"
@@ -113,6 +114,7 @@ std::string ApDumpGameData(const std::string &path)
 		c["name"] = GetString(cs->name);
 		c["town_effect"] = static_cast<int>(cs->town_acceptance_effect);
 		c["is_freight"] = cs->is_freight;
+		c["town_produced"] = cs->town_production_effect != TPE_NONE && cs->town_production_effect != INVALID_TPE;
 		cargoes.push_back(c);
 	}
 	root["cargoes"] = cargoes;
@@ -123,6 +125,28 @@ std::string ApDumpGameData(const std::string &path)
 		engines.push_back(DescribeEngine(e));
 	}
 	root["engines"] = engines;
+
+	nlohmann::json industries = nlohmann::json::array();
+	for (IndustryType type = 0; type < NUM_INDUSTRYTYPES; type++) {
+		const IndustrySpec *indsp = GetIndustrySpec(type);
+		if (!indsp->enabled || !indsp->climate_availability.Test(_settings_game.game_creation.landscape)) continue;
+		nlohmann::json ind;
+		ind["name"] = GetString(indsp->name);
+		nlohmann::json produces = nlohmann::json::array();
+		for (CargoType cargo : indsp->produced_cargo) {
+			if (IsValidCargoType(cargo)) produces.push_back(LabelToString(CargoSpec::Get(cargo)->label.base()));
+		}
+		nlohmann::json accepts = nlohmann::json::array();
+		for (CargoType cargo : indsp->accepts_cargo) {
+			if (IsValidCargoType(cargo)) accepts.push_back(LabelToString(CargoSpec::Get(cargo)->label.base()));
+		}
+		ind["produces"] = produces;
+		ind["accepts"] = accepts;
+		/* Processing industries only produce from what is delivered to them; the rest produce on their own. */
+		ind["processing"] = indsp->IsProcessingIndustry();
+		industries.push_back(ind);
+	}
+	root["industries"] = industries;
 
 	std::ofstream out(path);
 	if (!out) return "could not open " + path + " for writing";

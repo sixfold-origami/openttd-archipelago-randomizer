@@ -4,109 +4,127 @@
 			"is_freight": true,
 			"label": "BEER",
 			"name": "Alcohol",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "CHEM",
 			"name": "Chemicals",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "COAL",
 			"name": "Coal",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "ENSP",
 			"name": "Engineering Supplies",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "FMSP",
 			"name": "Farm Supplies",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "FISH",
 			"name": "Fish",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "FRUT",
 			"name": "Fruit",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "GOOD",
 			"name": "Goods",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "IORE",
 			"name": "Iron Ore",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "FOOD",
 			"name": "Food",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "KAOL",
 			"name": "China Clay",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "LVST",
 			"name": "Livestock",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": false,
 			"label": "MAIL",
 			"name": "Mail",
-			"town_effect": 2
+			"town_effect": 2,
+			"town_produced": true
 		},
 		{
 			"is_freight": true,
 			"label": "MILK",
 			"name": "Milk",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": false,
 			"label": "PASS",
 			"name": "Passengers",
-			"town_effect": 1
+			"town_effect": 1,
+			"town_produced": true
 		},
 		{
 			"is_freight": true,
 			"label": "SAND",
 			"name": "Sand",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "SCMT",
 			"name": "Scrap Metal",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		},
 		{
 			"is_freight": true,
 			"label": "STEL",
 			"name": "Steel",
-			"town_effect": 0
+			"town_effect": 0,
+			"town_produced": false
 		}
 	],
 	"engines": [
@@ -2121,6 +2139,188 @@
 			"max_speed": 512,
 			"name": "Guru X2 Helicopter",
 			"type": "aircraft"
+		}
+	],
+	"industries": [
+		{
+			"accepts": [
+				"FRUT"
+			],
+			"name": "Cider Mill",
+			"processing": true,
+			"produces": [
+				"BEER"
+			]
+		},
+		{
+			"accepts": [
+				"ENSP"
+			],
+			"name": "Coal Mine",
+			"processing": false,
+			"produces": [
+				"COAL"
+			]
+		},
+		{
+			"accepts": [
+				"GOOD",
+				"KAOL",
+				"FOOD"
+			],
+			"name": "Port",
+			"processing": false,
+			"produces": [
+				"ENSP",
+				"FMSP",
+				"CHEM"
+			]
+		},
+		{
+			"accepts": [
+				"ENSP"
+			],
+			"name": "Iron Ore Mine",
+			"processing": false,
+			"produces": [
+				"IORE"
+			]
+		},
+		{
+			"accepts": [
+				"ENSP"
+			],
+			"name": "Dredging Site",
+			"processing": false,
+			"produces": [
+				"SAND"
+			]
+		},
+		{
+			"accepts": [
+				"SAND",
+				"CHEM"
+			],
+			"name": "Glass Works",
+			"processing": true,
+			"produces": [
+				"GOOD"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Scrap Yard",
+			"processing": false,
+			"produces": [
+				"SCMT"
+			]
+		},
+		{
+			"accepts": [
+				"FMSP"
+			],
+			"name": "Dairy Farm",
+			"processing": false,
+			"produces": [
+				"LVST",
+				"MILK"
+			]
+		},
+		{
+			"accepts": [
+				"MILK"
+			],
+			"name": "Dairy",
+			"processing": true,
+			"produces": [
+				"FOOD"
+			]
+		},
+		{
+			"accepts": [
+				"LVST"
+			],
+			"name": "Stockyard",
+			"processing": true,
+			"produces": [
+				"FOOD"
+			]
+		},
+		{
+			"accepts": [
+				"ENSP"
+			],
+			"name": "Clay Pit",
+			"processing": false,
+			"produces": [
+				"KAOL"
+			]
+		},
+		{
+			"accepts": [
+				"FMSP"
+			],
+			"name": "Orchard & Piggery",
+			"processing": false,
+			"produces": [
+				"FRUT",
+				"LVST"
+			]
+		},
+		{
+			"accepts": [
+				"FOOD",
+				"BEER",
+				"PASS"
+			],
+			"name": "Hotel",
+			"processing": false,
+			"produces": [
+				"PASS"
+			]
+		},
+		{
+			"accepts": [
+				"FOOD",
+				"GOOD",
+				"BEER"
+			],
+			"name": "General Store",
+			"processing": false,
+			"produces": []
+		},
+		{
+			"accepts": [
+				"FISH"
+			],
+			"name": "Fishing Harbour",
+			"processing": true,
+			"produces": [
+				"FOOD"
+			]
+		},
+		{
+			"accepts": [
+				"IORE",
+				"COAL",
+				"SCMT"
+			],
+			"name": "Steel Mill",
+			"processing": true,
+			"produces": [
+				"STEL"
+			]
+		},
+		{
+			"accepts": [
+				"STEL",
+				"CHEM"
+			],
+			"name": "Metal Works",
+			"processing": true,
+			"produces": [
+				"GOOD"
+			]
 		}
 	],
 	"landscape": "arctic"
