@@ -108,10 +108,13 @@ std::string ApApplyNewGameSettings(const ApSlotData &data)
 	for (const auto &[name, value] : _ap_forced_settings) WriteSetting(_settings_newgame, name, value);
 	_settings_newgame.game_creation.generation_seed = data.world_seed;
 
-	/* The slot decides the NewGRFs, so whatever the player had configured is dropped. */
-	ClearGRFConfigList(_grfconfig_newgame);
+	/* The player's own NewGRFs stay, since vehicle sets are supported; whether FIRS is used is up to the slot. */
+	const GRFConfig *firs = FindFirs();
+	if (firs != nullptr) {
+		uint32_t firs_grfid = firs->ident.grfid;
+		std::erase_if(_grfconfig_newgame, [firs_grfid](const auto &config) { return config->ident.grfid == firs_grfid; });
+	}
 	if (data.firs_economy >= 0) {
-		const GRFConfig *firs = FindFirs();
 		if (firs == nullptr) return "this seed uses FIRS, but firs.grf was not found in the game's newgrf folder";
 		auto config = std::make_unique<GRFConfig>(*firs);
 		config->SetParameterDefaults();
