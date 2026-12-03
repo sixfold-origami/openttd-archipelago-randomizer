@@ -29,6 +29,8 @@ done
 
 for config in "${configs[@]}"; do
 	landscape="${config%%_*}"
+	# Remove the previous export so a game that fails to write cannot pass off the old file as new.
+	/usr/bin/rm -f "$outdir/$config.json"
 	home="$work/$config"
 	mkdir -p "$home/data/$personal/baseset" "$home/data/$personal/scripts" "$home/data/$personal/newgrf" "$home/config/$personal"
 	ln -s "$baseset"/* "$home/data/$personal/baseset/"
