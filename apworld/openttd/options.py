@@ -73,7 +73,7 @@ class MissionCount(Range):
     display_name = "Mission Count"
     range_start = 20
     range_end = 400
-    default = 80
+    default = 100
 
 
 class MissionTierUnlockCount(Range):
@@ -82,7 +82,7 @@ class MissionTierUnlockCount(Range):
     display_name = "Mission Tier Unlock Count"
     range_start = 0
     range_end = 20
-    default = 5
+    default = 6
 
 
 class ShopSlots(Range):
@@ -92,7 +92,7 @@ class ShopSlots(Range):
     display_name = "Shop Slots"
     range_start = 0
     range_end = 1000
-    default = 40
+    default = 80
 
 
 class EnableStars(Toggle):
@@ -278,7 +278,7 @@ class RuinCount(Range):
     display_name = "Ruin Count"
     range_start = 0
     range_end = 200
-    default = 15
+    default = 0
 
 
 class MaxActiveRuins(Range):

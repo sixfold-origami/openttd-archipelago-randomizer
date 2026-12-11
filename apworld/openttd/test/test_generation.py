@@ -80,3 +80,6 @@ class TestRandomGoal(OpenTTDTestBase):
                "goal_missions_completed": "random-high", "goal_miniature_figurines": "random",
                "miniature_figurine_count": 40}
 
+
+class TestRuins(OpenTTDTestBase):
+    options = {"ruin_count": 15}
