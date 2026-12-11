@@ -42,6 +42,7 @@
 #include "pathfinder/water_regions.h"
 
 #include "table/strings.h"
+#include "archipelago/ap_infra.h"
 
 #include "safeguards.h"
 
@@ -462,6 +463,8 @@ CommandCost CmdBuildLock(DoCommandFlags flags, TileIndex tile)
 		return CommandCost(STR_ERROR_TOO_CLOSE_TO_EDGE_OF_MAP);
 	}
 
+	if (!ApCanBuildCanal()) return CommandCost(STR_AP_ERROR_LOCKED);
+
 	return DoBuildLock(tile, dir, flags);
 }
 
@@ -495,6 +498,7 @@ CommandCost CmdBuildCanal(DoCommandFlags flags, TileIndex tile, TileIndex start_
 
 	/* Outside of the editor you can only build canals, not oceans */
 	if (wc != WaterClass::Canal && _game_mode != GM_EDITOR) return CMD_ERROR;
+	if (wc == WaterClass::Canal && !ApCanBuildCanal()) return CommandCost(STR_AP_ERROR_LOCKED);
 
 	CommandCost cost(EXPENSES_CONSTRUCTION);
 

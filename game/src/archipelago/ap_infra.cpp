@@ -98,6 +98,11 @@ bool ApCanTerraform()
 	return !Restricts() || Infra().terraform_item == 0 || ApItemCount(Infra().terraform_item) > 0;
 }
 
+bool ApCanBuildCanal()
+{
+	return !Restricts() || Infra().canal_item == 0 || ApItemCount(Infra().canal_item) > 0;
+}
+
 std::optional<bool> ApIsAirportUnlocked(uint8_t airport_type)
 {
 	if (!Restricts() || Infra().airports.empty()) return std::nullopt;

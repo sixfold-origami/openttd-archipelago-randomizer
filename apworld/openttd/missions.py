@@ -6,7 +6,7 @@ import random
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
 
-from .data import ClimateData
+from .data import VEHICLE_TYPES, ClimateData
 
 TIERS: Tuple[str, ...] = ("easy", "medium", "hard", "extreme")
 
@@ -24,6 +24,10 @@ REQ_CLASS = "class"              # A working vehicle of the given class.
 REQ_CARGO = "cargo"              # Any vehicle that can carry the mission's cargo.
 REQ_CLASS_CARGO = "class_cargo"  # A vehicle of the given class that can carry the given cargo.
 REQ_CLASS_FREIGHT = "class_freight"  # A vehicle of the given class that can carry any freight.
+REQ_VEHICLE_CARGO = "vehicle_cargo"  # A vehicle of the mission's class that can carry the mission's cargo.
+
+# How mission descriptions name each vehicle class.
+VEHICLE_NOUNS: Dict[str, str] = {"train": "train", "road": "road vehicle", "ship": "ship", "aircraft": "aircraft"}
 
 
 @dataclass(frozen=True, eq=False)
@@ -109,6 +113,11 @@ MISSION_KINDS: List[MissionKind] = [
     MissionKind("cargo_from_industry", "Transport {amount} units of {cargo} from a chosen industry", (REQ_CARGO,), {
         "medium": (5_000, 12_000, 25_000, 50_000), "hard": (30_000, 100_000, 250_000, 600_000),
         "extreme": (200_000, 600_000, 1_500_000)}, cargo_filter="freight"),
+    MissionKind("cargo_by_vehicle", "Transport {amount} units of {cargo} by {vehicle}", (REQ_VEHICLE_CARGO,), {
+        "easy": (500, 1_000, 2_500, 5_000, 10_000, 20_000),
+        "medium": (15_000, 30_000, 60_000, 100_000),
+        "hard": (150_000, 350_000, 700_000, 1_500_000),
+        "extreme": (1_500_000, 4_000_000, 8_000_000)}, cargo_filter="any"),
 ]
 
 MISSION_KINDS_BY_KEY: Dict[str, MissionKind] = {kind.key: kind for kind in MISSION_KINDS}
@@ -127,9 +136,11 @@ class Mission:
     amount: int
     cargo: Optional[str]
     text: str
+    vehicle_type: Optional[str] = None
 
     def to_slot_data(self, location_id: int) -> dict:
-        return {"location": location_id, "tier": self.tier, "kind": self.kind, "amount": self.amount, "cargo": self.cargo}
+        return {"location": location_id, "tier": self.tier, "kind": self.kind, "amount": self.amount,
+                "cargo": self.cargo, "vehicle_type": self.vehicle_type}
 
 
 def mission_location_name(tier: str, index: int) -> str:
@@ -171,8 +182,10 @@ def _cargo_candidates(kind: MissionKind, climate: ClimateData) -> List[str]:
     return [c.label for c in cargoes]
 
 
-def describe(kind: MissionKind, amount: int, cargo: Optional[str], climate: ClimateData) -> str:
-    return kind.text.format(amount=f"{amount:,}", cargo=climate.cargo_name(cargo) if cargo else "")
+def describe(kind: MissionKind, amount: int, cargo: Optional[str], climate: ClimateData,
+             vehicle_type: Optional[str] = None) -> str:
+    return kind.text.format(amount=f"{amount:,}", cargo=climate.cargo_name(cargo) if cargo else "",
+                            vehicle=VEHICLE_NOUNS.get(vehicle_type or "", ""))
 
 
 def generate_missions(
@@ -184,29 +197,39 @@ def generate_missions(
 ) -> List[Mission]:
     """Draw missions for every tier.
 
-    `is_feasible(kind, cargo)` filters out missions that no vehicle in this seed could ever complete.
+    `is_feasible(kind, cargo, vehicle_type)` filters out missions that no vehicle in this seed could ever
+    complete.
     """
     missions: List[Mission] = []
     for tier, count in tier_counts(mission_count).items():
-        candidates: List[Tuple[MissionKind, int, Optional[str]]] = []
+        candidates: List[Tuple[MissionKind, int, Optional[str], Optional[str]]] = []
         for kind in MISSION_KINDS:
             for amount in kind.amounts.get(tier, ()):
                 if kind.counts_towns:
                     amount = min(amount, max_towns)
                 if kind.cargo_filter is None and kind.key not in FIXED_CARGO:
                     if is_feasible(kind, None):
-                        candidates.append((kind, amount, None))
+                        candidates.append((kind, amount, None, None))
+                    continue
+                if kind.requirement[0] == REQ_VEHICLE_CARGO:
+                    # The class is picked first so that classes carrying many cargoes do not crowd out the rest.
+                    by_class = {t: [c for c in _cargo_candidates(kind, climate) if is_feasible(kind, c, t)]
+                                for t in VEHICLE_TYPES}
+                    classes = [t for t, cargoes in by_class.items() if cargoes]
+                    if classes:
+                        vehicle_type = rng.choice(classes)
+                        candidates.append((kind, amount, rng.choice(by_class[vehicle_type]), vehicle_type))
                     continue
                 cargoes = [c for c in _cargo_candidates(kind, climate) if is_feasible(kind, c)]
                 if cargoes:
-                    candidates.append((kind, amount, rng.choice(cargoes)))
+                    candidates.append((kind, amount, rng.choice(cargoes), None))
 
         # Drop duplicates that town clamping can create.
         candidates = list(dict.fromkeys(candidates))
         if not candidates:
             raise RuntimeError(f"no feasible {tier} missions")
 
-        chosen: List[Tuple[MissionKind, int, Optional[str]]] = []
+        chosen: List[Tuple[MissionKind, int, Optional[str], Optional[str]]] = []
         while len(chosen) < count:
             batch = list(candidates)
             rng.shuffle(batch)
@@ -214,7 +237,7 @@ def generate_missions(
         chosen = chosen[:count]
         chosen.sort(key=lambda c: (MISSION_KINDS.index(c[0]), c[1]))
 
-        for index, (kind, amount, cargo) in enumerate(chosen, start=1):
+        for index, (kind, amount, cargo, vehicle_type) in enumerate(chosen, start=1):
             missions.append(Mission(mission_location_name(tier, index), tier, kind.key, amount, cargo,
-                                    describe(kind, amount, cargo, climate)))
+                                    describe(kind, amount, cargo, climate, vehicle_type), vehicle_type))
     return missions

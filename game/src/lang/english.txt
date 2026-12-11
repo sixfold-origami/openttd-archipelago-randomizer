@@ -6032,6 +6032,10 @@ STR_AP_MISSION_STATIONS                                         :Have {COMMA} st
 STR_AP_MISSION_TOWNS_SERVED                                     :Serve {COMMA} different town{P "" s}
 STR_AP_MISSION_RAIL_TOWNS                                       :Have train stations in {COMMA} different town{P "" s}
 STR_AP_MISSION_TRANSPORT                                        :Transport {CARGO_LONG}
+STR_AP_MISSION_TRANSPORT_BY_TRAIN                               :Transport {CARGO_LONG} by train
+STR_AP_MISSION_TRANSPORT_BY_ROAD                                :Transport {CARGO_LONG} by road vehicle
+STR_AP_MISSION_TRANSPORT_BY_SHIP                                :Transport {CARGO_LONG} by ship
+STR_AP_MISSION_TRANSPORT_BY_AIRCRAFT                            :Transport {CARGO_LONG} by aircraft
 STR_AP_MISSION_DELIVER_TO_TOWN                                  :Deliver {CARGO_LONG} to {TOWN}
 STR_AP_MISSION_DELIVER_TO_STATION                               :Deliver {CARGO_LONG} to a single station
 STR_AP_MISSION_SUPPLY_INDUSTRY                                  :Supply {CARGO_LONG} to {INDUSTRY}

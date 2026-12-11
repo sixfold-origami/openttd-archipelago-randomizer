@@ -16,6 +16,7 @@
 #include "../economy_type.h"
 #include "../industry_type.h"
 #include "../source_type.h"
+#include "../vehicle_type.h"
 
 #include <cstdint>
 #include <string>
@@ -30,7 +31,7 @@ struct ApProgress {
 };
 
 /** Record a delivery the company was paid for. */
-void ApOnCargoDelivered(CompanyID company, CargoType cargo, uint amount, const Station *st, Source source, Money profit);
+void ApOnCargoDelivered(CompanyID company, CargoType cargo, uint amount, const Station *st, Source source, Money profit, VehicleType vehicle_type);
 
 /** Record cargo an industry accepted from the company. */
 void ApOnCargoDeliveredToIndustry(CompanyID company, CargoType cargo, uint amount, IndustryID industry);

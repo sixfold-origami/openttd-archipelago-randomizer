@@ -61,7 +61,7 @@ static void AddStat(ApStatScope scope, uint32_t label, uint32_t id, uint amount)
 /* Statistics                                                                        */
 /* -------------------------------------------------------------------------------- */
 
-void ApOnCargoDelivered(CompanyID company, CargoType cargo, uint amount, const Station *st, Source source, Money profit)
+void ApOnCargoDelivered(CompanyID company, CargoType cargo, uint amount, const Station *st, Source source, Money profit, VehicleType vehicle_type)
 {
 	if (!ApIsActive() || company != _local_company || amount == 0) return;
 
@@ -70,6 +70,7 @@ void ApOnCargoDelivered(CompanyID company, CargoType cargo, uint amount, const S
 	AddStat(ApStatScope::Station, label, st->index.base(), amount);
 	if (st->town != nullptr) AddStat(ApStatScope::Town, label, st->town->index.base(), amount);
 	if (source.type == SourceType::Industry && source.id != Source::Invalid) AddStat(ApStatScope::FromIndustry, label, source.id, amount);
+	AddStat(ApStatScope::ByVehicleType, label, vehicle_type, amount);
 
 	ApOnRuinDelivery(cargo, amount, st);
 
@@ -201,6 +202,16 @@ static void BindMissionTargets()
 	}
 }
 
+/** The vehicle type a mission asks for, if it names a known one. */
+static std::optional<VehicleType> MissionVehicleType(const ApMission &m)
+{
+	if (m.vehicle_type == "train") return VEH_TRAIN;
+	if (m.vehicle_type == "road") return VEH_ROAD;
+	if (m.vehicle_type == "ship") return VEH_SHIP;
+	if (m.vehicle_type == "aircraft") return VEH_AIRCRAFT;
+	return std::nullopt;
+}
+
 static std::optional<int32_t> MissionTarget(const ApMission &m)
 {
 	auto it = _ap_state.mission_targets.find(m.location);
@@ -244,6 +255,8 @@ ApProgress ApMissionProgress(const ApMission &m)
 		if (auto target = MissionTarget(m)) p.current = Stat(ApStatScope::ToIndustry, label, *target);
 	} else if (k == "cargo_from_industry") {
 		if (auto target = MissionTarget(m)) p.current = Stat(ApStatScope::FromIndustry, label, *target);
+	} else if (k == "cargo_by_vehicle") {
+		if (auto type = MissionVehicleType(m)) p.current = Stat(ApStatScope::ByVehicleType, label, *type);
 	}
 	return p;
 }
@@ -277,6 +290,15 @@ std::string ApMissionText(const ApMission &m)
 	auto bound = MissionTarget(m);
 
 	if (k == "passengers" || k == "cargo") return GetString(STR_AP_MISSION_TRANSPORT, cargo, a);
+	if (k == "cargo_by_vehicle") {
+		switch (MissionVehicleType(m).value_or(VEH_INVALID)) {
+			case VEH_TRAIN: return GetString(STR_AP_MISSION_TRANSPORT_BY_TRAIN, cargo, a);
+			case VEH_ROAD: return GetString(STR_AP_MISSION_TRANSPORT_BY_ROAD, cargo, a);
+			case VEH_SHIP: return GetString(STR_AP_MISSION_TRANSPORT_BY_SHIP, cargo, a);
+			case VEH_AIRCRAFT: return GetString(STR_AP_MISSION_TRANSPORT_BY_AIRCRAFT, cargo, a);
+			default: break;
+		}
+	}
 	if (k == "cargo_to_station") return GetString(STR_AP_MISSION_DELIVER_TO_STATION, cargo, a);
 	if (k == "passengers_to_town" || k == "mail_to_town") {
 		if (bound.has_value() && Town::IsValidID(*bound)) return GetString(STR_AP_MISSION_DELIVER_TO_TOWN, cargo, a, TownID(*bound));

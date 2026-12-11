@@ -52,3 +52,23 @@ class TestAllTraps(OpenTTDTestBase):
 
 class TestSmallSeed(OpenTTDTestBase):
     options = {"mission_count": 20, "shop_slots": 0, "enable_stars": False, "ruin_count": 0, "trap_frequency": 0}
+
+
+class TestNothingExpected(OpenTTDTestBase):
+    options = {"signals_expected_from": "never", "crossings_expected_from": "never",
+               "terraform_expected_from": "never", "canals_expected_from": "never",
+               "expected_vehicle_unlocks": {"easy": 0, "medium": 0, "hard": 0, "extreme": 0}}
+
+
+class TestEverythingExpectedEarly(OpenTTDTestBase):
+    options = {"signals_expected_from": "medium", "crossings_expected_from": "medium",
+               "terraform_expected_from": "medium", "canals_expected_from": "medium",
+               "expected_vehicle_unlocks": {"easy": 0, "medium": 30, "hard": 60, "extreme": 80}}
+
+
+class TestStartingCoal(OpenTTDTestBase):
+    options = {"starting_cargo_type": "Coal", "starting_vehicle_type": "train"}
+
+
+class TestShopPriceRange(OpenTTDTestBase):
+    options = {"shop_price_min": 2_000_000, "shop_price_max": 1_000_000, "starting_cash_bonus": 250_000}

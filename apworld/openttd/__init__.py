@@ -11,14 +11,13 @@ from Options import OptionError
 from worlds.AutoWorld import WebWorld, World
 
 from .data import LANDSCAPES, VEHICLE_TYPES, Engine, data_name, load_climate
-from .infrastructure import InfraPlan
+from .infrastructure import BRIDGE_ITEM, CANAL_ITEM, SIGNAL_ITEM, TERRAFORM_ITEM, TUNNEL_ITEM, InfraPlan
 from .items import (EFFECT_ITEMS, GAME_NAME, ITEM_NAME_GROUPS, ITEM_NAME_TO_ID, STAR_VISIBILITY, STAR_VISIBILITY_LEVELS,
                     TRAP_ITEMS, UTILITY_ITEMS, EffectItem, OpenTTDItem, classification_of)
 from .locations import LOCATION_NAME_TO_ID, ruin_location_name, shop_location_name, star_location_name
 from .missions import MISSION_KINDS_BY_KEY, REQ_CARGO, TIERS, Mission, generate_missions, max_towns_on_map
-from .options import CLASS_OPTION_KEYS, OpenTTDOptions, ProgressiveItemCountPreset, option_groups
-from .rules import (TIER_FLEET_SHARE, OpenTTDLogic, all_of, deliverable_event, mission_rule, shop_rule, tier_done_item,
-                    victory_rule)
+from .options import CLASS_OPTION_KEYS, ExpectedFrom, OpenTTDOptions, ProgressiveItemCountPreset, option_groups
+from .rules import OpenTTDLogic, all_of, deliverable_event, mission_rule, shop_rule, tier_done_item, victory_rule
 from .vehicles import MODE_PER_CLASS, MODE_INDIVIDUAL, VehicleUnlocks, build_vehicle_unlocks
 
 SLOT_DATA_VERSION = 2
@@ -38,12 +37,11 @@ RUIN_AMOUNT_RANGE = (300, 2_000)
 # Starting passenger service is preferred, unless it costs more than this many extra items compared to any cargo.
 STARTING_PASSENGER_MAX_EXTRA_COST = 1
 
-SHOP_PRICE_RANGES = [
-    (10_000, 500_000), (50_000, 1_000_000), (100_000, 5_000_000), (500_000, 15_000_000),
-    (1_000_000, 50_000_000), (5_000_000, 150_000_000), (10_000_000, 500_000_000),
-]
-
-STARTING_CASH_BONUS = [0, 50_000, 200_000, 500_000, 2_000_000]
+# Infrastructure items that are only needed in logic when their expectation option is not Never.
+INFRA_EXPECTATION_ITEMS: Dict[str, Tuple[str, ...]] = {
+    "signals": (SIGNAL_ITEM,), "crossings": (BRIDGE_ITEM, TUNNEL_ITEM), "terraform": (TERRAFORM_ITEM,),
+    "canals": (CANAL_ITEM,),
+}
 
 # (company_value, town_population, vehicle_count, cargo_delivered, yearly_profit, missions) per WinDifficulty.
 WIN_PRESETS = [
@@ -106,6 +104,7 @@ class OpenTTDWorld(World):
     infra: InfraPlan
     logic: OpenTTDLogic
     missions: List[Mission]
+    starting_cargo: Optional[str]
     starting_items: List[str]
     trap_names: List[str]
     shop_prices: List[int]
@@ -127,7 +126,7 @@ class OpenTTDWorld(World):
             rail_directions=bool(o.enable_rail_direction_unlocks.value), road_directions=bool(o.enable_road_direction_unlocks.value),
             signals=bool(o.enable_signal_unlocks.value), bridges=bool(o.enable_bridge_unlocks.value),
             tunnels=bool(o.enable_tunnel_unlocks.value), airports=bool(o.enable_airport_unlocks.value),
-            terraform=bool(o.enable_terraform_unlocks.value), town_actions=bool(o.enable_town_action_unlocks.value),
+            terraform=bool(o.enable_terraform_unlocks.value), canals=bool(o.enable_canal_unlocks.value), town_actions=bool(o.enable_town_action_unlocks.value),
             trees=o.tree_unlocks.current_key, landscape=o.landscape.value,
         )
         self.logic = OpenTTDLogic(self.player, self.unlocks, self.infra, bool(o.cargosanity.value))
@@ -135,6 +134,9 @@ class OpenTTDWorld(World):
         self.cargo_items = sorted({self.logic.cargo_item(label) for label in self.logic.deliverable_cargoes}
                                   if o.cargosanity.value else set())
 
+        if not any(self.options.filler_weights.value.get(u.name, 0) > 0 for u in UTILITY_ITEMS):
+            raise OptionError(f"{self.player_name}: at least one filler weight must be above 0")
+        self.starting_cargo = self._resolve_starting_cargo()
         self.starting_items = self._choose_starting_items()
 
         max_towns = max_towns_on_map(self.options.map_size_x.map_bits, self.options.map_size_y.map_bits,
@@ -149,7 +151,7 @@ class OpenTTDWorld(World):
         pool_size = sum(self._pool_counts().values())
         other_locations = len(self.missions) + self.star_count() + len(self.ruins)
         shop_slots = max(self.options.shop_slots.value, pool_size - other_locations)
-        low, high = SHOP_PRICE_RANGES[self.options.shop_price_tier.value]
+        low, high = sorted((self.options.shop_price_min.value, self.options.shop_price_max.value))
         self.shop_prices = sorted(_round_price(math.exp(self.random.uniform(math.log(low), math.log(high))))
                                   for _ in range(shop_slots))
         self.trap_names = self._choose_traps(other_locations + shop_slots - pool_size)
@@ -164,14 +166,51 @@ class OpenTTDWorld(World):
         default = self.options.progressive_item_counts.default
         return {t: values.get(key, default[key]) for t, key in CLASS_OPTION_KEYS.items()}
 
+    def fleet_share(self, tier: str) -> float:
+        """The share of all vehicle unlock items expected before missions of `tier` are in logic."""
+        option = self.options.expected_vehicle_unlocks
+        return option.value.get(tier, option.default[tier]) / 100
+
+    def infra_expected_from(self, name: str) -> Optional[int]:
+        """The first mission tier index that expects a kind of infrastructure, or None when none ever does."""
+        option = {
+            "signals": self.options.signals_expected_from, "crossings": self.options.crossings_expected_from,
+            "terraform": self.options.terraform_expected_from, "canals": self.options.canals_expected_from,
+        }[name]
+        return None if option.value == ExpectedFrom.option_never else option.value
+
+    def _resolve_starting_cargo(self) -> Optional[str]:
+        """The label of the cargo chosen by Starting Cargo Type, or None to pick one automatically."""
+        value = self.options.starting_cargo_type.value
+        if not isinstance(value, str):
+            return None
+        climate = self.logic.climate
+        wanted = value.strip().lower()
+        label = next((c.label for c in climate.cargoes.values()
+                      if wanted in (c.name.lower(), c.label.strip().lower())), None)
+        if label is None:
+            names = ", ".join(sorted(climate.cargo_name(c) for c in self.logic.primary_cargoes & self.logic.deliverable_cargoes))
+            raise OptionError(f"{self.player_name}: no cargo named {value!r} in this climate; choose one of {names}")
+        if label not in self.logic.primary_cargoes or label not in self.logic.deliverable_cargoes:
+            raise OptionError(f"{self.player_name}: {climate.cargo_name(label)} cannot be the starting cargo, "
+                              "because it is only made from other cargo or nothing can carry it")
+        return label
+
     def _choose_starting_items(self) -> List[str]:
         """Pick items that give the player `starting_vehicle_count` usable vehicles, preferring passenger service."""
         owned: Counter = Counter()
         chosen: List[str] = []
         fixed_type = STARTING_VEHICLE_TYPES.get(self.options.starting_vehicle_type.value)
-        usable_types = [t for t in VEHICLE_TYPES if self.logic.starter_alternatives(t)]
+        cargo = self.starting_cargo
+        if cargo is None:
+            usable_types = [t for t in VEHICLE_TYPES if self.logic.starter_alternatives(t)]
+        else:
+            usable_types = [t for t in VEHICLE_TYPES if self.logic.carry_alternatives(t, cargo)]
         if fixed_type is not None and fixed_type not in usable_types:
-            raise OptionError(f"{self.player_name}: no {fixed_type} vehicles exist in this climate")
+            what = f"{fixed_type} vehicles" if cargo is None else f"{fixed_type} vehicles carry {self.logic.cargo_item(cargo)}"
+            raise OptionError(f"{self.player_name}: no {what} in this climate")
+        if not usable_types:
+            raise OptionError(f"{self.player_name}: nothing can carry {self.logic.cargo_item(cargo or '')}")
 
         def extra_cost(alternative) -> int:
             return sum(max(0, count - owned[item]) for item, count in alternative)
@@ -179,11 +218,13 @@ class OpenTTDWorld(World):
         for pick in range(self.options.starting_vehicle_count.value):
             vehicle_type = fixed_type or self.random.choice(usable_types)
             # The first vehicle has to be able to carry something; later ones are simply one more engine.
-            if pick == 0:
+            if pick == 0 and cargo is not None:
+                candidates = [a for a in self.logic.carry_alternatives(vehicle_type, cargo) if extra_cost(a) > 0]
+            elif pick == 0:
                 candidates = [a for a in self.logic.starter_alternatives(vehicle_type) if extra_cost(a) > 0]
             else:
                 candidates = [a for a in self.logic.engine_alternatives(vehicle_type) if extra_cost(a) > 0]
-            if pick == 0 and "PASS" in self.logic.primary_cargoes:
+            if pick == 0 and cargo is None and "PASS" in self.logic.primary_cargoes:
                 passenger = [a for a in self.logic.carry_alternatives(vehicle_type, "PASS") if extra_cost(a) > 0]
                 cheapest_any = min((extra_cost(a) for a in candidates), default=0)
                 cheapest_passenger = [a for a in passenger
@@ -284,7 +325,7 @@ class OpenTTDWorld(World):
 
         for mission in self.missions:
             location = OpenTTDLocation(self.player, mission.location, LOCATION_NAME_TO_ID[mission.location], menu)
-            location.access_rule = mission_rule(self, mission.tier, mission.kind, mission.cargo)
+            location.access_rule = mission_rule(self, mission.tier, mission.kind, mission.cargo, mission.vehicle_type)
             menu.locations.append(location)
 
             # A twin event lets other rules count completed missions per tier.
@@ -311,7 +352,7 @@ class OpenTTDWorld(World):
             name = ruin_location_name(number)
             location = OpenTTDLocation(self.player, name, LOCATION_NAME_TO_ID[name], menu)
             carry_rules = [self.logic.requirement_rule((REQ_CARGO,), label) for label, _ in cargoes]
-            location.access_rule = all_of(*carry_rules, self.logic.fleet_rule(TIER_FLEET_SHARE["medium"]))
+            location.access_rule = all_of(*carry_rules, self.logic.fleet_rule(self.fleet_share("medium")))
             menu.locations.append(location)
 
         victory = OpenTTDLocation(self.player, "Victory", None, menu)
@@ -324,7 +365,15 @@ class OpenTTDWorld(World):
         return OpenTTDItem(name, ItemClassification.progression, None, self.player)
 
     def create_item(self, name: str) -> Item:
-        return OpenTTDItem(name, classification_of(name), ITEM_NAME_TO_ID[name], self.player)
+        classification = classification_of(name)
+        if classification == ItemClassification.progression and name in self._unexpected_infra():
+            classification = ItemClassification.useful
+        return OpenTTDItem(name, classification, ITEM_NAME_TO_ID[name], self.player)
+
+    def _unexpected_infra(self) -> set:
+        """Infrastructure items that logic never needs, because their expectation option is Never."""
+        return {item for name, items in INFRA_EXPECTATION_ITEMS.items()
+                if self.infra_expected_from(name) is None for item in items}
 
     def create_items(self) -> None:
         for name in self.starting_items:
@@ -340,7 +389,9 @@ class OpenTTDWorld(World):
         self.multiworld.itempool.extend(pool)
 
     def get_filler_item_name(self) -> str:
-        return self.random.choices([u.name for u in UTILITY_ITEMS], weights=[u.weight for u in UTILITY_ITEMS])[0]
+        weights = self.options.filler_weights.value
+        return self.random.choices([u.name for u in UTILITY_ITEMS],
+                                   weights=[weights.get(u.name, 0) for u in UTILITY_ITEMS])[0]
 
     def _effect(self, item: EffectItem) -> Dict[str, object]:
         """What the game should do for an effect item, with the durations and strengths set by the options."""
@@ -392,7 +443,7 @@ class OpenTTDWorld(World):
                 "max_active": self.options.max_active_ruins.value,
             },
             "goal": self.win_targets(),
-            "starting_cash_bonus": STARTING_CASH_BONUS[self.options.starting_cash_bonus.value],
+            "starting_cash_bonus": self.options.starting_cash_bonus.value,
             "death_link": bool(self.options.death_link.value),
         }
 

@@ -2,9 +2,9 @@
 
 from dataclasses import dataclass
 
-from Options import Choice, DeathLink, OptionCounter, OptionGroup, PerGameCommonOptions, Range, Toggle
+from Options import Choice, DeathLink, OptionCounter, OptionGroup, PerGameCommonOptions, Range, TextChoice, Toggle
 
-from .items import TRAP_ITEMS
+from .items import TRAP_ITEMS, UTILITY_ITEMS
 
 # Option keys of the per-class counters, by vehicle type.
 CLASS_OPTION_KEYS = {"train": "trains", "road": "road", "ship": "ships", "aircraft": "aircraft"}
@@ -100,7 +100,7 @@ class EnableStars(Toggle):
     and finally the Stars tab lists where every star on the map is. Stars are never required before the
     first Star Visibility item has been found."""
     display_name = "Enable Stars"
-    default = 1
+    default = 0
 
 
 class StarCount(Range):
@@ -155,14 +155,14 @@ class EnableRoadDirectionUnlocks(Toggle):
 
 class EnableSignalUnlocks(Toggle):
     """Lock signals behind Progressive Signals: block signals, then pre-signals, then path signals, then
-    one-way path signals. Train missions from the medium tier on expect at least block signals."""
+    one-way path signals. Signals Expected From says when train missions expect them."""
     display_name = "Enable Signal Unlocks"
     default = 1
 
 
 class EnableBridgeUnlocks(Toggle):
     """Lock bridges behind Progressive Bridge, which unlocks the bridge types one at a time from the simplest
-    up. Hard and extreme missions expect a bridge or a tunnel."""
+    up. Crossings Expected From says when missions expect a bridge or a tunnel."""
     display_name = "Enable Bridge Unlocks"
     default = 1
 
@@ -171,6 +171,70 @@ class EnableTunnelUnlocks(Toggle):
     """Lock tunnels behind a Tunnel Construction item."""
     display_name = "Enable Tunnel Unlocks"
     default = 1
+
+
+class EnableCanalUnlocks(Toggle):
+    """Lock canals, ship locks and aqueducts behind a Canal Construction item. Canals Expected From says when
+    ship missions expect it."""
+    display_name = "Enable Canal Unlocks"
+    default = 1
+
+
+class ExpectedFrom(Choice):
+    """The first mission tier whose missions may need a piece of infrastructure in logic, or never.
+
+    Easy leaves very few checks open at the start, which can make a solo seed fail to generate."""
+    option_easy = 0
+    option_medium = 1
+    option_hard = 2
+    option_extreme = 3
+    option_never = 4
+    default = 4
+
+
+class SignalsExpectedFrom(ExpectedFrom):
+    """From which mission tier train missions expect Progressive Signals, when signals are locked.
+
+    Never means signals are never needed in logic."""
+    display_name = "Signals Expected From"
+    default = 1
+
+
+class CrossingsExpectedFrom(ExpectedFrom):
+    """From which mission tier missions expect a bridge or a tunnel, when either is locked.
+
+    The goal expects one too, unless this is Never."""
+    display_name = "Crossings Expected From"
+    default = 2
+
+
+class TerraformExpectedFrom(ExpectedFrom):
+    """From which mission tier missions expect Terraforming, when it is locked.
+
+    The goal expects it too, unless this is Never."""
+    display_name = "Terraforming Expected From"
+    default = 3
+
+
+class CanalsExpectedFrom(ExpectedFrom):
+    """From which mission tier ship missions expect Canal Construction, when canals are locked.
+
+    Never means canals are never needed in logic."""
+    display_name = "Canals Expected From"
+    default = 2
+
+
+class ExpectedVehicleUnlocks(OptionCounter):
+    """The percentage of all vehicle unlock items you are expected to have before each mission tier is in logic.
+
+    A mission for one vehicle class also expects this percentage of that class's items. The goal and the most
+    expensive shop slots use the extreme value, and ruins use the medium value. An easy value above 0 leaves
+    very few checks open at the start, which can make a solo seed fail to generate."""
+    display_name = "Expected Vehicle Unlocks"
+    valid_keys = frozenset(["easy", "medium", "hard", "extreme"])
+    min = 0
+    max = 100
+    default = {"easy": 0, "medium": 15, "hard": 35, "extreme": 55}
 
 
 class EnableAirportUnlocks(Toggle):
@@ -182,7 +246,8 @@ class EnableAirportUnlocks(Toggle):
 
 
 class EnableTerraformUnlocks(Toggle):
-    """Lock raising, lowering and levelling land behind a Terraforming item. Extreme missions expect it."""
+    """Lock raising, lowering and levelling land behind a Terraforming item. Terraforming Expected From says
+    when missions expect it."""
     display_name = "Enable Terraform Unlocks"
     default = 1
 
@@ -355,6 +420,17 @@ class IndustryBoostMonths(Range):
     default = 3
 
 
+class FillerWeights(OptionCounter):
+    """How often each utility item is picked when filling out the item pool.
+
+    0 turns an item off, but at least one must stay on."""
+    display_name = "Filler Weights"
+    valid_keys = frozenset(item.name for item in UTILITY_ITEMS)
+    min = 0
+    max = 100
+    default = {item.name: item.weight for item in UTILITY_ITEMS}
+
+
 class Cargosanity(Toggle):
     """Lock every cargo behind its own item: vehicles will not load a cargo until it is unlocked. You start
     with a cargo your starting vehicles can carry."""
@@ -377,6 +453,18 @@ class StartingVehicleType(Choice):
     option_road_vehicle  = 2
     option_aircraft      = 3
     option_ship          = 4
+    default = 0
+
+
+class StartingCargoType(TextChoice):
+    """Which cargo your starting vehicles carry, by its name as it appears in game, such as Coal.
+
+    Random picks one, preferring passengers when they are about as cheap to start with as anything else. The
+    cargo must be produced without other cargo, so goods and the like cannot be chosen. With cargosanity you
+    start with this cargo's item."""
+    display_name = "Starting Cargo Type"
+    option_random_cargo = 0
+    alias_any = 0
     default = 0
 
 
@@ -472,46 +560,32 @@ class WinCustomMissionsCompleted(Range):
     default     = 35
 
 
-class ShopPriceTier(Choice):
-    """
-    How expensive shop purchases are. Seven tiers from cheapest to most expensive.
-    Prices are drawn at random inside the chosen tier and then sorted, so the
-    shop opens with its cheapest slots and works up to its most expensive.
+class ShopPriceMin(Range):
+    """The lowest price a shop slot can have, in pounds.
 
-    Tier 1: £10,000 – £500,000
-    Tier 2: £50,000 – £1,000,000
-    Tier 3: £100,000 – £5,000,000
-    Tier 4: £500,000 – £15,000,000
-    Tier 5: £1,000,000 – £50,000,000
-    Tier 6: £5,000,000 – £150,000,000
-    Tier 7: £10,000,000 – £500,000,000
-    """
-    display_name = "Shop Price Tier"
-    option_tier_1_10k_500k         = 0
-    option_tier_2_50k_1m           = 1
-    option_tier_3_100k_5m          = 2
-    option_tier_4_500k_15m         = 3
-    option_tier_5_1m_50m           = 4
-    option_tier_6_5m_150m          = 5
-    option_tier_7_10m_500m         = 6
-    default = 0
+    Prices are drawn between the minimum and maximum, leaning towards the cheap end, and sorted so the shop
+    opens with its cheapest slots."""
+    display_name = "Shop Price Minimum"
+    range_start = 1_000
+    range_end = 1_000_000_000
+    default = 10_000
 
 
-class StartingCashBonus(Choice):
-    """Extra cash given to your company at the start of a session,
-    on top of whatever loan you take. Helps new players build their
-    first routes without going bankrupt.
-    None:        £0          (default — no bonus)
-    Small:       £50,000
-    Medium:      £200,000
-    Large:       £500,000
-    Very Large:  £2,000,000"""
-    display_name       = "Starting Cash Bonus"
-    option_none        = 0
-    option_small       = 1
-    option_medium      = 2
-    option_large       = 3
-    option_very_large  = 4
+class ShopPriceMax(Range):
+    """The highest price a shop slot can have, in pounds.
+
+    If it is below the minimum, the two are swapped."""
+    display_name = "Shop Price Maximum"
+    range_start = 1_000
+    range_end = 1_000_000_000
+    default = 500_000
+
+
+class StartingCashBonus(Range):
+    """Extra cash, in pounds, given to your company when the game starts, on top of any loan you take."""
+    display_name = "Starting Cash Bonus"
+    range_start = 0
+    range_end = 100_000_000
     default = 0
 
 
@@ -914,6 +988,12 @@ class OpenTTDOptions(PerGameCommonOptions):
     enable_bridge_unlocks: EnableBridgeUnlocks
     enable_tunnel_unlocks: EnableTunnelUnlocks
     enable_airport_unlocks: EnableAirportUnlocks
+    enable_canal_unlocks: EnableCanalUnlocks
+    signals_expected_from: SignalsExpectedFrom
+    crossings_expected_from: CrossingsExpectedFrom
+    terraform_expected_from: TerraformExpectedFrom
+    canals_expected_from: CanalsExpectedFrom
+    expected_vehicle_unlocks: ExpectedVehicleUnlocks
     enable_terraform_unlocks: EnableTerraformUnlocks
     enable_town_action_unlocks: EnableTownActionUnlocks
     tree_unlocks: TreeUnlocks
@@ -921,6 +1001,7 @@ class OpenTTDOptions(PerGameCommonOptions):
     max_active_ruins: MaxActiveRuins
     ruin_cargo_types_min: RuinCargoTypesMin
     ruin_cargo_types_max: RuinCargoTypesMax
+    filler_weights: FillerWeights
     trap_frequency: TrapFrequency
     trap_weights: TrapWeights
     recession_months: RecessionMonths
@@ -937,6 +1018,7 @@ class OpenTTDOptions(PerGameCommonOptions):
     industry_boost_months: IndustryBoostMonths
     death_link: OpenTTDDeathLink
     starting_vehicle_type: StartingVehicleType
+    starting_cargo_type: StartingCargoType
     starting_vehicle_count: StartingVehicleCount
     win_difficulty: WinDifficulty
     win_custom_company_value: WinCustomCompanyValue
@@ -945,7 +1027,8 @@ class OpenTTDOptions(PerGameCommonOptions):
     win_custom_cargo_delivered: WinCustomCargoDelivered
     win_custom_monthly_profit: WinCustomMonthlyProfit
     win_custom_missions_completed: WinCustomMissionsCompleted
-    shop_price_tier: ShopPriceTier
+    shop_price_min: ShopPriceMin
+    shop_price_max: ShopPriceMax
     starting_cash_bonus: StartingCashBonus
     start_year: StartYear
     map_size_x: MapSizeX
@@ -995,13 +1078,16 @@ class OpenTTDOptions(PerGameCommonOptions):
 option_groups = [
     OptionGroup("Randomizer", [
         VehicleUnlockMode, ProgressiveYearShuffle, ProgressiveItemCountPreset, ProgressiveItemCounts, Cargosanity,
-        MissionCount, MissionTierUnlockCount, ShopSlots, ShopPriceTier,
-        StartingVehicleType, StartingVehicleCount, StartingCashBonus,
+        MissionCount, MissionTierUnlockCount, ShopSlots, ShopPriceMin, ShopPriceMax,
+        StartingVehicleType, StartingCargoType, StartingVehicleCount, StartingCashBonus,
     ]),
-    OptionGroup("Items", [HighDemandMonths, HighDemandPaymentPercent, IndustryBoostMonths]),
+    OptionGroup("Logic", [
+        ExpectedVehicleUnlocks, SignalsExpectedFrom, CrossingsExpectedFrom, TerraformExpectedFrom, CanalsExpectedFrom,
+    ]),
+    OptionGroup("Items", [FillerWeights, HighDemandMonths, HighDemandPaymentPercent, IndustryBoostMonths]),
     OptionGroup("Infrastructure", [
         EnableRailDirectionUnlocks, EnableRoadDirectionUnlocks, EnableSignalUnlocks, EnableBridgeUnlocks,
-        EnableTunnelUnlocks, EnableAirportUnlocks, EnableTerraformUnlocks, EnableTownActionUnlocks, TreeUnlocks,
+        EnableTunnelUnlocks, EnableCanalUnlocks, EnableAirportUnlocks, EnableTerraformUnlocks, EnableTownActionUnlocks, TreeUnlocks,
     ]),
     OptionGroup("Stars", [EnableStars, StarCount, MaxActiveStars]),
     OptionGroup("Ruins", [RuinCount, MaxActiveRuins, RuinCargoTypesMin, RuinCargoTypesMax]),

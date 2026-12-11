@@ -1,5 +1,5 @@
 """Infrastructure that can be locked behind items: track and road directions, signals, bridges, tunnels,
-airports, terraforming, town actions and trees."""
+canals, airports, terraforming, town actions and trees."""
 
 from __future__ import annotations
 
@@ -26,6 +26,7 @@ BRIDGE_ITEM = "Progressive Bridge"
 
 TUNNEL_ITEM = "Tunnel Construction"
 TERRAFORM_ITEM = "Terraforming"
+CANAL_ITEM = "Canal Construction"
 
 # Airports by the game's airport type, with whether planes, large planes and helicopters can use them.
 @dataclass(frozen=True)
@@ -110,6 +111,7 @@ def _registry() -> Dict[str, Tuple[int, ItemClassification]]:
     items[BRIDGE_ITEM] = (INFRA_ITEM_ID_BASE + 51, progression)
     items[TUNNEL_ITEM] = (INFRA_ITEM_ID_BASE + 52, progression)
     items[TERRAFORM_ITEM] = (INFRA_ITEM_ID_BASE + 53, progression)
+    items[CANAL_ITEM] = (INFRA_ITEM_ID_BASE + 54, progression)
     for airport in AIRPORTS:
         items[airport.name] = (INFRA_ITEM_ID_BASE + 60 + airport.game_type, progression)
     for i, (name, _) in enumerate(TOWN_ACTION_GROUPS):
@@ -135,6 +137,7 @@ class InfraPlan:
     tunnels: bool = False
     airports: bool = False
     terraform: bool = False
+    canals: bool = False
     town_actions: bool = False
     trees: str = "off"  # "off", "sets" or "full"
     landscape: int = 0
@@ -158,6 +161,8 @@ class InfraPlan:
             counts[TUNNEL_ITEM] = 1
         if self.terraform:
             counts[TERRAFORM_ITEM] = 1
+        if self.canals:
+            counts[CANAL_ITEM] = 1
         if self.airports:
             for airport in AIRPORTS:
                 counts[airport.name] = 1
@@ -211,6 +216,7 @@ class InfraPlan:
             "bridges": {"item": item_ids[BRIDGE_ITEM], "order": list(range(BRIDGE_COUNT))} if self.bridges else None,
             "tunnel_item": item_ids[TUNNEL_ITEM] if self.tunnels else 0,
             "terraform_item": item_ids[TERRAFORM_ITEM] if self.terraform else 0,
+            "canal_item": item_ids[CANAL_ITEM] if self.canals else 0,
             "airports": {str(item_ids[a.name]): a.game_type for a in AIRPORTS} if self.airports else {},
             "town_actions": {str(item_ids[name]): actions for name, actions in TOWN_ACTION_GROUPS} if self.town_actions else {},
             "trees": ({str(item_ids[tree_set_item(name)]): members for name, members in TREE_SETS if tree_set_item(name) in self.counts}

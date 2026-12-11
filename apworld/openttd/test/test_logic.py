@@ -111,3 +111,52 @@ class TestShopSchedule(OpenTTDTestBase):
         self.assertEqual(needed[0], 0)
         self.assertEqual(max(needed), 20)
         self.assertEqual(needed, sorted(needed))
+
+
+class TestInfraExpectations(OpenTTDTestBase):
+    options = {"terraform_expected_from": "never", "crossings_expected_from": "medium",
+               "enable_canal_unlocks": True, "canals_expected_from": "never"}
+
+    def test_unexpected_infra_is_not_progression(self) -> None:
+        self.assertFalse(self.world.create_item("Terraforming").advancement)
+        self.assertFalse(self.world.create_item("Canal Construction").advancement)
+        self.assertTrue(self.world.create_item("Tunnel Construction").advancement)
+
+    def test_crossing_needed_from_medium(self) -> None:
+        state = self.multiworld.get_all_state()
+        for name in ("Progressive Bridge", "Tunnel Construction"):
+            state.prog_items[self.player][name] = 0
+        medium = next(m for m in self.world.missions if m.tier == "medium")
+        easy = next(m for m in self.world.missions if m.tier == "easy")
+        self.assertFalse(self.multiworld.get_location(medium.location, self.player).can_reach(state))
+        self.assertTrue(self.multiworld.get_location(easy.location, self.player).can_reach(state))
+
+
+class TestStartingCargo(OpenTTDTestBase):
+    options = {"starting_cargo_type": "coal", "cargosanity": True, "starting_vehicle_type": "road_vehicle"}
+
+    def test_start_with_chosen_cargo(self) -> None:
+        self.assertIn("Coal", self.world.starting_items)
+        road = self.world.logic.carry_alternatives("road", "COAL")
+        owned = set(self.world.starting_items)
+        self.assertTrue(any(all(item in owned for item, _ in alt) for alt in road))
+
+
+class TestCargoByVehicleMissions(OpenTTDTestBase):
+    options = {"mission_count": 400}
+
+    def test_missions_name_a_class_that_can_carry_the_cargo(self) -> None:
+        missions = [m for m in self.world.missions if m.kind == "cargo_by_vehicle"]
+        self.assertTrue(missions)
+        for m in missions:
+            self.assertTrue(self.world.logic.vehicle_alternatives(m.vehicle_type, m.cargo), m.text)
+            self.assertNotIn("{", m.text)
+
+
+class TestFillerWeights(OpenTTDTestBase):
+    options = {"filler_weights": {"Civic Honours": 1}, "trap_frequency": 0, "shop_slots": 200}
+
+    def test_only_weighted_filler(self) -> None:
+        fillers = {i.name for i in self.multiworld.itempool if i.player == self.player and i.name in
+                   {"Cash Injection £50,000", "Civic Honours", "Industry Boost"}}
+        self.assertEqual(fillers, {"Civic Honours"})

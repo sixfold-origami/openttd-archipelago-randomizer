@@ -27,6 +27,7 @@ bool ApCanBuildRoad(RoadType roadtype, RoadBits pieces);
 bool ApCanBuildSignal(SignalType type);
 bool ApCanBuildTunnel();
 bool ApCanTerraform();
+bool ApCanBuildCanal();
 bool ApCanDoTownAction(uint8_t action);
 bool ApCanPlantTree(uint8_t tree_type);
 

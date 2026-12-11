@@ -31,6 +31,7 @@ struct ApMission {
 	std::string kind;
 	int64_t amount = 0;
 	std::string cargo; ///< Four-character cargo label, or empty when the mission has no cargo.
+	std::string vehicle_type; ///< "train", "road", "ship" or "aircraft", or empty when the mission names none.
 };
 
 /** One purchasable shop slot. */
@@ -89,6 +90,7 @@ struct ApInfraData {
 	std::vector<int> bridge_order; ///< BridgeTypes in the order copies of the bridge item unlock them.
 	int64_t tunnel_item = 0;
 	int64_t terraform_item = 0;
+	int64_t canal_item = 0; ///< Unlocks canals, locks and aqueducts.
 	std::map<int64_t, int> airports; ///< Item to airport type.
 	std::map<int64_t, std::vector<int>> town_actions; ///< Item to TownActions.
 	std::map<int64_t, std::vector<int>> trees; ///< Item to tree types.

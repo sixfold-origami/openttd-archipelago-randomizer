@@ -341,6 +341,8 @@ CommandCost CmdBuildBridge(DoCommandFlags flags, TileIndex tile_end, TileIndex t
 			break;
 
 		case TRANSPORT_WATER:
+			/* Aqueducts carry canals, so they need the canal unlock. */
+			if (!ApCanBuildCanal()) return CommandCost(STR_AP_ERROR_LOCKED);
 			break;
 
 		default:

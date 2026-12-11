@@ -8,15 +8,15 @@ from BaseClasses import CollectionState
 
 from .data import WAGON_COMPATIBLE_LOCO_RAILTYPES, Engine, VEHICLE_TYPES
 from .missions import (MISSION_KINDS_BY_KEY, REQ_ANY, REQ_CARGO, REQ_CLASS, REQ_CLASS_CARGO, REQ_CLASS_FREIGHT,
-                       TIERS, MissionKind)
-from .infrastructure import BRIDGE_ITEM, SIGNAL_ITEM, TERRAFORM_ITEM, TUNNEL_ITEM, InfraPlan
+                       REQ_VEHICLE_CARGO, TIERS, MissionKind)
+from .infrastructure import BRIDGE_ITEM, CANAL_ITEM, SIGNAL_ITEM, TERRAFORM_ITEM, TUNNEL_ITEM, InfraPlan
 from .vehicles import VehicleUnlocks
 
 if TYPE_CHECKING:
     from . import OpenTTDWorld
 
-# Share of all vehicle unlocks the player should hold before a tier's missions are expected of them.
-TIER_FLEET_SHARE: Dict[str, float] = {"easy": 0.0, "medium": 0.15, "hard": 0.35, "extreme": 0.55}
+# Infrastructure whose expectation only applies to missions for one vehicle class, by that class.
+CLASS_INFRA: Dict[str, str] = {"signals": "train", "canals": "ship"}
 
 # One alternative way of meeting a requirement: every listed item at the given count.
 Alternative = FrozenSet[Tuple[str, int]]
@@ -49,6 +49,13 @@ def _prune(alternatives: List[Dict[str, int]]) -> List[Alternative]:
         if not dominated:
             kept.append(alt)
     return kept
+
+
+def resolve_requirement(kind: MissionKind, cargo: Optional[str], vehicle_type: Optional[str]) -> Tuple[str, ...]:
+    """A mission's requirement with the vehicle class and cargo filled in for kinds that take them per mission."""
+    if kind.requirement[0] == REQ_VEHICLE_CARGO:
+        return (REQ_CLASS_CARGO, vehicle_type or "", cargo or "")
+    return kind.requirement
 
 
 def deliverable_event(cargo_name: str) -> str:
@@ -210,8 +217,8 @@ class OpenTTDLogic:
             labels = [label for label in labels if self.climate.cargoes[label].is_freight]
         return labels
 
-    def is_feasible(self, kind: MissionKind, cargo: Optional[str]) -> bool:
-        requirement = kind.requirement
+    def is_feasible(self, kind: MissionKind, cargo: Optional[str], vehicle_type: Optional[str] = None) -> bool:
+        requirement = resolve_requirement(kind, cargo, vehicle_type)
         candidates = self._cargo_candidates(requirement, cargo)
         if requirement[0] in (REQ_ANY, REQ_CARGO):
             return bool(candidates)
@@ -293,6 +300,31 @@ def signal_rule(world: "OpenTTDWorld") -> Optional[Rule]:
     return lambda state: state.has(SIGNAL_ITEM, player)
 
 
+def canal_rule(world: "OpenTTDWorld") -> Optional[Rule]:
+    if not world.logic.infra.canals:
+        return None
+    player = world.player
+    return lambda state: state.has(CANAL_ITEM, player)
+
+
+INFRA_RULES: Dict[str, Callable[["OpenTTDWorld"], Optional[Rule]]] = {
+    "signals": signal_rule, "crossings": crossing_rule, "terraform": terraform_rule, "canals": canal_rule,
+}
+
+
+def infra_expectation_rules(world: "OpenTTDWorld", tier_index: int, vehicle_type: Optional[str]) -> List[Optional[Rule]]:
+    """The infrastructure a mission of this tier, for this vehicle class if any, is expected to have."""
+    rules: List[Optional[Rule]] = []
+    for name, rule in INFRA_RULES.items():
+        expected_from = world.infra_expected_from(name)
+        if expected_from is None or tier_index < expected_from:
+            continue
+        if name in CLASS_INFRA and CLASS_INFRA[name] != vehicle_type:
+            continue
+        rules.append(rule(world))
+    return rules
+
+
 def tier_gate_rule(world: "OpenTTDWorld", tier: str) -> Optional[Rule]:
     """The player must complete some missions of the previous tier before this tier opens in game."""
     index = TIERS.index(tier)
@@ -311,30 +343,29 @@ def missions_done_rule(player: int, count: int) -> Optional[Rule]:
     return lambda state: state.has_from_list(ALL_TIER_DONE_ITEMS, player, count)
 
 
-def mission_rule(world: "OpenTTDWorld", tier: str, kind_key: str, cargo: Optional[str]) -> Rule:
+def mission_rule(world: "OpenTTDWorld", tier: str, kind_key: str, cargo: Optional[str],
+                 vehicle_type: Optional[str] = None) -> Rule:
     logic = world.logic
-    kind = MISSION_KINDS_BY_KEY[kind_key]
-    share = TIER_FLEET_SHARE[tier]
+    requirement = resolve_requirement(MISSION_KINDS_BY_KEY[kind_key], cargo, vehicle_type)
+    share = world.fleet_share(tier)
+    mission_class = None
     class_rule = None
-    if kind.requirement[0] in (REQ_CLASS, REQ_CLASS_CARGO, REQ_CLASS_FREIGHT):
-        class_rule = logic.fleet_rule(share, kind.requirement[1])
-    tier_index = TIERS.index(tier)
-    trains = kind.requirement[0] == REQ_CLASS and kind.requirement[1] == "train"
+    if requirement[0] in (REQ_CLASS, REQ_CLASS_CARGO, REQ_CLASS_FREIGHT):
+        mission_class = requirement[1]
+        class_rule = logic.fleet_rule(share, mission_class)
     return all_of(
-        logic.requirement_rule(kind.requirement, cargo),
+        logic.requirement_rule(requirement, cargo),
         logic.fleet_rule(share),
         class_rule,
         tier_gate_rule(world, tier),
-        signal_rule(world) if trains and tier_index >= 1 else None,
-        crossing_rule(world) if tier_index >= 2 else None,
-        terraform_rule(world) if tier_index >= 3 else None,
+        *infra_expectation_rules(world, TIERS.index(tier), mission_class),
     )
 
 
 def shop_rule(world: "OpenTTDWorld", index: int, slot_count: int) -> Rule:
     """Shop slot `index` (cheapest first) needs enough completed missions to be visible and a fleet to afford it."""
     logic = world.logic
-    share = TIER_FLEET_SHARE["extreme"] * index / max(1, slot_count)
+    share = world.fleet_share("extreme") * index / max(1, slot_count)
     return all_of(
         logic.requirement_rule((REQ_ANY,), None),
         logic.fleet_rule(share),
@@ -346,9 +377,9 @@ def victory_rule(world: "OpenTTDWorld") -> Rule:
     logic = world.logic
     return all_of(
         logic.requirement_rule((REQ_ANY,), None),
-        logic.fleet_rule(TIER_FLEET_SHARE["extreme"]),
+        logic.fleet_rule(world.fleet_share("extreme")),
         tier_gate_rule(world, "extreme"),
         missions_done_rule(world.player, world.win_missions_needed()),
-        crossing_rule(world),
-        terraform_rule(world),
+        crossing_rule(world) if world.infra_expected_from("crossings") is not None else None,
+        terraform_rule(world) if world.infra_expected_from("terraform") is not None else None,
     )

@@ -24,6 +24,7 @@ enum class ApStatScope : uint8_t {
 	Town, ///< Deliveries to stations belonging to one town.
 	ToIndustry, ///< Cargo handed to one industry.
 	FromIndustry, ///< Cargo that originated at one industry.
+	ByVehicleType, ///< Deliveries made by one type of vehicle, keyed by VehicleType.
 };
 
 /** Running totals that missions and the goal are measured against. */

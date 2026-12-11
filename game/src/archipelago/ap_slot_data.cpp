@@ -74,6 +74,7 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 			mission.kind = m.at("kind").get<std::string>();
 			mission.amount = m.at("amount").get<int64_t>();
 			if (!m.at("cargo").is_null()) mission.cargo = m.at("cargo").get<std::string>();
+			if (m.contains("vehicle_type") && !m.at("vehicle_type").is_null()) mission.vehicle_type = m.at("vehicle_type").get<std::string>();
 			data.missions.push_back(std::move(mission));
 		}
 		for (const auto &[tier, count] : j.at("tier_unlock_count").items()) data.tier_unlock_count[tier] = count.get<int>();
@@ -92,6 +93,7 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 		}
 		data.infra.tunnel_item = infra.at("tunnel_item").get<int64_t>();
 		data.infra.terraform_item = infra.at("terraform_item").get<int64_t>();
+		data.infra.canal_item = infra.value("canal_item", int64_t{0});
 		for (const auto &[item, v] : infra.at("airports").items()) data.infra.airports[item_key(item)] = v.get<int>();
 		for (const auto &[item, v] : infra.at("town_actions").items()) data.infra.town_actions[item_key(item)] = v.get<std::vector<int>>();
 		for (const auto &[item, v] : infra.at("trees").items()) data.infra.trees[item_key(item)] = v.get<std::vector<int>>();
