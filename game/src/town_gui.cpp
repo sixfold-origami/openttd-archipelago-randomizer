@@ -49,6 +49,9 @@
 #include "graph_gui.h"
 
 #include "widgets/town_widget.h"
+#include "archipelago/ap_items.h"
+#include "archipelago/ap_missions.h"
+#include "archipelago/ap_state.h"
 
 #include "table/strings.h"
 
@@ -73,7 +76,10 @@ static constexpr std::initializer_list<NWidgetPart> _nested_town_authority_widge
 	NWidget(NWID_HORIZONTAL),
 		NWidget(WWT_PUSHTXTBTN, COLOUR_BROWN, WID_TA_EXECUTE),  SetMinimalSize(317, 12), SetResize(1, 0), SetFill(1, 0), SetStringTip(STR_LOCAL_AUTHORITY_DO_IT_BUTTON, STR_LOCAL_AUTHORITY_DO_IT_TOOLTIP),
 		NWidget(WWT_RESIZEBOX, COLOUR_BROWN),
-	EndContainer()
+	EndContainer(),
+	NWidget(NWID_SELECTION, INVALID_COLOUR, WID_TA_AP_MONUMENT_SEL),
+		NWidget(WWT_PUSHTXTBTN, COLOUR_BROWN, WID_TA_AP_MONUMENT), SetMinimalSize(317, 12), SetResize(1, 0), SetFill(1, 0), SetToolTip(STR_AP_MONUMENT_TOOLTIP),
+	EndContainer(),
 };
 
 /** Town authority window. */
@@ -123,7 +129,9 @@ public:
 		this->action_tooltips[6] = realtime ? STR_LOCAL_AUTHORITY_ACTION_TOOLTIP_EXCLUSIVE_TRANSPORT_MINUTES : STR_LOCAL_AUTHORITY_ACTION_TOOLTIP_EXCLUSIVE_TRANSPORT_MONTHS;
 		this->action_tooltips[7] = STR_LOCAL_AUTHORITY_ACTION_TOOLTIP_BRIBE;
 
-		this->InitNested(window_number);
+		this->CreateNestedTree();
+		this->GetWidget<NWidgetStacked>(WID_TA_AP_MONUMENT_SEL)->SetDisplayedPlane(ApIsActive() ? 0 : SZSP_HORIZONTAL);
+		this->FinishInitNested(window_number);
 	}
 
 	void OnInit() override
@@ -140,6 +148,10 @@ public:
 
 		this->SetWidgetLoweredState(WID_TA_ZONE_BUTTON, this->town->show_zone);
 		this->SetWidgetDisabledState(WID_TA_EXECUTE, (this->sel_action == TownAction::End) || !this->available_actions.Test(this->sel_action));
+		if (ApIsActive()) {
+			bool affordable = GetAvailableMoney(_local_company) >= Money(_ap_state.slot_data.goal.monument_cost);
+			this->SetWidgetDisabledState(WID_TA_AP_MONUMENT, _ap_state.goal_reached || !affordable || !ApGoalRequirementsMet());
+		}
 
 		this->DrawWidgets();
 		if (!this->IsShaded())
@@ -226,6 +238,7 @@ public:
 	std::string GetWidgetString(WidgetID widget, StringID stringid) const override
 	{
 		if (widget == WID_TA_CAPTION) return GetString(STR_LOCAL_AUTHORITY_CAPTION, this->window_number);
+		if (widget == WID_TA_AP_MONUMENT) return GetString(STR_AP_MONUMENT_BUTTON, Money(_ap_state.slot_data.goal.monument_cost));
 
 		return this->Window::GetWidgetString(widget, stringid);
 	}
@@ -311,6 +324,13 @@ public:
 			case WID_TA_EXECUTE:
 				Command<CMD_DO_TOWN_ACTION>::Post(STR_ERROR_CAN_T_DO_THIS, this->town->xy, static_cast<TownID>(this->window_number), this->sel_action);
 				break;
+
+			case WID_TA_AP_MONUMENT: {
+				std::string error = ApBuildMonument(this->town->index);
+				if (!error.empty()) ShowErrorMessage(GetEncodedString(STR_AP_CANNOT_BUILD_MONUMENT), GetEncodedString(STR_JUST_RAW_STRING, error), WL_INFO);
+				this->SetDirty();
+				break;
+			}
 		}
 	}
 

@@ -639,7 +639,7 @@ struct ApWindow : Window {
 	std::vector<ApLine> BuildGoalLines() const
 	{
 		std::vector<ApLine> lines;
-		lines.push_back(TextLine(GetString(_ap_state.goal_reached ? STR_AP_GOAL_REACHED : STR_AP_GOAL_HELP), _ap_state.goal_reached ? TC_GREEN : TC_GOLD, ApLineStyle::Header));
+		lines.push_back(TextLine(_ap_state.goal_reached ? GetString(STR_AP_GOAL_REACHED) : GetString(STR_AP_GOAL_HELP, Money(_ap_state.slot_data.goal.monument_cost)), _ap_state.goal_reached ? TC_GREEN : TC_GOLD, ApLineStyle::Header));
 		for (const ApGoalPart &part : ApGoalProgress()) {
 			bool met = part.progress.current >= part.progress.target;
 			ApLine line = TextLine(part.name, met ? TC_GREEN : TC_WHITE);

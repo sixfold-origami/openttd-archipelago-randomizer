@@ -6056,6 +6056,11 @@ STR_AP_GOAL_VEHICLES                                            :Vehicles runnin
 STR_AP_GOAL_CARGO                                               :Cargo delivered
 STR_AP_GOAL_YEARLY_PROFIT                                       :Profit over the last year
 STR_AP_GOAL_MISSIONS                                            :Missions completed
+STR_AP_GOAL_FIGURINES                                           :Miniature Train Figurines found
+STR_AP_MONUMENT_BUILT                                           :The Best Transport Company in the World monument was built in {TOWN}!
+STR_AP_MONUMENT_BUTTON                                          :{BLACK}Build Best Transport Company in the World monument ({CURRENCY_LONG})
+STR_AP_MONUMENT_TOOLTIP                                         :{BLACK}Wins the Archipelago game. Every goal requirement must be met when you build it
+STR_AP_CANNOT_BUILD_MONUMENT                                    :{WHITE}Can't build the monument...
 STR_AP_TIER_HEADER_EASY                                         :Easy missions: {COMMA} of {COMMA} completed
 STR_AP_TIER_HEADER_MEDIUM                                       :Medium missions: {COMMA} of {COMMA} completed
 STR_AP_TIER_HEADER_HARD                                         :Hard missions: {COMMA} of {COMMA} completed
@@ -6069,7 +6074,7 @@ STR_AP_SHOP_FOR                                                 :for
 STR_AP_SHOP_UNSCOUTED                                           :(connect to see what this holds)
 STR_AP_SHOP_BOUGHT                                              :bought
 STR_AP_GOAL_REACHED                                             :Goal reached!
-STR_AP_GOAL_HELP                                                :Meet every target at the same time to win.
+STR_AP_GOAL_HELP                                                :Meet every target at the same time, then build the Best Transport Company in the World monument ({CURRENCY_LONG}) from any town's local authority window to win.
 STR_AP_NO_MESSAGES                                              :No messages yet.
 STR_AP_NOT_IN_GAME                                              :Not in an Archipelago game. Use Connection to join your slot.
 STR_AP_SUMMARY                                                  :Missions {COMMA}/{COMMA}   Shop {COMMA}/{COMMA}   Items {COMMA}

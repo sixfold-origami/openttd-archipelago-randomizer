@@ -41,7 +41,7 @@ struct ApShopSlot {
 	int missions = 0; ///< Completed missions needed before the slot can be seen.
 };
 
-/** Targets that must all be met at once to win. */
+/** Targets that must all be met at once before the monument that wins the game can be built; 0 turns one off. */
 struct ApGoal {
 	int64_t company_value = 0;
 	int64_t town_population = 0;
@@ -49,6 +49,9 @@ struct ApGoal {
 	int64_t cargo_delivered = 0;
 	int64_t yearly_profit = 0;
 	int64_t missions = 0;
+	int64_t figurines = 0; ///< Miniature Train Figurines that must have been found.
+	int64_t figurine_item = 0;
+	int64_t monument_cost = 0;
 };
 
 /** What a non-vehicle item does when it is received. */

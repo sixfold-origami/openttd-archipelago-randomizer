@@ -160,3 +160,26 @@ class TestFillerWeights(OpenTTDTestBase):
         fillers = {i.name for i in self.multiworld.itempool if i.player == self.player and i.name in
                    {"Cash Injection £50,000", "Civic Honours", "Industry Boost"}}
         self.assertEqual(fillers, {"Civic Honours"})
+
+
+class TestFigurineGoal(OpenTTDTestBase):
+    options = {"goal_miniature_figurines": 60, "miniature_figurine_count": 20, "goal_missions_completed": "off"}
+
+    def test_figurines_in_pool_and_needed(self) -> None:
+        figurines = [i for i in self.multiworld.itempool if i.player == self.player and i.name == "Miniature Train Figurine"]
+        self.assertEqual(len(figurines), 20)
+        state = self.multiworld.get_all_state()
+        self.assertTrue(self.multiworld.get_location("Victory", self.player).can_reach(state))
+        state.prog_items[self.player]["Miniature Train Figurine"] = 11
+        self.assertFalse(self.multiworld.get_location("Victory", self.player).can_reach(state))
+
+
+class TestGoalPercentages(OpenTTDTestBase):
+    options = {"goal_missions_completed": 25, "goal_miniature_figurines": 100, "miniature_figurine_count": 10,
+               "goal_vehicle_count": "off"}
+
+    def test_percentages_resolve(self) -> None:
+        goal = self.world.goal
+        self.assertEqual(goal["missions"], round(len(self.world.missions) * 0.25))
+        self.assertEqual(goal["figurines"], 10)
+        self.assertEqual(goal["vehicle_count"], 0)

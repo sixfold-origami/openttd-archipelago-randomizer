@@ -16,6 +16,7 @@
 #include "../economy_type.h"
 #include "../industry_type.h"
 #include "../source_type.h"
+#include "../town_type.h"
 #include "../vehicle_type.h"
 
 #include <cstdint>
@@ -73,5 +74,15 @@ struct ApGoalPart {
 };
 
 std::vector<ApGoalPart> ApGoalProgress();
+
+/** Whether every goal requirement is met right now, so the monument can be built. */
+bool ApGoalRequirementsMet();
+
+/**
+ * Build the Best Transport Company in the World monument in a town, which wins the game.
+ * @param town_id The town to build it in.
+ * @return An error message, or an empty string when the monument was built.
+ */
+std::string ApBuildMonument(TownID town_id);
 
 #endif /* ARCHIPELAGO_AP_MISSIONS_H */

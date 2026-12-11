@@ -3595,6 +3595,25 @@ bool BuildStatueForArchipelago(Town *t, CompanyID company)
 }
 
 /**
+ * Build the Archipelago victory monument in a town, without cost or permission checks.
+ *
+ * The monument looks like a company statue, but does not count as the town's statue of that company.
+ * @param t The town.
+ * @param company The company that builds it.
+ * @return Whether the monument was built.
+ */
+bool BuildMonumentForArchipelago(Town *t, CompanyID company)
+{
+	bool had_statue = t->statues.Test(company);
+	Backup<CompanyID> cur_company(_current_company, company);
+	bool built = TownActionBuildStatue(t, DoCommandFlag::Execute).Succeeded();
+	cur_company.Restore();
+	if (!had_statue) t->statues.Reset(company);
+	SetWindowDirty(WC_TOWN_VIEW, t->index);
+	return built;
+}
+
+/**
  * Start a town's road reconstruction, without cost or permission checks.
  * @param t The town whose roads are rebuilt.
  */

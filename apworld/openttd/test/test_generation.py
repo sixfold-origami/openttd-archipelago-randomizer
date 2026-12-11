@@ -72,3 +72,11 @@ class TestStartingCoal(OpenTTDTestBase):
 
 class TestShopPriceRange(OpenTTDTestBase):
     options = {"shop_price_min": 2_000_000, "shop_price_max": 1_000_000, "starting_cash_bonus": 250_000}
+
+
+class TestRandomGoal(OpenTTDTestBase):
+    options = {"monument_cost": "random-high", "goal_company_value": "random-low", "goal_town_population": "off",
+               "goal_vehicle_count": "random-middle", "goal_cargo_delivered": "off", "goal_yearly_profit": 500_000,
+               "goal_missions_completed": "random-high", "goal_miniature_figurines": "random",
+               "miniature_figurine_count": 40}
+

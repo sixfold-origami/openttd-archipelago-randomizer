@@ -9,6 +9,7 @@ from BaseClasses import CollectionState
 from .data import WAGON_COMPATIBLE_LOCO_RAILTYPES, Engine, VEHICLE_TYPES
 from .missions import (MISSION_KINDS_BY_KEY, REQ_ANY, REQ_CARGO, REQ_CLASS, REQ_CLASS_CARGO, REQ_CLASS_FREIGHT,
                        REQ_VEHICLE_CARGO, TIERS, MissionKind)
+from .items import FIGURINE
 from .infrastructure import BRIDGE_ITEM, CANAL_ITEM, SIGNAL_ITEM, TERRAFORM_ITEM, TUNNEL_ITEM, InfraPlan
 from .vehicles import VehicleUnlocks
 
@@ -373,6 +374,12 @@ def shop_rule(world: "OpenTTDWorld", index: int, slot_count: int) -> Rule:
     )
 
 
+def figurine_rule(player: int, count: int) -> Optional[Rule]:
+    if count <= 0:
+        return None
+    return lambda state: state.has(FIGURINE, player, count)
+
+
 def victory_rule(world: "OpenTTDWorld") -> Rule:
     logic = world.logic
     return all_of(
@@ -380,6 +387,7 @@ def victory_rule(world: "OpenTTDWorld") -> Rule:
         logic.fleet_rule(world.fleet_share("extreme")),
         tier_gate_rule(world, "extreme"),
         missions_done_rule(world.player, world.win_missions_needed()),
+        figurine_rule(world.player, world.goal["figurines"]),
         crossing_rule(world) if world.infra_expected_from("crossings") is not None else None,
         terraform_rule(world) if world.infra_expected_from("terraform") is not None else None,
     )

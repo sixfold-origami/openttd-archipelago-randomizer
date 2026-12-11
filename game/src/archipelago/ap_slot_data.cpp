@@ -117,6 +117,9 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 		data.goal.cargo_delivered = goal.at("cargo_delivered").get<int64_t>();
 		data.goal.yearly_profit = goal.at("yearly_profit").get<int64_t>();
 		data.goal.missions = goal.at("missions").get<int64_t>();
+		data.goal.figurines = goal.value("figurines", int64_t{0});
+		data.goal.figurine_item = goal.value("figurine_item", int64_t{0});
+		data.goal.monument_cost = goal.value("monument_cost", int64_t{0});
 		data.starting_cash_bonus = j.at("starting_cash_bonus").get<int64_t>();
 		data.death_link = j.at("death_link").get<bool>();
 		out = std::move(data);

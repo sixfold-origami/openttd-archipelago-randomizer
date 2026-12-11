@@ -12,7 +12,7 @@ from worlds.AutoWorld import WebWorld, World
 
 from .data import LANDSCAPES, VEHICLE_TYPES, Engine, data_name, load_climate
 from .infrastructure import BRIDGE_ITEM, CANAL_ITEM, SIGNAL_ITEM, TERRAFORM_ITEM, TUNNEL_ITEM, InfraPlan
-from .items import (EFFECT_ITEMS, GAME_NAME, ITEM_NAME_GROUPS, ITEM_NAME_TO_ID, STAR_VISIBILITY, STAR_VISIBILITY_LEVELS,
+from .items import (EFFECT_ITEMS, FIGURINE, FIGURINE_ITEM_ID, GAME_NAME, ITEM_NAME_GROUPS, ITEM_NAME_TO_ID, STAR_VISIBILITY, STAR_VISIBILITY_LEVELS,
                     TRAP_ITEMS, UTILITY_ITEMS, EffectItem, OpenTTDItem, classification_of)
 from .locations import LOCATION_NAME_TO_ID, ruin_location_name, shop_location_name, star_location_name
 from .missions import MISSION_KINDS_BY_KEY, REQ_CARGO, TIERS, Mission, generate_missions, max_towns_on_map
@@ -42,21 +42,6 @@ INFRA_EXPECTATION_ITEMS: Dict[str, Tuple[str, ...]] = {
     "signals": (SIGNAL_ITEM,), "crossings": (BRIDGE_ITEM, TUNNEL_ITEM), "terraform": (TERRAFORM_ITEM,),
     "canals": (CANAL_ITEM,),
 }
-
-# (company_value, town_population, vehicle_count, cargo_delivered, yearly_profit, missions) per WinDifficulty.
-WIN_PRESETS = [
-    (1_500_000, 50_000, 40, 1_500_000, 1_000_000, 20),
-    (5_000_000, 100_000, 80, 3_000_000, 3_000_000, 40),
-    (10_000_000, 150_000, 120, 6_000_000, 10_000_000, 50),
-    (20_000_000, 200_000, 160, 9_000_000, 15_000_000, 60),
-    (30_000_000, 300_000, 200, 12_000_000, 20_000_000, 70),
-    (40_000_000, 400_000, 240, 15_000_000, 25_000_000, 80),
-    (50_000_000, 500_000, 280, 20_000_000, 30_000_000, 80),
-    (60_000_000, 600_000, 320, 25_000_000, 35_000_000, 80),
-    (70_000_000, 700_000, 360, 30_000_000, 40_000_000, 80),
-    (80_000_000, 800_000, 400, 35_000_000, 50_000_000, 80),
-]
-WIN_DIFFICULTY_CUSTOM = 10
 
 # Options that the game applies to its settings when it creates the world; the keys are the option names.
 WORLD_SETTING_OPTIONS = (
@@ -111,6 +96,7 @@ class OpenTTDWorld(World):
     cargo_items: List[str]
     world_seed: int
     ruins: List[List[Tuple[str, int]]]
+    goal: Dict[str, int]
 
     def generate_early(self) -> None:
         landscape = LANDSCAPES[self.options.landscape.value]
@@ -145,6 +131,7 @@ class OpenTTDWorld(World):
                                           self.logic.is_feasible)
 
         self.ruins = self._generate_ruins(climate)
+        self.goal = self._choose_goal()
 
         # Every non-padding item needs a location; the shop grows to make room when the missions alone are too few.
         self.trap_names = []
@@ -276,6 +263,7 @@ class OpenTTDWorld(World):
         if self.star_count() > 0:
             counts[STAR_VISIBILITY] += STAR_VISIBILITY_LEVELS
         counts.update(self.infra.counts)
+        counts[FIGURINE] += self.goal["figurine_count"]
         return {name: count for name, count in counts.items() if count > 0}
 
     def tier_gate_count(self, tier: str) -> int:
@@ -295,21 +283,24 @@ class OpenTTDWorld(World):
                 return done
         return full
 
-    def win_targets(self) -> Dict[str, int]:
-        if self.options.win_difficulty.value == WIN_DIFFICULTY_CUSTOM:
-            preset = (self.options.win_custom_company_value.value, self.options.win_custom_town_population.value,
-                      self.options.win_custom_vehicle_count.value, self.options.win_custom_cargo_delivered.value,
-                      self.options.win_custom_monthly_profit.value,
-                      self.options.win_custom_missions_completed.value)
-        else:
-            preset = WIN_PRESETS[self.options.win_difficulty.value]
-        keys = ("company_value", "town_population", "vehicle_count", "cargo_delivered", "yearly_profit", "missions")
-        targets = dict(zip(keys, preset))
-        targets["missions"] = min(targets["missions"], len(self.missions))
-        return targets
+    def _choose_goal(self) -> Dict[str, int]:
+        """The goal requirements for this seed, where 0 means a requirement is off, and the monument's cost."""
+        o = self.options
+        goal = {
+            "company_value": o.goal_company_value.resolve(),
+            "town_population": o.goal_town_population.resolve(),
+            "vehicle_count": o.goal_vehicle_count.resolve(),
+            "cargo_delivered": o.goal_cargo_delivered.resolve(),
+            "yearly_profit": o.goal_yearly_profit.resolve(),
+            "missions": o.goal_missions_completed.resolve(len(self.missions)),
+            "figurines": o.goal_miniature_figurines.resolve(o.miniature_figurine_count.value),
+            "monument_cost": o.monument_cost.value,
+        }
+        goal["figurine_count"] = o.miniature_figurine_count.value if goal["figurines"] > 0 else 0
+        return goal
 
     def win_missions_needed(self) -> int:
-        return self.win_targets()["missions"]
+        return self.goal["missions"]
 
     def create_regions(self) -> None:
         menu = Region("Menu", self.player, self.multiworld)
@@ -442,7 +433,7 @@ class OpenTTDWorld(World):
                          for n, cargoes in enumerate(self.ruins, start=1)],
                 "max_active": self.options.max_active_ruins.value,
             },
-            "goal": self.win_targets(),
+            "goal": {**self.goal, "figurine_item": FIGURINE_ITEM_ID},
             "starting_cash_bonus": self.options.starting_cash_bonus.value,
             "death_link": bool(self.options.death_link.value),
         }

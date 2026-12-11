@@ -2,7 +2,8 @@
 
 from dataclasses import dataclass
 
-from Options import Choice, DeathLink, OptionCounter, OptionGroup, PerGameCommonOptions, Range, TextChoice, Toggle
+from Options import (Choice, DeathLink, NamedRange, OptionCounter, OptionGroup, PerGameCommonOptions, Range,
+                     TextChoice, Toggle)
 
 from .items import TRAP_ITEMS, UTILITY_ITEMS
 
@@ -478,86 +479,98 @@ class StartingVehicleCount(Range):
     default     = 2
 
 
-class WinDifficulty(Choice):
-    """Overall win difficulty. Sets ALL six victory targets at once.
-    You must meet EVERY target simultaneously to win.
+class GoalAmount(NamedRange):
+    """An amount the goal asks for, or off.
 
-    Casual:    Very forgiving — great for first-time players or short sessions.
-    Easy:      A relaxed challenge. Takes a few hours of play.
-    Normal:    The balanced default experience. Moderate effort required.
-    Medium:    Noticeably harder. Requires solid network planning.
-    Hard:      Serious challenge. Efficient routes and smart vehicle use needed.
-    Very Hard: Expert level. Requires optimised play throughout.
-    Extreme:   Near-maximum challenge. Marginal error tolerance.
-    Insane:    Almost nothing forgiven. For veteran players only.
-    Nutcase:   Maximum standard difficulty. Near-impossible on default map size.
-    Madness:   Absurd targets. Only for challenge runs with custom settings.
-    Custom:    Use the sliders below to set your own targets."""
-    display_name = "Win Difficulty"
-    option_casual    = 0
-    option_easy      = 1
-    option_normal    = 2
-    option_medium    = 3
-    option_hard      = 4
-    option_very_hard = 5
-    option_extreme   = 6
-    option_insane    = 7
-    option_nutcase   = 8
-    option_madness   = 9
-    option_custom    = 10
-    default = 2  # normal
-
-
-class WinCustomCompanyValue(Range):
-    """[Custom only] Target company value in pounds."""
-    display_name = "Custom: Target Company Value (GBP)"
-    range_start = 100_000
-    range_end   = 10_000_000_000
-    default     = 8_000_000
-
-
-class WinCustomTownPopulation(Range):
-    """[Custom only] Target total world population across all towns.
-    The game clamps this to 10,000 per town on the actual map, so a target
-    larger than the map can hold is reduced rather than left unreachable."""
-    display_name = "Custom: Target Town Population"
-    range_start = 1_000
-    range_end   = 5_000_000
-    default     = 100_000
-
-
-class WinCustomVehicleCount(Range):
-    """[Custom only] Target number of active vehicles you own simultaneously."""
-    display_name = "Custom: Target Vehicle Count"
+    With `percent` set, the value is a percentage of a total that the world supplies, such as the number of
+    missions."""
+    special_range_names = {"off": 0}
     range_start = 1
-    range_end   = 500
-    default     = 30
+    percent = False
+
+    def resolve(self, total: int = 0) -> int:
+        """The amount for this seed; 0 means the requirement is off."""
+        if self.value > 0 and self.percent:
+            return max(1, round(total * self.value / 100))
+        return self.value
 
 
-class WinCustomCargoDelivered(Range):
-    """[Custom only] Total cumulative tons of cargo to deliver this session."""
-    display_name = "Custom: Target Cargo Delivered (tons)"
-    range_start = 1_000
-    range_end   = 500_000_000
-    default     = 120_000
+class GoalCompanyValue(GoalAmount):
+    """The company value, in pounds, you must have when you build the monument. Off removes this requirement."""
+    display_name = "Goal: Company Value"
+    range_start = 1_000_000
+    range_end = 50_000_000
+    default = 10_000_000
 
 
-class WinCustomMonthlyProfit(Range):
-    """[Custom only] YEARLY net profit target in pounds — the net over the last
-    four completed quarters. The YAML key keeps its historical monthly name so
-    existing settings files stay valid; the number it sets is a yearly figure."""
-    display_name = "Custom: Target Yearly Profit (GBP)"
-    range_start = 1_000
-    range_end   = 100_000_000
-    default     = 1_000_000
+class GoalTownPopulation(GoalAmount):
+    """The total population of all towns on the map when you build the monument.
+
+    The game lowers it to 10,000 per town on the map, so a small map can still reach it."""
+    display_name = "Goal: Town Population"
+    range_start = 10_000
+    range_end = 500_000
+    default = 150_000
 
 
-class WinCustomMissionsCompleted(Range):
-    """[Custom only] Number of missions that must be completed. Clamped to the number of missions in the seed."""
-    display_name = "Custom: Target Missions Completed"
-    range_start = 0
-    range_end   = 500
-    default     = 35
+class GoalVehicleCount(GoalAmount):
+    """How many vehicles you must have running when you build the monument."""
+    display_name = "Goal: Vehicle Count"
+    range_start = 10
+    range_end = 280
+    default = 120
+
+
+class GoalCargoDelivered(GoalAmount):
+    """How many units of cargo you must have delivered in total before you build the monument."""
+    display_name = "Goal: Cargo Delivered"
+    range_start = 100_000
+    range_end = 20_000_000
+    default = 6_000_000
+
+
+class GoalYearlyProfit(GoalAmount):
+    """The profit, in pounds, you must have made over the last four quarters when you build the monument."""
+    display_name = "Goal: Yearly Profit"
+    range_start = 100_000
+    range_end = 30_000_000
+    default = 10_000_000
+
+
+class GoalMissionsCompleted(GoalAmount):
+    """The percentage of the seed's missions you must complete before you can build the monument."""
+    display_name = "Goal: Missions Completed Percentage"
+    range_end = 100
+    default = 60
+    percent = True
+
+
+class GoalMiniatureFigurines(GoalAmount):
+    """The percentage of the Miniature Train Figurines you must find before you can build the monument.
+
+    Figurines do nothing else, and are spread throughout the multiworld."""
+    display_name = "Goal: Miniature Train Figurines Percentage"
+    range_end = 100
+    default = 50
+    percent = True
+
+
+class MiniatureFigurineCount(Range):
+    """How many Miniature Train Figurines are in the item pool, when the goal asks for them."""
+    display_name = "Miniature Figurine Count"
+    range_start = 1
+    range_end = 500
+    default = 30
+
+
+class MonumentCost(Range):
+    """What the Best Transport Company in the World monument costs, in pounds.
+
+    Building it in any town wins the game, but it cannot be built until every other goal requirement is met."""
+    display_name = "Monument Cost"
+    range_start = 100_000
+    range_end = 20_000_000
+    default = 5_000_000
 
 
 class ShopPriceMin(Range):
@@ -1020,13 +1033,15 @@ class OpenTTDOptions(PerGameCommonOptions):
     starting_vehicle_type: StartingVehicleType
     starting_cargo_type: StartingCargoType
     starting_vehicle_count: StartingVehicleCount
-    win_difficulty: WinDifficulty
-    win_custom_company_value: WinCustomCompanyValue
-    win_custom_town_population: WinCustomTownPopulation
-    win_custom_vehicle_count: WinCustomVehicleCount
-    win_custom_cargo_delivered: WinCustomCargoDelivered
-    win_custom_monthly_profit: WinCustomMonthlyProfit
-    win_custom_missions_completed: WinCustomMissionsCompleted
+    monument_cost: MonumentCost
+    goal_company_value: GoalCompanyValue
+    goal_town_population: GoalTownPopulation
+    goal_vehicle_count: GoalVehicleCount
+    goal_cargo_delivered: GoalCargoDelivered
+    goal_yearly_profit: GoalYearlyProfit
+    goal_missions_completed: GoalMissionsCompleted
+    goal_miniature_figurines: GoalMiniatureFigurines
+    miniature_figurine_count: MiniatureFigurineCount
     shop_price_min: ShopPriceMin
     shop_price_max: ShopPriceMax
     starting_cash_bonus: StartingCashBonus
@@ -1081,6 +1096,10 @@ option_groups = [
         MissionCount, MissionTierUnlockCount, ShopSlots, ShopPriceMin, ShopPriceMax,
         StartingVehicleType, StartingCargoType, StartingVehicleCount, StartingCashBonus,
     ]),
+    OptionGroup("Goal", [
+        MonumentCost, GoalCompanyValue, GoalTownPopulation, GoalVehicleCount, GoalCargoDelivered, GoalYearlyProfit,
+        GoalMissionsCompleted, GoalMiniatureFigurines, MiniatureFigurineCount,
+    ]),
     OptionGroup("Logic", [
         ExpectedVehicleUnlocks, SignalsExpectedFrom, CrossingsExpectedFrom, TerraformExpectedFrom, CanalsExpectedFrom,
     ]),
@@ -1095,10 +1114,6 @@ option_groups = [
         TrapFrequency, TrapWeights, RecessionMonths, RecessionPaymentPercent, MaintenanceSurgePercent,
         MaintenanceSurgeMonths, FuelShortageDays, BreakdownCrisisMonths, IndustryStrikeMonths, ProductRecallPercent,
         ProductRecallMonths,
-    ]),
-    OptionGroup("Goal", [
-        WinDifficulty, WinCustomCompanyValue, WinCustomTownPopulation, WinCustomVehicleCount,
-        WinCustomCargoDelivered, WinCustomMonthlyProfit, WinCustomMissionsCompleted,
     ]),
     OptionGroup("Industries", [EnableFIRS, FIRSEconomy]),
     OptionGroup("World Generation", [

@@ -29,6 +29,8 @@
 
 #include <random>
 
+bool BuildMonumentForArchipelago(Town *t, CompanyID company);
+
 #include "../safeguards.h"
 
 static const std::string TIERS[] = {"easy", "medium", "hard", "extreme"};
@@ -369,14 +371,46 @@ std::vector<ApGoalPart> ApGoalProgress()
 		for (size_t i = 0; i < 4 && i < c->num_valid_stat_ent; i++) yearly_profit += (c->old_economy[i].income + c->old_economy[i].expenses).base();
 	}
 
-	return {
+	std::vector<ApGoalPart> parts = {
 		{GetString(STR_AP_GOAL_COMPANY_VALUE), {c == nullptr ? 0 : CalculateCompanyValue(c).base(), goal.company_value}, true},
-		{GetString(STR_AP_GOAL_TOWN_POPULATION), {population, population_target}, false},
+		{GetString(STR_AP_GOAL_TOWN_POPULATION), {population, goal.town_population == 0 ? 0 : population_target}, false},
 		{GetString(STR_AP_GOAL_VEHICLES), {CountRunningVehicles(), goal.vehicle_count}, false},
 		{GetString(STR_AP_GOAL_CARGO), {static_cast<int64_t>(delivered), goal.cargo_delivered}, false},
 		{GetString(STR_AP_GOAL_YEARLY_PROFIT), {yearly_profit, goal.yearly_profit}, true},
 		{GetString(STR_AP_GOAL_MISSIONS), {ApMissionsDone(), goal.missions}, false},
+		{GetString(STR_AP_GOAL_FIGURINES), {goal.figurine_item == 0 ? 0 : ApItemCount(goal.figurine_item), goal.figurines}, false},
 	};
+	/* A target of 0 means the requirement is turned off. */
+	std::erase_if(parts, [](const ApGoalPart &part) { return part.progress.target <= 0; });
+	return parts;
+}
+
+bool ApGoalRequirementsMet()
+{
+	for (const ApGoalPart &part : ApGoalProgress()) {
+		if (part.progress.current < part.progress.target) return false;
+	}
+	return true;
+}
+
+std::string ApBuildMonument(TownID town_id)
+{
+	if (!ApIsActive()) return "There is no Archipelago game.";
+	if (_ap_state.goal_reached) return "The monument has already been built.";
+	if (!ApGoalRequirementsMet()) return "Meet every goal requirement first.";
+	Town *t = Town::GetIfValid(town_id);
+	if (t == nullptr) return "There is no such town.";
+	Money cost(_ap_state.slot_data.goal.monument_cost);
+	if (GetAvailableMoney(_local_company) < cost) return "Not enough money.";
+	if (!BuildMonumentForArchipelago(t, _local_company)) return "There is no room for the monument in this town.";
+
+	Backup<CompanyID> cur_company(_current_company, _local_company);
+	SubtractMoneyFromCompany(CommandCost(EXPENSES_OTHER, cost));
+	cur_company.Restore();
+
+	ApLog(GetString(STR_AP_MONUMENT_BUILT, t->index));
+	ApSendGoal();
+	return {};
 }
 
 /* -------------------------------------------------------------------------------- */
@@ -428,11 +462,6 @@ static void EvaluateMissions()
 		}
 	}
 
-	if (!_ap_state.goal_reached) {
-		bool all = true;
-		for (const ApGoalPart &part : ApGoalProgress()) all &= part.progress.current >= part.progress.target;
-		if (all) ApSendGoal();
-	}
 }
 
 void ApMissionsOnStartGame()

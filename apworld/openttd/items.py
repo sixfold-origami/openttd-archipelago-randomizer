@@ -20,6 +20,8 @@ TRAP_ITEM_ID_BASE = 1_200
 STAR_VISIBILITY_ITEM_ID = 1_300
 STAR_VISIBILITY = "Progressive Star Visibility"
 STAR_VISIBILITY_LEVELS = 3
+FIGURINE_ITEM_ID = 1_310
+FIGURINE = "Miniature Train Figurine"
 CARGO_ITEM_ID_BASE = 3_000
 ENGINE_ITEM_ID_BASE = 10_000  # + vehicle type index * 1000 + local id, for vanilla engines.
 
@@ -119,6 +121,7 @@ def _build_registry() -> Dict[str, int]:
     for item in EFFECT_ITEMS:
         add(item.name, item.item_id)
     add(STAR_VISIBILITY, STAR_VISIBILITY_ITEM_ID)
+    add(FIGURINE, FIGURINE_ITEM_ID)
     for name, (item_id, _) in INFRA_ITEMS.items():
         add(name, item_id)
     return registry
@@ -141,4 +144,6 @@ def classification_of(name: str) -> ItemClassification:
         return effect.classification
     if name in INFRA_ITEMS:
         return INFRA_ITEMS[name][1]
+    if name == FIGURINE:
+        return ItemClassification.progression_skip_balancing
     return ItemClassification.progression
