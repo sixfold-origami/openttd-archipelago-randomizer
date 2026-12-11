@@ -85,5 +85,15 @@ There are some things that I think are neat ideas, but need more research and de
 - Supporting arbitrary NewGRFs (The Japan Set for example) would be cool but probably somewhere between "very hard" and "impossible"
 - Supporting custom scenarios in a seamless way would be very nice, but possibly tricky
 	- This would let us cut a ton of world generation and economy settions from the yaml, which would be nice
+	- Plan (from investigating the code):
+		- Hard requirement: climate and FIRS economy must match the slot, since logic, cargo items and missions come from that data set
+		- Risks: industries must exist (cargo logic assumes the climate's industry types are on the map), and town missions are capped from YAML map size/town count
+		- Stars, ruins and mission targets are already placed at runtime, so they work on any map
+		- Step 1, custom generation + heightmaps (small-medium): instead of auto-generating, open the normal world generation window prefilled from the slot, with climate and NewGRFs locked; hook into the "create the world" flow in `ap_session.cpp`
+		- Step 1 also needs: a check at game start that climate/FIRS still match, and a game-side cap that lowers town-mission targets to the real town count (fixes the town risk for every source)
+		- Step 2, scenarios (medium): load a chosen scenario instead of generating, run the same validation (refuse on climate/FIRS mismatch), warn about cargo with no producing industry
+		- Add a YAML option like `world_source: generated / custom / scenario` so seed authors opt into the risk
 - Having a better or more interesting mission list is on the table
 	- The original implemntation had a lot of missions of the flavor of "make your network bigger idk", which didn't provide as much opinionation as I would like
+- ~~Having a clear condition for getting at least X maguffins (strawberries, golden pegs, etc.)~~ Done
+- ~~Cargolock was praised for having good balance config options, so probably do a rigorous comparison at some point~~ Done
