@@ -1,6 +1,6 @@
 # OpenTTD Archipelago Randomizer
 
-This is an [Archipelago](https://archipelago.gg/) randomizer implementation an APWorld for [OpenTTD](https://www.openttd.org/).
+This is an [Archipelago](https://archipelago.gg/) randomizer implementation and APWorld for [OpenTTD](https://www.openttd.org/).
 
 ## What does randomization do to this game?
 
