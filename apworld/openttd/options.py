@@ -432,10 +432,10 @@ class FillerWeights(OptionCounter):
     default = {item.name: item.weight for item in UTILITY_ITEMS}
 
 
-class Cargosanity(Toggle):
+class Cargolock(Toggle):
     """Lock every cargo behind its own item: vehicles will not load a cargo until it is unlocked. You start
     with a cargo your starting vehicles can carry."""
-    display_name = "Cargosanity"
+    display_name = "Cargolock"
     default = 1
 
 
@@ -461,7 +461,7 @@ class StartingCargoType(TextChoice):
     """Which cargo your starting vehicles carry, by its name as it appears in game, such as Coal.
 
     Random picks one, preferring passengers when they are about as cheap to start with as anything else. The
-    cargo must be produced without other cargo, so goods and the like cannot be chosen. With cargosanity you
+    cargo must be produced without other cargo, so goods and the like cannot be chosen. With cargolocking you
     start with this cargo's item."""
     display_name = "Starting Cargo Type"
     option_random_cargo = 0
@@ -986,7 +986,7 @@ class OpenTTDOptions(PerGameCommonOptions):
     progressive_year_shuffle: ProgressiveYearShuffle
     progressive_item_count_preset: ProgressiveItemCountPreset
     progressive_item_counts: ProgressiveItemCounts
-    cargosanity: Cargosanity
+    cargolock: Cargolock
     mission_count: MissionCount
     mission_tier_unlock_count: MissionTierUnlockCount
     shop_slots: ShopSlots
@@ -1092,7 +1092,7 @@ class OpenTTDOptions(PerGameCommonOptions):
 
 option_groups = [
     OptionGroup("Randomizer", [
-        VehicleUnlockMode, ProgressiveYearShuffle, ProgressiveItemCountPreset, ProgressiveItemCounts, Cargosanity,
+        VehicleUnlockMode, ProgressiveYearShuffle, ProgressiveItemCountPreset, ProgressiveItemCounts, Cargolock,
         MissionCount, MissionTierUnlockCount, ShopSlots, ShopPriceMin, ShopPriceMax,
         StartingVehicleType, StartingCargoType, StartingVehicleCount, StartingCashBonus,
     ]),

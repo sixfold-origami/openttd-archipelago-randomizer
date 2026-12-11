@@ -69,15 +69,15 @@ class OpenTTDLogic:
 
     A cargo counts as deliverable once a vehicle can carry it and something produces it: towns and primary
     industries always do, and processing industries do once one of their inputs is deliverable. With
-    cargosanity, carrying a cargo also needs that cargo's item.
+    cargolocking, carrying a cargo also needs that cargo's item.
     """
 
-    def __init__(self, player: int, unlocks: VehicleUnlocks, infra: InfraPlan, cargosanity: bool = False):
+    def __init__(self, player: int, unlocks: VehicleUnlocks, infra: InfraPlan, cargolock: bool = False):
         self.player = player
         self.unlocks = unlocks
         self.infra = infra
         self.climate = unlocks.climate
-        self.cargosanity = cargosanity
+        self.cargolock = cargolock
 
         # Item names whose copies count toward the fleet size, overall and per vehicle class.
         self.class_items: Dict[str, List[str]] = {t: [] for t in VEHICLE_TYPES}
@@ -164,9 +164,9 @@ class OpenTTDLogic:
         return tuple(_prune(alternatives))
 
     def carry_alternatives(self, vehicle_type: str, cargo: str) -> Tuple[Alternative, ...]:
-        """Ways to carry `cargo` with a vehicle of `vehicle_type`, including the cargo item under cargosanity."""
+        """Ways to carry `cargo` with a vehicle of `vehicle_type`, including the cargo item under cargolocking."""
         alternatives = self.vehicle_alternatives(vehicle_type, cargo)
-        if not self.cargosanity:
+        if not self.cargolock:
             return alternatives
         item = self.cargo_item(cargo)
         return tuple(frozenset(_merge(dict(a), {item: 1}).items()) for a in alternatives)

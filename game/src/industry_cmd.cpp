@@ -2876,7 +2876,7 @@ static void ChangeIndustryProduction(Industry *i, bool monthly)
 	/* An Archipelago strike or boost holds the industry's production until it ends. */
 	if (ApIsIndustryHeld(i->index)) return;
 
-	/* Under Archipelago cargosanity, an industry the player cannot serve yet neither declines nor closes. */
+	/* Under Archipelago cargolocking, an industry the player cannot serve yet neither declines nor closes. */
 	IndustryControlFlags ctlflags = i->ctlflags;
 	if (ApIsIndustryUnservable(i)) {
 		ctlflags.Set({IndustryControlFlag::NoClosure, IndustryControlFlag::NoProductionDecrease});
@@ -2949,7 +2949,7 @@ static void ChangeIndustryProduction(Industry *i, bool monthly)
 			closeit = !ctlflags.Any({IndustryControlFlag::NoClosure, IndustryControlFlag::NoProductionDecrease});
 			for (auto &p : i->produced) {
 				if (!IsValidCargoType(p.cargo)) continue;
-				/* Cargo still locked by Archipelago cargosanity cannot be transported, so it does not decline either. */
+				/* Cargo still locked by Archipelago cargolocking cannot be transported, so it does not decline either. */
 				if (!ApMayLoadCargo(_local_company, p.cargo)) continue;
 				uint32_t r = Random();
 				int old_prod, new_prod, percent;

@@ -79,8 +79,8 @@ class TestItemCounts(OpenTTDTestBase):
             self.assertEqual(self.world.unlocks.item_counts()[item], expected[item])
 
 
-class TestCargosanityChains(OpenTTDTestBase):
-    options = {"cargosanity": True, "landscape": "temperate", "starting_vehicle_type": "train"}
+class TestCargolockChains(OpenTTDTestBase):
+    options = {"cargolock": True, "landscape": "temperate", "starting_vehicle_type": "train"}
 
     def test_goods_need_an_input(self) -> None:
         """Goods only count as deliverable once a factory, sawmill or refinery input can be delivered."""
@@ -133,7 +133,7 @@ class TestInfraExpectations(OpenTTDTestBase):
 
 
 class TestStartingCargo(OpenTTDTestBase):
-    options = {"starting_cargo_type": "coal", "cargosanity": True, "starting_vehicle_type": "road_vehicle"}
+    options = {"starting_cargo_type": "coal", "cargolock": True, "starting_vehicle_type": "road_vehicle"}
 
     def test_start_with_chosen_cargo(self) -> None:
         self.assertIn("Coal", self.world.starting_items)

@@ -610,7 +610,7 @@ bool ApIsFuelShortage(Owner owner)
 bool ApMayLoadCargo(Owner owner, CargoType cargo)
 {
 	const ApSlotData &data = _ap_state.slot_data;
-	if (!ApIsActive() || !data.cargosanity || owner != _local_company) return true;
+	if (!ApIsActive() || !data.cargolock || owner != _local_company) return true;
 	const CargoSpec *cs = CargoSpec::Get(cargo);
 	bool known = false;
 	for (const auto &[item, label] : data.cargo_items) {
@@ -626,7 +626,7 @@ bool ApMayLoadCargo(Owner owner, CargoType cargo)
 
 bool ApIsIndustryUnservable(const Industry *industry)
 {
-	if (!ApIsActive() || !_ap_state.slot_data.cargosanity) return false;
+	if (!ApIsActive() || !_ap_state.slot_data.cargolock) return false;
 	/* Processing industries are served by delivering to them, the others by picking up from them. */
 	bool processing = GetIndustrySpec(industry->type)->life_type.Test(IndustryLifeType::Processing);
 	bool any_cargo = false;

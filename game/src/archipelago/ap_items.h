@@ -44,13 +44,13 @@ Money ApAdjustOperatingCost(CompanyID company, Money cost);
 /** Whether a company's ground vehicles are slowed by a fuel shortage. */
 bool ApIsFuelShortage(Owner owner);
 
-/** Whether a company's vehicles may load a cargo, which cargosanity forbids until its item arrives. */
+/** Whether a company's vehicles may load a cargo, which cargolocking forbids until its item arrives. */
 bool ApMayLoadCargo(Owner owner, CargoType cargo);
 
 /** Whether an industry's production is held by an Industry Strike or Boost, so it must not change. */
 bool ApIsIndustryHeld(IndustryID industry);
 
-/** Whether cargosanity keeps the player from serving an industry at all, because all its relevant cargo is locked. */
+/** Whether cargolocking keeps the player from serving an industry at all, because all its relevant cargo is locked. */
 bool ApIsIndustryUnservable(const Industry *industry);
 
 #endif /* ARCHIPELAGO_AP_ITEMS_H */

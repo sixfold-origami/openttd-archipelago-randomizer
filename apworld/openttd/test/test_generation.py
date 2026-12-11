@@ -20,8 +20,8 @@ class TestIndividual(OpenTTDTestBase):
     options = {"vehicle_unlock_mode": "individual"}
 
 
-class TestNoCargosanity(OpenTTDTestBase):
-    options = {"cargosanity": False}
+class TestNoCargolock(OpenTTDTestBase):
+    options = {"cargolock": False}
 
 
 class TestToyland(OpenTTDTestBase):

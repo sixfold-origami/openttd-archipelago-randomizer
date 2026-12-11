@@ -1776,7 +1776,7 @@ static void LoadUnloadVehicle(Vehicle *front)
 		/* Capacity available for loading more cargo. */
 		uint cap_left = v->cargo_cap - v->cargo.StoredCount();
 
-		/* Under Archipelago cargosanity, cargo that is still locked is never loaded. */
+		/* Under Archipelago cargolocking, cargo that is still locked is never loaded. */
 		if (cap_left > 0 && ApMayLoadCargo(v->owner, v->cargo_type)) {
 			/* If vehicle can load cargo, reset time_since_pickup. */
 			ge->time_since_pickup = 0;
