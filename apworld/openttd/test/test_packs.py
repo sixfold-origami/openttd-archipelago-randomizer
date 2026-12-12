@@ -3,6 +3,7 @@
 import unittest
 
 from ..data import all_climates, load_climate
+from ..infrastructure import BRIDGE_PACKS
 from ..vehicles import CLASS_ITEM_NAMES, build_vehicle_unlocks
 
 # Airport types that large planes can land at safely.
@@ -47,3 +48,6 @@ class TestPacks(unittest.TestCase):
             for engine in climate.engines_of_type("aircraft"):
                 copies = unlocks.unlock_of[engine.key][1]
                 self.assertGreaterEqual(copies, first_large if engine.is_large else 1, engine.name)
+
+    def test_every_bridge_is_in_one_pack(self) -> None:
+        self.assertEqual(sorted(bridge for pack in BRIDGE_PACKS for bridge in pack), list(range(13)))

@@ -97,7 +97,7 @@ struct ApInfraData {
 	std::map<int64_t, std::pair<std::string, int>> rail_tracks; ///< Item to rail type label and Track.
 	std::map<int64_t, std::pair<bool, int>> road_pieces; ///< Item to whether it is tram track, and Axis.
 	int64_t bridges_item = 0;
-	std::vector<int> bridge_order; ///< BridgeTypes in the order copies of the bridge item unlock them.
+	std::vector<std::vector<int>> bridge_packs; ///< BridgeTypes that each copy of the bridge item unlocks, in order.
 	int64_t tunnel_item = 0;
 	int64_t terraform_item = 0;
 	int64_t canal_item = 0; ///< Unlocks canals, locks and aqueducts.

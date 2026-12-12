@@ -84,7 +84,7 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 		for (const auto &[item, v] : infra.at("road_pieces").items()) data.infra.road_pieces[item_key(item)] = {v.at(0).get<bool>(), v.at(1).get<int>()};
 		if (!infra.at("bridges").is_null()) {
 			data.infra.bridges_item = infra.at("bridges").at("item").get<int64_t>();
-			data.infra.bridge_order = infra.at("bridges").at("order").get<std::vector<int>>();
+			data.infra.bridge_packs = infra.at("bridges").at("packs").get<std::vector<std::vector<int>>>();
 		}
 		data.infra.tunnel_item = infra.at("tunnel_item").get<int64_t>();
 		data.infra.terraform_item = infra.at("terraform_item").get<int64_t>();

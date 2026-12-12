@@ -94,8 +94,8 @@ class EnableRoadDirectionUnlocks(Toggle):
 
 
 class EnableBridgeUnlocks(Toggle):
-    """Lock bridges behind Progressive Bridge, which unlocks the bridge types one at a time from the simplest
-    up. Crossings Expected From says when missions expect a bridge or a tunnel."""
+    """Lock bridges behind Progressive Bridge, which unlocks the bridge types in three packs from the slowest
+    to the fastest. Crossings Expected From says when missions expect a bridge or a tunnel."""
     display_name = "Enable Bridge Unlocks"
     default = 1
 

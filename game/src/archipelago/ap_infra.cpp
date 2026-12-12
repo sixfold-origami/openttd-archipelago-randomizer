@@ -69,9 +69,11 @@ bool ApCanBuildRoad(RoadType roadtype, RoadBits pieces)
 std::optional<bool> ApIsBridgeUnlocked(uint bridge_type)
 {
 	if (!Restricts() || Infra().bridges_item == 0) return std::nullopt;
-	size_t count = std::min<size_t>(ApItemCount(Infra().bridges_item), Infra().bridge_order.size());
+	size_t count = std::min<size_t>(ApItemCount(Infra().bridges_item), Infra().bridge_packs.size());
 	for (size_t i = 0; i < count; i++) {
-		if (static_cast<uint>(Infra().bridge_order[i]) == bridge_type) return true;
+		for (int type : Infra().bridge_packs[i]) {
+			if (static_cast<uint>(type) == bridge_type) return true;
+		}
 	}
 	return false;
 }

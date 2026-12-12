@@ -17,7 +17,12 @@ TRACKS: List[str] = ["NE-SW", "NW-SE", "North Curve", "South Curve", "West Curve
 # Road and tram axes in the order of the game's Axis enum.
 AXES: List[str] = ["NE-SW", "NW-SE"]
 
-BRIDGE_COUNT = 13
+# The game's bridge types that each copy of the bridge item unlocks, grouped by build and by speed.
+BRIDGE_PACKS: List[List[int]] = [
+    [0, 1, 2, 3, 4, 5],  # Wooden, concrete, slow girder and suspension bridges, up to 112 km/h.
+    [6, 7, 8, 9],  # Cantilever and fast girder bridges, up to 256 km/h.
+    [10, 11, 12],  # Tubular bridges, up to 608 km/h.
+]
 BRIDGE_ITEM = "Progressive Bridge"
 
 TUNNEL_ITEM = "Tunnel Construction"
@@ -114,7 +119,7 @@ class InfraPlan:
                 counts[road_item(False, axis)] = 1
                 counts[road_item(True, axis)] = 1
         if self.bridges:
-            counts[BRIDGE_ITEM] = BRIDGE_COUNT
+            counts[BRIDGE_ITEM] = len(BRIDGE_PACKS)
         if self.tunnels:
             counts[TUNNEL_ITEM] = 1
         if self.terraform:
@@ -156,7 +161,7 @@ class InfraPlan:
                             for r in range(len(RAILTYPES)) for t in range(len(TRACKS))} if self.rail_directions else {},
             "road_pieces": {str(item_ids[road_item(tram, axis)]): [tram, axis]
                             for tram in (False, True) for axis in range(len(AXES))} if self.road_directions else {},
-            "bridges": {"item": item_ids[BRIDGE_ITEM], "order": list(range(BRIDGE_COUNT))} if self.bridges else None,
+            "bridges": {"item": item_ids[BRIDGE_ITEM], "packs": BRIDGE_PACKS} if self.bridges else None,
             "tunnel_item": item_ids[TUNNEL_ITEM] if self.tunnels else 0,
             "terraform_item": item_ids[TERRAFORM_ITEM] if self.terraform else 0,
             "canal_item": item_ids[CANAL_ITEM] if self.canals else 0,
