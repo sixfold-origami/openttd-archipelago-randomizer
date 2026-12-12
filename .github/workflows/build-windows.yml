@@ -11,6 +11,14 @@ on:
         type: boolean
         default: false
 
+env:
+  CCACHE_VERSION: "4.14.4"
+  # Large enough for one build of the game, small enough to leave the repository's cache space to vcpkg.
+  CCACHE_MAXSIZE: 500M
+  # The precompiled header and the version strings would otherwise make every lookup miss.
+  CCACHE_SLOPPINESS: pch_defines,time_macros,include_file_mtime,include_file_ctime
+  CCACHE_NOHASHDIR: "true"
+
 jobs:
   windows:
     name: Windows
@@ -37,6 +45,24 @@ jobs:
         echo "VCPKG_BINARY_SOURCES=clear;files,$cache,readwrite" >> "$GITHUB_ENV"
         echo "VCPKG_COMMIT=$(git -C "$RUNNER_TEMP/vcpkg" rev-parse HEAD)" >> "$GITHUB_ENV"
 
+    - name: Setup ccache
+      shell: bash
+      run: |
+        archive="ccache-$CCACHE_VERSION-windows-x86_64"
+        curl -fsSLO "https://github.com/ccache/ccache/releases/download/v$CCACHE_VERSION/$archive.zip"
+        echo "e3084bd3660319dd27d561edb95e33a926b11ca1617985ea50ed8a2ec24fe80e  $archive.zip" | sha256sum -c -
+        unzip -q "$archive.zip" -d "$RUNNER_TEMP"
+        echo "$(cygpath -w "$RUNNER_TEMP/$archive")" >> "$GITHUB_PATH"
+        echo "CCACHE_DIR=$(cygpath -w "$RUNNER_TEMP/ccache")" >> "$GITHUB_ENV"
+        echo "CCACHE_BASEDIR=$(cygpath -w "$GITHUB_WORKSPACE")" >> "$GITHUB_ENV"
+
+    - name: Restore ccache
+      uses: actions/cache/restore@v4
+      with:
+        path: ${{ runner.temp }}/ccache
+        key: ccache-windows-${{ github.sha }}
+        restore-keys: ccache-windows-
+
     - name: Restore vcpkg packages
       uses: actions/cache/restore@v4
       with:
@@ -56,13 +82,25 @@ jobs:
       env:
         VERSION: ${{ inputs.version }}
       run: |
+        ccache --zero-stats
         tools/write-ottdrev.sh "$VERSION" ${{ inputs.release && '1' || '0' }}
+        # ccache can only cache objects that carry their own debug information, rather than sharing a PDB.
         cmake -S game -B build -G Ninja \
           -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+          -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
+          -DCMAKE_POLICY_DEFAULT_CMP0141=NEW -DCMAKE_MSVC_DEBUG_INFORMATION_FORMAT=Embedded \
           -DCMAKE_TOOLCHAIN_FILE="$RUNNER_TEMP/vcpkg/scripts/buildsystems/vcpkg.cmake" \
           -DVCPKG_TARGET_TRIPLET=x64-windows-static \
           -DOPTION_USE_NSIS=ON
         cmake --build build --target openttd
+        ccache --show-stats
+
+    - name: Save ccache
+      if: always()
+      uses: actions/cache/save@v4
+      with:
+        path: ${{ runner.temp }}/ccache
+        key: ccache-windows-${{ github.sha }}
 
     - name: Package
       shell: bash

@@ -11,6 +11,14 @@ on:
         type: boolean
         default: false
 
+env:
+  CCACHE_VERSION: "4.14.4"
+  # Large enough for one build of the game, small enough to leave the repository's cache space to vcpkg.
+  CCACHE_MAXSIZE: 500M
+  # The precompiled header and the version strings would otherwise make every lookup miss.
+  CCACHE_SLOPPINESS: pch_defines,time_macros,include_file_mtime,include_file_ctime
+  CCACHE_NOHASHDIR: "true"
+
 jobs:
   linux:
     name: Linux
@@ -49,6 +57,23 @@ jobs:
         echo "VCPKG_COMMIT=$(git -C /vcpkg rev-parse HEAD)" >> "$GITHUB_ENV"
         mkdir -p /vcpkg-cache
 
+    - name: Setup ccache
+      run: |
+        archive="ccache-$CCACHE_VERSION-linux-x86_64-musl-static"
+        curl -fsSLO "https://github.com/ccache/ccache/releases/download/v$CCACHE_VERSION/$archive.tar.xz"
+        echo "fd8e69ccb112308b60e4d2af96dab4f862f92118d115a10510bd6bfd8f52285b  $archive.tar.xz" | sha256sum -c -
+        tar xf "$archive.tar.xz"
+        install -m 755 "$archive/ccache" /usr/local/bin/ccache
+        echo "CCACHE_DIR=/ccache" >> "$GITHUB_ENV"
+        echo "CCACHE_BASEDIR=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+
+    - name: Restore ccache
+      uses: actions/cache/restore@v4
+      with:
+        path: /ccache
+        key: ccache-linux-${{ github.sha }}
+        restore-keys: ccache-linux-
+
     - name: Restore vcpkg packages
       uses: actions/cache/restore@v4
       with:
@@ -61,11 +86,22 @@ jobs:
     - name: Build
       env:
         VERSION: ${{ inputs.version }}
-        CMAKE_ARGS: -DCMAKE_TOOLCHAIN_FILE=/vcpkg/scripts/buildsystems/vcpkg.cmake
+        CMAKE_ARGS: >-
+          -DCMAKE_TOOLCHAIN_FILE=/vcpkg/scripts/buildsystems/vcpkg.cmake
+          -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
       run: |
         cmake --version
+        ccache --zero-stats
         tools/write-ottdrev.sh "$VERSION" ${{ inputs.release && '1' || '0' }}
         tools/package-linux.sh build/release dist
+        ccache --show-stats
+
+    - name: Save ccache
+      if: always()
+      uses: actions/cache/save@v4
+      with:
+        path: /ccache
+        key: ccache-linux-${{ github.sha }}
 
     # Saved even when a later step fails, so the slow dependency builds are never repeated.
     - name: Save vcpkg packages
