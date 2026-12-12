@@ -99,7 +99,12 @@ def _all_cargo_names() -> List[str]:
     return sorted({cargo.name for climate in all_climates() for cargo in climate.cargoes.values()})
 
 
-CARGO_ITEM_NAMES: List[str] = _all_cargo_names()
+def cargo_item_name(cargo_name: str) -> str:
+    """The name of the item that unlocks carrying a cargo."""
+    return f"{cargo_name} Transportation Permit"
+
+
+CARGO_ITEM_NAMES: List[str] = [cargo_item_name(name) for name in _all_cargo_names()]
 
 
 def _build_registry() -> Dict[str, int]:

@@ -9,7 +9,7 @@ from BaseClasses import CollectionState
 from .data import WAGON_COMPATIBLE_LOCO_RAILTYPES, Engine, VEHICLE_TYPES
 from .missions import (MISSION_KINDS_BY_KEY, REQ_ANY, REQ_CARGO, REQ_CLASS, REQ_CLASS_CARGO, REQ_CLASS_FREIGHT,
                        REQ_VEHICLE_CARGO, TIERS, MissionKind)
-from .items import FIGURINE
+from .items import FIGURINE, cargo_item_name
 from .infrastructure import BRIDGE_ITEM, CANAL_ITEM, TERRAFORM_ITEM, TUNNEL_ITEM, InfraPlan
 from .vehicles import VehicleUnlocks
 
@@ -119,7 +119,8 @@ class OpenTTDLogic:
         return frozenset(deliverable)
 
     def cargo_item(self, label: str) -> str:
-        return self.climate.cargo_name(label)
+        """The name of the item that unlocks carrying `label`."""
+        return cargo_item_name(self.climate.cargo_name(label))
 
     def _needs(self, engine: Engine) -> Dict[str, int]:
         """What it takes to buy an engine and have somewhere to run it, apart from airports."""

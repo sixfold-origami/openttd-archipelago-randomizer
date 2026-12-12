@@ -6,7 +6,7 @@ Every transportation vehicle starts locked.
 Vehicle items unlock new vehicles: either progressively in roughly historical order, or one item per vehicle.
 
 Optionally (and enabled by default), cargo types can be randomized.
-Cargo items unlock the ability to transport new cargo types.
+Cargo items, called "Transportation Permits", unlock the ability to transport new cargo types.
 Vehicles won't load a cargo until you've found the appropriate item.
 
 Optionally, other infrastructure capabilities (tunnels, bridges, canals, airport types, rail directions, etc.) can be randomized and must be found in the multiworld.

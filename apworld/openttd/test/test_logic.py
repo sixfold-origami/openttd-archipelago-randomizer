@@ -96,7 +96,7 @@ class TestCargolockChains(OpenTTDTestBase):
         logic = self.world.logic
         state = self.multiworld.get_all_state()
         self.assertTrue(logic.deliverable_rule("WOOD")(state))
-        state.prog_items[self.player]["Wood"] = 0
+        state.prog_items[self.player]["Wood Transportation Permit"] = 0
         self.assertFalse(logic.deliverable_rule("WOOD")(state))
 
     def test_start_with_a_cargo(self) -> None:
@@ -136,7 +136,7 @@ class TestStartingCargo(OpenTTDTestBase):
     options = {"starting_cargo_type": "coal", "cargolock": True, "starting_vehicle_type": "road_vehicle"}
 
     def test_start_with_chosen_cargo(self) -> None:
-        self.assertIn("Coal", self.world.starting_items)
+        self.assertIn("Coal Transportation Permit", self.world.starting_items)
         road = self.world.logic.carry_alternatives("road", "COAL")
         owned = set(self.world.starting_items)
         self.assertTrue(any(all(item in owned for item, _ in alt) for alt in road))

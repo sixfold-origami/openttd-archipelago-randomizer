@@ -187,16 +187,17 @@ class OpenTTDWorld(World):
         owned: Counter = Counter()
         chosen: List[str] = []
         fixed_type = STARTING_VEHICLE_TYPES.get(self.options.starting_vehicle_type.value)
+        climate = self.logic.climate
         cargo = self.starting_cargo
         if cargo is None:
             usable_types = [t for t in VEHICLE_TYPES if self.logic.starter_alternatives(t)]
         else:
             usable_types = [t for t in VEHICLE_TYPES if self.logic.carry_alternatives(t, cargo)]
         if fixed_type is not None and fixed_type not in usable_types:
-            what = f"{fixed_type} vehicles" if cargo is None else f"{fixed_type} vehicles carry {self.logic.cargo_item(cargo)}"
+            what = f"{fixed_type} vehicles" if cargo is None else f"{fixed_type} vehicles carry {climate.cargo_name(cargo)}"
             raise OptionError(f"{self.player_name}: no {what} in this climate")
         if not usable_types:
-            raise OptionError(f"{self.player_name}: nothing can carry {self.logic.cargo_item(cargo or '')}")
+            raise OptionError(f"{self.player_name}: nothing can carry {climate.cargo_name(cargo or '')}")
 
         def extra_cost(alternative) -> int:
             return sum(max(0, count - owned[item]) for item, count in alternative)
@@ -307,7 +308,7 @@ class OpenTTDWorld(World):
 
         # Events mark each cargo that can be produced and carried, which many other rules build on.
         for label in sorted(self.logic.deliverable_cargoes):
-            name = deliverable_event(self.logic.cargo_item(label))
+            name = deliverable_event(self.logic.climate.cargo_name(label))
             event = OpenTTDLocation(self.player, name, None, menu)
             event.access_rule = self.logic.deliverable_rule(label)
             event.place_locked_item(self._create_event(name))
