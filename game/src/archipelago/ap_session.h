@@ -31,6 +31,7 @@ struct ApConnectionSettings {
 	std::string server = "archipelago.gg:38281";
 	std::string slot;
 	std::string password;
+	bool only_own_messages = true; ///< Keep server messages that are only about other players out of the chat box.
 };
 
 /** One message from the server, split into coloured parts. */

@@ -5992,6 +5992,8 @@ STR_AP_CONNECT                                                  :{BLACK}Connect
 STR_AP_CONNECT_TOOLTIP                                          :{BLACK}Connect to the server and start playing this slot
 STR_AP_DISCONNECT                                               :{BLACK}Disconnect
 STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}Stop talking to the server; the game keeps running and catches up when you reconnect
+STR_AP_ONLY_OWN_MESSAGES                                        :{BLACK}Only show my messages
+STR_AP_ONLY_OWN_MESSAGES_TOOLTIP                                :{BLACK}Only show server messages about you in the chat box, leaving out those between other players. The console always shows everything
 STR_AP_WINDOW_CAPTION                                           :{WHITE}Archipelago
 STR_AP_TAB_MISSIONS                                             :{BLACK}Missions
 STR_AP_TAB_SHOP                                                 :{BLACK}Shop

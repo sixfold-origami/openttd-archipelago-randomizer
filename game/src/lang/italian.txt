@@ -5936,6 +5936,8 @@ STR_AP_CONNECT                                                  :{BLACK}Connetti
 STR_AP_CONNECT_TOOLTIP                                          :{BLACK}Connettiti al server e inizia a giocare questo slot
 STR_AP_DISCONNECT                                               :{BLACK}Disconnetti
 STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}Disconnettiti dal server; la partita continua e si aggiorna quando ti riconnetti
+STR_AP_ONLY_OWN_MESSAGES                                        :{BLACK}Mostra solo i miei messaggi
+STR_AP_ONLY_OWN_MESSAGES_TOOLTIP                                :{BLACK}Mostra nella chat solo i messaggi del server che ti riguardano, senza quelli tra altri giocatori. La console mostra sempre tutto
 STR_AP_WINDOW_CAPTION                                           :{WHITE}Archipelago
 STR_AP_TAB_MISSIONS                                             :{BLACK}Missioni
 STR_AP_TAB_SHOP                                                 :{BLACK}Negozio

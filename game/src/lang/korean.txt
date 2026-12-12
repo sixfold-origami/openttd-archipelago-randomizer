@@ -5992,6 +5992,8 @@ STR_AP_CONNECT                                                  :{BLACK}접속
 STR_AP_CONNECT_TOOLTIP                                          :{BLACK}서버에 접속하여 이 슬롯을 플레이합니다
 STR_AP_DISCONNECT                                               :{BLACK}접속 끊기
 STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}서버와의 접속을 끊습니다. 게임은 계속 진행되며 다시 접속하면 동기화됩니다
+STR_AP_ONLY_OWN_MESSAGES                                        :{BLACK}내 메시지만 표시
+STR_AP_ONLY_OWN_MESSAGES_TOOLTIP                                :{BLACK}채팅창에 나와 관련된 서버 메시지만 표시하고 다른 플레이어끼리의 메시지는 제외합니다. 콘솔에는 항상 모두 표시됩니다
 STR_AP_WINDOW_CAPTION                                           :{WHITE}Archipelago
 STR_AP_TAB_MISSIONS                                             :{BLACK}미션
 STR_AP_TAB_SHOP                                                 :{BLACK}상점

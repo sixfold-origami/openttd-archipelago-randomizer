@@ -5571,6 +5571,8 @@ STR_AP_CONNECT                                                  :{BLACK}接続
 STR_AP_CONNECT_TOOLTIP                                          :{BLACK}サーバーに接続してこのスロットをプレイします
 STR_AP_DISCONNECT                                               :{BLACK}切断
 STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}サーバーから切断します。ゲームは続行し、再接続すると同期されます
+STR_AP_ONLY_OWN_MESSAGES                                        :{BLACK}自分に関するメッセージのみ表示
+STR_AP_ONLY_OWN_MESSAGES_TOOLTIP                                :{BLACK}チャット欄には自分に関するサーバーメッセージだけを表示し、他のプレイヤー同士のものは省きます。コンソールには常にすべて表示されます
 STR_AP_WINDOW_CAPTION                                           :{WHITE}Archipelago
 STR_AP_TAB_MISSIONS                                             :{BLACK}ミッション
 STR_AP_TAB_SHOP                                                 :{BLACK}ショップ

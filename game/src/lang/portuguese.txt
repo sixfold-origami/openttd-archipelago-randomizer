@@ -5992,6 +5992,8 @@ STR_AP_CONNECT                                                  :{BLACK}Ligar
 STR_AP_CONNECT_TOOLTIP                                          :{BLACK}Ligar ao servidor e começar a jogar este slot
 STR_AP_DISCONNECT                                               :{BLACK}Desligar
 STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}Desligar do servidor; o jogo continua e atualiza-se quando voltares a ligar
+STR_AP_ONLY_OWN_MESSAGES                                        :{BLACK}Mostrar só as minhas mensagens
+STR_AP_ONLY_OWN_MESSAGES_TOOLTIP                                :{BLACK}Mostrar no chat só as mensagens do servidor que te dizem respeito, sem as trocadas entre outros jogadores. A consola mostra sempre tudo
 STR_AP_WINDOW_CAPTION                                           :{WHITE}Archipelago
 STR_AP_TAB_MISSIONS                                             :{BLACK}Missões
 STR_AP_TAB_SHOP                                                 :{BLACK}Loja

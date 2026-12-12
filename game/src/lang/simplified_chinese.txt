@@ -5991,6 +5991,8 @@ STR_AP_CONNECT                                                  :{BLACK}连接
 STR_AP_CONNECT_TOOLTIP                                          :{BLACK}连接到服务器并开始游玩此槽位
 STR_AP_DISCONNECT                                               :{BLACK}断开
 STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}断开与服务器的连接；游戏会继续运行，重新连接后会自动同步
+STR_AP_ONLY_OWN_MESSAGES                                        :{BLACK}只显示与我有关的消息
+STR_AP_ONLY_OWN_MESSAGES_TOOLTIP                                :{BLACK}聊天框中只显示与你有关的服务器消息，不显示其他玩家之间的消息。控制台始终显示全部消息
 STR_AP_WINDOW_CAPTION                                           :{WHITE}Archipelago
 STR_AP_TAB_MISSIONS                                             :{BLACK}任务
 STR_AP_TAB_SHOP                                                 :{BLACK}商店

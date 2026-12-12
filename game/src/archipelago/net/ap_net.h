@@ -79,7 +79,7 @@ struct Callbacks {
 	std::function<void(const std::vector<NetworkItem> &items)> on_location_info;
 	std::function<void(const std::vector<int64_t> &locations)> on_locations_checked;
 	std::function<void(const std::string &bounce_json)> on_bounced;
-	std::function<void(const std::vector<TextPart> &message)> on_print;
+	std::function<void(const std::vector<TextPart> &message, bool concerns_self)> on_print; ///< `concerns_self` is false for messages that are only about other players.
 	std::function<void(const std::string &reason)> on_disconnected;
 };
 

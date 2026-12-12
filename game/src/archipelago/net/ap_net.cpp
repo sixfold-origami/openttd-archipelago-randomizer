@@ -14,6 +14,7 @@
 #include <cstdlib>
 #include <filesystem>
 #include <list>
+#include <set>
 #include <string>
 
 namespace apnet {
@@ -104,10 +105,10 @@ struct Client::Impl {
 			if (this->callbacks.on_bounced) this->callbacks.on_bounced(bounce.dump());
 		});
 		this->client.set_print_handler([this](const std::string &text) {
-			if (this->callbacks.on_print) this->callbacks.on_print({TextPart{TextKind::Plain, text, {}}});
+			if (this->callbacks.on_print) this->callbacks.on_print({TextPart{TextKind::Plain, text, {}}}, true);
 		});
-		this->client.set_print_json_handler([this](const std::list<APClient::TextNode> &nodes) {
-			if (this->callbacks.on_print) this->callbacks.on_print(this->Render(nodes));
+		this->client.set_print_json_handler([this](const APClient::PrintJSONArgs &message) {
+			if (this->callbacks.on_print) this->callbacks.on_print(this->Render(message.data), this->ConcernsSelf(message));
 		});
 		this->client.set_socket_error_handler([this](const std::string &error) {
 			/* The library then retries with the other scheme, so only a failure of that attempt is reported. */
@@ -136,6 +137,28 @@ struct Client::Impl {
 		if (flags & ITEM_FLAG_TRAP) return TextKind::ItemTrap;
 		if (flags & ITEM_FLAG_USEFUL) return TextKind::ItemUseful;
 		return TextKind::ItemFiller;
+	}
+
+	/**
+	 * Whether a server message matters to the connected player.
+	 *
+	 * Items and hints matter to the player who finds them and the player who receives them, and status changes to
+	 * the player they are about. Everything else, such as chat, countdowns and command output, matters to everyone.
+	 */
+	bool ConcernsSelf(const APClient::PrintJSONArgs &message) const
+	{
+		if (message.type == "ItemSend" || message.type == "ItemCheat" || message.type == "Hint") {
+			if (message.receiving != nullptr && this->client.slot_concerns_self(*message.receiving)) return true;
+			return message.item != nullptr && this->client.slot_concerns_self(message.item->player);
+		}
+
+		static const std::set<std::string> status_types = {"Join", "Part", "TagsChanged", "Goal", "Release", "Collect"};
+		if (status_types.count(message.type) != 0 && message.slot != nullptr) {
+			/* Slot numbers repeat across teams. */
+			if (message.team != nullptr && *message.team != this->client.get_team_number()) return false;
+			return this->client.slot_concerns_self(*message.slot);
+		}
+		return true;
 	}
 
 	/** Resolve ids in a server message to names and tag each part with what it refers to. */

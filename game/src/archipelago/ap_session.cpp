@@ -94,6 +94,10 @@ static void LoadConnectionSettings()
 		read("slot", _ap_settings.slot);
 		read("password", _ap_settings.password);
 		read("uuid", _ap_uuid);
+
+		std::string only_own_messages;
+		read("only_own_messages", only_own_messages);
+		if (!only_own_messages.empty()) _ap_settings.only_own_messages = only_own_messages != "false";
 	}
 
 	if (_ap_uuid.empty()) {
@@ -117,6 +121,7 @@ void ApSaveConnectionSettings()
 	group.GetOrCreateItem("server").SetValue(_ap_settings.server);
 	group.GetOrCreateItem("slot").SetValue(_ap_settings.slot);
 	group.GetOrCreateItem("password").SetValue(_ap_settings.password);
+	group.GetOrCreateItem("only_own_messages").SetValue(_ap_settings.only_own_messages ? "true" : "false");
 	group.GetOrCreateItem("uuid").SetValue(_ap_uuid);
 	ini.SaveToDisk(_personal_dir + AP_CONFIG_FILE);
 }
@@ -170,13 +175,18 @@ static void ShowInChatBox(const ApLogLine &line)
 	NetworkAddChatMessage(TC_WHITE, _settings_client.gui.network_chat_timeout, text);
 }
 
-static void AddLogLine(ApLogLine line)
+/**
+ * Write a message to the console and, optionally, the chat box.
+ * @param line The message.
+ * @param in_chat_box Whether to show the message in the chat box as well.
+ */
+static void AddLogLine(ApLogLine line, bool in_chat_box = true)
 {
 	std::string plain;
 	for (const auto &part : line.parts) plain += part.text;
 	IConsolePrint(CC_INFO, "[AP] {}", plain);
 	Debug(misc, 1, "[archipelago] {}", plain);
-	ShowInChatBox(line);
+	if (in_chat_box) ShowInChatBox(line);
 }
 
 void ApLog(const std::string &text)
@@ -426,7 +436,9 @@ void ApConnect()
 	callbacks.on_location_info = OnLocationInfo;
 	callbacks.on_locations_checked = OnLocationsChecked;
 	callbacks.on_bounced = OnBounced;
-	callbacks.on_print = [](const std::vector<apnet::TextPart> &parts) { AddLogLine({parts}); };
+	callbacks.on_print = [](const std::vector<apnet::TextPart> &parts, bool concerns_self) {
+		AddLogLine({parts}, concerns_self || !_ap_settings.only_own_messages);
+	};
 	callbacks.on_disconnected = OnDisconnected;
 
 	_ap_received.clear();

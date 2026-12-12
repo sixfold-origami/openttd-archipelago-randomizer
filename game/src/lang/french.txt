@@ -5992,6 +5992,8 @@ STR_AP_CONNECT                                                  :{BLACK}Se conne
 STR_AP_CONNECT_TOOLTIP                                          :{BLACK}Se connecter au serveur et commencer à jouer ce slot
 STR_AP_DISCONNECT                                               :{BLACK}Se déconnecter
 STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}Se déconnecter du serveur{NBSP}; la partie continue et se synchronise à la reconnexion
+STR_AP_ONLY_OWN_MESSAGES                                        :{BLACK}Afficher seulement mes messages
+STR_AP_ONLY_OWN_MESSAGES_TOOLTIP                                :{BLACK}N'afficher dans le chat que les messages du serveur qui vous concernent, sans ceux entre d'autres joueurs. La console affiche toujours tout
 STR_AP_WINDOW_CAPTION                                           :{WHITE}Archipelago
 STR_AP_TAB_MISSIONS                                             :{BLACK}Missions
 STR_AP_TAB_SHOP                                                 :{BLACK}Boutique

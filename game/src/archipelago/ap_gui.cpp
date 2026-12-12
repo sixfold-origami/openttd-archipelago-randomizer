@@ -286,6 +286,7 @@ enum ApConnectWidgets : WidgetID {
 	WID_APC_SLOT,
 	WID_APC_PASSWORD,
 	WID_APC_STATUS,
+	WID_APC_ONLY_OWN_MESSAGES,
 	WID_APC_CONNECT,
 	WID_APC_DISCONNECT,
 };
@@ -340,11 +341,19 @@ struct ApConnectWindow : Window {
 			case WID_APC_DISCONNECT:
 				ApDisconnect();
 				break;
+			case WID_APC_ONLY_OWN_MESSAGES: {
+				ApConnectionSettings &settings = ApGetConnectionSettings();
+				settings.only_own_messages = !settings.only_own_messages;
+				ApSaveConnectionSettings();
+				this->InvalidateData();
+				break;
+			}
 		}
 	}
 
 	void OnInvalidateData([[maybe_unused]] int data = 0, [[maybe_unused]] bool gui_scope = true) override
 	{
+		this->SetWidgetLoweredState(WID_APC_ONLY_OWN_MESSAGES, ApGetConnectionSettings().only_own_messages);
 		this->SetWidgetDisabledState(WID_APC_DISCONNECT, ApGetStatus() == ApConnectionStatus::Disconnected);
 		this->SetWidgetDirty(WID_APC_STATUS);
 		this->SetDirty();
@@ -371,6 +380,7 @@ static constexpr std::initializer_list<NWidgetPart> _nested_ap_connect_widgets =
 				NWidget(WWT_EDITBOX, COLOUR_GREY, WID_APC_PASSWORD), SetMinimalSize(220, 0), SetFill(1, 0), SetStringTip(STR_AP_PASSWORD_OSKTITLE),
 			EndContainer(),
 			NWidget(WWT_INSET, COLOUR_BROWN, WID_APC_STATUS), SetFill(1, 0), EndContainer(),
+			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APC_ONLY_OWN_MESSAGES), SetFill(1, 0), SetStringTip(STR_AP_ONLY_OWN_MESSAGES, STR_AP_ONLY_OWN_MESSAGES_TOOLTIP),
 			NWidget(NWID_HORIZONTAL, NWidContainerFlag::EqualSize), SetPIP(0, WidgetDimensions::unscaled.hsep_normal, 0),
 				NWidget(WWT_PUSHTXTBTN, COLOUR_GREEN, WID_APC_CONNECT), SetFill(1, 0), SetStringTip(STR_AP_CONNECT, STR_AP_CONNECT_TOOLTIP),
 				NWidget(WWT_PUSHTXTBTN, COLOUR_RED, WID_APC_DISCONNECT), SetFill(1, 0), SetStringTip(STR_AP_DISCONNECT, STR_AP_DISCONNECT_TOOLTIP),

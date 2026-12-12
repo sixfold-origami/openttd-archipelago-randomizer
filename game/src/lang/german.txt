@@ -5992,6 +5992,8 @@ STR_AP_CONNECT                                                  :{BLACK}Verbinde
 STR_AP_CONNECT_TOOLTIP                                          :{BLACK}Mit dem Server verbinden und diesen Slot spielen
 STR_AP_DISCONNECT                                               :{BLACK}Trennen
 STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}Verbindung zum Server trennen; das Spiel läuft weiter und holt alles nach, sobald du dich wieder verbindest
+STR_AP_ONLY_OWN_MESSAGES                                        :{BLACK}Nur meine Nachrichten anzeigen
+STR_AP_ONLY_OWN_MESSAGES_TOOLTIP                                :{BLACK}Im Chat nur Servernachrichten anzeigen, die dich betreffen, nicht die zwischen anderen Spielern. Die Konsole zeigt immer alles
 STR_AP_WINDOW_CAPTION                                           :{WHITE}Archipelago
 STR_AP_TAB_MISSIONS                                             :{BLACK}Missionen
 STR_AP_TAB_SHOP                                                 :{BLACK}Laden
