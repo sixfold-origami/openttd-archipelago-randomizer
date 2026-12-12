@@ -6055,8 +6055,8 @@ STR_AP_GOAL_YEARLY_PROFIT                                       :Winst over het 
 STR_AP_GOAL_MISSIONS                                            :Voltooide missies
 STR_AP_GOAL_FIGURINES                                           :Gevonden miniatuurtreinfiguurtjes
 STR_AP_MONUMENT_BUILT                                           :Het monument voor het beste transportbedrijf ter wereld is gebouwd in {TOWN}!
-STR_AP_MONUMENT_BUTTON                                          :{BLACK}Monument voor het beste transportbedrijf ter wereld bouwen ({CURRENCY_LONG})
-STR_AP_MONUMENT_TOOLTIP                                         :{BLACK}Wint het Archipelago-spel. Bij het bouwen moet aan elke doelvoorwaarde voldaan zijn
+STR_AP_MONUMENT_ACTION                                          :Monument voor het beste transportbedrijf ter wereld bouwen
+STR_AP_MONUMENT_ACTION_TOOLTIP                                  :{PUSH_COLOUR}{YELLOW}Wint het Archipelago-spel. Bij het bouwen moet aan elke doelvoorwaarde voldaan zijn.{}{POP_COLOUR}Kosten: {CURRENCY_LONG}
 STR_AP_CANNOT_BUILD_MONUMENT                                    :{WHITE}Kan het monument niet bouwen...
 STR_AP_TIER_HEADER_EASY                                         :Makkelijke missies: {COMMA} van {COMMA} voltooid
 STR_AP_TIER_HEADER_MEDIUM                                       :Gemiddelde missies: {COMMA} van {COMMA} voltooid

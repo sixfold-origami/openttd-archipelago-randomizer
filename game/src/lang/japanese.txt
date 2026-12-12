@@ -5635,8 +5635,8 @@ STR_AP_GOAL_YEARLY_PROFIT                                       :直近1年間�
 STR_AP_GOAL_MISSIONS                                            :達成したミッション
 STR_AP_GOAL_FIGURINES                                           :見つけたミニチュア列車フィギュア
 STR_AP_MONUMENT_BUILT                                           :{TOWN}に「世界最高の輸送会社」記念碑が建てられました！
-STR_AP_MONUMENT_BUTTON                                          :{BLACK}「世界最高の輸送会社」記念碑を建てる ({CURRENCY_LONG})
-STR_AP_MONUMENT_TOOLTIP                                         :{BLACK}Archipelagoのゲームに勝利します。建設時にすべての目標条件を満たしている必要があります
+STR_AP_MONUMENT_ACTION                                          :「世界最高の輸送会社」記念碑を建てる
+STR_AP_MONUMENT_ACTION_TOOLTIP                                  :{PUSH_COLOUR}{YELLOW}Archipelagoのゲームに勝利します。建設時にすべての目標条件を満たしている必要があります。{}{POP_COLOUR}費用: {CURRENCY_LONG}
 STR_AP_CANNOT_BUILD_MONUMENT                                    :{WHITE}記念碑を建設できません...
 STR_AP_TIER_HEADER_EASY                                         :簡単なミッション: {COMMA}/{COMMA}達成
 STR_AP_TIER_HEADER_MEDIUM                                       :普通のミッション: {COMMA}/{COMMA}達成

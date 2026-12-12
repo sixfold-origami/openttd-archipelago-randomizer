@@ -6056,8 +6056,8 @@ STR_AP_GOAL_YEARLY_PROFIT                                       :Lucro do últim
 STR_AP_GOAL_MISSIONS                                            :Missões concluídas
 STR_AP_GOAL_FIGURINES                                           :Miniaturas de trem encontradas
 STR_AP_MONUMENT_BUILT                                           :O monumento à Melhor Empresa de Transportes do Mundo foi construído em {TOWN}!
-STR_AP_MONUMENT_BUTTON                                          :{BLACK}Construir o monumento à Melhor Empresa de Transportes do Mundo ({CURRENCY_LONG})
-STR_AP_MONUMENT_TOOLTIP                                         :{BLACK}Vence o jogo Archipelago. Todos os requisitos do objetivo precisam estar cumpridos quando você o construir
+STR_AP_MONUMENT_ACTION                                          :Construir o monumento à Melhor Empresa de Transportes do Mundo
+STR_AP_MONUMENT_ACTION_TOOLTIP                                  :{PUSH_COLOUR}{YELLOW}Vence o jogo Archipelago. Todos os requisitos do objetivo precisam estar cumpridos quando você o construir.{}{POP_COLOUR}Custo: {CURRENCY_LONG}
 STR_AP_CANNOT_BUILD_MONUMENT                                    :{WHITE}Não é possível construir o monumento...
 STR_AP_TIER_HEADER_EASY                                         :Missões fáceis: {COMMA} de {COMMA} concluídas
 STR_AP_TIER_HEADER_MEDIUM                                       :Missões médias: {COMMA} de {COMMA} concluídas

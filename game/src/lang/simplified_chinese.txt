@@ -6055,8 +6055,8 @@ STR_AP_GOAL_YEARLY_PROFIT                                       :过去一年的
 STR_AP_GOAL_MISSIONS                                            :已完成的任务
 STR_AP_GOAL_FIGURINES                                           :已找到的迷你火车手办
 STR_AP_MONUMENT_BUILT                                           :“世界最佳运输公司”纪念碑已在{TOWN}落成！
-STR_AP_MONUMENT_BUTTON                                          :{BLACK}建造“世界最佳运输公司”纪念碑（{CURRENCY_LONG}）
-STR_AP_MONUMENT_TOOLTIP                                         :{BLACK}赢得 Archipelago 游戏。建造时必须满足所有目标要求
+STR_AP_MONUMENT_ACTION                                          :建造“世界最佳运输公司”纪念碑
+STR_AP_MONUMENT_ACTION_TOOLTIP                                  :{PUSH_COLOUR}{YELLOW}赢得 Archipelago 游戏。建造时必须满足所有目标要求。{}{POP_COLOUR}费用：{CURRENCY_LONG}
 STR_AP_CANNOT_BUILD_MONUMENT                                    :{WHITE}无法建造纪念碑……
 STR_AP_TIER_HEADER_EASY                                         :简单任务：已完成 {COMMA} / {COMMA}
 STR_AP_TIER_HEADER_MEDIUM                                       :中等任务：已完成 {COMMA} / {COMMA}

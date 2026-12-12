@@ -6056,8 +6056,8 @@ STR_AP_GOAL_YEARLY_PROFIT                                       :지난 1년간�
 STR_AP_GOAL_MISSIONS                                            :완료한 미션
 STR_AP_GOAL_FIGURINES                                           :찾은 미니어처 열차 피규어
 STR_AP_MONUMENT_BUILT                                           :{TOWN}에 '세계 최고의 운송 회사' 기념비가 세워졌습니다!
-STR_AP_MONUMENT_BUTTON                                          :{BLACK}'세계 최고의 운송 회사' 기념비 건설 ({CURRENCY_LONG})
-STR_AP_MONUMENT_TOOLTIP                                         :{BLACK}Archipelago 게임에서 승리합니다. 건설할 때 모든 목표 조건을 충족해야 합니다
+STR_AP_MONUMENT_ACTION                                          :'세계 최고의 운송 회사' 기념비 건설
+STR_AP_MONUMENT_ACTION_TOOLTIP                                  :{PUSH_COLOUR}{YELLOW}Archipelago 게임에서 승리합니다. 건설할 때 모든 목표 조건을 충족해야 합니다.{}{POP_COLOUR}가격: {CURRENCY_LONG}
 STR_AP_CANNOT_BUILD_MONUMENT                                    :{WHITE}기념비를 건설할 수 없습니다...
 STR_AP_TIER_HEADER_EASY                                         :쉬운 미션: {COMMA}/{COMMA} 완료
 STR_AP_TIER_HEADER_MEDIUM                                       :보통 미션: {COMMA}/{COMMA} 완료

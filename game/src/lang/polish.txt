@@ -6496,8 +6496,8 @@ STR_AP_GOAL_YEARLY_PROFIT                                       :Zysk z ostatnie
 STR_AP_GOAL_MISSIONS                                            :Ukończone misje
 STR_AP_GOAL_FIGURINES                                           :Znalezione miniaturowe figurki pociągów
 STR_AP_MONUMENT_BUILT                                           :Pomnik Najlepszej Firmy Transportowej Świata stanął w mieście {TOWN}!
-STR_AP_MONUMENT_BUTTON                                          :{BLACK}Zbuduj pomnik Najlepszej Firmy Transportowej Świata ({CURRENCY_LONG})
-STR_AP_MONUMENT_TOOLTIP                                         :{BLACK}Wygrywa grę Archipelago. W chwili budowy wszystkie wymagania celu muszą być spełnione
+STR_AP_MONUMENT_ACTION                                          :Zbuduj pomnik Najlepszej Firmy Transportowej Świata
+STR_AP_MONUMENT_ACTION_TOOLTIP                                  :{PUSH_COLOUR}{YELLOW}Wygrywa grę Archipelago. W chwili budowy wszystkie wymagania celu muszą być spełnione.{}{POP_COLOUR}Koszt: {CURRENCY_LONG}
 STR_AP_CANNOT_BUILD_MONUMENT                                    :{WHITE}Nie można zbudować pomnika...
 STR_AP_TIER_HEADER_EASY                                         :Łatwe misje: ukończono {COMMA} z {COMMA}
 STR_AP_TIER_HEADER_MEDIUM                                       :Średnie misje: ukończono {COMMA} z {COMMA}

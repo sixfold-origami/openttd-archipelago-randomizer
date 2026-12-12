@@ -6056,8 +6056,8 @@ STR_AP_GOAL_YEARLY_PROFIT                                       :Beneficio del �
 STR_AP_GOAL_MISSIONS                                            :Misiones completadas
 STR_AP_GOAL_FIGURINES                                           :Figuritas de tren en miniatura encontradas
 STR_AP_MONUMENT_BUILT                                           :¡Se ha construido en {TOWN} el monumento a la Mejor empresa de transporte del mundo!
-STR_AP_MONUMENT_BUTTON                                          :{BLACK}Construir el monumento a la Mejor empresa de transporte del mundo ({CURRENCY_LONG})
-STR_AP_MONUMENT_TOOLTIP                                         :{BLACK}Gana la partida de Archipelago. Al construirlo deben cumplirse todos los requisitos del objetivo
+STR_AP_MONUMENT_ACTION                                          :Construir el monumento a la Mejor empresa de transporte del mundo
+STR_AP_MONUMENT_ACTION_TOOLTIP                                  :{PUSH_COLOUR}{YELLOW}Gana la partida de Archipelago. Al construirlo deben cumplirse todos los requisitos del objetivo.{}{POP_COLOUR}Coste: {CURRENCY_LONG}
 STR_AP_CANNOT_BUILD_MONUMENT                                    :{WHITE}No se puede construir el monumento...
 STR_AP_TIER_HEADER_EASY                                         :Misiones fáciles: {COMMA} de {COMMA} completadas
 STR_AP_TIER_HEADER_MEDIUM                                       :Misiones medias: {COMMA} de {COMMA} completadas

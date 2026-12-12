@@ -30,8 +30,6 @@ enum TownAuthorityWidgets : WidgetID {
 	WID_TA_SCROLLBAR,    ///< Scrollbar of the list of commands.
 	WID_TA_ACTION_INFO,  ///< Additional information about the action.
 	WID_TA_EXECUTE,      ///< Do-it button.
-	WID_TA_AP_MONUMENT_SEL, ///< Selection that shows the Archipelago monument button only in Archipelago games.
-	WID_TA_AP_MONUMENT,  ///< Build the Archipelago victory monument.
 };
 
 /** Widgets of the #TownViewWindow class. */

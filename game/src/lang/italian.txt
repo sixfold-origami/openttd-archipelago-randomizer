@@ -6000,8 +6000,8 @@ STR_AP_GOAL_YEARLY_PROFIT                                       :Profitto dell'u
 STR_AP_GOAL_MISSIONS                                            :Missioni completate
 STR_AP_GOAL_FIGURINES                                           :Statuine di treni in miniatura trovate
 STR_AP_MONUMENT_BUILT                                           :Il monumento alla Miglior compagnia di trasporti del mondo è stato costruito a {TOWN}!
-STR_AP_MONUMENT_BUTTON                                          :{BLACK}Costruisci il monumento alla Miglior compagnia di trasporti del mondo ({CURRENCY_LONG})
-STR_AP_MONUMENT_TOOLTIP                                         :{BLACK}Vince la partita Archipelago. Al momento della costruzione devono essere soddisfatti tutti i requisiti dell'obiettivo
+STR_AP_MONUMENT_ACTION                                          :Costruisci il monumento alla Miglior compagnia di trasporti del mondo
+STR_AP_MONUMENT_ACTION_TOOLTIP                                  :{PUSH_COLOUR}{YELLOW}Vince la partita Archipelago. Al momento della costruzione devono essere soddisfatti tutti i requisiti dell'obiettivo.{}{POP_COLOUR}Costo: {CURRENCY_LONG}
 STR_AP_CANNOT_BUILD_MONUMENT                                    :{WHITE}Impossibile costruire il monumento...
 STR_AP_TIER_HEADER_EASY                                         :Missioni facili: {COMMA} su {COMMA} completate
 STR_AP_TIER_HEADER_MEDIUM                                       :Missioni medie: {COMMA} su {COMMA} completate

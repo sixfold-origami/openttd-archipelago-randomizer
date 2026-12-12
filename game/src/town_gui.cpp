@@ -77,9 +77,6 @@ static constexpr std::initializer_list<NWidgetPart> _nested_town_authority_widge
 		NWidget(WWT_PUSHTXTBTN, COLOUR_BROWN, WID_TA_EXECUTE),  SetMinimalSize(317, 12), SetResize(1, 0), SetFill(1, 0), SetStringTip(STR_LOCAL_AUTHORITY_DO_IT_BUTTON, STR_LOCAL_AUTHORITY_DO_IT_TOOLTIP),
 		NWidget(WWT_RESIZEBOX, COLOUR_BROWN),
 	EndContainer(),
-	NWidget(NWID_SELECTION, INVALID_COLOUR, WID_TA_AP_MONUMENT_SEL),
-		NWidget(WWT_PUSHTXTBTN, COLOUR_BROWN, WID_TA_AP_MONUMENT), SetMinimalSize(317, 12), SetResize(1, 0), SetFill(1, 0), SetToolTip(STR_AP_MONUMENT_TOOLTIP),
-	EndContainer(),
 };
 
 /** Town authority window. */
@@ -87,6 +84,7 @@ struct TownAuthorityWindow : Window {
 private:
 	Town *town = nullptr; ///< Town being displayed.
 	TownAction sel_action = TownAction::End; ///< Currently selected town action, TownAction::End means no action selected.
+	bool monument_selected = false; ///< Whether the Archipelago monument is selected instead of a town action.
 	TownActions displayed_actions_on_previous_painting{}; ///< Actions that were available on the previous call to OnPaint()
 	TownActions enabled_actions{}; ///< Actions that are enabled in settings.
 	TownActions available_actions{}; ///< Actions that are available to execute for the current company.
@@ -113,6 +111,13 @@ private:
 		return enabled;
 	}
 
+	/** Whether the Archipelago monument can be built by the local company right now. */
+	static bool MonumentAvailable()
+	{
+		if (!ApIsActive() || _ap_state.goal_reached || !ApGoalRequirementsMet()) return false;
+		return GetAvailableMoney(_local_company) >= Money(_ap_state.slot_data.goal.monument_cost);
+	}
+
 public:
 	TownAuthorityWindow(WindowDesc &desc, WindowNumber window_number) : Window(desc)
 	{
@@ -130,7 +135,6 @@ public:
 		this->action_tooltips[7] = STR_LOCAL_AUTHORITY_ACTION_TOOLTIP_BRIBE;
 
 		this->CreateNestedTree();
-		this->GetWidget<NWidgetStacked>(WID_TA_AP_MONUMENT_SEL)->SetDisplayedPlane(ApIsActive() ? 0 : SZSP_HORIZONTAL);
 		this->FinishInitNested(window_number);
 	}
 
@@ -147,10 +151,10 @@ public:
 		displayed_actions_on_previous_painting = this->available_actions;
 
 		this->SetWidgetLoweredState(WID_TA_ZONE_BUTTON, this->town->show_zone);
-		this->SetWidgetDisabledState(WID_TA_EXECUTE, (this->sel_action == TownAction::End) || !this->available_actions.Test(this->sel_action));
-		if (ApIsActive()) {
-			bool affordable = GetAvailableMoney(_local_company) >= Money(_ap_state.slot_data.goal.monument_cost);
-			this->SetWidgetDisabledState(WID_TA_AP_MONUMENT, _ap_state.goal_reached || !affordable || !ApGoalRequirementsMet());
+		if (this->monument_selected) {
+			this->SetWidgetDisabledState(WID_TA_EXECUTE, !MonumentAvailable());
+		} else {
+			this->SetWidgetDisabledState(WID_TA_EXECUTE, (this->sel_action == TownAction::End) || !this->available_actions.Test(this->sel_action));
 		}
 
 		this->DrawWidgets();
@@ -233,12 +237,26 @@ public:
 			DrawString(r, STR_LOCAL_AUTHORITY_ACTION_SMALL_ADVERTISING_CAMPAIGN + to_underlying(i), action_colour);
 			r.top += GetCharacterHeight(FS_NORMAL);
 		}
+
+		/* The Archipelago monument is listed as one more action. */
+		if (ApIsActive()) {
+			TextColour monument_colour = MonumentAvailable() ? TC_ORANGE : TC_GREY | TC_NO_SHADE;
+			if (this->monument_selected) monument_colour = TC_WHITE;
+			DrawString(r, STR_AP_MONUMENT_ACTION, monument_colour);
+		}
+	}
+
+	/** Build the Archipelago monument in this town, reporting why when it cannot be built. */
+	void BuildMonument()
+	{
+		std::string error = ApBuildMonument(this->town->index);
+		if (!error.empty()) ShowErrorMessage(GetEncodedString(STR_AP_CANNOT_BUILD_MONUMENT), GetEncodedString(STR_JUST_RAW_STRING, error), WL_INFO);
+		this->SetDirty();
 	}
 
 	std::string GetWidgetString(WidgetID widget, StringID stringid) const override
 	{
 		if (widget == WID_TA_CAPTION) return GetString(STR_LOCAL_AUTHORITY_CAPTION, this->window_number);
-		if (widget == WID_TA_AP_MONUMENT) return GetString(STR_AP_MONUMENT_BUTTON, Money(_ap_state.slot_data.goal.monument_cost));
 
 		return this->Window::GetWidgetString(widget, stringid);
 	}
@@ -247,7 +265,11 @@ public:
 	{
 		switch (widget) {
 			case WID_TA_ACTION_INFO:
-				if (this->sel_action != TownAction::End) {
+				if (this->monument_selected) {
+					Money cost(_ap_state.slot_data.goal.monument_cost);
+					bool affordable = Company::IsValidID(_local_company) && cost <= GetAvailableMoney(_local_company);
+					DrawStringMultiLine(r.Shrink(WidgetDimensions::scaled.framerect), GetString(STR_AP_MONUMENT_ACTION_TOOLTIP, cost), affordable ? TC_YELLOW : TC_RED);
+				} else if (this->sel_action != TownAction::End) {
 					Money action_cost = _price[PR_TOWN_ACTION] * GetTownActionCost(this->sel_action) >> 8;
 					bool affordable = Company::IsValidID(_local_company) && action_cost < GetAvailableMoney(_local_company);
 
@@ -269,6 +291,7 @@ public:
 					Money price = _price[PR_TOWN_ACTION] * GetTownActionCost(i) >> 8;
 					d = maxdim(d, GetStringMultiLineBoundingBox(GetString(this->action_tooltips[to_underlying(i)], price), size));
 				}
+				if (ApIsActive()) d = maxdim(d, GetStringMultiLineBoundingBox(GetString(STR_AP_MONUMENT_ACTION_TOOLTIP, Money(_ap_state.slot_data.goal.monument_cost)), size));
 				d.width += padding.width;
 				d.height += padding.height;
 				size = maxdim(size, d);
@@ -276,11 +299,12 @@ public:
 			}
 
 			case WID_TA_COMMAND_LIST:
-				size.height = (to_underlying(TownAction::End) + 1) * GetCharacterHeight(FS_NORMAL) + padding.height;
+				size.height = (to_underlying(TownAction::End) + 1 + (ApIsActive() ? 1 : 0)) * GetCharacterHeight(FS_NORMAL) + padding.height;
 				size.width = GetStringBoundingBox(STR_LOCAL_AUTHORITY_ACTIONS_TITLE).width;
 				for (TownAction i = {}; i != TownAction::End; ++i) {
 					size.width = std::max(size.width, GetStringBoundingBox(STR_LOCAL_AUTHORITY_ACTION_SMALL_ADVERTISING_CAMPAIGN + to_underlying(i)).width + padding.width);
 				}
+				if (ApIsActive()) size.width = std::max(size.width, GetStringBoundingBox(STR_AP_MONUMENT_ACTION).width + padding.width);
 				size.width += padding.width;
 				break;
 
@@ -311,8 +335,17 @@ public:
 				int y = this->GetRowFromWidget(pt.y, WID_TA_COMMAND_LIST, 1, GetCharacterHeight(FS_NORMAL)) - 1;
 
 				auto action = this->enabled_actions.GetNthSetBit(y);
-				if (!action.has_value()) break;
+				if (!action.has_value()) {
+					/* The row after the town actions is the Archipelago monument. */
+					if (!ApIsActive() || y != static_cast<int>(this->enabled_actions.Count())) break;
+					this->monument_selected = true;
+					this->sel_action = TownAction::End;
+					this->SetDirty();
+					if (click_count > 1 && MonumentAvailable()) this->BuildMonument();
+					break;
+				}
 
+				this->monument_selected = false;
 				this->sel_action = *action;
 				this->SetDirty();
 
@@ -322,15 +355,13 @@ public:
 			}
 
 			case WID_TA_EXECUTE:
+				if (this->monument_selected) {
+					this->BuildMonument();
+					break;
+				}
 				Command<CMD_DO_TOWN_ACTION>::Post(STR_ERROR_CAN_T_DO_THIS, this->town->xy, static_cast<TownID>(this->window_number), this->sel_action);
 				break;
 
-			case WID_TA_AP_MONUMENT: {
-				std::string error = ApBuildMonument(this->town->index);
-				if (!error.empty()) ShowErrorMessage(GetEncodedString(STR_AP_CANNOT_BUILD_MONUMENT), GetEncodedString(STR_JUST_RAW_STRING, error), WL_INFO);
-				this->SetDirty();
-				break;
-			}
 		}
 	}
 

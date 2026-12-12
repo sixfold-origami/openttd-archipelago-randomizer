@@ -6056,8 +6056,8 @@ STR_AP_GOAL_YEARLY_PROFIT                                       :Gewinn im letzt
 STR_AP_GOAL_MISSIONS                                            :Erledigte Missionen
 STR_AP_GOAL_FIGURINES                                           :Gefundene Miniatur-Zugfiguren
 STR_AP_MONUMENT_BUILT                                           :Das Denkmal für das beste Transportunternehmen der Welt wurde in {TOWN} errichtet!
-STR_AP_MONUMENT_BUTTON                                          :{BLACK}Denkmal für das beste Transportunternehmen der Welt bauen ({CURRENCY_LONG})
-STR_AP_MONUMENT_TOOLTIP                                         :{BLACK}Gewinnt das Archipelago-Spiel. Beim Bau müssen alle Zielanforderungen erfüllt sein
+STR_AP_MONUMENT_ACTION                                          :Denkmal für das beste Transportunternehmen der Welt bauen
+STR_AP_MONUMENT_ACTION_TOOLTIP                                  :{PUSH_COLOUR}{YELLOW}Gewinnt das Archipelago-Spiel. Beim Bau müssen alle Zielanforderungen erfüllt sein.{}{POP_COLOUR}Kosten: {CURRENCY_LONG}
 STR_AP_CANNOT_BUILD_MONUMENT                                    :{WHITE}Denkmal kann nicht gebaut werden...
 STR_AP_TIER_HEADER_EASY                                         :Leichte Missionen: {COMMA} von {COMMA} erledigt
 STR_AP_TIER_HEADER_MEDIUM                                       :Mittlere Missionen: {COMMA} von {COMMA} erledigt

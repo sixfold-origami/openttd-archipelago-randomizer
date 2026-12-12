@@ -6056,8 +6056,8 @@ STR_AP_GOAL_YEARLY_PROFIT                                       :Profit over the
 STR_AP_GOAL_MISSIONS                                            :Missions completed
 STR_AP_GOAL_FIGURINES                                           :Miniature Train Figurines found
 STR_AP_MONUMENT_BUILT                                           :The Best Transport Company in the World monument was built in {TOWN}!
-STR_AP_MONUMENT_BUTTON                                          :{BLACK}Build Best Transport Company in the World monument ({CURRENCY_LONG})
-STR_AP_MONUMENT_TOOLTIP                                         :{BLACK}Wins the Archipelago game. Every goal requirement must be met when you build it
+STR_AP_MONUMENT_ACTION                                          :Build Best Transport Company in the World monument
+STR_AP_MONUMENT_ACTION_TOOLTIP                                  :{PUSH_COLOUR}{YELLOW}Wins the Archipelago game. Every goal requirement must be met when you build it.{}{POP_COLOUR}Cost: {CURRENCY_LONG}
 STR_AP_CANNOT_BUILD_MONUMENT                                    :{WHITE}Can't build the monument...
 STR_AP_TIER_HEADER_EASY                                         :Easy missions: {COMMA} of {COMMA} completed
 STR_AP_TIER_HEADER_MEDIUM                                       :Medium missions: {COMMA} of {COMMA} completed
