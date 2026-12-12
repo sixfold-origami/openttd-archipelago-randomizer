@@ -6,13 +6,13 @@ import math
 from collections import Counter
 from typing import Any, Dict, List, Optional, Tuple
 
-from BaseClasses import Item, ItemClassification, Location, Region, Tutorial
+from BaseClasses import Item, ItemClassification, Location, LocationProgressType, Region, Tutorial
 from Options import OptionError
 from worlds.AutoWorld import WebWorld, World
 
 from .data import LANDSCAPES, VEHICLE_TYPES, Engine, data_name, load_climate
 from .infrastructure import BRIDGE_ITEM, CANAL_ITEM, TERRAFORM_ITEM, TUNNEL_ITEM, InfraPlan
-from .items import (EFFECT_ITEMS, FIGURINE, FIGURINE_ITEM_ID, GAME_NAME, ITEM_NAME_GROUPS, ITEM_NAME_TO_ID, STAR_VISIBILITY, STAR_VISIBILITY_LEVELS,
+from .items import (EFFECT_ITEMS, FIGURINE, FIGURINE_ITEM_ID, GAME_NAME, ITEM_NAME_GROUPS, ITEM_NAME_TO_ID, MONEY_ITEMS, STAR_VISIBILITY, STAR_VISIBILITY_LEVELS,
                     TRAP_ITEMS, UTILITY_ITEMS, EffectItem, OpenTTDItem, classification_of)
 from .locations import LOCATION_NAME_TO_ID, ruin_location_name, shop_location_name, star_location_name
 from .missions import MISSION_KINDS_BY_KEY, REQ_CARGO, TIERS, Mission, generate_missions, max_towns_on_map
@@ -328,6 +328,8 @@ class OpenTTDWorld(World):
             name = shop_location_name(index + 1)
             location = OpenTTDLocation(self.player, name, LOCATION_NAME_TO_ID[name], menu)
             location.access_rule = shop_rule(self, index, len(self.shop_prices))
+            # Buying your own money with money would be pointless.
+            location.item_rule = lambda item, player=self.player: not (item.player == player and item.name in MONEY_ITEMS)
             menu.locations.append(location)
 
         # Stars can be collected without help, but are never required before they can be seen properly.
@@ -397,6 +399,22 @@ class OpenTTDWorld(World):
             "industry_boost": {"months": o.industry_boost_months.value},
         }
         return {**item.effect, **params.get(str(item.effect["type"]), {})}
+
+    def fill_hook(self, progitempool: List[Item], usefulitempool: List[Item], filleritempool: List[Item],
+                  fill_locations: List[Location]) -> None:
+        """Place this player's money items before anything else, while there are still slots outside their shop.
+
+        Progression can otherwise take every other slot in a small multiworld, leaving only shop slots, which
+        refuse these items.
+        """
+        money = [item for item in filleritempool if item.player == self.player and item.name in MONEY_ITEMS]
+        for item in money:
+            # The fill locations are already shuffled, so the first suitable one is a random choice.
+            for index, location in enumerate(fill_locations):
+                if location.progress_type != LocationProgressType.PRIORITY and location.can_fill(self.multiworld.state, item, False):
+                    self.multiworld.push_item(fill_locations.pop(index), item, collect=False)
+                    filleritempool.remove(item)
+                    break
 
     def fill_slot_data(self) -> Dict[str, Any]:
         def engine_ref(engine: Engine) -> List[Any]:

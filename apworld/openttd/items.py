@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, List
+from typing import Dict, FrozenSet, List
 
 from BaseClasses import Item, ItemClassification
 
@@ -42,6 +42,9 @@ class EffectItem:
     weight: int = 0
 
 
+# Effect types that change the receiving company's money or loan, which would be pointless to buy in its own shop.
+MONEY_EFFECT_TYPES = frozenset({"cash", "loan_reduction"})
+
 UTILITY_ITEMS: List[EffectItem] = [
     EffectItem("Cash Injection £50,000", UTILITY_ITEM_ID_BASE + 0, {"type": "cash", "amount": 50_000}, ItemClassification.filler, 4),
     EffectItem("Cash Injection £200,000", UTILITY_ITEM_ID_BASE + 1, {"type": "cash", "amount": 200_000}, ItemClassification.filler, 3),
@@ -79,6 +82,7 @@ TRAP_ITEMS: List[EffectItem] = [
 
 EFFECT_ITEMS: List[EffectItem] = UTILITY_ITEMS + TRAP_ITEMS
 EFFECT_ITEMS_BY_NAME: Dict[str, EffectItem] = {item.name: item for item in EFFECT_ITEMS}
+MONEY_ITEMS: FrozenSet[str] = frozenset(item.name for item in EFFECT_ITEMS if item.effect["type"] in MONEY_EFFECT_TYPES)
 
 
 class OpenTTDItem(Item):

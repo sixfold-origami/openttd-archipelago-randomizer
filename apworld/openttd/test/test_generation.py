@@ -1,6 +1,8 @@
 """Generation across the options that change the shape of the item pool and the logic."""
 
 from . import OpenTTDTestBase
+from ..items import FIGURINE, MONEY_ITEMS
+from ..locations import shop_location_name
 
 
 class TestDefaults(OpenTTDTestBase):
@@ -83,3 +85,14 @@ class TestRandomGoal(OpenTTDTestBase):
 
 class TestRuins(OpenTTDTestBase):
     options = {"ruin_count": 15}
+
+
+class TestShopRejectsOwnMoney(OpenTTDTestBase):
+    options = {"shop_slots": 10}
+
+    def test_shop_item_rule(self) -> None:
+        """Shop slots refuse the player's own money items but accept their other items."""
+        shop = self.multiworld.get_location(shop_location_name(1), self.player)
+        for name in MONEY_ITEMS:
+            self.assertFalse(shop.item_rule(self.world.create_item(name)), name)
+        self.assertTrue(shop.item_rule(self.world.create_item(FIGURINE)))
