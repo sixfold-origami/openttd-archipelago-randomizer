@@ -44,35 +44,35 @@ class MissionKind:
 
 MISSION_KINDS: List[MissionKind] = [
     MissionKind("vehicles", "Have {amount} vehicles running", (REQ_ANY,), {
-        "easy": (10, 17, 24, 31, 38), "medium": (45, 52, 59, 66, 73),
-        "hard": (80, 87, 94, 101, 108), "extreme": (150, 157, 164, 171, 178)}),
+        "easy": (9, 15, 21, 27, 33), "medium": (39, 45, 51, 57, 63),
+        "hard": (70, 76, 82, 88, 94), "extreme": (130, 136, 142, 148, 154)}),
     MissionKind("trains", "Have {amount} trains running", (REQ_CLASS, "train"), {
-        "easy": (10, 17, 24, 31, 38), "medium": (45, 52, 59, 66, 73),
-        "hard": (80, 87, 94, 101, 108), "extreme": (150, 157, 164, 171, 178)}),
+        "easy": (9, 15, 21, 27, 33), "medium": (39, 45, 51, 57, 63),
+        "hard": (70, 76, 82, 88, 94), "extreme": (130, 136, 142, 148, 154)}),
     MissionKind("road_vehicles", "Have {amount} road vehicles running", (REQ_CLASS, "road"), {
-        "easy": (10, 17, 24, 31, 38), "medium": (45, 52, 59, 66, 73),
-        "hard": (80, 87, 94, 101, 108), "extreme": (150, 157, 164, 171, 178)}),
+        "easy": (9, 15, 21, 27, 33), "medium": (39, 45, 51, 57, 63),
+        "hard": (70, 76, 82, 88, 94), "extreme": (130, 136, 142, 148, 154)}),
     MissionKind("ships", "Have {amount} ships running", (REQ_CLASS, "ship"), {
-        "medium": (10, 17, 24, 31, 38), "hard": (45, 52, 59, 66, 73), "extreme": (80, 87, 94, 101, 108)}),
+        "medium": (9, 15, 21, 27, 33), "hard": (39, 45, 51, 57, 63), "extreme": (70, 76, 82, 88, 94)}),
     MissionKind("aircraft", "Have {amount} aircraft running", (REQ_CLASS, "aircraft"), {
-        "medium": (10, 17, 24, 31, 38), "hard": (45, 52, 59, 66, 73), "extreme": (80, 87, 94, 101, 108)}),
+        "medium": (9, 15, 21, 27, 33), "hard": (39, 45, 51, 57, 63), "extreme": (70, 76, 82, 88, 94)}),
     MissionKind("train_stations", "Have {amount} train stations in service", (REQ_CLASS, "train"), {
-        "easy": (2, 5, 10, 18), "medium": (15, 25, 40, 60), "hard": (50, 80, 120), "extreme": (150, 220, 300)}),
+        "easy": (2, 4, 9, 16), "medium": (13, 22, 35, 50), "hard": (44, 70, 105), "extreme": (130, 190, 260)}),
     MissionKind("bus_stops", "Have {amount} bus stops in service", (REQ_CLASS_CARGO, "road", "PASS"), {
-        "easy": (2, 5, 10, 18), "medium": (15, 25, 40), "hard": (40, 70, 100), "extreme": (120, 180, 250)}),
+        "easy": (2, 4, 9, 16), "medium": (13, 22, 35), "hard": (35, 60, 85), "extreme": (105, 155, 220)}),
     MissionKind("truck_stops", "Have {amount} truck stops in service", (REQ_CLASS_FREIGHT, "road"), {
-        "easy": (2, 5, 10)}),
+        "easy": (2, 4, 9)}),
     MissionKind("harbours", "Have {amount} docks in service", (REQ_CLASS, "ship"), {
-        "medium": (2, 5, 10), "hard": (10, 20, 35), "extreme": (30, 55, 80)}),
+        "medium": (2, 4, 9), "hard": (9, 17, 30), "extreme": (26, 48, 70)}),
     MissionKind("airports", "Have {amount} airports in service", (REQ_CLASS, "aircraft"), {
-        "medium": (2, 5, 10), "hard": (8, 15, 25), "extreme": (20, 40, 60)}),
+        "medium": (2, 4, 9), "hard": (7, 13, 22), "extreme": (17, 35, 50)}),
     MissionKind("stations", "Have {amount} stations of any kind in service", (REQ_ANY,), {
-        "easy": (3, 8, 15, 25), "medium": (20, 40, 65), "hard": (80, 130, 200), "extreme": (250, 400, 550)}),
+        "easy": (3, 7, 13, 22), "medium": (17, 35, 55), "hard": (70, 115, 175), "extreme": (220, 350, 480)}),
     MissionKind("towns_served", "Serve {amount} different towns", (REQ_ANY,), {
-        "easy": (2, 3, 5, 8, 12, 18), "medium": (6, 10, 15, 22, 30),
-        "hard": (15, 22, 32, 45, 60), "extreme": (40, 60, 80, 100)}, counts_towns=True),
+        "easy": (2, 3, 4, 7, 10, 16), "medium": (5, 9, 13, 19, 26),
+        "hard": (13, 19, 28, 39, 50), "extreme": (35, 50, 70, 85)}, counts_towns=True),
     MissionKind("rail_towns", "Have train stations in {amount} different towns", (REQ_CLASS, "train"), {
-        "medium": (4, 6, 9, 13, 18), "hard": (12, 18, 26, 36, 48), "extreme": (35, 55, 75, 100)}, counts_towns=True),
+        "medium": (3, 5, 8, 11, 16), "hard": (10, 16, 23, 31, 42), "extreme": (30, 48, 65, 85)}, counts_towns=True),
     MissionKind("passengers", "Transport {amount} passengers", (REQ_CARGO,), {
         "easy": (1_000, 3_000, 6_000, 12_000, 25_000, 50_000, 80_000),
         "medium": (50_000, 100_000, 200_000, 400_000, 700_000, 1_200_000),
