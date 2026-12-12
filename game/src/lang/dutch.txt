@@ -6079,6 +6079,7 @@ STR_AP_ITEM_CLASS_USEFUL                                        :Nuttig
 STR_AP_ITEM_CLASS_TRAP                                          :Val
 STR_AP_ITEM_CLASS_FILLER                                        :Opvulling
 STR_AP_SHOP_MORE_SLOTS                                          :Nog {COMMA} plek{P "" ken} komen vrij naarmate je missies voltooit.
+STR_AP_NEWS_SHOP_SLOTS                                          :{BIG_FONT}{BLACK}Nieuw in de Archipelago-winkel:{}{}{COMMA} extra plek{P "" ken} vrijgekomen!
 STR_AP_SHOP_HEADER_SHOP                                         :Winkel
 STR_AP_SHOP_HEADER_BOUGHT                                       :Gekocht
 STR_AP_GOAL_FINAL                                               :Ben jij het beste transportbedrijf ter wereld?

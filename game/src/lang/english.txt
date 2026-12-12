@@ -6081,6 +6081,7 @@ STR_AP_ITEM_CLASS_USEFUL                                        :Useful
 STR_AP_ITEM_CLASS_TRAP                                          :Trap
 STR_AP_ITEM_CLASS_FILLER                                        :Filler
 STR_AP_SHOP_MORE_SLOTS                                          :{COMMA} more slot{P "" s} open as you complete missions.
+STR_AP_NEWS_SHOP_SLOTS                                          :{BIG_FONT}{BLACK}New in the Archipelago shop:{}{}{COMMA} more slot{P "" s} open for business!
 STR_AP_SHOP_HEADER_SHOP                                         :Shop
 STR_AP_SHOP_HEADER_BOUGHT                                       :Bought
 STR_AP_GOAL_FINAL                                               :Are you the best transport company in the world?

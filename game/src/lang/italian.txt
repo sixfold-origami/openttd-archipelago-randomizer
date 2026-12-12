@@ -6024,6 +6024,7 @@ STR_AP_ITEM_CLASS_USEFUL                                        :Utile
 STR_AP_ITEM_CLASS_TRAP                                          :Trappola
 STR_AP_ITEM_CLASS_FILLER                                        :Riempitivo
 STR_AP_SHOP_MORE_SLOTS                                          :{COMMA} altr{P o i} spazi{P o ""} si sbloccher{P à anno} completando missioni.
+STR_AP_NEWS_SHOP_SLOTS                                          :{BIG_FONT}{BLACK}Novità nel negozio Archipelago:{}{}{COMMA} altr{P o i} spazi{P o ""} sbloccat{P o i}!
 STR_AP_SHOP_HEADER_SHOP                                         :Negozio
 STR_AP_SHOP_HEADER_BOUGHT                                       :Acquistati
 STR_AP_GOAL_FINAL                                               :Sei la miglior compagnia di trasporti del mondo?

@@ -6080,6 +6080,7 @@ STR_AP_ITEM_CLASS_USEFUL                                        :Útil
 STR_AP_ITEM_CLASS_TRAP                                          :Trampa
 STR_AP_ITEM_CLASS_FILLER                                        :Relleno
 STR_AP_SHOP_MORE_SLOTS                                          :{COMMA} espacio{P "" s} más se desbloquear{P á án} al completar misiones.
+STR_AP_NEWS_SHOP_SLOTS                                          :{BIG_FONT}{BLACK}Novedades en la tienda Archipelago:{}{}¡{COMMA} espacio{P "" s} más desbloqueado{P "" s}!
 STR_AP_SHOP_HEADER_SHOP                                         :Tienda
 STR_AP_SHOP_HEADER_BOUGHT                                       :Comprado
 STR_AP_GOAL_FINAL                                               :¿Eres la mejor empresa de transporte del mundo?

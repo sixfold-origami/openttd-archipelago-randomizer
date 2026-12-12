@@ -6079,6 +6079,7 @@ STR_AP_ITEM_CLASS_USEFUL                                        :有用
 STR_AP_ITEM_CLASS_TRAP                                          :陷阱
 STR_AP_ITEM_CLASS_FILLER                                        :填充
 STR_AP_SHOP_MORE_SLOTS                                          :还有 {COMMA} 个格子会随着任务完成而解锁。
+STR_AP_NEWS_SHOP_SLOTS                                          :{BIG_FONT}{BLACK}Archipelago 商店上新：{}{}新开放了 {COMMA} 个格子！
 STR_AP_SHOP_HEADER_SHOP                                         :商店
 STR_AP_SHOP_HEADER_BOUGHT                                       :已购买
 STR_AP_GOAL_FINAL                                               :你是世界最佳运输公司吗？

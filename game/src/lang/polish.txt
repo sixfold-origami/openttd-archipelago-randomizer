@@ -6520,6 +6520,7 @@ STR_AP_ITEM_CLASS_USEFUL                                        :Przydatny
 STR_AP_ITEM_CLASS_TRAP                                          :Pułapka
 STR_AP_ITEM_CLASS_FILLER                                        :Wypełniacz
 STR_AP_SHOP_MORE_SLOTS                                          :Kolejne miejsca ({COMMA}) odblokują się wraz z ukończonymi misjami.
+STR_AP_NEWS_SHOP_SLOTS                                          :{BIG_FONT}{BLACK}Nowości w sklepie Archipelago:{}{}{COMMA} now{P e e ych} miejsc{P e a ""} w sklepie!
 STR_AP_SHOP_HEADER_SHOP                                         :Sklep
 STR_AP_SHOP_HEADER_BOUGHT                                       :Kupione
 STR_AP_GOAL_FINAL                                               :Czy jesteś najlepszą firmą transportową świata?

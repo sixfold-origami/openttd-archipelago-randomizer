@@ -103,6 +103,7 @@ struct ApGameState {
 	std::set<int64_t> unsent; ///< Locations completed while the server could not be told.
 	std::map<int64_t, int32_t> mission_targets; ///< Town or industry a named mission was bound to.
 	std::set<int64_t> hidden; ///< Missions and shop slots the player has hidden from the lists, by location.
+	int shop_slots_announced = -1; ///< Open shop slots the player has been told about, or -1 before the first count.
 	bool goal_reached = false;
 	ApStats stats;
 	std::map<int64_t, ApScoutInfo> scouts; ///< Kept so the shop can be shown before the server answers.

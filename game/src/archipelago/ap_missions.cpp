@@ -19,6 +19,7 @@
 #include "../company_func.h"
 #include "../core/backup_type.hpp"
 #include "../industry.h"
+#include "../news_func.h"
 #include "../station_base.h"
 #include "../strings_func.h"
 #include "../timer/timer.h"
@@ -459,6 +460,28 @@ std::string ApBuyShopSlot(size_t index)
 	return {};
 }
 
+/**
+ * Publish a news item when shop slots have opened since the last call.
+ *
+ * Slots that are open the first time a game is looked at are not news, and neither are slots whose item has
+ * already been handed out.
+ */
+static void AnnounceNewShopSlots()
+{
+	int open = 0;
+	int to_announce = 0;
+	for (size_t i = 0; i < _ap_state.slot_data.shop.size(); i++) {
+		if (!ApIsShopSlotVisible(i)) continue;
+		if (open >= _ap_state.shop_slots_announced && !ApIsShopSlotBought(i)) to_announce++;
+		open++;
+	}
+
+	bool first_count = _ap_state.shop_slots_announced < 0;
+	_ap_state.shop_slots_announced = open;
+	if (first_count || to_announce == 0) return;
+	AddNewsItem(GetEncodedString(STR_AP_NEWS_SHOP_SLOTS, to_announce), NewsType::General, NewsStyle::Normal, {});
+}
+
 /* -------------------------------------------------------------------------------- */
 /* Evaluation                                                                        */
 /* -------------------------------------------------------------------------------- */
@@ -476,6 +499,7 @@ static void EvaluateMissions()
 		}
 	}
 
+	AnnounceNewShopSlots();
 }
 
 void ApMissionsOnStartGame()
