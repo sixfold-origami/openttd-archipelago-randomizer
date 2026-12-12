@@ -6088,6 +6088,7 @@ STR_AP_CARGO_HEADER_LOCKED                                      :잠김
 STR_AP_STARS_HEADER                                             :별
 STR_AP_STARS_COLLECTED                                          :수집함
 STR_AP_STARS_ON_MAP                                             :지도에서 대기 중
+STR_AP_STARS_VISIBILITY_FOUND                                   :찾은 가시성 업그레이드
 STR_AP_STARS_VISIBILITY_0                                       :별은 지도에서 희미한 윤곽선으로 보입니다. 클릭하면 수집합니다. 별 시야 업그레이드로 더 쉽게 찾을 수 있습니다.
 STR_AP_STARS_VISIBILITY_1                                       :별은 지도에서 노란색으로 보입니다. 클릭하면 수집합니다.
 STR_AP_STARS_VISIBILITY_2                                       :별은 지도에서 밝은 자홍색으로 보입니다. 클릭하면 수집합니다.

@@ -6087,6 +6087,7 @@ STR_AP_CARGO_HEADER_LOCKED                                      :未解锁
 STR_AP_STARS_HEADER                                             :星星
 STR_AP_STARS_COLLECTED                                          :已收集
 STR_AP_STARS_ON_MAP                                             :地图上等待收集
+STR_AP_STARS_VISIBILITY_FOUND                                   :已找到的可见度升级
 STR_AP_STARS_VISIBILITY_0                                       :星星在地图上是淡淡的轮廓；点击即可收集。星星可见度升级会让它们更容易被发现。
 STR_AP_STARS_VISIBILITY_1                                       :星星在地图上显示为黄色；点击即可收集。
 STR_AP_STARS_VISIBILITY_2                                       :星星在地图上显示为亮洋红色；点击即可收集。

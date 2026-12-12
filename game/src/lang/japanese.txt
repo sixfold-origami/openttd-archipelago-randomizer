@@ -5667,6 +5667,7 @@ STR_AP_CARGO_HEADER_LOCKED                                      :ロック中
 STR_AP_STARS_HEADER                                             :スター
 STR_AP_STARS_COLLECTED                                          :収集済み
 STR_AP_STARS_ON_MAP                                             :マップ上で待機中
+STR_AP_STARS_VISIBILITY_FOUND                                   :見つけた視認性アップグレード
 STR_AP_STARS_VISIBILITY_0                                       :スターはマップ上にかすかな輪郭で表示されます。クリックで収集できます。スター可視化のアップグレードで見つけやすくなります。
 STR_AP_STARS_VISIBILITY_1                                       :スターはマップ上に黄色で表示されます。クリックで収集できます。
 STR_AP_STARS_VISIBILITY_2                                       :スターはマップ上に鮮やかなマゼンタで表示されます。クリックで収集できます。

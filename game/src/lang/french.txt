@@ -6088,6 +6088,7 @@ STR_AP_CARGO_HEADER_LOCKED                                      :Verrouillées
 STR_AP_STARS_HEADER                                             :Étoiles
 STR_AP_STARS_COLLECTED                                          :Ramassées
 STR_AP_STARS_ON_MAP                                             :En attente sur la carte
+STR_AP_STARS_VISIBILITY_FOUND                                   :Améliorations de visibilité trouvées
 STR_AP_STARS_VISIBILITY_0                                       :Les étoiles sont de faibles contours sur la carte{NBSP}; cliquez dessus pour les ramasser. Les améliorations de visibilité les rendent plus faciles à repérer.
 STR_AP_STARS_VISIBILITY_1                                       :Les étoiles sont jaunes sur la carte{NBSP}; cliquez dessus pour les ramasser.
 STR_AP_STARS_VISIBILITY_2                                       :Les étoiles sont magenta vif sur la carte{NBSP}; cliquez dessus pour les ramasser.

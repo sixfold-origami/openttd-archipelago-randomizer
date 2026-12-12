@@ -6528,6 +6528,7 @@ STR_AP_CARGO_HEADER_LOCKED                                      :Zablokowane
 STR_AP_STARS_HEADER                                             :Gwiazdy
 STR_AP_STARS_COLLECTED                                          :Zebrane
 STR_AP_STARS_ON_MAP                                             :Czekające na mapie
+STR_AP_STARS_VISIBILITY_FOUND                                   :Znalezione ulepszenia widoczności
 STR_AP_STARS_VISIBILITY_0                                       :Gwiazdy to słabe kontury na mapie; kliknij jedną, aby ją zebrać. Ulepszenia widoczności gwiazd ułatwiają ich znalezienie.
 STR_AP_STARS_VISIBILITY_1                                       :Gwiazdy są żółte na mapie; kliknij jedną, aby ją zebrać.
 STR_AP_STARS_VISIBILITY_2                                       :Gwiazdy są jaskrawo purpurowe na mapie; kliknij jedną, aby ją zebrać.

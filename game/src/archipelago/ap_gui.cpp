@@ -625,6 +625,14 @@ struct ApWindow : Window {
 
 		static const StringID hints[] = {STR_AP_STARS_VISIBILITY_0, STR_AP_STARS_VISIBILITY_1, STR_AP_STARS_VISIBILITY_2, STR_AP_STARS_VISIBILITY_3};
 		int level = std::min<int>(ApStarVisibility(), std::size(hints) - 1);
+		if (data.visibility_item != 0) {
+			const int max_level = static_cast<int>(std::size(hints)) - 1;
+			ApLine visibility = TextLine(GetString(STR_AP_STARS_VISIBILITY_FOUND), TC_BLACK);
+			visibility.right = FormatNumber(level) + " / " + FormatNumber(max_level);
+			visibility.progress = Permille(level, max_level);
+			visibility.bar_colour = COLOUR_YELLOW;
+			lines.push_back(std::move(visibility));
+		}
 		lines.push_back(TextLine(GetString(hints[level]), DimColour(), ApLineStyle::Note));
 
 		if (level >= 3) {

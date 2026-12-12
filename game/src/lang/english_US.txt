@@ -6086,6 +6086,7 @@ STR_AP_CARGO_HEADER_LOCKED                                      :Locked
 STR_AP_STARS_HEADER                                             :Stars
 STR_AP_STARS_COLLECTED                                          :Collected
 STR_AP_STARS_ON_MAP                                             :Waiting on the map
+STR_AP_STARS_VISIBILITY_FOUND                                   :Visibility upgrades found
 STR_AP_STARS_VISIBILITY_0                                       :Stars are faint outlines on the map; click one to collect it. Star Visibility upgrades make them easier to spot.
 STR_AP_STARS_VISIBILITY_1                                       :Stars are yellow on the map; click one to collect it.
 STR_AP_STARS_VISIBILITY_2                                       :Stars are bright magenta on the map; click one to collect it.

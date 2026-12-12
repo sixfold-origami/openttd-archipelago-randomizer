@@ -6088,6 +6088,7 @@ STR_AP_CARGO_HEADER_LOCKED                                      :Gesperrt
 STR_AP_STARS_HEADER                                             :Sterne
 STR_AP_STARS_COLLECTED                                          :Eingesammelt
 STR_AP_STARS_ON_MAP                                             :Warten auf der Karte
+STR_AP_STARS_VISIBILITY_FOUND                                   :Gefundene Sichtbarkeits-Upgrades
 STR_AP_STARS_VISIBILITY_0                                       :Sterne sind schwache Umrisse auf der Karte; zum Einsammeln anklicken. Sternsicht-Upgrades machen sie leichter zu finden.
 STR_AP_STARS_VISIBILITY_1                                       :Sterne sind gelb auf der Karte; zum Einsammeln anklicken.
 STR_AP_STARS_VISIBILITY_2                                       :Sterne sind leuchtend magenta auf der Karte; zum Einsammeln anklicken.
