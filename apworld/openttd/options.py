@@ -343,13 +343,6 @@ class FillerWeights(OptionCounter):
     default = {item.name: item.weight for item in UTILITY_ITEMS}
 
 
-class Cargolock(Toggle):
-    """Lock every cargo behind its own item: vehicles will not load a cargo until it is unlocked. You start
-    with a cargo your starting vehicles can carry."""
-    display_name = "Cargolock"
-    default = 1
-
-
 class OpenTTDDeathLink(DeathLink):
     """When one of your vehicles is destroyed, everyone with Death Link enabled is notified, and when someone
     else dies, one of your vehicles is destroyed."""
@@ -372,8 +365,8 @@ class StartingCargoType(TextChoice):
     """Which cargo your starting vehicles carry, by its name as it appears in game, such as Coal.
 
     Random picks one, preferring passengers when they are about as cheap to start with as anything else. The
-    cargo must be produced without other cargo, so goods and the like cannot be chosen. With cargolocking you
-    start with this cargo's item."""
+    cargo must be produced without other cargo, so goods and the like cannot be chosen. You start with
+    this cargo's item."""
     display_name = "Starting Cargo Type"
     option_random_cargo = 0
     alias_any = 0
@@ -893,7 +886,6 @@ class VehicleBreakdowns(Choice):
 
 @dataclass
 class OpenTTDOptions(PerGameCommonOptions):
-    cargolock: Cargolock
     mission_count: MissionCount
     mission_tier_unlock_count: MissionTierUnlockCount
     shop_slots: ShopSlots
@@ -995,7 +987,7 @@ class OpenTTDOptions(PerGameCommonOptions):
 
 option_groups = [
     OptionGroup("Randomizer", [
-        Cargolock, MissionCount, MissionTierUnlockCount, ShopSlots, ShopPriceMin, ShopPriceMax,
+        MissionCount, MissionTierUnlockCount, ShopSlots, ShopPriceMin, ShopPriceMax,
         StartingVehicleType, StartingCargoType, StartingVehiclePacks, StartingCashBonus,
     ]),
     OptionGroup("Goal", [

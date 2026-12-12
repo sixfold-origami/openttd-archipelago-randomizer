@@ -64,7 +64,6 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 			e.percent = effect.value("percent", 0);
 			e.index = effect.value("index", 0);
 		}
-		data.cargolock = j.at("cargolock").get<bool>();
 		for (const auto &[item, label] : j.at("cargo_items").items()) data.cargo_items[ParseInteger<int64_t>(item).value_or(0)] = label.get<std::string>();
 		for (const json &m : j.at("missions")) {
 			ApMission mission;

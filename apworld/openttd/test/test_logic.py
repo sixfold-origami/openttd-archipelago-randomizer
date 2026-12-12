@@ -63,7 +63,7 @@ class TestExpectedPacks(OpenTTDTestBase):
 
 
 class TestCargolockChains(OpenTTDTestBase):
-    options = {"cargolock": True, "landscape": "temperate", "starting_vehicle_type": "train"}
+    options = {"landscape": "temperate", "starting_vehicle_type": "train"}
 
     def test_goods_need_an_input(self) -> None:
         """Goods only count as deliverable once a factory, sawmill or refinery input can be delivered."""
@@ -118,7 +118,7 @@ class TestInfraExpectations(OpenTTDTestBase):
 
 
 class TestStartingCargo(OpenTTDTestBase):
-    options = {"starting_cargo_type": "coal", "cargolock": True, "starting_vehicle_type": "road_vehicle"}
+    options = {"starting_cargo_type": "coal", "starting_vehicle_type": "road_vehicle"}
 
     def test_start_with_chosen_cargo(self) -> None:
         self.assertIn("Coal Transportation Permit", self.world.starting_items)

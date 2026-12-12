@@ -69,16 +69,15 @@ class OpenTTDLogic:
     """Computes what the player must hold to use vehicles for a purpose, given one seed's unlocks.
 
     A cargo counts as deliverable once a vehicle can carry it and something produces it: towns and primary
-    industries always do, and processing industries do once one of their inputs is deliverable. With
-    cargolocking, carrying a cargo also needs that cargo's item.
+    industries always do, and processing industries do once one of their inputs is deliverable. Carrying a
+    cargo also needs that cargo's item.
     """
 
-    def __init__(self, player: int, unlocks: VehicleUnlocks, infra: InfraPlan, cargolock: bool = False):
+    def __init__(self, player: int, unlocks: VehicleUnlocks, infra: InfraPlan):
         self.player = player
         self.unlocks = unlocks
         self.infra = infra
         self.climate = unlocks.climate
-        self.cargolock = cargolock
 
         self._vehicle_cache: Dict[Tuple[str, str], Tuple[Alternative, ...]] = {}
 
@@ -145,10 +144,8 @@ class OpenTTDLogic:
         return tuple(_prune(alternatives))
 
     def carry_alternatives(self, vehicle_type: str, cargo: str) -> Tuple[Alternative, ...]:
-        """Ways to carry `cargo` with a vehicle of `vehicle_type`, including the cargo item under cargolocking."""
+        """Ways to carry `cargo` with a vehicle of `vehicle_type`, including the cargo item."""
         alternatives = self.vehicle_alternatives(vehicle_type, cargo)
-        if not self.cargolock:
-            return alternatives
         item = self.cargo_item(cargo)
         return tuple(frozenset(_merge(dict(a), {item: 1}).items()) for a in alternatives)
 

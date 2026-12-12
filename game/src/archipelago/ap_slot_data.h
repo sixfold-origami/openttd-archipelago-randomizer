@@ -113,7 +113,6 @@ struct ApSlotData {
 	std::map<int64_t, std::vector<std::vector<ApEngineRef>>> chains; ///< Progressive item id to the tiers of engines its copies unlock, in order.
 	std::map<int, ApUnlock> airports; ///< Airport type to what unlocks it.
 	std::map<int64_t, ApEffect> effects; ///< Item id to what the item does, for items that are not vehicles.
-	bool cargolock = false; ///< Whether cargo cannot be loaded until its item is received.
 	std::map<int64_t, std::string> cargo_items; ///< Item id to the label of the cargo it unlocks.
 	std::vector<ApMission> missions;
 	std::map<std::string, int> tier_unlock_count; ///< Missions of a tier needed before the next tier opens.

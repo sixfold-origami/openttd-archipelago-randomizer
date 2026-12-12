@@ -494,7 +494,7 @@ struct ApWindow : Window {
 	{
 		const ApSlotData &data = _ap_state.slot_data;
 		switch (tab) {
-			case ApTab::Cargo: return _ap_state.active && data.cargolock;
+			case ApTab::Cargo: return _ap_state.active;
 			case ApTab::Stars: return _ap_state.active && !data.stars.locations.empty();
 			case ApTab::Ruins: return _ap_state.active && !data.ruins.list.empty();
 			default: return true;

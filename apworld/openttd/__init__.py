@@ -112,10 +112,9 @@ class OpenTTDWorld(World):
             canals=bool(o.enable_canal_unlocks.value),
             trees=o.tree_unlocks.current_key, landscape=o.landscape.value,
         )
-        self.logic = OpenTTDLogic(self.player, self.unlocks, self.infra, bool(o.cargolock.value))
+        self.logic = OpenTTDLogic(self.player, self.unlocks, self.infra)
         self.world_seed = self.random.getrandbits(31)
-        self.cargo_items = sorted({self.logic.cargo_item(label) for label in self.logic.deliverable_cargoes}
-                                  if o.cargolock.value else set())
+        self.cargo_items = sorted({self.logic.cargo_item(label) for label in self.logic.deliverable_cargoes})
 
         if not any(self.options.filler_weights.value.get(u.name, 0) > 0 for u in UTILITY_ITEMS):
             raise OptionError(f"{self.player_name}: at least one filler weight must be above 0")
@@ -433,7 +432,6 @@ class OpenTTDWorld(World):
             "airports": {str(airport): [ITEM_NAME_TO_ID[item], copies]
                          for airport, (item, copies) in self.unlocks.airports.items()},
             "effects": {str(item.item_id): self._effect(item) for item in EFFECT_ITEMS},
-            "cargolock": bool(self.options.cargolock.value),
             "cargo_items": {str(ITEM_NAME_TO_ID[self.logic.cargo_item(label)]): label
                             for label in sorted(self.logic.deliverable_cargoes)},
             "infra": self.infra.slot_data(ITEM_NAME_TO_ID),

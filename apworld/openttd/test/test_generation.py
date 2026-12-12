@@ -9,10 +9,6 @@ class TestDefaults(OpenTTDTestBase):
     """The default options produce a seed that can be beaten (checked by the base class)."""
 
 
-class TestNoCargolock(OpenTTDTestBase):
-    options = {"cargolock": False}
-
-
 class TestToyland(OpenTTDTestBase):
     options = {"landscape": "toyland", "starting_vehicle_type": "ship"}
 
