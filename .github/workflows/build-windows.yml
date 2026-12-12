@@ -51,7 +51,7 @@ jobs:
         archive="ccache-$CCACHE_VERSION-windows-x86_64"
         curl -fsSLO "https://github.com/ccache/ccache/releases/download/v$CCACHE_VERSION/$archive.zip"
         echo "e3084bd3660319dd27d561edb95e33a926b11ca1617985ea50ed8a2ec24fe80e  $archive.zip" | sha256sum -c -
-        unzip -q "$archive.zip" -d "$RUNNER_TEMP"
+        7z x -y -o"$(cygpath -w "$RUNNER_TEMP")" "$archive.zip" > /dev/null
         echo "$(cygpath -w "$RUNNER_TEMP/$archive")" >> "$GITHUB_PATH"
         echo "CCACHE_DIR=$(cygpath -w "$RUNNER_TEMP/ccache")" >> "$GITHUB_ENV"
         echo "CCACHE_BASEDIR=$(cygpath -w "$GITHUB_WORKSPACE")" >> "$GITHUB_ENV"
