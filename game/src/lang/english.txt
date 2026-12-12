@@ -6017,7 +6017,6 @@ STR_AP_SHOP_BUY_TOOLTIP                                         :{BLACK}Buy the 
 STR_AP_CHAT_CAPTION                                             :[Archipelago] :
 STR_AP_LIST_TOOLTIP                                             :{BLACK}Click a shop slot to select it, or a star or ruin to scroll to it
 STR_AP_CANNOT_BUY                                               :{WHITE}Cannot buy this shop slot
-STR_AP_WINDOW_CAPTION_STATUS                                    :{WHITE}Archipelago - {RAW_STRING}
 STR_AP_MISSION_VEHICLES                                         :Have {COMMA} vehicle{P "" s} running
 STR_AP_MISSION_TRAINS                                           :Have {COMMA} train{P "" s} running
 STR_AP_MISSION_ROAD_VEHICLES                                    :Have {COMMA} road vehicle{P "" s} running
