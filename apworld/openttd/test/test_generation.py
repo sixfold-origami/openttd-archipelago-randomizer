@@ -19,6 +19,10 @@ class TestToyland(OpenTTDTestBase):
 
 class TestEverythingLocked(OpenTTDTestBase):
     options = {
+        "enable_bridge_unlocks": True,
+        "enable_tunnel_unlocks": True,
+        "enable_canal_unlocks": True,
+        "enable_terraform_unlocks": True,
         "enable_rail_direction_unlocks": True,
         "enable_road_direction_unlocks": True,
         "tree_unlocks": "full",
@@ -43,13 +47,17 @@ class TestSmallSeed(OpenTTDTestBase):
 
 
 class TestNothingExpected(OpenTTDTestBase):
-    options = {"crossings_expected_from": "never",
+    options = {"enable_bridge_unlocks": True, "enable_tunnel_unlocks": True,
+               "enable_canal_unlocks": True, "enable_terraform_unlocks": True,
+               "crossings_expected_from": "never",
                "terraform_expected_from": "never", "canals_expected_from": "never",
                "expected_vehicle_packs": {"easy": 0, "medium": 0, "hard": 0, "extreme": 0}}
 
 
 class TestEverythingExpectedEarly(OpenTTDTestBase):
-    options = {"crossings_expected_from": "medium",
+    options = {"enable_bridge_unlocks": True, "enable_tunnel_unlocks": True,
+               "enable_canal_unlocks": True, "enable_terraform_unlocks": True,
+               "crossings_expected_from": "medium",
                "terraform_expected_from": "medium", "canals_expected_from": "medium",
                "expected_vehicle_packs": {"easy": 1, "medium": 2, "hard": 4, "extreme": 5}}
 

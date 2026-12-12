@@ -97,8 +97,10 @@ class TestShopSchedule(OpenTTDTestBase):
 
 
 class TestInfraExpectations(OpenTTDTestBase):
-    options = {"terraform_expected_from": "never", "crossings_expected_from": "medium",
-               "enable_canal_unlocks": True, "canals_expected_from": "never"}
+    options = {"enable_bridge_unlocks": True, "enable_tunnel_unlocks": True,
+               "enable_canal_unlocks": True, "enable_terraform_unlocks": True,
+               "terraform_expected_from": "never", "crossings_expected_from": "medium",
+               "canals_expected_from": "never"}
 
     def test_unexpected_infra_is_not_progression(self) -> None:
         self.assertFalse(self.world.create_item("Terraforming").advancement)

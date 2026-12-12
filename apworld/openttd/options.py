@@ -97,20 +97,20 @@ class EnableBridgeUnlocks(Toggle):
     """Lock bridges behind Progressive Bridge, which unlocks the bridge types in three packs from the slowest
     to the fastest. Crossings Expected From says when missions expect a bridge or a tunnel."""
     display_name = "Enable Bridge Unlocks"
-    default = 1
+    default = 0
 
 
 class EnableTunnelUnlocks(Toggle):
     """Lock tunnels behind a Tunnel Construction item."""
     display_name = "Enable Tunnel Unlocks"
-    default = 1
+    default = 0
 
 
 class EnableCanalUnlocks(Toggle):
     """Lock canals, ship locks and aqueducts behind a Canal Construction item. Canals Expected From says when
     ship missions expect it."""
     display_name = "Enable Canal Unlocks"
-    default = 1
+    default = 0
 
 
 class ExpectedFrom(Choice):
@@ -168,7 +168,7 @@ class EnableTerraformUnlocks(Toggle):
     """Lock raising, lowering and levelling land behind a Terraforming item. Terraforming Expected From says
     when missions expect it."""
     display_name = "Enable Terraform Unlocks"
-    default = 1
+    default = 0
 
 
 class TreeUnlocks(Choice):
