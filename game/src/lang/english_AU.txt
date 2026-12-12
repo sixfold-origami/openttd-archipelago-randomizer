@@ -6017,7 +6017,6 @@ STR_AP_SHOP_BUY_TOOLTIP                                         :{BLACK}Buy the 
 STR_AP_CHAT_CAPTION                                             :[Archipelago] :
 STR_AP_LIST_TOOLTIP                                             :{BLACK}Click a shop slot to select it, or a star or ruin to scroll to it
 STR_AP_CANNOT_BUY                                               :{WHITE}Cannot buy this shop slot
-STR_AP_WINDOW_CAPTION_STATUS                                    :{WHITE}Archipelago - {RAW_STRING}
 STR_AP_MISSION_VEHICLES                                         :Have {COMMA} vehicle{P "" s} running
 STR_AP_MISSION_TRAINS                                           :Have {COMMA} train{P "" s} running
 STR_AP_MISSION_ROAD_VEHICLES                                    :Have {COMMA} road vehicle{P "" s} running
@@ -6047,7 +6046,6 @@ STR_AP_MISSION_PROFIT_TOTAL                                     :Earn {CURRENCY_
 STR_AP_MISSION_PROFIT_MONTH                                     :Earn {CURRENCY_LONG} from cargo in a single month
 STR_AP_MISSION_RATING_75                                        :Keep a station rated 75% or better for {COMMA} month{P "" s} in a row
 STR_AP_MISSION_RATING_90                                        :Keep a station rated 90% or better for {COMMA} month{P "" s} in a row
-STR_AP_MISSION_UNKNOWN                                          :{RAW_STRING} {COMMA}
 STR_AP_MONEY                                                    :{CURRENCY_LONG}
 STR_AP_NUMBER                                                   :{COMMA}
 STR_AP_GOAL_COMPANY_VALUE                                       :Company value

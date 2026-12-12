@@ -5571,8 +5571,10 @@ STR_AP_CONNECT                                                  :{BLACK}接続
 STR_AP_CONNECT_TOOLTIP                                          :{BLACK}サーバーに接続してこのスロットをプレイします
 STR_AP_DISCONNECT                                               :{BLACK}切断
 STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}サーバーから切断します。ゲームは続行し、再接続すると同期されます
+STR_AP_WINDOW_CAPTION                                           :{WHITE}Archipelago
 STR_AP_TAB_MISSIONS                                             :{BLACK}ミッション
 STR_AP_TAB_SHOP                                                 :{BLACK}ショップ
+STR_AP_TAB_CARGO                                                :{BLACK}貨物
 STR_AP_TAB_GOAL                                                 :{BLACK}目標
 STR_AP_TAB_CONNECTION                                           :{BLACK}接続
 STR_AP_TAB_TOOLTIP                                              :{BLACK}ウィンドウの表示内容を切り替えます
@@ -5588,6 +5590,11 @@ STR_AP_SHOW_DONE                                                :{BLACK}達成�
 STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}達成済みのミッションも表示します
 STR_AP_SHOW_LOCKED                                              :{BLACK}ロック中
 STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}まだ解放されていない難易度のミッションも表示します
+STR_AP_SHOP_BUY                                                 :{BLACK}{CURRENCY_LONG}で購入
+STR_AP_SHOP_BUY_NOTHING                                         :{BLACK}購入する枠を選択してください
+STR_AP_SHOP_BUY_TOOLTIP                                         :{BLACK}選択した枠を購入します
+STR_AP_CHAT_CAPTION                                             :[Archipelago] :
+STR_AP_LIST_TOOLTIP                                             :{BLACK}ショップの枠をクリックで選択、星や遺跡をクリックでその場所へ移動します
 STR_AP_CANNOT_BUY                                               :{WHITE}このショップ枠は購入できません
 STR_AP_MISSION_VEHICLES                                         :運行中の車両を{COMMA}両にする
 STR_AP_MISSION_TRAINS                                           :運行中の列車を{COMMA}編成にする
@@ -5603,6 +5610,10 @@ STR_AP_MISSION_STATIONS                                         :稼働中の駅
 STR_AP_MISSION_TOWNS_SERVED                                     :{COMMA}か所の異なる町で輸送サービスを行う
 STR_AP_MISSION_RAIL_TOWNS                                       :{COMMA}か所の異なる町に駅を持つ
 STR_AP_MISSION_TRANSPORT                                        :{CARGO_LONG}を輸送する
+STR_AP_MISSION_TRANSPORT_BY_TRAIN                               :列車で{CARGO_LONG}を輸送する
+STR_AP_MISSION_TRANSPORT_BY_ROAD                                :道路車両で{CARGO_LONG}を輸送する
+STR_AP_MISSION_TRANSPORT_BY_SHIP                                :船で{CARGO_LONG}を輸送する
+STR_AP_MISSION_TRANSPORT_BY_AIRCRAFT                            :航空機で{CARGO_LONG}を輸送する
 STR_AP_MISSION_DELIVER_TO_TOWN                                  :{1:TOWN}へ{0:CARGO_LONG}を届ける
 STR_AP_MISSION_DELIVER_TO_STATION                               :1つの駅へ{CARGO_LONG}を届ける
 STR_AP_MISSION_SUPPLY_INDUSTRY                                  :{1:INDUSTRY}へ{0:CARGO_LONG}を供給する
@@ -5614,12 +5625,19 @@ STR_AP_MISSION_PROFIT_TOTAL                                     :貨物輸送で
 STR_AP_MISSION_PROFIT_MONTH                                     :貨物輸送で1か月に{CURRENCY_LONG}を稼ぐ
 STR_AP_MISSION_RATING_75                                        :駅の評価を75%以上に{COMMA}か月連続で保つ
 STR_AP_MISSION_RATING_90                                        :駅の評価を90%以上に{COMMA}か月連続で保つ
+STR_AP_MONEY                                                    :{CURRENCY_LONG}
+STR_AP_NUMBER                                                   :{COMMA}
 STR_AP_GOAL_COMPANY_VALUE                                       :総資産
 STR_AP_GOAL_TOWN_POPULATION                                     :全町の人口
 STR_AP_GOAL_VEHICLES                                            :運行中の車両
 STR_AP_GOAL_CARGO                                               :輸送した貨物
 STR_AP_GOAL_YEARLY_PROFIT                                       :直近1年間の利益
 STR_AP_GOAL_MISSIONS                                            :達成したミッション
+STR_AP_GOAL_FIGURINES                                           :見つけたミニチュア列車フィギュア
+STR_AP_MONUMENT_BUILT                                           :{TOWN}に「世界最高の輸送会社」記念碑が建てられました！
+STR_AP_MONUMENT_BUTTON                                          :{BLACK}「世界最高の輸送会社」記念碑を建てる ({CURRENCY_LONG})
+STR_AP_MONUMENT_TOOLTIP                                         :{BLACK}Archipelagoのゲームに勝利します。建設時にすべての目標条件を満たしている必要があります
+STR_AP_CANNOT_BUILD_MONUMENT                                    :{WHITE}記念碑を建設できません...
 STR_AP_TIER_HEADER_EASY                                         :簡単なミッション: {COMMA}/{COMMA}達成
 STR_AP_TIER_HEADER_MEDIUM                                       :普通のミッション: {COMMA}/{COMMA}達成
 STR_AP_TIER_HEADER_HARD                                         :難しいミッション: {COMMA}/{COMMA}達成
@@ -5627,14 +5645,25 @@ STR_AP_TIER_HEADER_EXTREME                                      :極難ミッシ
 STR_AP_TIER_LOCKED                                              :(ロック中: 前の難易度のミッションをあと{COMMA}個達成)
 STR_AP_MISSION_DONE                                             :達成
 STR_AP_NO_MISSIONS                                              :該当するミッションはありません。
+STR_AP_SHOP_HELP                                                :枠を選択し、下のボタンで購入します。ミッションを達成すると枠が増えます。
 STR_AP_SHOP_MORE_SLOTS                                          :ミッションを達成すると、あと{COMMA}枠が解放されます。
+STR_AP_SHOP_HEADER_SHOP                                         :ショップ
+STR_AP_SHOP_HEADER_BOUGHT                                       :購入済み
+STR_AP_GOAL_FINAL                                               :あなたは世界最高の輸送会社ですか？
+STR_AP_GOAL_NOT_YET                                             :まだです...
+STR_AP_GOAL_YES                                                 :はい！
+STR_AP_GOAL_TOOLTIP                                             :上の条件をすべて満たしたら、どこかの町の自治体ウィンドウから「世界最高の輸送会社」記念碑 ({CURRENCY_LONG}) を建てると勝利です。
 STR_AP_SHOP_FOR                                                 :→
 STR_AP_SHOP_UNSCOUTED                                           :(接続すると内容が表示されます)
 STR_AP_NOT_IN_GAME                                              :Archipelagoのゲーム中ではありません。「接続」からスロットに参加してください。
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Archipelagoウィンドウを開きます: ミッション、ショップ、目標、メッセージ
+STR_AP_INTRO_BUTTON                                             :Archipelago
 STR_AP_SUMMARY                                                  :ミッション {COMMA}/{COMMA}   ショップ {COMMA}/{COMMA}   アイテム {COMMA}
 STR_AP_TAB_STARS                                                :{BLACK}スター
 STR_AP_STARS_NONE                                               :このシードにはスターがありません。
+STR_AP_CARGO_UNLOCKED_COUNT                                     :解放済みの貨物
+STR_AP_CARGO_HEADER_UNLOCKED                                    :解放済み
+STR_AP_CARGO_HEADER_LOCKED                                      :ロック中
 STR_AP_STARS_HEADER                                             :スター
 STR_AP_STARS_COLLECTED                                          :収集済み
 STR_AP_STARS_ON_MAP                                             :マップ上で待機中

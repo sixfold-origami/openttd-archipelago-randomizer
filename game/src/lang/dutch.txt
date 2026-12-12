@@ -5991,8 +5991,10 @@ STR_AP_CONNECT                                                  :{BLACK}Verbinde
 STR_AP_CONNECT_TOOLTIP                                          :{BLACK}Verbinden met de server en dit slot spelen
 STR_AP_DISCONNECT                                               :{BLACK}Verbreken
 STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}Verbinding met de server verbreken; het spel loopt door en haalt alles in zodra je opnieuw verbindt
+STR_AP_WINDOW_CAPTION                                           :{WHITE}Archipelago
 STR_AP_TAB_MISSIONS                                             :{BLACK}Missies
 STR_AP_TAB_SHOP                                                 :{BLACK}Winkel
+STR_AP_TAB_CARGO                                                :{BLACK}Vracht
 STR_AP_TAB_GOAL                                                 :{BLACK}Doel
 STR_AP_TAB_CONNECTION                                           :{BLACK}Verbinding
 STR_AP_TAB_TOOLTIP                                              :{BLACK}Kiezen wat het venster toont
@@ -6008,6 +6010,11 @@ STR_AP_SHOW_DONE                                                :{BLACK}Voltooid
 STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}Ook al voltooide missies tonen
 STR_AP_SHOW_LOCKED                                              :{BLACK}Vergrendeld
 STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}Ook missies tonen van niveaus die nog niet open zijn
+STR_AP_SHOP_BUY                                                 :{BLACK}Kopen voor {CURRENCY_LONG}
+STR_AP_SHOP_BUY_NOTHING                                         :{BLACK}Kies een plek om te kopen
+STR_AP_SHOP_BUY_TOOLTIP                                         :{BLACK}Koop de gekozen plek
+STR_AP_CHAT_CAPTION                                             :[Archipelago] :
+STR_AP_LIST_TOOLTIP                                             :{BLACK}Klik op een winkelplek om die te kiezen, of op een ster of ruïne om erheen te gaan
 STR_AP_CANNOT_BUY                                               :{WHITE}Deze winkelplek kan niet gekocht worden
 STR_AP_MISSION_VEHICLES                                         :{COMMA} voertuig{P "" en} in bedrijf hebben
 STR_AP_MISSION_TRAINS                                           :{COMMA} trein{P "" en} in bedrijf hebben
@@ -6023,6 +6030,10 @@ STR_AP_MISSION_STATIONS                                         :{COMMA} station
 STR_AP_MISSION_TOWNS_SERVED                                     :{COMMA} verschillende plaats{P "" en} bedienen
 STR_AP_MISSION_RAIL_TOWNS                                       :Treinstations hebben in {COMMA} verschillende plaats{P "" en}
 STR_AP_MISSION_TRANSPORT                                        :{CARGO_LONG} vervoeren
+STR_AP_MISSION_TRANSPORT_BY_TRAIN                               :{CARGO_LONG} per trein vervoeren
+STR_AP_MISSION_TRANSPORT_BY_ROAD                                :{CARGO_LONG} per wegvoertuig vervoeren
+STR_AP_MISSION_TRANSPORT_BY_SHIP                                :{CARGO_LONG} per schip vervoeren
+STR_AP_MISSION_TRANSPORT_BY_AIRCRAFT                            :{CARGO_LONG} per vliegtuig vervoeren
 STR_AP_MISSION_DELIVER_TO_TOWN                                  :{CARGO_LONG} afleveren in {TOWN}
 STR_AP_MISSION_DELIVER_TO_STATION                               :{CARGO_LONG} afleveren bij één station
 STR_AP_MISSION_SUPPLY_INDUSTRY                                  :{CARGO_LONG} leveren aan {INDUSTRY}
@@ -6034,12 +6045,19 @@ STR_AP_MISSION_PROFIT_TOTAL                                     :In totaal {CURR
 STR_AP_MISSION_PROFIT_MONTH                                     :{CURRENCY_LONG} verdienen met vracht in één maand
 STR_AP_MISSION_RATING_75                                        :Een station {COMMA} maand{P "" en} achter elkaar op 75% of hoger houden
 STR_AP_MISSION_RATING_90                                        :Een station {COMMA} maand{P "" en} achter elkaar op 90% of hoger houden
+STR_AP_MONEY                                                    :{CURRENCY_LONG}
+STR_AP_NUMBER                                                   :{COMMA}
 STR_AP_GOAL_COMPANY_VALUE                                       :Bedrijfswaarde
 STR_AP_GOAL_TOWN_POPULATION                                     :Inwoners van alle plaatsen
 STR_AP_GOAL_VEHICLES                                            :Voertuigen in bedrijf
 STR_AP_GOAL_CARGO                                               :Afgeleverde vracht
 STR_AP_GOAL_YEARLY_PROFIT                                       :Winst over het afgelopen jaar
 STR_AP_GOAL_MISSIONS                                            :Voltooide missies
+STR_AP_GOAL_FIGURINES                                           :Gevonden miniatuurtreinfiguurtjes
+STR_AP_MONUMENT_BUILT                                           :Het monument voor het beste transportbedrijf ter wereld is gebouwd in {TOWN}!
+STR_AP_MONUMENT_BUTTON                                          :{BLACK}Monument voor het beste transportbedrijf ter wereld bouwen ({CURRENCY_LONG})
+STR_AP_MONUMENT_TOOLTIP                                         :{BLACK}Wint het Archipelago-spel. Bij het bouwen moet aan elke doelvoorwaarde voldaan zijn
+STR_AP_CANNOT_BUILD_MONUMENT                                    :{WHITE}Kan het monument niet bouwen...
 STR_AP_TIER_HEADER_EASY                                         :Makkelijke missies: {COMMA} van {COMMA} voltooid
 STR_AP_TIER_HEADER_MEDIUM                                       :Gemiddelde missies: {COMMA} van {COMMA} voltooid
 STR_AP_TIER_HEADER_HARD                                         :Moeilijke missies: {COMMA} van {COMMA} voltooid
@@ -6047,14 +6065,25 @@ STR_AP_TIER_HEADER_EXTREME                                      :Extreme missies
 STR_AP_TIER_LOCKED                                              :(vergrendeld: voltooi nog {COMMA} missie{P "" s} van het vorige niveau)
 STR_AP_MISSION_DONE                                             :voltooid
 STR_AP_NO_MISSIONS                                              :Geen missies gevonden.
+STR_AP_SHOP_HELP                                                :Kies een plek en koop die met de knop hieronder. Voltooide missies maken meer plekken vrij.
 STR_AP_SHOP_MORE_SLOTS                                          :Nog {COMMA} plek{P "" ken} komen vrij naarmate je missies voltooit.
+STR_AP_SHOP_HEADER_SHOP                                         :Winkel
+STR_AP_SHOP_HEADER_BOUGHT                                       :Gekocht
+STR_AP_GOAL_FINAL                                               :Ben jij het beste transportbedrijf ter wereld?
+STR_AP_GOAL_NOT_YET                                             :Nog niet...
+STR_AP_GOAL_YES                                                 :Ja!
+STR_AP_GOAL_TOOLTIP                                             :Zodra aan alle voorwaarden hierboven is voldaan, bouw je het monument voor het beste transportbedrijf ter wereld ({CURRENCY_LONG}) via het venster van het gemeentebestuur van een willekeurige plaats om te winnen.
 STR_AP_SHOP_FOR                                                 :voor
 STR_AP_SHOP_UNSCOUTED                                           :(verbind om te zien wat hier ligt)
 STR_AP_NOT_IN_GAME                                              :Geen Archipelago-spel. Gebruik Verbinding om je slot te betreden.
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Archipelago-venster openen: missies, winkel, doel en berichten
+STR_AP_INTRO_BUTTON                                             :Archipelago
 STR_AP_SUMMARY                                                  :Missies {COMMA}/{COMMA}   Winkel {COMMA}/{COMMA}   Voorwerpen {COMMA}
 STR_AP_TAB_STARS                                                :{BLACK}Sterren
 STR_AP_STARS_NONE                                               :Deze seed heeft geen sterren.
+STR_AP_CARGO_UNLOCKED_COUNT                                     :Vrijgespeelde vracht
+STR_AP_CARGO_HEADER_UNLOCKED                                    :Vrijgespeeld
+STR_AP_CARGO_HEADER_LOCKED                                      :Vergrendeld
 STR_AP_STARS_HEADER                                             :Sterren
 STR_AP_STARS_COLLECTED                                          :Verzameld
 STR_AP_STARS_ON_MAP                                             :Wachtend op de kaart

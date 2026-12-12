@@ -5992,8 +5992,10 @@ STR_AP_CONNECT                                                  :{BLACK}Verbinde
 STR_AP_CONNECT_TOOLTIP                                          :{BLACK}Mit dem Server verbinden und diesen Slot spielen
 STR_AP_DISCONNECT                                               :{BLACK}Trennen
 STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}Verbindung zum Server trennen; das Spiel läuft weiter und holt alles nach, sobald du dich wieder verbindest
+STR_AP_WINDOW_CAPTION                                           :{WHITE}Archipelago
 STR_AP_TAB_MISSIONS                                             :{BLACK}Missionen
 STR_AP_TAB_SHOP                                                 :{BLACK}Laden
+STR_AP_TAB_CARGO                                                :{BLACK}Fracht
 STR_AP_TAB_GOAL                                                 :{BLACK}Ziel
 STR_AP_TAB_CONNECTION                                           :{BLACK}Verbindung
 STR_AP_TAB_TOOLTIP                                              :{BLACK}Wählen, was das Fenster anzeigt
@@ -6009,6 +6011,11 @@ STR_AP_SHOW_DONE                                                :{BLACK}Erledigt
 STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}Auch bereits erledigte Missionen anzeigen
 STR_AP_SHOW_LOCKED                                              :{BLACK}Gesperrt
 STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}Auch Missionen von Stufen anzeigen, die noch nicht freigeschaltet sind
+STR_AP_SHOP_BUY                                                 :{BLACK}Kaufen für {CURRENCY_LONG}
+STR_AP_SHOP_BUY_NOTHING                                         :{BLACK}Einen Platz zum Kaufen auswählen
+STR_AP_SHOP_BUY_TOOLTIP                                         :{BLACK}Den ausgewählten Platz kaufen
+STR_AP_CHAT_CAPTION                                             :[Archipelago] :
+STR_AP_LIST_TOOLTIP                                             :{BLACK}Einen Laden-Platz anklicken, um ihn auszuwählen, oder einen Stern bzw. eine Ruine, um hinzuspringen
 STR_AP_CANNOT_BUY                                               :{WHITE}Dieser Ladenplatz kann nicht gekauft werden
 STR_AP_MISSION_VEHICLES                                         :{COMMA} Fahrzeug{P "" e} in Betrieb haben
 STR_AP_MISSION_TRAINS                                           :{COMMA} Z{P ug üge} in Betrieb haben
@@ -6024,6 +6031,10 @@ STR_AP_MISSION_STATIONS                                         :{COMMA} Station
 STR_AP_MISSION_TOWNS_SERVED                                     :{COMMA} verschiedene St{P adt ädte} bedienen
 STR_AP_MISSION_RAIL_TOWNS                                       :Bahnhöfe in {COMMA} verschiedenen St{P adt ädten} haben
 STR_AP_MISSION_TRANSPORT                                        :{CARGO_LONG} transportieren
+STR_AP_MISSION_TRANSPORT_BY_TRAIN                               :{CARGO_LONG} per Zug transportieren
+STR_AP_MISSION_TRANSPORT_BY_ROAD                                :{CARGO_LONG} per Straßenfahrzeug transportieren
+STR_AP_MISSION_TRANSPORT_BY_SHIP                                :{CARGO_LONG} per Schiff transportieren
+STR_AP_MISSION_TRANSPORT_BY_AIRCRAFT                            :{CARGO_LONG} per Flugzeug transportieren
 STR_AP_MISSION_DELIVER_TO_TOWN                                  :{CARGO_LONG} nach {TOWN} liefern
 STR_AP_MISSION_DELIVER_TO_STATION                               :{CARGO_LONG} an eine einzige Station liefern
 STR_AP_MISSION_SUPPLY_INDUSTRY                                  :{CARGO_LONG} an {INDUSTRY} liefern
@@ -6035,12 +6046,19 @@ STR_AP_MISSION_PROFIT_TOTAL                                     :Insgesamt {CURR
 STR_AP_MISSION_PROFIT_MONTH                                     :{CURRENCY_LONG} mit Fracht in einem einzigen Monat verdienen
 STR_AP_MISSION_RATING_75                                        :Eine Station {COMMA} Monat{P "" e} in Folge mit mindestens 75% bewertet halten
 STR_AP_MISSION_RATING_90                                        :Eine Station {COMMA} Monat{P "" e} in Folge mit mindestens 90% bewertet halten
+STR_AP_MONEY                                                    :{CURRENCY_LONG}
+STR_AP_NUMBER                                                   :{COMMA}
 STR_AP_GOAL_COMPANY_VALUE                                       :Firmenwert
 STR_AP_GOAL_TOWN_POPULATION                                     :Einwohner aller Städte
 STR_AP_GOAL_VEHICLES                                            :Fahrzeuge in Betrieb
 STR_AP_GOAL_CARGO                                               :Gelieferte Fracht
 STR_AP_GOAL_YEARLY_PROFIT                                       :Gewinn im letzten Jahr
 STR_AP_GOAL_MISSIONS                                            :Erledigte Missionen
+STR_AP_GOAL_FIGURINES                                           :Gefundene Miniatur-Zugfiguren
+STR_AP_MONUMENT_BUILT                                           :Das Denkmal für das beste Transportunternehmen der Welt wurde in {TOWN} errichtet!
+STR_AP_MONUMENT_BUTTON                                          :{BLACK}Denkmal für das beste Transportunternehmen der Welt bauen ({CURRENCY_LONG})
+STR_AP_MONUMENT_TOOLTIP                                         :{BLACK}Gewinnt das Archipelago-Spiel. Beim Bau müssen alle Zielanforderungen erfüllt sein
+STR_AP_CANNOT_BUILD_MONUMENT                                    :{WHITE}Denkmal kann nicht gebaut werden...
 STR_AP_TIER_HEADER_EASY                                         :Leichte Missionen: {COMMA} von {COMMA} erledigt
 STR_AP_TIER_HEADER_MEDIUM                                       :Mittlere Missionen: {COMMA} von {COMMA} erledigt
 STR_AP_TIER_HEADER_HARD                                         :Schwere Missionen: {COMMA} von {COMMA} erledigt
@@ -6048,14 +6066,25 @@ STR_AP_TIER_HEADER_EXTREME                                      :Extreme Mission
 STR_AP_TIER_LOCKED                                              :(gesperrt: noch {COMMA} Mission{P "" en} der vorherigen Stufe erledigen)
 STR_AP_MISSION_DONE                                             :erledigt
 STR_AP_NO_MISSIONS                                              :Keine passenden Missionen.
+STR_AP_SHOP_HELP                                                :Einen Platz auswählen und mit der Schaltfläche unten kaufen. Erledigte Missionen schalten weitere Plätze frei.
 STR_AP_SHOP_MORE_SLOTS                                          :{COMMA} weitere{P r ""} Pl{P atz ätze} werden mit erledigten Missionen freigeschaltet.
+STR_AP_SHOP_HEADER_SHOP                                         :Laden
+STR_AP_SHOP_HEADER_BOUGHT                                       :Gekauft
+STR_AP_GOAL_FINAL                                               :Bist du das beste Transportunternehmen der Welt?
+STR_AP_GOAL_NOT_YET                                             :Noch nicht...
+STR_AP_GOAL_YES                                                 :Ja!
+STR_AP_GOAL_TOOLTIP                                             :Sobald alle obigen Anforderungen erfüllt sind, im Fenster der Stadtverwaltung einer beliebigen Stadt das Denkmal für das beste Transportunternehmen der Welt ({CURRENCY_LONG}) bauen, um zu gewinnen.
 STR_AP_SHOP_FOR                                                 :für
 STR_AP_SHOP_UNSCOUTED                                           :(verbinden, um den Inhalt zu sehen)
 STR_AP_NOT_IN_GAME                                              :Kein Archipelago-Spiel. Über „Verbindung“ deinem Slot beitreten.
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Archipelago-Fenster öffnen: Missionen, Laden, Ziel und Nachrichten
+STR_AP_INTRO_BUTTON                                             :Archipelago
 STR_AP_SUMMARY                                                  :Missionen {COMMA}/{COMMA}   Laden {COMMA}/{COMMA}   Gegenstände {COMMA}
 STR_AP_TAB_STARS                                                :{BLACK}Sterne
 STR_AP_STARS_NONE                                               :Dieser Seed hat keine Sterne.
+STR_AP_CARGO_UNLOCKED_COUNT                                     :Freigeschaltete Fracht
+STR_AP_CARGO_HEADER_UNLOCKED                                    :Freigeschaltet
+STR_AP_CARGO_HEADER_LOCKED                                      :Gesperrt
 STR_AP_STARS_HEADER                                             :Sterne
 STR_AP_STARS_COLLECTED                                          :Eingesammelt
 STR_AP_STARS_ON_MAP                                             :Warten auf der Karte

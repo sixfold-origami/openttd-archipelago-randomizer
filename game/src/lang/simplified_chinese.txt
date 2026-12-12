@@ -5991,8 +5991,10 @@ STR_AP_CONNECT                                                  :{BLACK}连接
 STR_AP_CONNECT_TOOLTIP                                          :{BLACK}连接到服务器并开始游玩此槽位
 STR_AP_DISCONNECT                                               :{BLACK}断开
 STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}断开与服务器的连接；游戏会继续运行，重新连接后会自动同步
+STR_AP_WINDOW_CAPTION                                           :{WHITE}Archipelago
 STR_AP_TAB_MISSIONS                                             :{BLACK}任务
 STR_AP_TAB_SHOP                                                 :{BLACK}商店
+STR_AP_TAB_CARGO                                                :{BLACK}货物
 STR_AP_TAB_GOAL                                                 :{BLACK}目标
 STR_AP_TAB_CONNECTION                                           :{BLACK}连接
 STR_AP_TAB_TOOLTIP                                              :{BLACK}切换窗口显示的内容
@@ -6008,6 +6010,11 @@ STR_AP_SHOW_DONE                                                :{BLACK}已完�
 STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}同时显示已完成的任务
 STR_AP_SHOW_LOCKED                                              :{BLACK}未解锁
 STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}同时显示尚未解锁的难度中的任务
+STR_AP_SHOP_BUY                                                 :{BLACK}花费 {CURRENCY_LONG} 购买
+STR_AP_SHOP_BUY_NOTHING                                         :{BLACK}请选择要购买的格子
+STR_AP_SHOP_BUY_TOOLTIP                                         :{BLACK}购买所选格子
+STR_AP_CHAT_CAPTION                                             :[Archipelago] :
+STR_AP_LIST_TOOLTIP                                             :{BLACK}点击商店格子以选择，点击星星或遗迹可前往该处
 STR_AP_CANNOT_BUY                                               :{WHITE}无法购买此商店格子
 STR_AP_MISSION_VEHICLES                                         :拥有 {COMMA} 辆运营中的载具
 STR_AP_MISSION_TRAINS                                           :拥有 {COMMA} 列运营中的列车
@@ -6023,6 +6030,10 @@ STR_AP_MISSION_STATIONS                                         :拥有 {COMMA} 
 STR_AP_MISSION_TOWNS_SERVED                                     :为 {COMMA} 个不同的城镇提供服务
 STR_AP_MISSION_RAIL_TOWNS                                       :在 {COMMA} 个不同的城镇拥有火车站
 STR_AP_MISSION_TRANSPORT                                        :运输{CARGO_LONG}
+STR_AP_MISSION_TRANSPORT_BY_TRAIN                               :用列车运输{CARGO_LONG}
+STR_AP_MISSION_TRANSPORT_BY_ROAD                                :用汽车运输{CARGO_LONG}
+STR_AP_MISSION_TRANSPORT_BY_SHIP                                :用船只运输{CARGO_LONG}
+STR_AP_MISSION_TRANSPORT_BY_AIRCRAFT                            :用飞机运输{CARGO_LONG}
 STR_AP_MISSION_DELIVER_TO_TOWN                                  :向{1:TOWN}运送{0:CARGO_LONG}
 STR_AP_MISSION_DELIVER_TO_STATION                               :向同一个车站运送{CARGO_LONG}
 STR_AP_MISSION_SUPPLY_INDUSTRY                                  :向{1:INDUSTRY}供应{0:CARGO_LONG}
@@ -6034,12 +6045,19 @@ STR_AP_MISSION_PROFIT_TOTAL                                     :通过货运累
 STR_AP_MISSION_PROFIT_MONTH                                     :在一个月内通过货运赚取{CURRENCY_LONG}
 STR_AP_MISSION_RATING_75                                        :使一个车站的评价连续 {COMMA} 个月保持在 75% 或以上
 STR_AP_MISSION_RATING_90                                        :使一个车站的评价连续 {COMMA} 个月保持在 90% 或以上
+STR_AP_MONEY                                                    :{CURRENCY_LONG}
+STR_AP_NUMBER                                                   :{COMMA}
 STR_AP_GOAL_COMPANY_VALUE                                       :公司市值
 STR_AP_GOAL_TOWN_POPULATION                                     :所有城镇的人口
 STR_AP_GOAL_VEHICLES                                            :运营中的载具
 STR_AP_GOAL_CARGO                                               :已运送货物
 STR_AP_GOAL_YEARLY_PROFIT                                       :过去一年的利润
 STR_AP_GOAL_MISSIONS                                            :已完成的任务
+STR_AP_GOAL_FIGURINES                                           :已找到的迷你火车手办
+STR_AP_MONUMENT_BUILT                                           :“世界最佳运输公司”纪念碑已在{TOWN}落成！
+STR_AP_MONUMENT_BUTTON                                          :{BLACK}建造“世界最佳运输公司”纪念碑（{CURRENCY_LONG}）
+STR_AP_MONUMENT_TOOLTIP                                         :{BLACK}赢得 Archipelago 游戏。建造时必须满足所有目标要求
+STR_AP_CANNOT_BUILD_MONUMENT                                    :{WHITE}无法建造纪念碑……
 STR_AP_TIER_HEADER_EASY                                         :简单任务：已完成 {COMMA} / {COMMA}
 STR_AP_TIER_HEADER_MEDIUM                                       :中等任务：已完成 {COMMA} / {COMMA}
 STR_AP_TIER_HEADER_HARD                                         :困难任务：已完成 {COMMA} / {COMMA}
@@ -6047,14 +6065,25 @@ STR_AP_TIER_HEADER_EXTREME                                      :极难任务：
 STR_AP_TIER_LOCKED                                              :（未解锁：还需完成上一难度的 {COMMA} 个任务）
 STR_AP_MISSION_DONE                                             :已完成
 STR_AP_NO_MISSIONS                                              :没有符合条件的任务。
+STR_AP_SHOP_HELP                                                :选择一个格子，然后用下方按钮购买。完成任务会解锁更多格子。
 STR_AP_SHOP_MORE_SLOTS                                          :还有 {COMMA} 个格子会随着任务完成而解锁。
+STR_AP_SHOP_HEADER_SHOP                                         :商店
+STR_AP_SHOP_HEADER_BOUGHT                                       :已购买
+STR_AP_GOAL_FINAL                                               :你是世界最佳运输公司吗？
+STR_AP_GOAL_NOT_YET                                             :还不是……
+STR_AP_GOAL_YES                                                 :是！
+STR_AP_GOAL_TOOLTIP                                             :满足上方所有要求后，在任意城镇的地方政府窗口建造“世界最佳运输公司”纪念碑（{CURRENCY_LONG}）即可获胜。
 STR_AP_SHOP_FOR                                                 :→
 STR_AP_SHOP_UNSCOUTED                                           :（连接后即可查看内容）
 STR_AP_NOT_IN_GAME                                              :当前不是 Archipelago 游戏。请使用“连接”加入你的槽位。
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}打开 Archipelago 窗口：任务、商店、目标和消息
+STR_AP_INTRO_BUTTON                                             :Archipelago
 STR_AP_SUMMARY                                                  :任务 {COMMA}/{COMMA}   商店 {COMMA}/{COMMA}   物品 {COMMA}
 STR_AP_TAB_STARS                                                :{BLACK}星星
 STR_AP_STARS_NONE                                               :这个种子没有星星。
+STR_AP_CARGO_UNLOCKED_COUNT                                     :已解锁的货物
+STR_AP_CARGO_HEADER_UNLOCKED                                    :已解锁
+STR_AP_CARGO_HEADER_LOCKED                                      :未解锁
 STR_AP_STARS_HEADER                                             :星星
 STR_AP_STARS_COLLECTED                                          :已收集
 STR_AP_STARS_ON_MAP                                             :地图上等待收集
