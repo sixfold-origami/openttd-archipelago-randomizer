@@ -15,11 +15,13 @@
 #include "../company_type.h"
 #include "../economy_type.h"
 #include "../industry_type.h"
+#include "../map_type.h"
 #include "../source_type.h"
 #include "../town_type.h"
 #include "../vehicle_type.h"
 
 #include <cstdint>
+#include <optional>
 #include <string>
 
 struct Station;
@@ -48,6 +50,15 @@ void ApMissionsOnStartGame();
 
 /** The mission's description, with its bound town or industry filled in. */
 std::string ApMissionText(const ApMission &mission);
+
+/** A town or industry on the map that a mission names. */
+struct ApMissionPlace {
+	std::string name; ///< The name as it appears in the mission's description.
+	TileIndex tile; ///< Where it is on the map.
+};
+
+/** The town or industry a mission names, if it has one that still exists. */
+std::optional<ApMissionPlace> ApGetMissionPlace(const ApMission &mission);
 
 ApProgress ApMissionProgress(const ApMission &mission);
 bool ApIsMissionDone(const ApMission &mission);

@@ -317,6 +317,20 @@ std::string ApMissionText(const ApMission &m)
 	return GetString(STR_AP_MISSION_UNKNOWN, k, a);
 }
 
+std::optional<ApMissionPlace> ApGetMissionPlace(const ApMission &m)
+{
+	auto bound = MissionTarget(m);
+	if (!bound.has_value()) return std::nullopt;
+	const std::string &k = m.kind;
+	if ((k == "passengers_to_town" || k == "mail_to_town") && Town::IsValidID(*bound)) {
+		return ApMissionPlace{GetString(STR_TOWN_NAME, TownID(*bound)), Town::Get(*bound)->xy};
+	}
+	if ((k == "cargo_to_industry" || k == "cargo_from_industry") && Industry::IsValidID(*bound)) {
+		return ApMissionPlace{GetString(STR_INDUSTRY_NAME, IndustryID(*bound)), Industry::Get(*bound)->location.tile};
+	}
+	return std::nullopt;
+}
+
 bool ApIsMissionDone(const ApMission &m)
 {
 	return _ap_state.checked.contains(m.location);

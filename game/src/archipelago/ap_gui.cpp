@@ -20,6 +20,7 @@
 #include "../core/geometry_func.hpp"
 #include "../error.h"
 #include "../gfx_func.h"
+#include "../gui.h"
 #include "../palette_func.h"
 #include "../openttd.h"
 #include "../querystring_gui.h"
@@ -89,6 +90,7 @@ static TextColour ItemFlagsColour(unsigned flags)
 struct ApSegment {
 	std::string text;
 	TextColour colour;
+	uint32_t tile = UINT32_MAX; ///< Map tile the text names, scrolled to when the text is clicked.
 };
 
 /** What kind of row a logical line is drawn as. */
@@ -121,11 +123,29 @@ static ApLine TextLine(std::string text, TextColour colour, ApLineStyle style = 
 	return line;
 }
 
+/**
+ * A line for a mission's description, with the town or industry it names shown like the directory windows do.
+ *
+ * The name is clickable and scrolls the main view to the place it names.
+ */
+static ApLine MissionLine(const std::string &text, TextColour colour, const std::optional<ApMissionPlace> &place)
+{
+	size_t at = place.has_value() && !place->name.empty() ? text.find(place->name) : std::string::npos;
+	if (at == std::string::npos) return TextLine(text, colour);
+	ApLine line;
+	if (at > 0) line.segments.push_back({text.substr(0, at), colour});
+	line.segments.push_back({place->name, TC_ORANGE, place->tile.base()});
+	size_t end = at + place->name.size();
+	if (end < text.size()) line.segments.push_back({text.substr(end), colour});
+	return line;
+}
+
 /** A piece of a wrapped row, already positioned. */
 struct ApRowPiece {
 	int x;
 	std::string text;
 	TextColour colour;
+	uint32_t tile = UINT32_MAX; ///< Map tile the text names, scrolled to when the text is clicked.
 };
 
 /** One row on screen. */
@@ -194,10 +214,10 @@ static std::vector<ApRow> WrapLines(const std::vector<ApLine> &lines, int width,
 					row.first = false;
 					x = indent;
 				}
-				if (!row.pieces.empty() && row.pieces.back().colour == segment.colour) {
+				if (!row.pieces.empty() && row.pieces.back().colour == segment.colour && row.pieces.back().tile == segment.tile) {
 					row.pieces.back().text += word;
 				} else {
-					row.pieces.push_back({x, word, segment.colour});
+					row.pieces.push_back({x, word, segment.colour, segment.tile});
 				}
 				x += w;
 			}
@@ -515,7 +535,8 @@ struct ApWindow : Window {
 					if (!ContainsIgnoringCase(text, filter)) continue;
 
 					ApProgress p = ApMissionProgress(m);
-					ApLine line = TextLine(text, done ? DoneColour() : (open ? TC_BLACK : DimColour()));
+					TextColour colour = done ? DoneColour() : (open ? TC_BLACK : DimColour());
+					ApLine line = MissionLine(text, colour, ApGetMissionPlace(m));
 					if (done) {
 						line.right = GetString(STR_AP_MISSION_DONE);
 						line.right_colour = DoneColour();
@@ -875,6 +896,19 @@ struct ApWindow : Window {
 		this->Rebuild();
 	}
 
+	/** The map tile named by the text under a point of a row, if any. */
+	uint32_t PieceTileAt(const ApRow &row, int x) const
+	{
+		const NWidgetBase *list = this->GetWidget<NWidgetBase>(WID_APW_LIST);
+		int left = list->pos_x + WidgetDimensions::scaled.framerect.left + (row.style == ApLineStyle::Normal ? WidgetDimensions::scaled.hsep_indent : 0);
+		for (const ApRowPiece &piece : row.pieces) {
+			if (piece.tile == UINT32_MAX) continue;
+			int piece_left = left + piece.x;
+			if (x >= piece_left && x < piece_left + static_cast<int>(GetStringBoundingBox(piece.text).width)) return piece.tile;
+		}
+		return UINT32_MAX;
+	}
+
 	bool OnTooltip(Point pt, WidgetID widget, TooltipCloseCondition close_cond) override
 	{
 		if (widget != WID_APW_LIST) return false;
@@ -916,6 +950,15 @@ struct ApWindow : Window {
 			case WID_APW_LIST: {
 				auto it = this->vscroll->GetScrolledItemFromWidget(this->rows, pt.y, this, WID_APW_LIST, WidgetDimensions::scaled.framerect.top);
 				if (it == this->rows.end()) break;
+				if (uint32_t tile = this->PieceTileAt(*it, pt.x); tile != UINT32_MAX) {
+					/* Like the directory windows, a ctrl-click opens a new viewport instead. */
+					if (_ctrl_pressed) {
+						ShowExtraViewportWindow(TileIndex{tile});
+					} else {
+						ScrollMainWindowToTile(TileIndex{tile});
+					}
+					break;
+				}
 				if (it->tile != UINT32_MAX) {
 					ScrollMainWindowToTile(TileIndex{it->tile});
 					break;
