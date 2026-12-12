@@ -40,14 +40,24 @@ fi
 cp -f "$ap/build/apworlds/openttd.apworld" "$out/openttd.apworld"
 echo "wrote $out/openttd.apworld"
 
-(cd "$ap" && SKIP_REQUIREMENTS_UPDATE=1 "$python" - "$out" <<'PY'
-import os, shutil, sys, tempfile
+(cd "$ap" && SKIP_REQUIREMENTS_UPDATE=1 "$python" - "$out" "$manifest" <<'PY'
+import json, os, re, sys, tempfile
 import Options
 from worlds import AutoWorldRegister  # noqa: F401  (loads every world)
 
 with tempfile.TemporaryDirectory() as folder:
     Options.generate_yaml_templates(folder)
-    shutil.copy(os.path.join(folder, "OpenTTD.yaml"), os.path.join(sys.argv[1], "OpenTTD.yaml"))
+    with open(os.path.join(folder, "OpenTTD.yaml"), encoding="utf-8") as f:
+        text = f.read()
+
+# The template asks for the Archipelago version that generated it; ask for the world's real minimum instead.
+with open(sys.argv[2]) as f:
+    minimum = json.load(f)["minimum_ap_version"]
+text, count = re.subn(r"(?m)^(  version: )\S+( # Version of Archipelago)", rf"\g<1>{minimum}\g<2>", text)
+if count != 1:
+    sys.exit("could not find the Archipelago version line in the template")
+with open(os.path.join(sys.argv[1], "OpenTTD.yaml"), "w", encoding="utf-8") as f:
+    f.write(text)
 PY
 ) > "$out/templates.log" 2>&1 || { cat "$out/templates.log" >&2; exit 1; }
 rm -f "$out/build-apworld.log" "$out/templates.log"
