@@ -28,6 +28,9 @@ SHOP_FULLY_OPEN_MISSION_SHARE = 0.25
 # Option value of StartingVehicleType mapped to a vehicle class; 0 ("any") picks at random.
 STARTING_VEHICLE_TYPES = {1: "train", 2: "road", 3: "aircraft", 4: "ship"}
 
+# Money items are refused by their owner's shop, so they may fill at most this share of the locations outside it.
+MONEY_ITEM_MAX_SHARE = 0.5
+
 # Units of each cargo a ruin asks for, before rounding.
 RUIN_AMOUNT_RANGE = (300, 2_000)
 
@@ -363,13 +366,27 @@ class OpenTTDWorld(World):
         location_count = len(self.missions) + len(self.shop_prices) + self.star_count() + len(self.ruins)
         if len(pool) > location_count:
             raise RuntimeError(f"{self.player_name}: {len(pool)} items for {location_count} locations")
-        pool.extend(self.create_filler() for _ in range(location_count - len(pool)))
+        money_allowed = int((location_count - len(self.shop_prices)) * MONEY_ITEM_MAX_SHARE)
+        while len(pool) < location_count:
+            name = self._choose_filler(allow_money=money_allowed > 0)
+            if name in MONEY_ITEMS:
+                money_allowed -= 1
+            pool.append(self.create_item(name))
         self.multiworld.itempool.extend(pool)
 
     def get_filler_item_name(self) -> str:
-        weights = self.options.filler_weights.value
-        return self.random.choices([u.name for u in UTILITY_ITEMS],
-                                   weights=[weights.get(u.name, 0) for u in UTILITY_ITEMS])[0]
+        return self._choose_filler()
+
+    def _choose_filler(self, allow_money: bool = True) -> str:
+        """Draw a utility item by the filler weights.
+
+        Without `allow_money`, money items are only drawn when every other utility item is turned off.
+        """
+        weights = {u.name: self.options.filler_weights.value.get(u.name, 0) for u in UTILITY_ITEMS}
+        others = {name: weight for name, weight in weights.items() if name not in MONEY_ITEMS}
+        if not allow_money and any(others.values()):
+            weights = others
+        return self.random.choices(list(weights), weights=list(weights.values()))[0]
 
     def _effect(self, item: EffectItem) -> Dict[str, object]:
         """What the game should do for an effect item, with the durations and strengths set by the options."""

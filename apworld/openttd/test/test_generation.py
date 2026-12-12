@@ -82,3 +82,13 @@ class TestShopRejectsOwnMoney(OpenTTDTestBase):
         for name in MONEY_ITEMS:
             self.assertFalse(shop.item_rule(self.world.create_item(name)), name)
         self.assertTrue(shop.item_rule(self.world.create_item(FIGURINE)))
+
+
+class TestMoneyFitsOutsideTheShop(OpenTTDTestBase):
+    """A shop much larger than the rest of the seed still leaves room for the money items it refuses."""
+
+    options = {"mission_count": 20, "shop_slots": 200}
+
+    def test_money_items_are_limited(self) -> None:
+        money = [item for item in self.multiworld.itempool if item.name in MONEY_ITEMS]
+        self.assertLessEqual(len(money), len(self.world.missions) // 2)
