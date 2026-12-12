@@ -4,35 +4,32 @@ This is an [Archipelago](https://archipelago.gg/) randomizer implementation and 
 
 ## What does randomization do to this game?
 
-Every transportation vehicle starts locked.
-Vehicle items unlock new vehicles: either progressively in roughly historical order, or one item per vehicle.
+At the start of the game, the player can only transport 1 cargo type, and only has access to a subset of the vehicles.
+Additional "Transportation Permits" must be found in the world, which unlock the ability to transport new cargo types.
+More vehicles can be unlocked by finding "vehicle packs" for each vehicle class (road, rail, sea, air).
 
-Optionally (and enabled by default), cargo types can be randomized.
-Cargo items, called "Transportation Permits", unlock the ability to transport new cargo types.
-Vehicles won't load a cargo until you've found the appropriate item.
+Optionally, other infrastructure capabilities (tunnels, bridges, canals, rail directions, etc.) can be randomized and must be found in the multiworld.
 
-Optionally, other infrastructure capabilities (tunnels, bridges, canals, airport types, rail directions, etc.) can be randomized and must be found in the multiworld.
+Checks are primarily found by completing **contracts**, which are generated randomly as part of the seed.
+Periodically, the player will be presented with 15 contracts, from which they must select 5.
+Each contract has 3 tiers associated with it, which scale in size.
+Completing each tier gives a check.
+Contract examples include things like transporting a total amount of cargo to specific places, servicing at least X stations, etc.
 
-Checks are primarily found by completing **missions**, which are generated randomly as part of the seed.
-Mission examples include things like transporting a total amount of cargo to specific places, having at least X stations, etc.
-There is also an in-game shop which contains Archipelago items for purchase, with more of the shop opening up as you complete missions.
+There is also an in-game shop which contains Archipelago items for purchase, with more of the shop opening up as you complete contracts.
 
 Filler items are a mix of helpful utilities (cash, demand boosts, town and industry boosts) and traps (recessions, strikes, disasters, etc.), whose frequency can be tuned in the YAML.
-The YAML also controls when the logic expects you to have certain infrastructure, such as signals or bridges, and how many vehicle unlocks you should have for each mission tier, although the defaults should be sensible.
 
 ## What is the goal?
 
 OpenTTD has no traditional "win" state, so completing the archipelago requires that the player construct the "Best Transport Company in the World" monument, which can be done in any town or city through the local authority window.
-In addition to costing money, the monument can have any of the following requirements (all of which are on by default):
-- Company value
-- World population
-- Active vehicles
-- Total cargo delivered
-- Yearly profit
-- Completed missions
-- Collecting a percentage of the "Miniature Train Figurines" (which serve no purpose other than to fulfil this goal)
+In addition to costing money, the monument has the following requirements:
+- Completing a certain number of contract objectives of any tier
+- Completing a certain number of contract objectives of tier 3
+- Delivering at least X of the different cargo varieties
+- Optionally, and on by default, the player must collect a percentage of the "Miniature Train Figurines" from the multiworld (which serve no purpose other than to fulfil this goal)
 
-The exact values required are configurable, with sensible defaults.
+The exact values required depend on the YAML, with sensible defaults.
 
 ## Setup
 
@@ -64,15 +61,15 @@ Please file an [issue](https://github.com/sixfold-origami/openttd-archipelago-ra
 
 ## Features
 
-- **Vehicle randomization** locks transportation vehicles, which are unlocked either progressively per class (rail, road, ships, aircraft) or as individual items.
+- **Vehicle randomization** locks transportation vehicles, which are unlocked in a few packs of increasing power.
 - **Cargolocking** locks the ability to transport each type of cargo.
-- **Infrastructure randomization** makes it so that different capabilities must also be found to be unlocked (rail and road directions, signals, bridges, tunnels, canals, airports, terraforming, and town actions).
+- **Infrastructure randomization** makes it so that different capabilities must also be found to be unlocked (rail and road directions, bridges, tunnels, canals, and terraforming).
 - **Tree randomization** (off by default) causes every cosmetic tree to be its own item. Because it is funny.
-- **Missions** across four tiers can be completed to find checks.
+- **Contracts** can be completed to find checks.
 - **A shop** containing items from across the multiworld for purchase.
 - A flexible and intentional **goal system**:
 	- Victory is triggered by a final large purchase.
-	- Additional victory conditions must be met in addition to this, spanning various things that a good transport company would have.
+	- Additional victory conditions must be met in addition to this, requiring contracts, deliveries, and optional maguffin collectables.
 - Optional **stars** system for extra locations. Stars spawn on the map and must be hunted for and clicked.
 - Optional **ruins** as extra locations. Ruins spawn on the map and cargo must be delivered to them to "explore" them. (Sends a check.)
 - Support for **basic NewGRFs**, as long as they only add vehicles.
@@ -93,7 +90,7 @@ Major changes between this implementation and the original `solida` implementati
 - Some bug fixes and UI improvements.
 - An external launcher is no longer needed: just launch OpenTTD Archipelago and enter connection settings through the UI, like other games.
 - Logic and progression improvements have been made, so OpenTTD progression items can actually be found in other players' worlds.
-- Vehicles can now optionally be unlocked "progressively", which grants them in roughly historical order instead of fully random. (Full random is still supported as an option.)
+- Vehicles are unlocked in a few progressive packs per class instead of individually.
 - The stars system has been reworked: "Progressive star visibility" items are included in the pool to make stars easier to find over time. Stars are only in logic if at least one visibility item has been found. Stars are also off by default.
 - Cargolocking has been added as an option.
 - Progressive speed boosts, wagon unlocks and per-role vehicle unlocks have been removed.
@@ -103,8 +100,8 @@ Major changes between this implementation and the cargolock implementation are:
 - Stars and ruins have been added.
 - All four climates are available.
 - FIRS is available.
-- More options for vehicle unlocking (see above). To play with the original cargolock settings, use the `cargolock` option for `progressive_item_count_preset`.
-- More infrastructure capabilities can be randomized, including signals, airports, rail/road directions, and town actions.
+- Which vehicles are unlocked in which pack have been tweaked slightly
+- More infrastructure capabilities can be randomized, including rail and road directions.
 - A more detailed goal and victory system.
 
 ## AI Disclosure

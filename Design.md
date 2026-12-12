@@ -28,12 +28,15 @@ Updating OpenTTD: `tools/update-openttd.sh <tag>` applies the upstream diff betw
 
 ## Items
 
-- **Vehicles**, two modes (YAML `vehicle_unlock_mode`):
-  - `progressive_per_class` (default): one item per class (`Progressive Rail Vehicle`, `... Road`, `... Ship`, `... Aircraft`),
-    with as many copies as that class has engines. Each copy unlocks the next engine in intro-date order.
-  - `progressive_per_role`: one progressive item per role (Bus, Coal Truck, Rail Engine, Monorail Engine, ...).
-  - `individual`: one item per engine, as in the original.
-  - slot_data carries each chain as an ordered list of engine keys; the game unlocks the first N it has received.
+- **Vehicles**: one progressive item per class (`Progressive Rail Vehicle`, `... Road Vehicle`, `... Ship`, `... Aircraft`).
+  Each copy unlocks the next pack of that class:
+  - Rail: steam, diesel, electric, monorail, maglev. Only temperate has electric engines.
+  - Road: three generations, split at 1950 and 1985.
+  - Ships: two generations, split at 1960.
+  - Aircraft: propeller planes, then jets split at 1979 and 2000. Toyland has no planes after 2000.
+  - Airports come with the aircraft packs, and every plane arrives with an airport it can use.
+  - Vehicles from NewGRFs join the pack of the vanilla vehicle of their class closest in introduction date.
+  - slot_data carries each chain as an ordered list of packs of engine keys; the game unlocks the first N packs once it has received N copies.
 - Wagons are free by default (`enable_wagon_unlocks: false`); unlocked engines are buildable regardless of date and never expire.
 - Progressive Star Visibility ×3, utility items, speed boosts, traps: as in Planning.md.
 
@@ -42,14 +45,13 @@ Updating OpenTTD: `tools/update-openttd.sh <tag>` applies the upstream diff betw
 All placement goes through AP's normal fill with real access rules. No `place_locked_item` of our own progression.
 
 - Because the unlock chains are deterministic and known at generation time, "can carry cargo X by class C" is exact:
-  it is `has(Progressive C, k)` where `k` is the position of the first engine in the chain that can carry X.
-  In `individual` mode it is `has_any(engines in C carrying X)`.
+  it is `has(Progressive C, k)` where `k` is the position of the first pack in the chain that can carry X.
 - **Mission tiers**: each mission gets a paired event location holding a `"<Tier> Mission Done"` event item.
   - In-game tier gate "complete N easy missions to see medium" is expressed exactly as `has("Easy Mission Done", N)`.
   - Shop slot visibility ("slot k opens after m missions") is expressed the same way.
 - **Mission requirements**: cargo / vehicle-class missions require the matching carry capability; generic missions
-  ("earn £X", "N stations") require any cargo capability. Harder tiers additionally require a share of the class's
-  progressive items so the player has a reasonable fleet, derived from the pool, never a YAML knob.
+  ("earn £X", "N stations") require any cargo capability. Harder tiers additionally require a number of packs of
+  one class that can do the job, set by `expected_vehicle_packs`.
 - **Stars**: star locations require `Progressive Star Visibility ≥ 1`.
 - **Victory**: requires the extreme tier to be reachable plus cargo capability.
 
