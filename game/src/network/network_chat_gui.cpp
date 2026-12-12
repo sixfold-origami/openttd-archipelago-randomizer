@@ -25,6 +25,7 @@
 #include "network_base.h"
 
 #include "../widgets/network_chat_widget.h"
+#include "../archipelago/ap_items.h"
 #include "../archipelago/ap_session.h"
 
 #include "table/strings.h"
@@ -115,6 +116,16 @@ void NetworkInitChatMessage()
 	_chatmsg_box.width   = _settings_client.gui.network_chat_box_width_pct * _screen.width / 100;
 	NetworkReInitChatBoxSize();
 	_chatmessage_visible = false;
+}
+
+/**
+ * Whether the chat box can be on screen.
+ *
+ * It is used in multiplayer games, and in single player Archipelago games for the Archipelago messages.
+ */
+bool NetworkChatBoxInUse()
+{
+	return _networking || ApIsActive();
 }
 
 /** Hide the chatbox */

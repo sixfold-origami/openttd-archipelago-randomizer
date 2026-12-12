@@ -87,6 +87,7 @@ void NetworkInitChatMessage();
 void NetworkReInitChatBoxSize();
 void CDECL NetworkAddChatMessage(TextColour colour, uint duration, const std::string &message);
 void NetworkUndrawChatMessage();
+bool NetworkChatBoxInUse();
 
 void NetworkAfterNewGRFScan();
 
