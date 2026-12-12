@@ -14,6 +14,7 @@
 #include <cstdlib>
 #include <filesystem>
 #include <list>
+#include <string>
 
 namespace apnet {
 
@@ -48,14 +49,40 @@ static std::string FindCaBundle()
 /** Receive every item, including our own finds and the starting inventory. */
 static constexpr int ITEMS_HANDLING_ALL = 0b111;
 
+/** Whether an address names a server on this machine. */
+static bool IsLocalAddress(const std::string &uri)
+{
+	for (const char *host : {"localhost", "127.0.0.1", "[::1]"}) {
+		size_t length = std::char_traits<char>::length(host);
+		if (uri.compare(0, length, host) == 0 && (uri.size() == length || uri[length] == ':' || uri[length] == '/')) return true;
+	}
+	return false;
+}
+
+/**
+ * The address to hand to the connection library.
+ *
+ * Without a scheme the library tries an encrypted connection first, which a server on this machine almost never
+ * offers, so local addresses go straight to an unencrypted one.
+ */
+static std::string ConnectionUri(const std::string &uri)
+{
+	if (uri.find("://") == std::string::npos && IsLocalAddress(uri)) return "ws://" + uri;
+	return uri;
+}
+
 struct Client::Impl {
 	Callbacks callbacks;
 	APClient client;
+	/** Set while the first attempt of an address without a scheme is running; the library retries the other scheme if it fails. */
+	bool scheme_retry_pending;
 
 	Impl(const std::string &uuid, const std::string &game, const std::string &uri, Callbacks cbs)
-		: callbacks(std::move(cbs)), client(uuid, game, uri, FindCaBundle())
+		: callbacks(std::move(cbs)), client(uuid, game, ConnectionUri(uri), FindCaBundle()),
+		scheme_retry_pending(ConnectionUri(uri).find("://") == std::string::npos)
 	{
 		this->client.set_room_info_handler([this]() {
+			this->scheme_retry_pending = false;
 			if (this->callbacks.on_room_info) this->callbacks.on_room_info();
 		});
 		this->client.set_slot_connected_handler([this](const nlohmann::json &slot_data) {
@@ -83,6 +110,11 @@ struct Client::Impl {
 			if (this->callbacks.on_print) this->callbacks.on_print(this->Render(nodes));
 		});
 		this->client.set_socket_error_handler([this](const std::string &error) {
+			/* The library then retries with the other scheme, so only a failure of that attempt is reported. */
+			if (this->scheme_retry_pending) {
+				this->scheme_retry_pending = false;
+				return;
+			}
 			if (this->callbacks.on_disconnected) this->callbacks.on_disconnected(error.empty() ? "connection error" : error);
 		});
 		this->client.set_socket_disconnected_handler([this]() {
