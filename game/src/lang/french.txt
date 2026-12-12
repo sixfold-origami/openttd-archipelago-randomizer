@@ -6011,11 +6011,15 @@ STR_AP_SHOW_DONE                                                :{BLACK}Terminé
 STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}Afficher aussi les missions déjà terminées
 STR_AP_SHOW_LOCKED                                              :{BLACK}Verrouillées
 STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}Afficher aussi les missions des niveaux pas encore débloqués
+STR_AP_HIDE                                                     :{BLACK}Cacher
+STR_AP_DISPLAY                                                  :{BLACK}Afficher
+STR_AP_HIDE_TOOLTIP                                             :{BLACK}Masquer la ligne sélectionnée, ou l'afficher à nouveau. Ctrl+clic sur une ligne pour le faire directement
+STR_AP_SHOW_HIDDEN                                              :{BLACK}Montrer les cachés
+STR_AP_SHOW_HIDDEN_TOOLTIP                                      :{BLACK}Afficher aussi les lignes masquées
 STR_AP_SHOP_BUY                                                 :{BLACK}Acheter pour {CURRENCY_LONG}
 STR_AP_SHOP_BUY_NOTHING                                         :{BLACK}Sélectionner un emplacement à acheter
 STR_AP_SHOP_BUY_TOOLTIP                                         :{BLACK}Acheter l'emplacement sélectionné
 STR_AP_CHAT_CAPTION                                             :[Archipelago] :
-STR_AP_LIST_TOOLTIP                                             :{BLACK}Cliquer sur un emplacement de la boutique pour le sélectionner, ou sur une étoile ou une ruine pour y aller
 STR_AP_CANNOT_BUY                                               :{WHITE}Impossible d'acheter cet emplacement
 STR_AP_MISSION_VEHICLES                                         :Avoir {COMMA} véhicule{P "" s} en service
 STR_AP_MISSION_TRAINS                                           :Avoir {COMMA} train{P "" s} en service
@@ -6067,6 +6071,12 @@ STR_AP_TIER_LOCKED                                              :(verrouillé{NB
 STR_AP_MISSION_DONE                                             :terminée
 STR_AP_NO_MISSIONS                                              :Aucune mission ne correspond.
 STR_AP_SHOP_HELP                                                :Sélectionnez un emplacement, puis achetez-le avec le bouton ci-dessous. Les missions terminées débloquent d'autres emplacements.
+STR_AP_ITEM_CLASS                                               :Classe de l'objet : {STRING}
+STR_AP_ITEM_CLASS_PROGRESSION                                   :Progression
+STR_AP_ITEM_CLASS_PROGRESSION_USEFUL                            :Progression et utile
+STR_AP_ITEM_CLASS_USEFUL                                        :Utile
+STR_AP_ITEM_CLASS_TRAP                                          :Piège
+STR_AP_ITEM_CLASS_FILLER                                        :Remplissage
 STR_AP_SHOP_MORE_SLOTS                                          :{COMMA} emplacement{P "" s} supplémentaire{P "" s} se débloqueront au fil des missions.
 STR_AP_SHOP_HEADER_SHOP                                         :Boutique
 STR_AP_SHOP_HEADER_BOUGHT                                       :Acheté

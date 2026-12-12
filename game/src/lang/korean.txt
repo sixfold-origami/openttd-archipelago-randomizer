@@ -6011,11 +6011,15 @@ STR_AP_SHOW_DONE                                                :{BLACK}완료�
 STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}이미 완료한 미션도 표시합니다
 STR_AP_SHOW_LOCKED                                              :{BLACK}잠김
 STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}아직 열리지 않은 난이도의 미션도 표시합니다
+STR_AP_HIDE                                                     :{BLACK}숨김
+STR_AP_DISPLAY                                                  :{BLACK}보이기
+STR_AP_HIDE_TOOLTIP                                             :{BLACK}선택한 줄을 숨기거나 다시 표시합니다. 줄을 Ctrl+클릭하면 바로 전환됩니다
+STR_AP_SHOW_HIDDEN                                              :{BLACK}숨긴 차량 보기
+STR_AP_SHOW_HIDDEN_TOOLTIP                                      :{BLACK}숨긴 줄도 표시합니다
 STR_AP_SHOP_BUY                                                 :{BLACK}{CURRENCY_LONG}에 구매
 STR_AP_SHOP_BUY_NOTHING                                         :{BLACK}구매할 칸을 선택하세요
 STR_AP_SHOP_BUY_TOOLTIP                                         :{BLACK}선택한 칸을 구매합니다
 STR_AP_CHAT_CAPTION                                             :[Archipelago] :
-STR_AP_LIST_TOOLTIP                                             :{BLACK}상점 칸을 클릭하면 선택하고, 별이나 유적을 클릭하면 그곳으로 이동합니다
 STR_AP_CANNOT_BUY                                               :{WHITE}이 상점 칸을 구매할 수 없습니다
 STR_AP_MISSION_VEHICLES                                         :운행 중인 차량 {COMMA}대 보유하기
 STR_AP_MISSION_TRAINS                                           :운행 중인 열차 {COMMA}대 보유하기
@@ -6067,6 +6071,12 @@ STR_AP_TIER_LOCKED                                              :(잠김: 이전
 STR_AP_MISSION_DONE                                             :완료
 STR_AP_NO_MISSIONS                                              :일치하는 미션이 없습니다.
 STR_AP_SHOP_HELP                                                :칸을 선택한 뒤 아래 버튼으로 구매하세요. 미션을 완료하면 칸이 더 열립니다.
+STR_AP_ITEM_CLASS                                               :아이템 분류: {STRING}
+STR_AP_ITEM_CLASS_PROGRESSION                                   :진행
+STR_AP_ITEM_CLASS_PROGRESSION_USEFUL                            :진행 및 유용
+STR_AP_ITEM_CLASS_USEFUL                                        :유용
+STR_AP_ITEM_CLASS_TRAP                                          :함정
+STR_AP_ITEM_CLASS_FILLER                                        :채우기
 STR_AP_SHOP_MORE_SLOTS                                          :미션을 완료하면 {COMMA}칸이 더 열립니다.
 STR_AP_SHOP_HEADER_SHOP                                         :상점
 STR_AP_SHOP_HEADER_BOUGHT                                       :구매함

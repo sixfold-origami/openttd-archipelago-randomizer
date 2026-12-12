@@ -6011,11 +6011,15 @@ STR_AP_SHOW_DONE                                                :{BLACK}Complete
 STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}Also show missions that are already completed
 STR_AP_SHOW_LOCKED                                              :{BLACK}Locked
 STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}Also show missions of tiers that are not open yet
+STR_AP_HIDE                                                     :{BLACK}Hide
+STR_AP_DISPLAY                                                  :{BLACK}Display
+STR_AP_HIDE_TOOLTIP                                             :{BLACK}Hide the selected line, or show it again. Ctrl+Click a line to do this straight away
+STR_AP_SHOW_HIDDEN                                              :{BLACK}Show hidden
+STR_AP_SHOW_HIDDEN_TOOLTIP                                      :{BLACK}Also list the lines you have hidden
 STR_AP_SHOP_BUY                                                 :{BLACK}Buy for {CURRENCY_LONG}
 STR_AP_SHOP_BUY_NOTHING                                         :{BLACK}Select a shop slot to buy
 STR_AP_SHOP_BUY_TOOLTIP                                         :{BLACK}Buy the selected shop slot
 STR_AP_CHAT_CAPTION                                             :[Archipelago] :
-STR_AP_LIST_TOOLTIP                                             :{BLACK}Click a shop slot to select it, or a star or ruin to scroll to it
 STR_AP_CANNOT_BUY                                               :{WHITE}Cannot buy this shop slot
 STR_AP_MISSION_VEHICLES                                         :Have {COMMA} vehicle{P "" s} running
 STR_AP_MISSION_TRAINS                                           :Have {COMMA} train{P "" s} running
@@ -6067,6 +6071,12 @@ STR_AP_TIER_LOCKED                                              :(locked: comple
 STR_AP_MISSION_DONE                                             :done
 STR_AP_NO_MISSIONS                                              :No missions match.
 STR_AP_SHOP_HELP                                                :Select a slot, then buy it with the button below. Completed missions open more slots.
+STR_AP_ITEM_CLASS                                               :Item class: {STRING}
+STR_AP_ITEM_CLASS_PROGRESSION                                   :Progression
+STR_AP_ITEM_CLASS_PROGRESSION_USEFUL                            :Progression and useful
+STR_AP_ITEM_CLASS_USEFUL                                        :Useful
+STR_AP_ITEM_CLASS_TRAP                                          :Trap
+STR_AP_ITEM_CLASS_FILLER                                        :Filler
 STR_AP_SHOP_MORE_SLOTS                                          :{COMMA} more slot{P "" s} open as you complete missions.
 STR_AP_SHOP_HEADER_SHOP                                         :Shop
 STR_AP_SHOP_HEADER_BOUGHT                                       :Bought

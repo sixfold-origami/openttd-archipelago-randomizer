@@ -6010,11 +6010,15 @@ STR_AP_SHOW_DONE                                                :{BLACK}Voltooid
 STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}Ook al voltooide missies tonen
 STR_AP_SHOW_LOCKED                                              :{BLACK}Vergrendeld
 STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}Ook missies tonen van niveaus die nog niet open zijn
+STR_AP_HIDE                                                     :{BLACK}Verbergen
+STR_AP_DISPLAY                                                  :{BLACK}Weergeven
+STR_AP_HIDE_TOOLTIP                                             :{BLACK}De geselecteerde regel verbergen of weer tonen. Ctrl+klik op een regel om dit direct te doen
+STR_AP_SHOW_HIDDEN                                              :{BLACK}Verborgen weergeven
+STR_AP_SHOW_HIDDEN_TOOLTIP                                      :{BLACK}Ook verborgen regels tonen
 STR_AP_SHOP_BUY                                                 :{BLACK}Kopen voor {CURRENCY_LONG}
 STR_AP_SHOP_BUY_NOTHING                                         :{BLACK}Kies een plek om te kopen
 STR_AP_SHOP_BUY_TOOLTIP                                         :{BLACK}Koop de gekozen plek
 STR_AP_CHAT_CAPTION                                             :[Archipelago] :
-STR_AP_LIST_TOOLTIP                                             :{BLACK}Klik op een winkelplek om die te kiezen, of op een ster of ruïne om erheen te gaan
 STR_AP_CANNOT_BUY                                               :{WHITE}Deze winkelplek kan niet gekocht worden
 STR_AP_MISSION_VEHICLES                                         :{COMMA} voertuig{P "" en} in bedrijf hebben
 STR_AP_MISSION_TRAINS                                           :{COMMA} trein{P "" en} in bedrijf hebben
@@ -6066,6 +6070,12 @@ STR_AP_TIER_LOCKED                                              :(vergrendeld: v
 STR_AP_MISSION_DONE                                             :voltooid
 STR_AP_NO_MISSIONS                                              :Geen missies gevonden.
 STR_AP_SHOP_HELP                                                :Kies een plek en koop die met de knop hieronder. Voltooide missies maken meer plekken vrij.
+STR_AP_ITEM_CLASS                                               :Voorwerpklasse: {STRING}
+STR_AP_ITEM_CLASS_PROGRESSION                                   :Voortgang
+STR_AP_ITEM_CLASS_PROGRESSION_USEFUL                            :Voortgang en nuttig
+STR_AP_ITEM_CLASS_USEFUL                                        :Nuttig
+STR_AP_ITEM_CLASS_TRAP                                          :Val
+STR_AP_ITEM_CLASS_FILLER                                        :Opvulling
 STR_AP_SHOP_MORE_SLOTS                                          :Nog {COMMA} plek{P "" ken} komen vrij naarmate je missies voltooit.
 STR_AP_SHOP_HEADER_SHOP                                         :Winkel
 STR_AP_SHOP_HEADER_BOUGHT                                       :Gekocht

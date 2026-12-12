@@ -6011,11 +6011,15 @@ STR_AP_SHOW_DONE                                                :{BLACK}Concluí
 STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}Mostrar também as missões já concluídas
 STR_AP_SHOW_LOCKED                                              :{BLACK}Bloqueadas
 STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}Mostrar também missões de níveis ainda não desbloqueados
+STR_AP_HIDE                                                     :{BLACK}Esconder
+STR_AP_DISPLAY                                                  :{BLACK}Mostrar
+STR_AP_HIDE_TOOLTIP                                             :{BLACK}Oculta a linha selecionada ou mostra-a novamente. Ctrl+clique numa linha para o fazer de imediato
+STR_AP_SHOW_HIDDEN                                              :{BLACK}Mostrar escondidos
+STR_AP_SHOW_HIDDEN_TOOLTIP                                      :{BLACK}Mostrar também as linhas ocultas
 STR_AP_SHOP_BUY                                                 :{BLACK}Comprar por {CURRENCY_LONG}
 STR_AP_SHOP_BUY_NOTHING                                         :{BLACK}Seleciona um espaço para comprar
 STR_AP_SHOP_BUY_TOOLTIP                                         :{BLACK}Comprar o espaço selecionado
 STR_AP_CHAT_CAPTION                                             :[Archipelago] :
-STR_AP_LIST_TOOLTIP                                             :{BLACK}Clica num espaço da loja para o selecionar, ou numa estrela ou ruína para lá ires
 STR_AP_CANNOT_BUY                                               :{WHITE}Não é possível comprar este espaço da loja
 STR_AP_MISSION_VEHICLES                                         :Ter {COMMA} veículo{P "" s} em serviço
 STR_AP_MISSION_TRAINS                                           :Ter {COMMA} comboio{P "" s} em serviço
@@ -6067,6 +6071,12 @@ STR_AP_TIER_LOCKED                                              :(bloqueado: con
 STR_AP_MISSION_DONE                                             :concluída
 STR_AP_NO_MISSIONS                                              :Nenhuma missão corresponde.
 STR_AP_SHOP_HELP                                                :Seleciona um espaço e compra-o com o botão abaixo. As missões concluídas abrem mais espaços.
+STR_AP_ITEM_CLASS                                               :Classe do item: {STRING}
+STR_AP_ITEM_CLASS_PROGRESSION                                   :Progressão
+STR_AP_ITEM_CLASS_PROGRESSION_USEFUL                            :Progressão e útil
+STR_AP_ITEM_CLASS_USEFUL                                        :Útil
+STR_AP_ITEM_CLASS_TRAP                                          :Armadilha
+STR_AP_ITEM_CLASS_FILLER                                        :Enchimento
 STR_AP_SHOP_MORE_SLOTS                                          :Mais {COMMA} espaço{P "" s} ser{P á ão} desbloqueado{P "" s} ao concluíres missões.
 STR_AP_SHOP_HEADER_SHOP                                         :Loja
 STR_AP_SHOP_HEADER_BOUGHT                                       :Comprado

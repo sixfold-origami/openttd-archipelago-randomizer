@@ -5590,11 +5590,15 @@ STR_AP_SHOW_DONE                                                :{BLACK}達成�
 STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}達成済みのミッションも表示します
 STR_AP_SHOW_LOCKED                                              :{BLACK}ロック中
 STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}まだ解放されていない難易度のミッションも表示します
+STR_AP_HIDE                                                     :{BLACK}非表示
+STR_AP_DISPLAY                                                  :{BLACK}表示
+STR_AP_HIDE_TOOLTIP                                             :{BLACK}選択した行を非表示にするか、再び表示します。行をCtrl+クリックするとすぐに切り替わります
+STR_AP_SHOW_HIDDEN                                              :{BLACK}非表示を表示
+STR_AP_SHOW_HIDDEN_TOOLTIP                                      :{BLACK}非表示にした行も表示します
 STR_AP_SHOP_BUY                                                 :{BLACK}{CURRENCY_LONG}で購入
 STR_AP_SHOP_BUY_NOTHING                                         :{BLACK}購入する枠を選択してください
 STR_AP_SHOP_BUY_TOOLTIP                                         :{BLACK}選択した枠を購入します
 STR_AP_CHAT_CAPTION                                             :[Archipelago] :
-STR_AP_LIST_TOOLTIP                                             :{BLACK}ショップの枠をクリックで選択、星や遺跡をクリックでその場所へ移動します
 STR_AP_CANNOT_BUY                                               :{WHITE}このショップ枠は購入できません
 STR_AP_MISSION_VEHICLES                                         :運行中の車両を{COMMA}両にする
 STR_AP_MISSION_TRAINS                                           :運行中の列車を{COMMA}編成にする
@@ -5646,6 +5650,12 @@ STR_AP_TIER_LOCKED                                              :(ロック中: 
 STR_AP_MISSION_DONE                                             :達成
 STR_AP_NO_MISSIONS                                              :該当するミッションはありません。
 STR_AP_SHOP_HELP                                                :枠を選択し、下のボタンで購入します。ミッションを達成すると枠が増えます。
+STR_AP_ITEM_CLASS                                               :アイテム分類: {STRING}
+STR_AP_ITEM_CLASS_PROGRESSION                                   :進行
+STR_AP_ITEM_CLASS_PROGRESSION_USEFUL                            :進行・有用
+STR_AP_ITEM_CLASS_USEFUL                                        :有用
+STR_AP_ITEM_CLASS_TRAP                                          :罠
+STR_AP_ITEM_CLASS_FILLER                                        :フィラー
 STR_AP_SHOP_MORE_SLOTS                                          :ミッションを達成すると、あと{COMMA}枠が解放されます。
 STR_AP_SHOP_HEADER_SHOP                                         :ショップ
 STR_AP_SHOP_HEADER_BOUGHT                                       :購入済み

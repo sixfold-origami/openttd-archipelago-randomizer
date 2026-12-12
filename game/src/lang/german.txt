@@ -6011,11 +6011,15 @@ STR_AP_SHOW_DONE                                                :{BLACK}Erledigt
 STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}Auch bereits erledigte Missionen anzeigen
 STR_AP_SHOW_LOCKED                                              :{BLACK}Gesperrt
 STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}Auch Missionen von Stufen anzeigen, die noch nicht freigeschaltet sind
+STR_AP_HIDE                                                     :{BLACK}Ausblenden
+STR_AP_DISPLAY                                                  :{BLACK}Einblenden
+STR_AP_HIDE_TOOLTIP                                             :{BLACK}Die ausgewählte Zeile ausblenden oder wieder einblenden. Strg+Klick auf eine Zeile tut dies sofort
+STR_AP_SHOW_HIDDEN                                              :{BLACK}Alle einblenden
+STR_AP_SHOW_HIDDEN_TOOLTIP                                      :{BLACK}Auch ausgeblendete Zeilen anzeigen
 STR_AP_SHOP_BUY                                                 :{BLACK}Kaufen für {CURRENCY_LONG}
 STR_AP_SHOP_BUY_NOTHING                                         :{BLACK}Einen Platz zum Kaufen auswählen
 STR_AP_SHOP_BUY_TOOLTIP                                         :{BLACK}Den ausgewählten Platz kaufen
 STR_AP_CHAT_CAPTION                                             :[Archipelago] :
-STR_AP_LIST_TOOLTIP                                             :{BLACK}Einen Laden-Platz anklicken, um ihn auszuwählen, oder einen Stern bzw. eine Ruine, um hinzuspringen
 STR_AP_CANNOT_BUY                                               :{WHITE}Dieser Ladenplatz kann nicht gekauft werden
 STR_AP_MISSION_VEHICLES                                         :{COMMA} Fahrzeug{P "" e} in Betrieb haben
 STR_AP_MISSION_TRAINS                                           :{COMMA} Z{P ug üge} in Betrieb haben
@@ -6067,6 +6071,12 @@ STR_AP_TIER_LOCKED                                              :(gesperrt: noch
 STR_AP_MISSION_DONE                                             :erledigt
 STR_AP_NO_MISSIONS                                              :Keine passenden Missionen.
 STR_AP_SHOP_HELP                                                :Einen Platz auswählen und mit der Schaltfläche unten kaufen. Erledigte Missionen schalten weitere Plätze frei.
+STR_AP_ITEM_CLASS                                               :Gegenstandsklasse: {STRING}
+STR_AP_ITEM_CLASS_PROGRESSION                                   :Fortschritt
+STR_AP_ITEM_CLASS_PROGRESSION_USEFUL                            :Fortschritt und nützlich
+STR_AP_ITEM_CLASS_USEFUL                                        :Nützlich
+STR_AP_ITEM_CLASS_TRAP                                          :Falle
+STR_AP_ITEM_CLASS_FILLER                                        :Füller
 STR_AP_SHOP_MORE_SLOTS                                          :{COMMA} weitere{P r ""} Pl{P atz ätze} werden mit erledigten Missionen freigeschaltet.
 STR_AP_SHOP_HEADER_SHOP                                         :Laden
 STR_AP_SHOP_HEADER_BOUGHT                                       :Gekauft

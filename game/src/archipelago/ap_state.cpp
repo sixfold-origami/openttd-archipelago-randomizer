@@ -63,6 +63,7 @@ std::string ApStateToJson()
 		{"checked", _ap_state.checked},
 		{"unsent", _ap_state.unsent},
 		{"mission_targets", targets},
+		{"hidden", _ap_state.hidden},
 		{"goal_reached", _ap_state.goal_reached},
 		{"stats", stats},
 		{"scouts", scouts},
@@ -115,6 +116,7 @@ std::string ApStateFromJson(const std::string &text)
 		state.unsent = j.at("unsent").get<std::set<int64_t>>();
 		for (const json &pair : j.at("mission_targets")) state.mission_targets[pair.at(0).get<int64_t>()] = pair.at(1).get<int32_t>();
 		state.goal_reached = j.at("goal_reached").get<bool>();
+		if (j.contains("hidden")) state.hidden = j.at("hidden").get<std::set<int64_t>>();
 
 		for (const json &s : j.value("scouts", json::array())) {
 			state.scouts[s.at(0).get<int64_t>()] = {s.at(1).get<std::string>(), s.at(2).get<std::string>(), s.at(3).get<unsigned>(), s.at(4).get<bool>()};

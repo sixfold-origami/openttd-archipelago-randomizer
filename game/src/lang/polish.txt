@@ -6451,11 +6451,15 @@ STR_AP_SHOW_DONE                                                :{BLACK}Ukończo
 STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}Pokaż także już ukończone misje
 STR_AP_SHOW_LOCKED                                              :{BLACK}Zablokowane
 STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}Pokaż także misje z poziomów, które nie są jeszcze odblokowane
+STR_AP_HIDE                                                     :{BLACK}Ukryj
+STR_AP_DISPLAY                                                  :{BLACK}Wyświetl
+STR_AP_HIDE_TOOLTIP                                             :{BLACK}Ukryj zaznaczony wiersz lub pokaż go ponownie. Ctrl+klik na wierszu robi to od razu
+STR_AP_SHOW_HIDDEN                                              :{BLACK}Pokaż ukryte
+STR_AP_SHOW_HIDDEN_TOOLTIP                                      :{BLACK}Pokaż również ukryte wiersze
 STR_AP_SHOP_BUY                                                 :{BLACK}Kup za {CURRENCY_LONG}
 STR_AP_SHOP_BUY_NOTHING                                         :{BLACK}Wybierz miejsce do kupienia
 STR_AP_SHOP_BUY_TOOLTIP                                         :{BLACK}Kup wybrane miejsce
 STR_AP_CHAT_CAPTION                                             :[Archipelago] :
-STR_AP_LIST_TOOLTIP                                             :{BLACK}Kliknij miejsce w sklepie, aby je wybrać, albo gwiazdę lub ruinę, aby tam przejść
 STR_AP_CANNOT_BUY                                               :{WHITE}Nie można kupić tego miejsca w sklepie
 STR_AP_MISSION_VEHICLES                                         :Miej {COMMA} pojazd{P "" y ów} w ruchu
 STR_AP_MISSION_TRAINS                                           :Miej {COMMA} poci{P ąg ągi ągów} w ruchu
@@ -6507,6 +6511,12 @@ STR_AP_TIER_LOCKED                                              :(zablokowane: u
 STR_AP_MISSION_DONE                                             :ukończona
 STR_AP_NO_MISSIONS                                              :Brak pasujących misji.
 STR_AP_SHOP_HELP                                                :Wybierz miejsce, a potem kup je przyciskiem poniżej. Ukończone misje odblokowują kolejne miejsca.
+STR_AP_ITEM_CLASS                                               :Klasa przedmiotu: {STRING}
+STR_AP_ITEM_CLASS_PROGRESSION                                   :Postęp
+STR_AP_ITEM_CLASS_PROGRESSION_USEFUL                            :Postęp i przydatny
+STR_AP_ITEM_CLASS_USEFUL                                        :Przydatny
+STR_AP_ITEM_CLASS_TRAP                                          :Pułapka
+STR_AP_ITEM_CLASS_FILLER                                        :Wypełniacz
 STR_AP_SHOP_MORE_SLOTS                                          :Kolejne miejsca ({COMMA}) odblokują się wraz z ukończonymi misjami.
 STR_AP_SHOP_HEADER_SHOP                                         :Sklep
 STR_AP_SHOP_HEADER_BOUGHT                                       :Kupione

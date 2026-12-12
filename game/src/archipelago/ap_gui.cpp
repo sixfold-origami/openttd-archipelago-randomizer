@@ -82,6 +82,18 @@ static TextColour ItemFlagsColour(unsigned flags)
 	if (flags & apnet::ITEM_FLAG_USEFUL) return KindColour(apnet::TextKind::ItemUseful);
 	return KindColour(apnet::TextKind::ItemFiller);
 }
+
+/** The name of an item's classification, as shown when hovering it. */
+static StringID ItemFlagsClass(unsigned flags)
+{
+	bool progression = (flags & apnet::ITEM_FLAG_PROGRESSION) != 0;
+	bool useful = (flags & apnet::ITEM_FLAG_USEFUL) != 0;
+	if (progression && useful) return STR_AP_ITEM_CLASS_PROGRESSION_USEFUL;
+	if (progression) return STR_AP_ITEM_CLASS_PROGRESSION;
+	if (flags & apnet::ITEM_FLAG_TRAP) return STR_AP_ITEM_CLASS_TRAP;
+	if (useful) return STR_AP_ITEM_CLASS_USEFUL;
+	return STR_AP_ITEM_CLASS_FILLER;
+}
 /* -------------------------------------------------------------------------------- */
 /* Text layout                                                                       */
 /* -------------------------------------------------------------------------------- */
@@ -109,6 +121,7 @@ struct ApLine {
 	int progress = -1; ///< Progress bar fill in permille, or -1 for no bar.
 	Colours bar_colour = COLOUR_GREEN;
 	int shop_index = -1;
+	int64_t location = -1; ///< Mission or shop slot the line shows, which can be selected and hidden.
 	uint32_t tile = UINT32_MAX; ///< Map tile the line points at, scrolled to when the line is clicked.
 	bool selected = false; ///< Whether the line is the selected one, drawn highlighted.
 	std::string tooltip; ///< Text shown when hovering the line, if any.
@@ -157,6 +170,7 @@ struct ApRow {
 	int progress = -1;
 	Colours bar_colour = COLOUR_GREEN;
 	int shop_index = -1;
+	int64_t location = -1;
 	uint32_t tile = UINT32_MAX;
 	bool selected = false;
 	std::string tooltip;
@@ -188,6 +202,7 @@ static std::vector<ApRow> WrapLines(const std::vector<ApLine> &lines, int width,
 		row.progress = line.progress;
 		row.bar_colour = line.bar_colour;
 		row.shop_index = line.shop_index;
+		row.location = line.location;
 		row.tile = line.tile;
 		row.selected = line.selected;
 		row.tooltip = line.tooltip;
@@ -208,6 +223,7 @@ static std::vector<ApRow> WrapLines(const std::vector<ApLine> &lines, int width,
 					row = ApRow{};
 					row.style = line.style;
 					row.shop_index = line.shop_index;
+					row.location = line.location;
 					row.tile = line.tile;
 					row.selected = line.selected;
 					row.tooltip = line.tooltip;
@@ -403,7 +419,10 @@ enum ApWindowWidgets : WidgetID {
 	WID_APW_LIST,
 	WID_APW_SCROLLBAR,
 	WID_APW_BOTTOM_SELECTION,
+	WID_APW_BUY_SELECTION,
 	WID_APW_BUY,
+	WID_APW_HIDE,
+	WID_APW_SHOW_HIDDEN,
 	WID_APW_SUMMARY,
 };
 
@@ -439,6 +458,9 @@ struct ApWindow : Window {
 	int layout_width = 0;
 	int right_width = 0; ///< Width of the right-hand column, including the progress bar.
 	int selected_shop = -1; ///< Shop slot selected for buying, or -1.
+	int64_t selected_mission = -1; ///< Location of the selected mission, or -1.
+	bool show_hidden_missions = false;
+	bool show_hidden_shop = false;
 
 	ApWindow(WindowDesc &desc, WindowNumber number) : Window(desc)
 	{
@@ -493,6 +515,7 @@ struct ApWindow : Window {
 		if (!IsTabAvailable(new_tab)) new_tab = ApTab::Missions;
 		this->tab = new_tab;
 		this->selected_shop = -1;
+		this->selected_mission = -1;
 		this->SetWidgetLoweredState(WID_APW_TAB_MISSIONS, new_tab == ApTab::Missions);
 		this->SetWidgetLoweredState(WID_APW_TAB_SHOP, new_tab == ApTab::Shop);
 		this->SetWidgetLoweredState(WID_APW_TAB_CARGO, new_tab == ApTab::Cargo);
@@ -500,7 +523,10 @@ struct ApWindow : Window {
 		this->SetWidgetLoweredState(WID_APW_TAB_RUINS, new_tab == ApTab::Ruins);
 		this->SetWidgetLoweredState(WID_APW_TAB_GOAL, new_tab == ApTab::Goal);
 		this->GetWidget<NWidgetStacked>(WID_APW_TOP_SELECTION)->SetDisplayedPlane(new_tab == ApTab::Missions ? 0 : SZSP_HORIZONTAL);
-		this->GetWidget<NWidgetStacked>(WID_APW_BOTTOM_SELECTION)->SetDisplayedPlane(new_tab == ApTab::Shop ? 0 : SZSP_HORIZONTAL);
+		bool hideable = new_tab == ApTab::Missions || new_tab == ApTab::Shop;
+		this->GetWidget<NWidgetStacked>(WID_APW_BOTTOM_SELECTION)->SetDisplayedPlane(hideable ? 0 : SZSP_HORIZONTAL);
+		this->GetWidget<NWidgetStacked>(WID_APW_BUY_SELECTION)->SetDisplayedPlane(new_tab == ApTab::Shop ? 0 : SZSP_NONE);
+		this->SetWidgetLoweredState(WID_APW_SHOW_HIDDEN, this->ShowHidden());
 		this->ReInit();
 		this->Rebuild();
 		this->vscroll->SetPosition(0);
@@ -531,13 +557,23 @@ struct ApWindow : Window {
 					if (m.tier != tier) continue;
 					bool done = ApIsMissionDone(m);
 					if (done && !this->show_done) continue;
+					bool hidden = _ap_state.hidden.contains(m.location);
+					if (hidden && !this->show_hidden_missions) continue;
 					std::string text = ApMissionText(m);
 					if (!ContainsIgnoringCase(text, filter)) continue;
 
 					ApProgress p = ApMissionProgress(m);
-					TextColour colour = done ? DoneColour() : (open ? TC_BLACK : DimColour());
+					TextColour colour = hidden ? DimColour() : done ? DoneColour() : (open ? TC_BLACK : DimColour());
 					ApLine line = MissionLine(text, colour, ApGetMissionPlace(m));
-					if (done) {
+					line.location = m.location;
+					line.selected = this->selected_mission == m.location;
+					if (hidden) {
+						/* Hidden missions are greyed out like hidden vehicles. */
+						line.right = done ? GetString(STR_AP_MISSION_DONE) : FormatNumber(std::min(p.current, p.target)) + " / " + FormatNumber(p.target);
+						line.right_colour = DimColour();
+						line.progress = done ? 1000 : Permille(p.current, p.target);
+						line.bar_colour = COLOUR_GREY;
+					} else if (done) {
 						line.right = GetString(STR_AP_MISSION_DONE);
 						line.right_colour = DoneColour();
 						line.progress = 1000;
@@ -576,13 +612,18 @@ struct ApWindow : Window {
 				lines.push_back(std::move(more));
 				break;
 			}
+			bool hidden = _ap_state.hidden.contains(shop[i].location);
+			if (hidden && !this->show_hidden_shop) continue;
 			ApLine line;
 			line.shop_index = static_cast<int>(i);
+			line.location = shop[i].location;
 			bool bought = ApIsShopSlotBought(i);
+			bool grey = bought || hidden;
 			if (const ApScoutInfo *scout = ApGetScout(shop[i].location); scout != nullptr) {
-				line.segments.push_back({scout->item_name, bought ? DimColour() : ItemFlagsColour(scout->flags)});
-				line.segments.push_back({" " + GetString(STR_AP_SHOP_FOR) + " ", bought ? DimColour() : TC_BLACK});
-				line.segments.push_back({scout->player_name, bought ? DimColour() : KindColour(scout->for_self ? apnet::TextKind::PlayerSelf : apnet::TextKind::PlayerOther)});
+				line.segments.push_back({scout->item_name, grey ? DimColour() : ItemFlagsColour(scout->flags)});
+				line.segments.push_back({" " + GetString(STR_AP_SHOP_FOR) + " ", grey ? DimColour() : TC_BLACK});
+				line.segments.push_back({scout->player_name, grey ? DimColour() : KindColour(scout->for_self ? apnet::TextKind::PlayerSelf : apnet::TextKind::PlayerOther)});
+				line.tooltip = GetString(STR_AP_ITEM_CLASS, ItemFlagsClass(scout->flags));
 			} else {
 				line.segments.push_back({GetString(STR_AP_SHOP_UNSCOUTED), DimColour()});
 			}
@@ -591,8 +632,7 @@ struct ApWindow : Window {
 				bought_lines.push_back(std::move(line));
 			} else {
 				line.right = FormatMoney(shop[i].price);
-				line.right_colour = TC_YELLOW;
-				line.tooltip = help;
+				line.right_colour = hidden ? DimColour() : TC_YELLOW;
 				lines.push_back(std::move(line));
 			}
 		}
@@ -776,6 +816,7 @@ struct ApWindow : Window {
 			}
 		}
 		this->SetWidgetDisabledState(WID_APW_BUY, !this->CanBuySelected());
+		this->SetWidgetDisabledState(WID_APW_HIDE, this->SelectedLocation() < 0);
 
 		/* The right-hand column is as wide as its widest entry, plus room for a bar when any line has one. */
 		int text_width = 0;
@@ -802,9 +843,34 @@ struct ApWindow : Window {
 		return ApIsShopSlotVisible(index) && !ApIsShopSlotBought(index) && GetAvailableMoney(_local_company) >= Money(shop[index].price);
 	}
 
+	/** Whether hidden lines are listed on the current tab. */
+	bool ShowHidden() const
+	{
+		return this->tab == ApTab::Shop ? this->show_hidden_shop : this->show_hidden_missions;
+	}
+
+	/** Location of the selected mission or shop slot on the current tab, or -1. */
+	int64_t SelectedLocation() const
+	{
+		if (this->tab == ApTab::Missions) return this->selected_mission;
+		const auto &shop = _ap_state.slot_data.shop;
+		if (this->tab == ApTab::Shop && this->selected_shop >= 0 && static_cast<size_t>(this->selected_shop) < shop.size()) return shop[this->selected_shop].location;
+		return -1;
+	}
+
+	/** Hide the selected mission or shop slot, or show it again when it is hidden. */
+	void ToggleSelectedHidden()
+	{
+		int64_t location = this->SelectedLocation();
+		if (location < 0) return;
+		if (!_ap_state.hidden.erase(location)) _ap_state.hidden.insert(location);
+		this->Rebuild();
+	}
+
 	std::string GetWidgetString(WidgetID widget, StringID stringid) const override
 	{
 		if (widget == WID_APW_CAPTION) return GetString(STR_AP_WINDOW_CAPTION);
+		if (widget == WID_APW_HIDE) return GetString(_ap_state.hidden.contains(this->SelectedLocation()) ? STR_AP_DISPLAY : STR_AP_HIDE);
 		if (widget == WID_APW_BUY) {
 			const auto &shop = _ap_state.slot_data.shop;
 			if (this->selected_shop < 0 || static_cast<size_t>(this->selected_shop) >= shop.size()) return GetString(STR_AP_SHOP_BUY_NOTHING);
@@ -971,10 +1037,33 @@ struct ApWindow : Window {
 					ScrollMainWindowToTile(TileIndex{it->tile});
 					break;
 				}
-				if (this->tab != ApTab::Shop || it->shop_index < 0) break;
-				this->selected_shop = it->shop_index;
-				this->Rebuild();
+				if (it->location < 0) break;
+				if (this->tab == ApTab::Shop) {
+					this->selected_shop = it->shop_index;
+				} else {
+					this->selected_mission = it->location;
+				}
+				/* Like the vehicle lists, a ctrl-click hides or shows the line straight away. */
+				if (_ctrl_pressed) {
+					this->ToggleSelectedHidden();
+				} else {
+					this->Rebuild();
+				}
 				this->SetWidgetDirty(WID_APW_BUY);
+				this->SetWidgetDirty(WID_APW_HIDE);
+				break;
+			}
+
+			case WID_APW_HIDE:
+				this->ToggleSelectedHidden();
+				this->SetWidgetDirty(WID_APW_HIDE);
+				break;
+
+			case WID_APW_SHOW_HIDDEN: {
+				bool &show = this->tab == ApTab::Shop ? this->show_hidden_shop : this->show_hidden_missions;
+				show = !show;
+				this->SetWidgetLoweredState(WID_APW_SHOW_HIDDEN, show);
+				this->Rebuild();
 				break;
 			}
 
@@ -1058,11 +1147,17 @@ static constexpr std::initializer_list<NWidgetPart> _nested_ap_window_widgets = 
 		EndContainer(),
 	EndContainer(),
 	NWidget(NWID_HORIZONTAL),
-		NWidget(WWT_INSET, COLOUR_BROWN, WID_APW_LIST), SetMinimalSize(460, 0), SetFill(1, 1), SetResize(1, 1), SetScrollbar(WID_APW_SCROLLBAR), SetToolTip(STR_AP_LIST_TOOLTIP), EndContainer(),
+		NWidget(WWT_INSET, COLOUR_BROWN, WID_APW_LIST), SetMinimalSize(460, 0), SetFill(1, 1), SetResize(1, 1), SetScrollbar(WID_APW_SCROLLBAR), EndContainer(),
 		NWidget(NWID_VSCROLLBAR, COLOUR_BROWN, WID_APW_SCROLLBAR),
 	EndContainer(),
 	NWidget(NWID_SELECTION, INVALID_COLOUR, WID_APW_BOTTOM_SELECTION),
-		NWidget(WWT_PUSHTXTBTN, COLOUR_BROWN, WID_APW_BUY), SetFill(1, 0), SetResize(1, 0), SetToolTip(STR_AP_SHOP_BUY_TOOLTIP),
+		NWidget(NWID_HORIZONTAL),
+			NWidget(NWID_SELECTION, INVALID_COLOUR, WID_APW_BUY_SELECTION),
+				NWidget(WWT_PUSHTXTBTN, COLOUR_BROWN, WID_APW_BUY), SetFill(1, 0), SetResize(1, 0), SetToolTip(STR_AP_SHOP_BUY_TOOLTIP),
+			EndContainer(),
+			NWidget(WWT_PUSHTXTBTN, COLOUR_BROWN, WID_APW_HIDE), SetFill(1, 0), SetResize(1, 0), SetToolTip(STR_AP_HIDE_TOOLTIP),
+			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_SHOW_HIDDEN), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_SHOW_HIDDEN, STR_AP_SHOW_HIDDEN_TOOLTIP),
+		EndContainer(),
 	EndContainer(),
 	NWidget(NWID_HORIZONTAL),
 		NWidget(WWT_PANEL, COLOUR_BROWN, WID_APW_SUMMARY), SetFill(1, 0), SetResize(1, 0), EndContainer(),
