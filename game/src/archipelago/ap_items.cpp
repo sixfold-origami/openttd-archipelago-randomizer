@@ -18,6 +18,7 @@
 #include "../economy_func.h"
 #include "../engine_base.h"
 #include "../engine_func.h"
+#include "../newgrf_airport.h"
 #include "../openttd.h"
 #include "../rail.h"
 #include "../road.h"
@@ -70,19 +71,11 @@ static bool IsWagon(const Engine *e)
 	return e->type == VEH_TRAIN && e->VehInfo<RailVehicleInfo>().railveh_type == RAILVEH_WAGON;
 }
 
-/** What unlocks an engine: an item, and how many copies of it are needed. */
-struct ApEngineUnlock {
-	int64_t item = 0;
-	int copies = 0;
-
-	auto operator<=>(const ApEngineUnlock &) const = default;
-};
-
 /** Which item unlocks each engine of the loaded game, and what that was worked out for. */
 struct ApEngineUnlockCache {
 	std::string slot_data_json;
 	size_t engine_count = 0;
-	std::map<EngineID, ApEngineUnlock> unlocks;
+	std::map<EngineID, ApUnlock> unlocks;
 };
 
 static ApEngineUnlockCache _ap_engine_unlocks;
@@ -94,7 +87,7 @@ static ApEngineUnlockCache _ap_engine_unlocks;
  * together with the named engine of its type that is closest to it in introduction date, spreading ties out.
  * Wagons are always available, so they have no entry.
  */
-static const std::map<EngineID, ApEngineUnlock> &EngineUnlocks()
+static const std::map<EngineID, ApUnlock> &EngineUnlocks()
 {
 	ApEngineUnlockCache &cache = _ap_engine_unlocks;
 	if (cache.engine_count == Engine::GetNumItems() && cache.slot_data_json == _ap_state.slot_data_json) return cache.unlocks;
@@ -110,15 +103,12 @@ static const std::map<EngineID, ApEngineUnlock> &EngineUnlocks()
 			}
 		}
 	}
-	for (const auto &[item, ref] : data.engine_items) {
-		if (const Engine *e = FindEngine(ref); e != nullptr) cache.unlocks[e->index] = {item, 1};
-	}
 
-	const std::map<EngineID, ApEngineUnlock> known = cache.unlocks;
-	std::map<ApEngineUnlock, int> extras;
+	const std::map<EngineID, ApUnlock> known = cache.unlocks;
+	std::map<ApUnlock, int> extras;
 	for (const Engine *e : Engine::Iterate()) {
 		if (!e->IsEnabled() || IsWagon(e) || known.contains(e->index)) continue;
-		const ApEngineUnlock *best = nullptr;
+		const ApUnlock *best = nullptr;
 		int32_t best_distance = 0;
 		for (const auto &[id, unlock] : known) {
 			const Engine *k = Engine::Get(id);
@@ -185,19 +175,24 @@ void ApRefreshEngineAvailability()
 	InvalidateWindowClassesData(WC_BUILD_VEHICLE);
 }
 
-/** Name the engines an item has unlocked with its latest copy, for the arrival message. */
+/** Name the engines and airports an item has unlocked with its latest copy, for the arrival message. */
 static std::string DescribeNewEngines(int64_t item)
 {
-	ApEngineUnlock latest{item, ApItemCount(item)};
+	ApUnlock latest{item, ApItemCount(item)};
 	std::vector<std::string> names;
+	std::vector<std::string> airports;
 	for (const auto &[engine, unlock] : EngineUnlocks()) {
 		if (unlock == latest) names.push_back(GetString(STR_ENGINE_NAME, engine));
+	}
+	for (const auto &[type, unlock] : _ap_state.slot_data.airports) {
+		if (unlock == latest) airports.push_back(GetString(AirportSpec::Get(type)->name));
 	}
 	if (names.empty()) return {};
 	static constexpr size_t MAX_NAMED = 3;
 	std::string text = names[0];
 	for (size_t i = 1; i < std::min(names.size(), MAX_NAMED); i++) text += (i + 1 == names.size() ? " and " : ", ") + names[i];
 	if (names.size() > MAX_NAMED) text += fmt::format(" and {} more", names.size() - MAX_NAMED);
+	for (size_t i = 0; i < airports.size(); i++) text += (i == 0 ? "; airports: " : ", ") + airports[i];
 	return text;
 }
 
@@ -580,7 +575,7 @@ std::string ApApplyItem(int64_t item)
 		return "vehicles can now load it";
 	}
 
-	if (data.chains.contains(item) || data.engine_items.contains(item)) {
+	if (data.chains.contains(item)) {
 		ApRefreshEngineAvailability();
 		std::string engines = DescribeNewEngines(item);
 		return engines.empty() ? std::string{} : "unlocked " + engines;

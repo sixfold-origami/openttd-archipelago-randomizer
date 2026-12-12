@@ -1,5 +1,5 @@
 """Infrastructure that can be locked behind items: track and road directions, bridges, tunnels, canals,
-airports, terraforming and trees."""
+terraforming and trees."""
 
 from __future__ import annotations
 
@@ -23,27 +23,6 @@ BRIDGE_ITEM = "Progressive Bridge"
 TUNNEL_ITEM = "Tunnel Construction"
 TERRAFORM_ITEM = "Terraforming"
 CANAL_ITEM = "Canal Construction"
-
-# Airports by the game's airport type, with whether planes, large planes and helicopters can use them.
-@dataclass(frozen=True)
-class Airport:
-    name: str
-    game_type: int
-    planes: bool
-    large_planes: bool
-
-
-AIRPORTS: List[Airport] = [
-    Airport("Small Airport", 0, True, False),
-    Airport("City Airport", 1, True, True),
-    Airport("Heliport", 2, False, False),
-    Airport("Metropolitan Airport", 3, True, True),
-    Airport("International Airport", 4, True, True),
-    Airport("Commuter Airport", 5, True, False),
-    Airport("Helidepot", 6, False, False),
-    Airport("Intercontinental Airport", 7, True, True),
-    Airport("Helistation", 8, False, False),
-]
 
 # Plantable trees by the game's tree type, named after the sprite on their button in the tree window.
 TREES: List[Tuple[int, str]] = [
@@ -100,8 +79,6 @@ def _registry() -> Dict[str, Tuple[int, ItemClassification]]:
     items[TUNNEL_ITEM] = (INFRA_ITEM_ID_BASE + 52, progression)
     items[TERRAFORM_ITEM] = (INFRA_ITEM_ID_BASE + 53, progression)
     items[CANAL_ITEM] = (INFRA_ITEM_ID_BASE + 54, progression)
-    for airport in AIRPORTS:
-        items[airport.name] = (INFRA_ITEM_ID_BASE + 60 + airport.game_type, progression)
     for i, (name, _) in enumerate(TREE_SETS):
         items[tree_set_item(name)] = (INFRA_ITEM_ID_BASE + 80 + i, filler)
     for game_type, name in TREES:
@@ -120,7 +97,6 @@ class InfraPlan:
     road_directions: bool = False
     bridges: bool = False
     tunnels: bool = False
-    airports: bool = False
     terraform: bool = False
     canals: bool = False
     trees: str = "off"  # "off", "sets" or "full"
@@ -145,9 +121,6 @@ class InfraPlan:
             counts[TERRAFORM_ITEM] = 1
         if self.canals:
             counts[CANAL_ITEM] = 1
-        if self.airports:
-            for airport in AIRPORTS:
-                counts[airport.name] = 1
         first, count = TREES_BY_LANDSCAPE[self.landscape]
         climate_trees = set(range(first, first + count))
         if self.trees == "sets":
@@ -174,14 +147,6 @@ class InfraPlan:
             return {}
         return {road_item(tram, axis): 1 for axis in range(len(AXES))}
 
-    def airports_for(self, helicopter: bool, large: bool) -> Optional[List[str]]:
-        """Airports an aircraft can use, or None when airports are not locked."""
-        if not self.airports:
-            return None
-        if helicopter:
-            return [a.name for a in AIRPORTS]
-        return [a.name for a in AIRPORTS if a.planes and (a.large_planes or not large)]
-
     def slot_data(self, item_ids: Dict[str, int]) -> dict:
         def ids(names):
             return [item_ids[n] for n in names if n in self.counts]
@@ -195,7 +160,6 @@ class InfraPlan:
             "tunnel_item": item_ids[TUNNEL_ITEM] if self.tunnels else 0,
             "terraform_item": item_ids[TERRAFORM_ITEM] if self.terraform else 0,
             "canal_item": item_ids[CANAL_ITEM] if self.canals else 0,
-            "airports": {str(item_ids[a.name]): a.game_type for a in AIRPORTS} if self.airports else {},
             "trees": ({str(item_ids[tree_set_item(name)]): members for name, members in TREE_SETS if tree_set_item(name) in self.counts}
                       if self.trees == "sets" else
                       {str(item_ids[tree_item(name)]): [game_type] for game_type, name in TREES if tree_item(name) in self.counts}

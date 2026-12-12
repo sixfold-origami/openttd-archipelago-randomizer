@@ -22,13 +22,6 @@ WAGON_COMPATIBLE_LOCO_RAILTYPES: Dict[str, FrozenSet[str]] = {
     "MGLV": frozenset({"MGLV"}),
 }
 
-RAILTYPE_NAMES: Dict[str, str] = {
-    "RAIL": "Rail",
-    "ELRL": "Electric",
-    "MONO": "Monorail",
-    "MGLV": "Maglev",
-}
-
 EngineKey = Tuple[str, int, int]
 
 
@@ -85,14 +78,6 @@ class Engine:
     @property
     def is_locomotive(self) -> bool:
         return self.type == "train" and not self.is_wagon
-
-    @property
-    def item_name(self) -> str:
-        """The unique Archipelago item name that unlocks this engine on its own."""
-        # Vanilla reuses each wagon name for the rail, monorail and maglev variants.
-        if self.is_wagon and self.railtype not in (None, "RAIL"):
-            return f"{self.name} ({RAILTYPE_NAMES.get(self.railtype, self.railtype)})"
-        return self.name
 
     def carries(self, cargo: str) -> bool:
         """Whether the engine has its own cargo hold that can take `cargo`."""

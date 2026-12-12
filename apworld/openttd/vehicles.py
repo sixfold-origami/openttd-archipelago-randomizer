@@ -1,15 +1,11 @@
-"""How vehicles are unlocked by items, for each vehicle unlock mode."""
+"""The packs that vehicles and airports are unlocked in."""
 
 from __future__ import annotations
 
-import random
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Tuple
+from typing import Callable, Dict, List, Optional, Tuple
 
-from .data import ClimateData, Engine, EngineKey, all_climates
-
-MODE_PER_CLASS = "progressive_per_class"
-MODE_INDIVIDUAL = "individual"
+from .data import VEHICLE_TYPES, ClimateData, Engine, EngineKey
 
 CLASS_ITEM_NAMES: Dict[str, str] = {
     "train": "Progressive Rail Vehicle",
@@ -21,96 +17,98 @@ CLASS_ITEM_NAMES: Dict[str, str] = {
 # An (item name, copies needed) pair: the engine is buildable once the player holds that many copies.
 Unlock = Tuple[str, int]
 
-DAYS_PER_YEAR = 365.25
+# The game's airport types that come with each aircraft pack, so that every pack's planes have somewhere to land.
+AIRPORT_PACKS: Tuple[Tuple[int, ...], ...] = (
+    (0, 2),  # Small Airport, Heliport
+    (1, 6),  # City Airport, Helidepot
+    (5, 3, 4, 8),  # Commuter Airport, Metropolitan Airport, International Airport, Helistation
+    (7,),  # Intercontinental Airport
+)
 
 
-def _ordered(engines: List[Engine], rng: random.Random, shuffle_years: int = 0) -> List[Engine]:
-    """Sort engines by introduction date, optionally loosened by up to `shuffle_years` either way.
-
-    With no shuffle, ties are broken at random so equal-date engines vary per seed. With a shuffle, each
-    engine sorts as if introduced at a random date within that many years of its real one.
-    """
-    if shuffle_years <= 0:
-        tiebreak = {e.key: rng.random() for e in engines}
-        return sorted(engines, key=lambda e: (e.intro_date, tiebreak[e.key]))
-    spread = shuffle_years * DAYS_PER_YEAR
-    shifted = {e.key: e.intro_date + rng.uniform(-spread, spread) for e in engines}
-    return sorted(engines, key=lambda e: shifted[e.key])
+def _train_pack(engine: Engine) -> int:
+    """Steam, diesel, electric, monorail, then maglev."""
+    by_railtype = {"ELRL": 2, "MONO": 3, "MGLV": 4}
+    if engine.railtype in by_railtype:
+        return by_railtype[engine.railtype]
+    # Toyland names its steam engines Choo-Choo instead of marking them (Steam).
+    return 0 if "(Steam)" in engine.name or "Choo-Choo" in engine.name else 1
 
 
-def split_into_tiers(engines: List[Engine], tier_count: int) -> List[List[Engine]]:
-    """Split an ordered list into `tier_count` consecutive tiers whose sizes differ by at most one.
+def _road_pack(engine: Engine) -> int:
+    """The three generations of road vehicles, each of which covers every cargo."""
+    return 0 if engine.intro_year < 1950 else 1 if engine.intro_year < 1985 else 2
 
-    The count is capped at the number of engines, so no tier is ever empty.
-    """
-    count = max(1, min(tier_count, len(engines)))
-    return [engines[len(engines) * i // count:len(engines) * (i + 1) // count] for i in range(count)]
+
+def _ship_pack(engine: Engine) -> int:
+    """The two generations of ships, each of which covers every cargo."""
+    return 0 if engine.intro_year < 1960 else 1
+
+
+def _aircraft_pack(engine: Engine) -> int:
+    """Propeller planes with the first helicopter, then three generations of jets."""
+    # The first large jets appeared before the first helicopter, but they cannot land at the first pack's airports.
+    if engine.intro_year < 1960 and not engine.is_large:
+        return 0
+    return 1 if engine.intro_year < 1979 else 2 if engine.intro_year < 2000 else 3
+
+
+_PACK_OF: Dict[str, Callable[[Engine], int]] = {
+    "train": _train_pack,
+    "road": _road_pack,
+    "ship": _ship_pack,
+    "aircraft": _aircraft_pack,
+}
 
 
 @dataclass
 class VehicleUnlocks:
-    """The complete mapping from items to engines for one seed.
+    """The complete mapping from items to vehicles and airports for one climate.
 
-    `chains` lists, for each progressive item, the tiers of engines it unlocks in order; the game unlocks the
-    first N tiers of a chain once it has received N copies of the item. Wagons are never locked.
+    `chains` lists, for each progressive item, the packs of engines it unlocks in order; the game unlocks the
+    first N packs of a chain once it has received N copies of the item. Wagons are never locked.
     """
 
-    mode: str
     climate: ClimateData
     chains: Dict[str, List[List[Engine]]] = field(default_factory=dict)
-    single_items: Dict[str, Engine] = field(default_factory=dict)
+    airports: Dict[int, Unlock] = field(default_factory=dict)
     unlock_of: Dict[EngineKey, Unlock] = field(default_factory=dict)
 
     def item_counts(self) -> Dict[str, int]:
         """How many copies of each vehicle item belong in the pool (before starting items are taken out)."""
-        counts = {name: len(tiers) for name, tiers in self.chains.items()}
-        counts.update({name: 1 for name in self.single_items})
-        return counts
+        return {name: len(packs) for name, packs in self.chains.items()}
+
+    def pack_count(self, vehicle_type: str) -> int:
+        """How many packs a vehicle class has."""
+        return len(self.chains.get(CLASS_ITEM_NAMES[vehicle_type], []))
 
     def unlock_for(self, engine: Engine) -> Optional[Unlock]:
         """What the player needs to build `engine`, or None when it is always available."""
         return self.unlock_of.get(engine.key)
 
 
-def build_vehicle_unlocks(mode: str, climate: ClimateData, rng: random.Random,
-                          year_shuffle: Optional[Dict[str, int]] = None,
-                          tier_counts: Optional[Dict[str, int]] = None) -> VehicleUnlocks:
-    """Decide which items unlock which engines.
+def build_vehicle_unlocks(climate: ClimateData) -> VehicleUnlocks:
+    """Sort a climate's vehicles and airports into packs.
 
-    `year_shuffle` maps a vehicle type (train, road, ship, aircraft) to how many years its chain order may be
-    loosened by, and `tier_counts` to how many copies its progressive item has; both only apply in per-class
-    mode. A class without a tier count gets one tier per engine.
+    Packs that would be empty in this climate are left out, so classes can have fewer packs in some climates.
     """
-    unlocks = VehicleUnlocks(mode, climate)
-    engines = [e for e in climate.engines if not e.is_wagon]
+    unlocks = VehicleUnlocks(climate)
+    for vehicle_type in VEHICLE_TYPES:
+        item = CLASS_ITEM_NAMES[vehicle_type]
+        packs: Dict[int, List[Engine]] = {}
+        for engine in sorted(climate.engines_of_type(vehicle_type), key=lambda e: (e.intro_date, e.key)):
+            packs.setdefault(_PACK_OF[vehicle_type](engine), []).append(engine)
+        if not packs:
+            continue
+        unlocks.chains[item] = [packs[index] for index in sorted(packs)]
+        for copies, pack in enumerate(unlocks.chains[item], start=1):
+            for engine in pack:
+                unlocks.unlock_of[engine.key] = (item, copies)
 
-    if mode == MODE_PER_CLASS:
-        for vehicle_type, item in CLASS_ITEM_NAMES.items():
-            members = [e for e in engines if e.type == vehicle_type]
-            if not members:
-                continue
-            chain = _ordered(members, rng, (year_shuffle or {}).get(vehicle_type, 0))
-            unlocks.chains[item] = split_into_tiers(chain, (tier_counts or {}).get(vehicle_type, len(chain)))
-    elif mode == MODE_INDIVIDUAL:
-        for engine in engines:
-            unlocks.single_items[engine.item_name] = engine
-    else:
-        raise ValueError(f"unknown vehicle unlock mode {mode!r}")
-
-    for item, tiers in unlocks.chains.items():
-        for position, tier in enumerate(tiers):
-            for engine in tier:
-                unlocks.unlock_of[engine.key] = (item, position + 1)
-    for item, engine in unlocks.single_items.items():
-        unlocks.unlock_of[engine.key] = (item, 1)
+    aircraft_packs = unlocks.pack_count("aircraft")
+    if aircraft_packs > 0:
+        for index, airports in enumerate(AIRPORT_PACKS, start=1):
+            for airport in airports:
+                # Airports of packs this climate does not have come with its last pack.
+                unlocks.airports[airport] = (CLASS_ITEM_NAMES["aircraft"], min(index, aircraft_packs))
     return unlocks
-
-
-def all_vehicle_item_names() -> List[str]:
-    """Every vehicle item name any climate and mode can produce, for the static item registry."""
-    names = set(CLASS_ITEM_NAMES.values())
-    for climate in all_climates():
-        for engine in climate.engines:
-            if not engine.is_wagon:
-                names.add(engine.item_name)
-    return sorted(names)

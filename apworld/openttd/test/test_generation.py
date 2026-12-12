@@ -9,19 +9,6 @@ class TestDefaults(OpenTTDTestBase):
     """The default options produce a seed that can be beaten (checked by the base class)."""
 
 
-class TestWideYearShuffle(OpenTTDTestBase):
-    options = {"vehicle_unlock_mode": "progressive_per_class",
-               "progressive_year_shuffle": {"trains": 50, "road": 50, "ships": 50, "aircraft": 50}}
-
-
-class TestCargolockCounts(OpenTTDTestBase):
-    options = {"progressive_item_count_preset": "cargolock"}
-
-
-class TestIndividual(OpenTTDTestBase):
-    options = {"vehicle_unlock_mode": "individual"}
-
-
 class TestNoCargolock(OpenTTDTestBase):
     options = {"cargolock": False}
 
@@ -44,8 +31,7 @@ class TestFirs(OpenTTDTestBase):
 
 
 class TestFirsHotCountry(OpenTTDTestBase):
-    options = {"landscape": "tropical", "enable_firs": True, "firs_economy": "in_a_hot_country",
-               "progressive_item_count_preset": "cargolock"}
+    options = {"landscape": "tropical", "enable_firs": True, "firs_economy": "in_a_hot_country"}
 
 
 class TestAllTraps(OpenTTDTestBase):
@@ -59,13 +45,13 @@ class TestSmallSeed(OpenTTDTestBase):
 class TestNothingExpected(OpenTTDTestBase):
     options = {"crossings_expected_from": "never",
                "terraform_expected_from": "never", "canals_expected_from": "never",
-               "expected_vehicle_unlocks": {"easy": 0, "medium": 0, "hard": 0, "extreme": 0}}
+               "expected_vehicle_packs": {"easy": 0, "medium": 0, "hard": 0, "extreme": 0}}
 
 
 class TestEverythingExpectedEarly(OpenTTDTestBase):
     options = {"crossings_expected_from": "medium",
                "terraform_expected_from": "medium", "canals_expected_from": "medium",
-               "expected_vehicle_unlocks": {"easy": 0, "medium": 30, "hard": 60, "extreme": 80}}
+               "expected_vehicle_packs": {"easy": 1, "medium": 2, "hard": 4, "extreme": 5}}
 
 
 class TestStartingCoal(OpenTTDTestBase):

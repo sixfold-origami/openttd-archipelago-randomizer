@@ -93,15 +93,12 @@ bool ApCanBuildCanal()
 
 std::optional<bool> ApIsAirportUnlocked(uint8_t airport_type)
 {
-	if (!Restricts() || Infra().airports.empty()) return std::nullopt;
-	bool known = false;
-	for (const auto &[item, type] : Infra().airports) {
-		if (type != airport_type) continue;
-		known = true;
-		if (ApItemCount(item) > 0) return true;
-	}
+	if (!Restricts()) return std::nullopt;
 	/* Airports without an item of their own (from NewGRFs, or the oil rig) keep their usual rules. */
-	return known ? std::optional<bool>(false) : std::nullopt;
+	const auto &airports = _ap_state.slot_data.airports;
+	auto it = airports.find(airport_type);
+	if (it == airports.end()) return std::nullopt;
+	return ApItemCount(it->second.item) >= it->second.copies;
 }
 
 bool ApAreTreesLocked()

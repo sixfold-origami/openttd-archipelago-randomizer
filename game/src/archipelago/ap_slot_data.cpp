@@ -47,7 +47,6 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 		data.world_seed = j.at("world_seed").get<uint32_t>();
 		for (const auto &[key, value] : j.at("settings").items()) data.settings[key] = value.get<int64_t>();
 		data.firs_economy = j.value("firs_economy", -1);
-		data.vehicle_unlock_mode = j.at("vehicle_unlock_mode").get<std::string>();
 		for (const auto &[item, chain] : j.at("chains").items()) {
 			auto &tiers = data.chains[ParseInteger<int64_t>(item).value_or(0)];
 			for (const json &tier : chain) {
@@ -55,7 +54,7 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 				for (const json &ref : tier) engines.push_back(ParseEngineRef(ref));
 			}
 		}
-		for (const auto &[item, ref] : j.at("engine_items").items()) data.engine_items[ParseInteger<int64_t>(item).value_or(0)] = ParseEngineRef(ref);
+		for (const auto &[type, unlock] : j.at("airports").items()) data.airports[ParseInteger<int>(type).value_or(-1)] = {unlock.at(0).get<int64_t>(), unlock.at(1).get<int>()};
 		for (const auto &[item, effect] : j.at("effects").items()) {
 			ApEffect &e = data.effects[ParseInteger<int64_t>(item).value_or(0)];
 			e.type = effect.at("type").get<std::string>();
@@ -90,7 +89,6 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 		data.infra.tunnel_item = infra.at("tunnel_item").get<int64_t>();
 		data.infra.terraform_item = infra.at("terraform_item").get<int64_t>();
 		data.infra.canal_item = infra.value("canal_item", int64_t{0});
-		for (const auto &[item, v] : infra.at("airports").items()) data.infra.airports[item_key(item)] = v.get<int>();
 		for (const auto &[item, v] : infra.at("trees").items()) data.infra.trees[item_key(item)] = v.get<std::vector<int>>();
 
 		const json &stars = j.at("stars");

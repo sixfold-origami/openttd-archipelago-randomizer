@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from typing import TYPE_CHECKING, Callable, Dict, FrozenSet, List, Optional, Tuple
 
 from BaseClasses import CollectionState
@@ -11,7 +12,7 @@ from .missions import (MISSION_KINDS_BY_KEY, REQ_ANY, REQ_CARGO, REQ_CLASS, REQ_
                        REQ_VEHICLE_CARGO, TIERS, MissionKind)
 from .items import FIGURINE, cargo_item_name
 from .infrastructure import BRIDGE_ITEM, CANAL_ITEM, TERRAFORM_ITEM, TUNNEL_ITEM, InfraPlan
-from .vehicles import VehicleUnlocks
+from .vehicles import CLASS_ITEM_NAMES, VehicleUnlocks
 
 if TYPE_CHECKING:
     from . import OpenTTDWorld
@@ -79,18 +80,6 @@ class OpenTTDLogic:
         self.climate = unlocks.climate
         self.cargolock = cargolock
 
-        # Item names whose copies count toward the fleet size, overall and per vehicle class.
-        self.class_items: Dict[str, List[str]] = {t: [] for t in VEHICLE_TYPES}
-        for engine in self.climate.engines:
-            if engine.is_wagon:
-                continue
-            unlock = unlocks.unlock_for(engine)
-            if unlock is not None and unlock[0] not in self.class_items[engine.type]:
-                self.class_items[engine.type].append(unlock[0])
-        copies = unlocks.item_counts()
-        self.class_sizes: Dict[str, int] = {t: sum(copies[i] for i in self.class_items[t]) for t in VEHICLE_TYPES}
-        self.fleet_items: List[str] = [i for t in VEHICLE_TYPES for i in self.class_items[t]]
-        self.fleet_size = sum(self.class_sizes.values())
         self._vehicle_cache: Dict[Tuple[str, str], Tuple[Alternative, ...]] = {}
 
         # Cargoes produced without help, and for the others, the inputs any of which lets them be produced.
@@ -123,7 +112,7 @@ class OpenTTDLogic:
         return cargo_item_name(self.climate.cargo_name(label))
 
     def _needs(self, engine: Engine) -> Dict[str, int]:
-        """What it takes to buy an engine and have somewhere to run it, apart from airports."""
+        """What it takes to buy an engine and have somewhere to run it."""
         unlock = self.unlocks.unlock_for(engine)
         needs = {} if unlock is None else {unlock[0]: unlock[1]}
         if engine.type == "train":
@@ -142,16 +131,7 @@ class OpenTTDLogic:
     def _compute_vehicle_alternatives(self, vehicle_type: str, cargo: str) -> Tuple[Alternative, ...]:
         alternatives: List[Dict[str, int]] = []
         engines = [e for e in self.climate.engines if e.type == vehicle_type]
-        if vehicle_type == "aircraft":
-            for e in engines:
-                if not e.carries(cargo):
-                    continue
-                airports = self.infra.airports_for(e.is_helicopter, e.is_large)
-                if airports is None:
-                    alternatives.append(self._needs(e))
-                else:
-                    alternatives.extend(_merge(self._needs(e), {airport: 1}) for airport in airports)
-        elif vehicle_type != "train":
+        if vehicle_type != "train":
             alternatives = [self._needs(e) for e in engines if e.carries(cargo)]
         else:
             locos = [e for e in engines if e.is_locomotive]
@@ -185,11 +165,6 @@ class OpenTTDLogic:
             if engine.type != vehicle_type or engine.is_wagon:
                 continue
             needs = self._needs(engine)
-            if vehicle_type == "aircraft":
-                airports = self.infra.airports_for(engine.is_helicopter, engine.is_large)
-                if airports is not None:
-                    alternatives.extend(frozenset(_merge(needs, {airport: 1}).items()) for airport in airports)
-                    continue
             alternatives.append(frozenset(needs.items()))
         return alternatives
 
@@ -256,15 +231,27 @@ class OpenTTDLogic:
         alt_dicts = [dict(a) for a in alternatives]
         return lambda state: any(state.has_all_counts(alt, player) for alt in alt_dicts)
 
-    def fleet_rule(self, share: float, vehicle_type: Optional[str] = None) -> Optional[Rule]:
-        """Require a share of the vehicle unlocks, overall or within one vehicle class."""
-        items = self.fleet_items if vehicle_type is None else self.class_items[vehicle_type]
-        size = self.fleet_size if vehicle_type is None else self.class_sizes[vehicle_type]
-        needed = int(size * share)
-        if needed <= 0 or not items:
-            return None
+    def fleet_rule(self, packs: int, requirement: Tuple[str, ...], cargo: Optional[str] = None) -> Rule:
+        """What it takes to work on a mission with this requirement, using a class with at least `packs` packs.
+
+        When no class that can do the job has that many packs, all the packs of the largest such class are enough.
+        """
+        if requirement[0] not in (REQ_ANY, REQ_CARGO):
+            classes = {requirement[1]: requirement}
+        else:
+            candidates = self._cargo_candidates(requirement, cargo)
+            classes = {t: (REQ_CLASS, t) if requirement[0] == REQ_ANY else (REQ_CLASS_CARGO, t, cargo or "")
+                       for t in VEHICLE_TYPES if any(self.vehicle_alternatives(t, label) for label in candidates)}
+
+        needed = min(packs, max((self.unlocks.pack_count(t) for t in classes), default=0))
+        # A single pack is already needed to have a vehicle at all.
+        if needed <= 1:
+            return self.requirement_rule(requirement, cargo)
+
         player = self.player
-        return lambda state: state.has_from_list(items, player, needed)
+        options = [(CLASS_ITEM_NAMES[t], self.requirement_rule(class_requirement, cargo))
+                   for t, class_requirement in classes.items() if self.unlocks.pack_count(t) >= needed]
+        return lambda state: any(state.has(item, player, needed) and rule(state) for item, rule in options)
 
 
 def all_of(*rules: Optional[Rule]) -> Rule:
@@ -342,16 +329,9 @@ def mission_rule(world: "OpenTTDWorld", tier: str, kind_key: str, cargo: Optiona
                  vehicle_type: Optional[str] = None) -> Rule:
     logic = world.logic
     requirement = resolve_requirement(MISSION_KINDS_BY_KEY[kind_key], cargo, vehicle_type)
-    share = world.fleet_share(tier)
-    mission_class = None
-    class_rule = None
-    if requirement[0] in (REQ_CLASS, REQ_CLASS_CARGO, REQ_CLASS_FREIGHT):
-        mission_class = requirement[1]
-        class_rule = logic.fleet_rule(share, mission_class)
+    mission_class = requirement[1] if requirement[0] in (REQ_CLASS, REQ_CLASS_CARGO, REQ_CLASS_FREIGHT) else None
     return all_of(
-        logic.requirement_rule(requirement, cargo),
-        logic.fleet_rule(share),
-        class_rule,
+        logic.fleet_rule(world.expected_packs(tier), requirement, cargo),
         tier_gate_rule(world, tier),
         *infra_expectation_rules(world, TIERS.index(tier), mission_class),
     )
@@ -360,10 +340,9 @@ def mission_rule(world: "OpenTTDWorld", tier: str, kind_key: str, cargo: Optiona
 def shop_rule(world: "OpenTTDWorld", index: int, slot_count: int) -> Rule:
     """Shop slot `index` (cheapest first) needs enough completed missions to be visible and a fleet to afford it."""
     logic = world.logic
-    share = world.fleet_share("extreme") * index / max(1, slot_count)
+    packs = math.ceil(world.expected_packs("extreme") * (index + 1) / max(1, slot_count))
     return all_of(
-        logic.requirement_rule((REQ_ANY,), None),
-        logic.fleet_rule(share),
+        logic.fleet_rule(packs, (REQ_ANY,)),
         missions_done_rule(world.player, world.shop_missions_needed(index)),
     )
 
@@ -377,8 +356,7 @@ def figurine_rule(player: int, count: int) -> Optional[Rule]:
 def victory_rule(world: "OpenTTDWorld") -> Rule:
     logic = world.logic
     return all_of(
-        logic.requirement_rule((REQ_ANY,), None),
-        logic.fleet_rule(world.fleet_share("extreme")),
+        logic.fleet_rule(world.expected_packs("extreme"), (REQ_ANY,)),
         tier_gate_rule(world, "extreme"),
         missions_done_rule(world.player, world.win_missions_needed()),
         figurine_rule(world.player, world.goal["figurines"]),

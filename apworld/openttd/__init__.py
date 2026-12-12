@@ -16,14 +16,11 @@ from .items import (EFFECT_ITEMS, FIGURINE, FIGURINE_ITEM_ID, GAME_NAME, ITEM_NA
                     TRAP_ITEMS, UTILITY_ITEMS, EffectItem, OpenTTDItem, classification_of)
 from .locations import LOCATION_NAME_TO_ID, ruin_location_name, shop_location_name, star_location_name
 from .missions import MISSION_KINDS_BY_KEY, REQ_CARGO, TIERS, Mission, generate_missions, max_towns_on_map
-from .options import CLASS_OPTION_KEYS, ExpectedFrom, OpenTTDOptions, ProgressiveItemCountPreset, option_groups
+from .options import ExpectedFrom, OpenTTDOptions, option_groups
 from .rules import OpenTTDLogic, all_of, deliverable_event, mission_rule, shop_rule, tier_done_item, victory_rule
-from .vehicles import MODE_PER_CLASS, MODE_INDIVIDUAL, VehicleUnlocks, build_vehicle_unlocks
+from .vehicles import VehicleUnlocks, build_vehicle_unlocks
 
-SLOT_DATA_VERSION = 3
-
-# Keyed by the VehicleUnlockMode option value.
-VEHICLE_MODES = {0: MODE_PER_CLASS, 1: MODE_INDIVIDUAL}
+SLOT_DATA_VERSION = 4
 
 # The whole shop is open once this share of the missions is complete.
 SHOP_FULLY_OPEN_MISSION_SHARE = 0.25
@@ -103,14 +100,12 @@ class OpenTTDWorld(World):
         if self.options.enable_firs.value and landscape != "toyland":
             self.firs_economy = self.options.firs_economy.value
         climate = load_climate(data_name(landscape, self.firs_economy))
-        mode = VEHICLE_MODES[self.options.vehicle_unlock_mode.value]
-        year_shuffle = {t: self.options.progressive_year_shuffle.years_for(t) for t in VEHICLE_TYPES}
-        self.unlocks = build_vehicle_unlocks(mode, climate, self.random, year_shuffle, self._tier_counts())
+        self.unlocks = build_vehicle_unlocks(climate)
         o = self.options
         self.infra = InfraPlan(
             rail_directions=bool(o.enable_rail_direction_unlocks.value), road_directions=bool(o.enable_road_direction_unlocks.value),
             bridges=bool(o.enable_bridge_unlocks.value), tunnels=bool(o.enable_tunnel_unlocks.value),
-            airports=bool(o.enable_airport_unlocks.value), terraform=bool(o.enable_terraform_unlocks.value),
+            terraform=bool(o.enable_terraform_unlocks.value),
             canals=bool(o.enable_canal_unlocks.value),
             trees=o.tree_unlocks.current_key, landscape=o.landscape.value,
         )
@@ -142,20 +137,10 @@ class OpenTTDWorld(World):
                                   for _ in range(shop_slots))
         self.trap_names = self._choose_traps(other_locations + shop_slots - pool_size)
 
-    def _tier_counts(self) -> Optional[Dict[str, int]]:
-        """Copies of each class's progressive item, or None for one copy per vehicle."""
-        preset = self.options.progressive_item_count_preset.value
-        if preset == ProgressiveItemCountPreset.option_base_game:
-            return None
-        values = (ProgressiveItemCountPreset.CARGOLOCK if preset == ProgressiveItemCountPreset.option_cargolock
-                  else self.options.progressive_item_counts.value)
-        default = self.options.progressive_item_counts.default
-        return {t: values.get(key, default[key]) for t, key in CLASS_OPTION_KEYS.items()}
-
-    def fleet_share(self, tier: str) -> float:
-        """The share of all vehicle unlock items expected before missions of `tier` are in logic."""
-        option = self.options.expected_vehicle_unlocks
-        return option.value.get(tier, option.default[tier]) / 100
+    def expected_packs(self, tier: str) -> int:
+        """How many packs of one vehicle class are expected before missions of `tier` are in logic."""
+        option = self.options.expected_vehicle_packs
+        return option.value.get(tier, option.default[tier])
 
     def infra_expected_from(self, name: str) -> Optional[int]:
         """The first mission tier index that expects a kind of infrastructure, or None when none ever does."""
@@ -344,8 +329,8 @@ class OpenTTDWorld(World):
         for number, cargoes in enumerate(self.ruins, start=1):
             name = ruin_location_name(number)
             location = OpenTTDLocation(self.player, name, LOCATION_NAME_TO_ID[name], menu)
-            carry_rules = [self.logic.requirement_rule((REQ_CARGO,), label) for label, _ in cargoes]
-            location.access_rule = all_of(*carry_rules, self.logic.fleet_rule(self.fleet_share("medium")))
+            packs = self.expected_packs("medium")
+            location.access_rule = all_of(*(self.logic.fleet_rule(packs, (REQ_CARGO,), label) for label, _ in cargoes))
             menu.locations.append(location)
 
         victory = OpenTTDLocation(self.player, "Victory", None, menu)
@@ -426,11 +411,10 @@ class OpenTTDWorld(World):
             "world_seed": self.world_seed,
             "settings": {name: getattr(self.options, name).value for name in WORLD_SETTING_OPTIONS},
             "firs_economy": -1 if self.firs_economy is None else self.firs_economy,
-            "vehicle_unlock_mode": self.unlocks.mode,
             "chains": {str(ITEM_NAME_TO_ID[item]): [[engine_ref(e) for e in tier] for tier in tiers]
                        for item, tiers in self.unlocks.chains.items()},
-            "engine_items": {str(ITEM_NAME_TO_ID[item]): engine_ref(e)
-                             for item, e in self.unlocks.single_items.items()},
+            "airports": {str(airport): [ITEM_NAME_TO_ID[item], copies]
+                         for airport, (item, copies) in self.unlocks.airports.items()},
             "effects": {str(item.item_id): self._effect(item) for item in EFFECT_ITEMS},
             "cargolock": bool(self.options.cargolock.value),
             "cargo_items": {str(ITEM_NAME_TO_ID[self.logic.cargo_item(label)]): label

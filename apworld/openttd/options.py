@@ -7,67 +7,6 @@ from Options import (Choice, DeathLink, NamedRange, OptionCounter, OptionGroup, 
 
 from .items import TRAP_ITEMS, UTILITY_ITEMS
 
-# Option keys of the per-class counters, by vehicle type.
-CLASS_OPTION_KEYS = {"train": "trains", "road": "road", "ship": "ships", "aircraft": "aircraft"}
-
-
-class VehicleUnlockMode(Choice):
-    """How vehicles are unlocked.
-
-    Progressive Per Class gives one progressive item each for rail, road, ships and aircraft, and every copy
-    unlocks the next vehicles of that class in historical order; Individual makes every vehicle its own item.
-    Train wagons are always available. Vehicles added by NewGRFs unlock with the base game vehicle of their class
-    that is closest to them in introduction date."""
-    display_name = "Vehicle Unlock Mode"
-    option_progressive_per_class = 0
-    option_individual = 1
-    default = 0
-
-
-class ProgressiveYearShuffle(OptionCounter):
-    """Only used when Vehicle Unlock Mode is Progressive Per Class.
-    Loosens the historical order of each class's unlocks: every vehicle can arrive as if it had been introduced
-    up to this many years earlier or later than it really was. 0 keeps the strict historical order.
-    Each class has its own value because their vehicles are spaced differently: trains arrive every 6 to 7
-    years, aircraft every 2 to 3, and road vehicles in three bursts of about one a year."""
-    display_name = "Progressive Year Shuffle"
-    valid_keys = frozenset(["trains", "road", "ships", "aircraft"])
-    min = 0
-    max = 50
-    default = {"trains": 18, "road": 5, "ships": 5, "aircraft": 10}
-
-    def years_for(self, vehicle_type: str) -> int:
-        """The shuffle for one vehicle class (train, road, ship or aircraft), falling back to the default."""
-        key = CLASS_OPTION_KEYS[vehicle_type]
-        return self.value.get(key, self.default[key])
-
-
-class ProgressiveItemCountPreset(Choice):
-    """How many copies of each progressive vehicle item there are, when Vehicle Unlock Mode is Progressive Per Class.
-
-    Base Game gives one copy per base game vehicle of the class. Cargolock gives 5 rail, 4 road, 4 aircraft and
-    3 ship copies, as in the OpenTTD Cargolock randomizer, and Custom uses Progressive Item Counts. With fewer
-    copies than vehicles, each copy unlocks several vehicles at once."""
-    display_name = "Progressive Item Count Preset"
-    option_base_game = 0
-    option_cargolock = 1
-    option_custom = 2
-    default = 0
-
-    CARGOLOCK = {"trains": 5, "road": 4, "ships": 3, "aircraft": 4}
-
-
-class ProgressiveItemCounts(OptionCounter):
-    """How many copies of each class's progressive vehicle item there are, when the preset is Custom.
-
-    A count above the number of base game vehicles in the class is lowered to that number."""
-    display_name = "Progressive Item Counts"
-    valid_keys = frozenset(CLASS_OPTION_KEYS.values())
-    min = 1
-    max = 500
-    default = {"trains": 20, "road": 20, "ships": 7, "aircraft": 20}
-
-
 class MissionCount(Range):
     """How many missions the seed contains, split across the easy, medium, hard and extreme tiers."""
     display_name = "Mission Count"
@@ -92,7 +31,7 @@ class ShopSlots(Range):
     display_name = "Shop Slots"
     range_start = 0
     range_end = 1000
-    default = 80
+    default = 60
 
 
 class EnableStars(Toggle):
@@ -210,25 +149,19 @@ class CanalsExpectedFrom(ExpectedFrom):
     default = 2
 
 
-class ExpectedVehicleUnlocks(OptionCounter):
-    """The percentage of all vehicle unlock items you are expected to have before each mission tier is in logic.
+class ExpectedVehiclePacks(OptionCounter):
+    """How many packs of one vehicle class you are expected to have before each mission tier is in logic.
 
-    A mission for one vehicle class also expects this percentage of that class's items. The goal and the most
-    expensive shop slots use the extreme value, and ruins use the medium value. An easy value above 0 leaves
-    very few checks open at the start, which can make a solo seed fail to generate."""
-    display_name = "Expected Vehicle Unlocks"
+    Every copy of a progressive vehicle item unlocks one pack. Missions for one vehicle class expect this many
+    packs of that class, and other missions this many packs of any class that can do the job. Classes with fewer
+    packs expect all of theirs. The goal and the most expensive shop slots use the extreme value, and ruins use
+    the medium value. An easy value above 1 leaves very few checks open at the start, which can make a solo seed
+    fail to generate."""
+    display_name = "Expected Vehicle Packs"
     valid_keys = frozenset(["easy", "medium", "hard", "extreme"])
     min = 0
-    max = 100
-    default = {"easy": 0, "medium": 15, "hard": 35, "extreme": 55}
-
-
-class EnableAirportUnlocks(Toggle):
-    """Lock each airport type behind its own item. Aircraft only count in logic once an airport they can use
-    is unlocked: helicopters can use any, planes need a runway, and large planes need more than a small or
-    commuter airport."""
-    display_name = "Enable Airport Unlocks"
-    default = 1
+    max = 5
+    default = {"easy": 1, "medium": 1, "hard": 2, "extreme": 3}
 
 
 class EnableTerraformUnlocks(Toggle):
@@ -425,7 +358,7 @@ class OpenTTDDeathLink(DeathLink):
 class StartingVehicleType(Choice):
     """Which vehicle type you start with.
     'any' picks randomly from all transport types.
-    For all options, Starting Vehicle Count controls how many vehicles you receive."""
+    For all options, Starting Vehicle Count controls how many vehicle packs you receive."""
     display_name = "Starting Vehicle Type"
     option_any           = 0
     option_train         = 1
@@ -448,9 +381,9 @@ class StartingCargoType(TextChoice):
 
 
 class StartingVehicleCount(Range):
-    """How many starting vehicles to receive.
-    For 'any', vehicles are drawn from all transport types.
-    For a specific type, all vehicles come from that type."""
+    """How many vehicle packs to start with.
+    For 'any', packs are drawn from all transport types.
+    For a specific type, all packs come from that type, up to as many as it has."""
     display_name = "Starting Vehicle Count"
     range_start = 1
     range_end   = 5
@@ -960,10 +893,6 @@ class VehicleBreakdowns(Choice):
 
 @dataclass
 class OpenTTDOptions(PerGameCommonOptions):
-    vehicle_unlock_mode: VehicleUnlockMode
-    progressive_year_shuffle: ProgressiveYearShuffle
-    progressive_item_count_preset: ProgressiveItemCountPreset
-    progressive_item_counts: ProgressiveItemCounts
     cargolock: Cargolock
     mission_count: MissionCount
     mission_tier_unlock_count: MissionTierUnlockCount
@@ -977,12 +906,11 @@ class OpenTTDOptions(PerGameCommonOptions):
     enable_road_direction_unlocks: EnableRoadDirectionUnlocks
     enable_bridge_unlocks: EnableBridgeUnlocks
     enable_tunnel_unlocks: EnableTunnelUnlocks
-    enable_airport_unlocks: EnableAirportUnlocks
     enable_canal_unlocks: EnableCanalUnlocks
     crossings_expected_from: CrossingsExpectedFrom
     terraform_expected_from: TerraformExpectedFrom
     canals_expected_from: CanalsExpectedFrom
-    expected_vehicle_unlocks: ExpectedVehicleUnlocks
+    expected_vehicle_packs: ExpectedVehiclePacks
     enable_terraform_unlocks: EnableTerraformUnlocks
     tree_unlocks: TreeUnlocks
     ruin_count: RuinCount
@@ -1067,8 +995,7 @@ class OpenTTDOptions(PerGameCommonOptions):
 
 option_groups = [
     OptionGroup("Randomizer", [
-        VehicleUnlockMode, ProgressiveYearShuffle, ProgressiveItemCountPreset, ProgressiveItemCounts, Cargolock,
-        MissionCount, MissionTierUnlockCount, ShopSlots, ShopPriceMin, ShopPriceMax,
+        Cargolock, MissionCount, MissionTierUnlockCount, ShopSlots, ShopPriceMin, ShopPriceMax,
         StartingVehicleType, StartingCargoType, StartingVehicleCount, StartingCashBonus,
     ]),
     OptionGroup("Goal", [
@@ -1076,12 +1003,12 @@ option_groups = [
         GoalMissionsCompleted, GoalMiniatureFigurines, MiniatureFigurineCount,
     ]),
     OptionGroup("Logic", [
-        ExpectedVehicleUnlocks, CrossingsExpectedFrom, TerraformExpectedFrom, CanalsExpectedFrom,
+        ExpectedVehiclePacks, CrossingsExpectedFrom, TerraformExpectedFrom, CanalsExpectedFrom,
     ]),
     OptionGroup("Items", [FillerWeights, HighDemandMonths, HighDemandPaymentPercent, IndustryBoostMonths]),
     OptionGroup("Infrastructure", [
         EnableRailDirectionUnlocks, EnableRoadDirectionUnlocks, EnableBridgeUnlocks, EnableTunnelUnlocks,
-        EnableCanalUnlocks, EnableAirportUnlocks, EnableTerraformUnlocks, TreeUnlocks,
+        EnableCanalUnlocks, EnableTerraformUnlocks, TreeUnlocks,
     ]),
     OptionGroup("Stars", [EnableStars, StarCount, MaxActiveStars]),
     OptionGroup("Ruins", [RuinCount, MaxActiveRuins, RuinCargoTypesMin, RuinCargoTypesMax]),

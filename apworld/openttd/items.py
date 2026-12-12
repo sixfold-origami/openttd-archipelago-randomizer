@@ -7,7 +7,7 @@ from typing import Dict, FrozenSet, List
 
 from BaseClasses import Item, ItemClassification
 
-from .data import VEHICLE_TYPES, EngineKey, all_climates
+from .data import all_climates
 from .infrastructure import INFRA_ITEMS
 from .vehicles import CLASS_ITEM_NAMES
 
@@ -23,7 +23,6 @@ STAR_VISIBILITY_LEVELS = 3
 FIGURINE_ITEM_ID = 1_310
 FIGURINE = "Miniature Train Figurine"
 CARGO_ITEM_ID_BASE = 3_000
-ENGINE_ITEM_ID_BASE = 10_000  # + vehicle type index * 1000 + local id, for vanilla engines.
 
 
 @dataclass(frozen=True)
@@ -89,12 +88,6 @@ class OpenTTDItem(Item):
     game = GAME_NAME
 
 
-def _engine_item_id(key: EngineKey) -> int:
-    vehicle_type, grfid, local_id = key
-    assert grfid == 0, "NewGRF engines need their own id scheme"
-    return ENGINE_ITEM_ID_BASE + VEHICLE_TYPES.index(vehicle_type) * 1000 + local_id
-
-
 def _all_cargo_names() -> List[str]:
     return sorted({cargo.name for climate in all_climates() for cargo in climate.cargoes.values()})
 
@@ -118,11 +111,6 @@ def _build_registry() -> Dict[str, int]:
 
     for offset, name in enumerate(CLASS_ITEM_NAMES.values()):
         add(name, CLASS_ITEM_ID_BASE + offset)
-
-    for climate in all_climates():
-        for engine in climate.engines:
-            if not engine.is_wagon:
-                add(engine.item_name, _engine_item_id(engine.key))
 
     for offset, name in enumerate(CARGO_ITEM_NAMES):
         add(name, CARGO_ITEM_ID_BASE + offset)
