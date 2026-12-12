@@ -167,6 +167,8 @@ enum StringControlCode : uint16_t {
 
 	SCC_NEWGRF_STRINL,                                ///< Inline another string at the current position, StringID is encoded in the string
 
+	SCC_AP_MAGENTA, ///< Switch to the Archipelago magenta text colour.
+
 	/* Special printable symbols.
 	 * These are mapped to the original glyphs */
 	SCC_LESS_THAN        = SCC_SPRITE_START + 0x3C,

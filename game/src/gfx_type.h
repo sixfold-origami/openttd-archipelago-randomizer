@@ -336,6 +336,9 @@ enum TextColour : uint16_t {
 };
 DECLARE_ENUM_AS_BIT_SET(TextColour)
 
+/** Magenta text, for the Archipelago colour that has no matching text colour of its own. */
+static constexpr TextColour TC_AP_MAGENTA = static_cast<TextColour>(0xD7 | TC_IS_PALETTE_COLOUR);
+
 /* A few values that are related to animations using palette changes */
 static constexpr uint8_t PALETTE_ANIM_SIZE = 28; ///< number of animated colours
 static constexpr uint8_t PALETTE_ANIM_START = 227; ///< Index in  the _palettes array from which all animations are taking places (table/palettes.h)

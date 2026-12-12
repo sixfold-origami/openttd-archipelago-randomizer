@@ -72,7 +72,6 @@ void ApSendDeathLink(const std::string &cause);
 /** What a location holds, or nullptr when it has not been scouted yet. */
 const ApScoutInfo *ApGetScout(int64_t location);
 
-const std::deque<ApLogLine> &ApGetLog();
 
 /** Add a locally generated message to the log. */
 void ApLog(const std::string &text);

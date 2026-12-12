@@ -5994,7 +5994,6 @@ STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}断开�
 STR_AP_TAB_MISSIONS                                             :{BLACK}任务
 STR_AP_TAB_SHOP                                                 :{BLACK}商店
 STR_AP_TAB_GOAL                                                 :{BLACK}目标
-STR_AP_TAB_MESSAGES                                             :{BLACK}消息
 STR_AP_TAB_CONNECTION                                           :{BLACK}连接
 STR_AP_TAB_TOOLTIP                                              :{BLACK}切换窗口显示的内容
 STR_AP_FILTER_OSKTITLE                                          :筛选任务
@@ -6009,11 +6008,6 @@ STR_AP_SHOW_DONE                                                :{BLACK}已完�
 STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}同时显示已完成的任务
 STR_AP_SHOW_LOCKED                                              :{BLACK}未解锁
 STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}同时显示尚未解锁的难度中的任务
-STR_AP_CHAT_OSKTITLE                                            :消息
-STR_AP_CHAT_TOOLTIP                                             :{BLACK}向多世界发送聊天消息或 !hint 等命令
-STR_AP_SEND                                                     :{BLACK}发送
-STR_AP_SEND_TOOLTIP                                             :{BLACK}发送消息
-STR_AP_LIST_TOOLTIP                                             :{BLACK}点击商店中的格子即可购买
 STR_AP_CANNOT_BUY                                               :{WHITE}无法购买此商店格子
 STR_AP_MISSION_VEHICLES                                         :拥有 {COMMA} 辆运营中的载具
 STR_AP_MISSION_TRAINS                                           :拥有 {COMMA} 列运营中的列车
@@ -6053,14 +6047,9 @@ STR_AP_TIER_HEADER_EXTREME                                      :极难任务：
 STR_AP_TIER_LOCKED                                              :（未解锁：还需完成上一难度的 {COMMA} 个任务）
 STR_AP_MISSION_DONE                                             :已完成
 STR_AP_NO_MISSIONS                                              :没有符合条件的任务。
-STR_AP_SHOP_HELP                                                :点击格子即可购买。完成任务会解锁更多格子。
 STR_AP_SHOP_MORE_SLOTS                                          :还有 {COMMA} 个格子会随着任务完成而解锁。
 STR_AP_SHOP_FOR                                                 :→
 STR_AP_SHOP_UNSCOUTED                                           :（连接后即可查看内容）
-STR_AP_SHOP_BOUGHT                                              :已购买
-STR_AP_GOAL_REACHED                                             :目标达成！
-STR_AP_GOAL_HELP                                                :同时满足所有目标即可获胜。
-STR_AP_NO_MESSAGES                                              :暂无消息。
 STR_AP_NOT_IN_GAME                                              :当前不是 Archipelago 游戏。请使用“连接”加入你的槽位。
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}打开 Archipelago 窗口：任务、商店、目标和消息
 STR_AP_SUMMARY                                                  :任务 {COMMA}/{COMMA}   商店 {COMMA}/{COMMA}   物品 {COMMA}

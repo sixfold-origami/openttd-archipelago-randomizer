@@ -5574,7 +5574,6 @@ STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}サー�
 STR_AP_TAB_MISSIONS                                             :{BLACK}ミッション
 STR_AP_TAB_SHOP                                                 :{BLACK}ショップ
 STR_AP_TAB_GOAL                                                 :{BLACK}目標
-STR_AP_TAB_MESSAGES                                             :{BLACK}メッセージ
 STR_AP_TAB_CONNECTION                                           :{BLACK}接続
 STR_AP_TAB_TOOLTIP                                              :{BLACK}ウィンドウの表示内容を切り替えます
 STR_AP_FILTER_OSKTITLE                                          :ミッションを絞り込む
@@ -5589,11 +5588,6 @@ STR_AP_SHOW_DONE                                                :{BLACK}達成�
 STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}達成済みのミッションも表示します
 STR_AP_SHOW_LOCKED                                              :{BLACK}ロック中
 STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}まだ解放されていない難易度のミッションも表示します
-STR_AP_CHAT_OSKTITLE                                            :メッセージ
-STR_AP_CHAT_TOOLTIP                                             :{BLACK}マルチワールドにチャットや !hint などのコマンドを送信します
-STR_AP_SEND                                                     :{BLACK}送信
-STR_AP_SEND_TOOLTIP                                             :{BLACK}メッセージを送信します
-STR_AP_LIST_TOOLTIP                                             :{BLACK}ショップの枠をクリックすると購入します
 STR_AP_CANNOT_BUY                                               :{WHITE}このショップ枠は購入できません
 STR_AP_MISSION_VEHICLES                                         :運行中の車両を{COMMA}両にする
 STR_AP_MISSION_TRAINS                                           :運行中の列車を{COMMA}編成にする
@@ -5633,14 +5627,9 @@ STR_AP_TIER_HEADER_EXTREME                                      :極難ミッシ
 STR_AP_TIER_LOCKED                                              :(ロック中: 前の難易度のミッションをあと{COMMA}個達成)
 STR_AP_MISSION_DONE                                             :達成
 STR_AP_NO_MISSIONS                                              :該当するミッションはありません。
-STR_AP_SHOP_HELP                                                :枠をクリックすると購入します。ミッションを達成すると枠が増えます。
 STR_AP_SHOP_MORE_SLOTS                                          :ミッションを達成すると、あと{COMMA}枠が解放されます。
 STR_AP_SHOP_FOR                                                 :→
 STR_AP_SHOP_UNSCOUTED                                           :(接続すると内容が表示されます)
-STR_AP_SHOP_BOUGHT                                              :購入済み
-STR_AP_GOAL_REACHED                                             :目標達成!
-STR_AP_GOAL_HELP                                                :すべての目標を同時に満たすと勝利です。
-STR_AP_NO_MESSAGES                                              :メッセージはまだありません。
 STR_AP_NOT_IN_GAME                                              :Archipelagoのゲーム中ではありません。「接続」からスロットに参加してください。
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Archipelagoウィンドウを開きます: ミッション、ショップ、目標、メッセージ
 STR_AP_SUMMARY                                                  :ミッション {COMMA}/{COMMA}   ショップ {COMMA}/{COMMA}   アイテム {COMMA}

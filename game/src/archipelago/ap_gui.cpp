@@ -41,56 +41,37 @@
 /* Colours                                                                           */
 /* -------------------------------------------------------------------------------- */
 
-/** First palette index that is animated; such colours cycle and are unsuitable for text. */
-static constexpr int PALETTE_ANIMATED_START = 0xE3;
-
-/** The palette colour closest to an RGB colour, as a text colour. */
-static TextColour PaletteColour(uint32_t rgb)
-{
-	int r = (rgb >> 16) & 0xFF, g = (rgb >> 8) & 0xFF, b = rgb & 0xFF;
-	int best = 1;
-	long best_distance = LONG_MAX;
-	for (int i = 1; i < PALETTE_ANIMATED_START; i++) {
-		const Colour &c = _cur_palette.palette[i];
-		long dr = c.r - r, dg = c.g - g, db = c.b - b;
-		long distance = dr * dr * 2 + dg * dg * 4 + db * db * 3;
-		if (distance < best_distance) {
-			best_distance = distance;
-			best = i;
-		}
-	}
-	return static_cast<TextColour>(best | TC_IS_PALETTE_COLOUR);
-}
-
-/** The colours the Archipelago text client uses, by name. */
-static uint32_t NamedColourRgb(const std::string &name)
-{
-	static const std::pair<const char *, uint32_t> colours[] = {
-		{"black", 0x000000}, {"red", 0xEE0000}, {"green", 0x00FF7F}, {"yellow", 0xFAFAD2}, {"blue", 0x6495ED},
-		{"magenta", 0xEE00EE}, {"cyan", 0x00EEEE}, {"white", 0xFFFFFF}, {"slateblue", 0x6D8BE8}, {"plum", 0xAF99EF},
-		{"salmon", 0xFA8072}, {"orange", 0xFF7700},
-	};
-	for (const auto &[n, rgb] : colours) {
-		if (name == n) return rgb;
-	}
-	return 0xFFFFFF;
-}
-
-static TextColour KindColour(apnet::TextKind kind, const std::string &colour = {})
+/**
+ * The colour for a kind of message text in this window.
+ *
+ * These are the game's text colours closest to the Archipelago text client's colours, matching the chat box.
+ */
+static TextColour KindColour(apnet::TextKind kind)
 {
 	using apnet::TextKind;
 	switch (kind) {
-		case TextKind::PlayerSelf: return PaletteColour(0xEE00EE);
-		case TextKind::PlayerOther: return PaletteColour(0xFAFAD2);
-		case TextKind::ItemProgression: return PaletteColour(0xAF99EF);
-		case TextKind::ItemUseful: return PaletteColour(0x6D8BE8);
-		case TextKind::ItemTrap: return PaletteColour(0xFA8072);
-		case TextKind::ItemFiller: return PaletteColour(0x00EEEE);
-		case TextKind::Location: return PaletteColour(0x00FF7F);
-		case TextKind::Entrance: return PaletteColour(0x6495ED);
-		case TextKind::Colour: return PaletteColour(NamedColourRgb(colour));
-		default: return TC_WHITE;
+		case TextKind::PlayerSelf: return TC_AP_MAGENTA;
+		case TextKind::PlayerOther: return TC_YELLOW;
+		case TextKind::ItemProgression: return TC_PURPLE;
+		case TextKind::ItemUseful: return TC_BLUE;
+		case TextKind::ItemTrap: return TC_RED;
+		case TextKind::ItemFiller: return TC_LIGHT_BLUE;
+		case TextKind::Location: return TC_GREEN;
+		case TextKind::Entrance: return TC_BLUE;
+		default: return TC_BLACK;
 	}
+}
+
+/** Text for things that are unavailable or done with. */
+static TextColour DimColour()
+{
+	return TC_SILVER;
+}
+
+/** Text for things that are finished or unlocked. */
+static TextColour DoneColour()
+{
+	return TC_DARK_GREEN;
 }
 
 static TextColour ItemFlagsColour(unsigned flags)
@@ -122,11 +103,13 @@ struct ApLine {
 	std::vector<ApSegment> segments;
 	ApLineStyle style = ApLineStyle::Normal;
 	std::string right; ///< Text in the right-hand column, shown on the line's first row.
-	TextColour right_colour = TC_LIGHT_BLUE;
+	TextColour right_colour = TC_BLACK;
 	int progress = -1; ///< Progress bar fill in permille, or -1 for no bar.
 	Colours bar_colour = COLOUR_GREEN;
 	int shop_index = -1;
 	uint32_t tile = UINT32_MAX; ///< Map tile the line points at, scrolled to when the line is clicked.
+	bool selected = false; ///< Whether the line is the selected one, drawn highlighted.
+	std::string tooltip; ///< Text shown when hovering the line, if any.
 };
 
 /** A logical line consisting of one run of text. */
@@ -150,11 +133,13 @@ struct ApRow {
 	std::vector<ApRowPiece> pieces;
 	ApLineStyle style = ApLineStyle::Normal;
 	std::string right; ///< Only set on the first row of a logical line.
-	TextColour right_colour = TC_LIGHT_BLUE;
+	TextColour right_colour = TC_BLACK;
 	int progress = -1;
 	Colours bar_colour = COLOUR_GREEN;
 	int shop_index = -1;
 	uint32_t tile = UINT32_MAX;
+	bool selected = false;
+	std::string tooltip;
 	bool first = true; ///< Whether this is the first row of its logical line.
 };
 
@@ -184,6 +169,8 @@ static std::vector<ApRow> WrapLines(const std::vector<ApLine> &lines, int width,
 		row.bar_colour = line.bar_colour;
 		row.shop_index = line.shop_index;
 		row.tile = line.tile;
+		row.selected = line.selected;
+		row.tooltip = line.tooltip;
 		int x = 0;
 		for (const ApSegment &segment : line.segments) {
 			size_t start = 0;
@@ -202,6 +189,8 @@ static std::vector<ApRow> WrapLines(const std::vector<ApLine> &lines, int width,
 					row.style = line.style;
 					row.shop_index = line.shop_index;
 					row.tile = line.tile;
+					row.selected = line.selected;
+					row.tooltip = line.tooltip;
 					row.first = false;
 					x = indent;
 				}
@@ -374,10 +363,13 @@ enum ApWindowWidgets : WidgetID {
 	WID_APW_CAPTION,
 	WID_APW_TAB_MISSIONS,
 	WID_APW_TAB_SHOP,
+	WID_APW_TAB_CARGO_SEL,
+	WID_APW_TAB_CARGO,
+	WID_APW_TAB_STARS_SEL,
 	WID_APW_TAB_STARS,
+	WID_APW_TAB_RUINS_SEL,
 	WID_APW_TAB_RUINS,
 	WID_APW_TAB_GOAL,
-	WID_APW_TAB_MESSAGES,
 	WID_APW_TAB_CONNECTION,
 	WID_APW_TOP_SELECTION,
 	WID_APW_FILTER,
@@ -391,8 +383,7 @@ enum ApWindowWidgets : WidgetID {
 	WID_APW_LIST,
 	WID_APW_SCROLLBAR,
 	WID_APW_BOTTOM_SELECTION,
-	WID_APW_CHAT,
-	WID_APW_SEND,
+	WID_APW_BUY,
 	WID_APW_SUMMARY,
 };
 
@@ -403,20 +394,23 @@ enum class ApTab : uint8_t {
 	Stars,
 	Ruins,
 	Goal,
-	Messages,
+	Cargo,
 };
 
 static const std::string TIER_KEYS[] = {"easy", "medium", "hard", "extreme"};
 static const StringID TIER_HEADERS[] = {STR_AP_TIER_HEADER_EASY, STR_AP_TIER_HEADER_MEDIUM, STR_AP_TIER_HEADER_HARD, STR_AP_TIER_HEADER_EXTREME};
 /** Text colours of the tiers, matching their filter buttons. */
-static const TextColour TIER_COLOURS[] = {TC_GREEN, TC_YELLOW, TC_ORANGE, TC_RED};
+static TextColour TierColour(size_t tier)
+{
+	static const TextColour colours[] = {TC_BLACK, TC_BROWN, TC_ORANGE, TC_RED};
+	return tier == 0 ? DoneColour() : colours[tier];
+}
 /** Progress bar colours of the tiers. */
 static const Colours TIER_BAR_COLOURS[] = {COLOUR_GREEN, COLOUR_YELLOW, COLOUR_ORANGE, COLOUR_RED};
 
 struct ApWindow : Window {
 	ApTab tab = ApTab::Missions;
 	QueryString filter_editbox{256, 64};
-	QueryString chat_editbox{1024, 256};
 	int tier_filter = 0; ///< 0 for every tier, otherwise one more than the tier index.
 	bool show_done = false;
 	bool show_locked = true;
@@ -424,7 +418,7 @@ struct ApWindow : Window {
 	std::vector<ApRow> rows;
 	int layout_width = 0;
 	int right_width = 0; ///< Width of the right-hand column, including the progress bar.
-	bool follow_log = true; ///< Keep the newest message in view on the messages tab.
+	int selected_shop = -1; ///< Shop slot selected for buying, or -1.
 
 	ApWindow(WindowDesc &desc, WindowNumber number) : Window(desc)
 	{
@@ -432,9 +426,7 @@ struct ApWindow : Window {
 		this->vscroll = this->GetScrollbar(WID_APW_SCROLLBAR);
 		this->FinishInitNested(number);
 		this->querystrings[WID_APW_FILTER] = &this->filter_editbox;
-		this->querystrings[WID_APW_CHAT] = &this->chat_editbox;
 		this->filter_editbox.cancel_button = QueryString::ACTION_CLEAR;
-		this->chat_editbox.ok_button = WID_APW_SEND;
 		this->SetWidgetLoweredState(WID_APW_SHOW_LOCKED, this->show_locked);
 		this->UpdateTierButtons();
 		this->SetTab(ApTab::Missions);
@@ -445,21 +437,53 @@ struct ApWindow : Window {
 		for (int i = 0; i <= 4; i++) this->SetWidgetLoweredState(WID_APW_TIER_ALL + i, this->tier_filter == i);
 	}
 
+	/** Whether a tab has anything to show in this seed. */
+	static bool IsTabAvailable(ApTab tab)
+	{
+		const ApSlotData &data = _ap_state.slot_data;
+		switch (tab) {
+			case ApTab::Cargo: return _ap_state.active && data.cargolock;
+			case ApTab::Stars: return _ap_state.active && !data.stars.locations.empty();
+			case ApTab::Ruins: return _ap_state.active && !data.ruins.list.empty();
+			default: return true;
+		}
+	}
+
+	/** Show only the tabs the seed uses; returns whether that changed anything. */
+	bool UpdateTabVisibility()
+	{
+		bool changed = false;
+		const std::pair<WidgetID, ApTab> optional_tabs[] = {
+			{WID_APW_TAB_CARGO_SEL, ApTab::Cargo}, {WID_APW_TAB_STARS_SEL, ApTab::Stars}, {WID_APW_TAB_RUINS_SEL, ApTab::Ruins},
+		};
+		for (const auto &[selection, tab] : optional_tabs) {
+			int plane = IsTabAvailable(tab) ? 0 : SZSP_NONE;
+			NWidgetStacked *stack = this->GetWidget<NWidgetStacked>(selection);
+			if (stack->shown_plane != plane) {
+				stack->SetDisplayedPlane(plane);
+				changed = true;
+			}
+		}
+		return changed;
+	}
+
 	void SetTab(ApTab new_tab)
 	{
+		this->UpdateTabVisibility();
+		if (!IsTabAvailable(new_tab)) new_tab = ApTab::Missions;
 		this->tab = new_tab;
+		this->selected_shop = -1;
 		this->SetWidgetLoweredState(WID_APW_TAB_MISSIONS, new_tab == ApTab::Missions);
 		this->SetWidgetLoweredState(WID_APW_TAB_SHOP, new_tab == ApTab::Shop);
+		this->SetWidgetLoweredState(WID_APW_TAB_CARGO, new_tab == ApTab::Cargo);
 		this->SetWidgetLoweredState(WID_APW_TAB_STARS, new_tab == ApTab::Stars);
 		this->SetWidgetLoweredState(WID_APW_TAB_RUINS, new_tab == ApTab::Ruins);
 		this->SetWidgetLoweredState(WID_APW_TAB_GOAL, new_tab == ApTab::Goal);
-		this->SetWidgetLoweredState(WID_APW_TAB_MESSAGES, new_tab == ApTab::Messages);
 		this->GetWidget<NWidgetStacked>(WID_APW_TOP_SELECTION)->SetDisplayedPlane(new_tab == ApTab::Missions ? 0 : SZSP_HORIZONTAL);
-		this->GetWidget<NWidgetStacked>(WID_APW_BOTTOM_SELECTION)->SetDisplayedPlane(new_tab == ApTab::Messages ? 0 : SZSP_HORIZONTAL);
+		this->GetWidget<NWidgetStacked>(WID_APW_BOTTOM_SELECTION)->SetDisplayedPlane(new_tab == ApTab::Shop ? 0 : SZSP_HORIZONTAL);
 		this->ReInit();
-		this->follow_log = true;
 		this->Rebuild();
-		this->vscroll->SetPosition(new_tab == ApTab::Messages ? std::max(0, this->vscroll->GetCount() - this->vscroll->GetCapacity()) : 0);
+		this->vscroll->SetPosition(0);
 	}
 
 	std::vector<ApLine> BuildMissionLines() const
@@ -474,12 +498,12 @@ struct ApWindow : Window {
 			for (const ApMission &m : _ap_state.slot_data.missions) total += m.tier == tier;
 			if (total == 0) continue;
 
-			ApLine header = TextLine(GetString(TIER_HEADERS[t], ApMissionsDone(tier), total), open ? TIER_COLOURS[t] : TC_GREY, ApLineStyle::Header);
+			ApLine header = TextLine(GetString(TIER_HEADERS[t], ApMissionsDone(tier), total), open ? TierColour(t) : DimColour(), ApLineStyle::Header);
 			std::vector<ApLine> tier_lines;
 			if (!open && t > 0) {
 				auto it = _ap_state.slot_data.tier_unlock_count.find(TIER_KEYS[t - 1]);
 				int needed = (it == _ap_state.slot_data.tier_unlock_count.end() ? 0 : it->second) - ApMissionsDone(TIER_KEYS[t - 1]);
-				tier_lines.push_back(TextLine(GetString(STR_AP_TIER_LOCKED, needed), TC_GREY, ApLineStyle::Note));
+				tier_lines.push_back(TextLine(GetString(STR_AP_TIER_LOCKED, needed), DimColour(), ApLineStyle::Note));
 			}
 
 			if (open || this->show_locked) {
@@ -491,15 +515,15 @@ struct ApWindow : Window {
 					if (!ContainsIgnoringCase(text, filter)) continue;
 
 					ApProgress p = ApMissionProgress(m);
-					ApLine line = TextLine(text, done ? TC_DARK_GREEN : (open ? TC_WHITE : TC_GREY));
+					ApLine line = TextLine(text, done ? DoneColour() : (open ? TC_BLACK : DimColour()));
 					if (done) {
 						line.right = GetString(STR_AP_MISSION_DONE);
-						line.right_colour = TC_GREEN;
+						line.right_colour = DoneColour();
 						line.progress = 1000;
 						line.bar_colour = COLOUR_DARK_GREEN;
 					} else {
 						line.right = FormatNumber(std::min(p.current, p.target)) + " / " + FormatNumber(p.target);
-						line.right_colour = open ? TC_LIGHT_BLUE : TC_GREY;
+						line.right_colour = open ? TC_BLACK : DimColour();
 						line.progress = Permille(p.current, p.target);
 						line.bar_colour = open ? TIER_BAR_COLOURS[t] : COLOUR_GREY;
 					}
@@ -510,39 +534,50 @@ struct ApWindow : Window {
 			lines.push_back(std::move(header));
 			lines.insert(lines.end(), tier_lines.begin(), tier_lines.end());
 		}
-		if (lines.empty()) lines.push_back(TextLine(GetString(STR_AP_NO_MISSIONS), TC_GREY, ApLineStyle::Note));
+		if (lines.empty()) lines.push_back(TextLine(GetString(STR_AP_NO_MISSIONS), DimColour(), ApLineStyle::Note));
 		return lines;
 	}
 
 	std::vector<ApLine> BuildShopLines() const
 	{
-		std::vector<ApLine> lines;
 		const auto &shop = _ap_state.slot_data.shop;
-		Money cash = GetAvailableMoney(_local_company);
-		lines.push_back(TextLine(GetString(STR_AP_SHOP_HELP), TC_GOLD, ApLineStyle::Note));
+		const std::string help = GetString(STR_AP_SHOP_HELP);
+		std::vector<ApLine> lines;
+		ApLine header = TextLine(GetString(STR_AP_SHOP_HEADER_SHOP), TC_BLACK, ApLineStyle::Header);
+		header.tooltip = help;
+		lines.push_back(std::move(header));
+		/* Bought items get their own section at the bottom so the list opens on what can still be bought. */
+		std::vector<ApLine> bought_lines;
 		for (size_t i = 0; i < shop.size(); i++) {
 			if (!ApIsShopSlotVisible(i)) {
-				lines.push_back(TextLine(GetString(STR_AP_SHOP_MORE_SLOTS, static_cast<int>(shop.size() - i)), TC_GREY, ApLineStyle::Note));
+				ApLine more = TextLine(GetString(STR_AP_SHOP_MORE_SLOTS, static_cast<int>(shop.size() - i)), DimColour(), ApLineStyle::Note);
+				more.tooltip = help;
+				lines.push_back(std::move(more));
 				break;
 			}
 			ApLine line;
 			line.shop_index = static_cast<int>(i);
 			bool bought = ApIsShopSlotBought(i);
 			if (const ApScoutInfo *scout = ApGetScout(shop[i].location); scout != nullptr) {
-				line.segments.push_back({scout->item_name, bought ? TC_GREY : ItemFlagsColour(scout->flags)});
-				line.segments.push_back({" " + GetString(STR_AP_SHOP_FOR) + " ", TC_GREY});
-				line.segments.push_back({scout->player_name, bought ? TC_GREY : KindColour(scout->for_self ? apnet::TextKind::PlayerSelf : apnet::TextKind::PlayerOther)});
+				line.segments.push_back({scout->item_name, bought ? DimColour() : ItemFlagsColour(scout->flags)});
+				line.segments.push_back({" " + GetString(STR_AP_SHOP_FOR) + " ", bought ? DimColour() : TC_BLACK});
+				line.segments.push_back({scout->player_name, bought ? DimColour() : KindColour(scout->for_self ? apnet::TextKind::PlayerSelf : apnet::TextKind::PlayerOther)});
 			} else {
-				line.segments.push_back({GetString(STR_AP_SHOP_UNSCOUTED), TC_GREY});
+				line.segments.push_back({GetString(STR_AP_SHOP_UNSCOUTED), DimColour()});
 			}
+			line.selected = this->selected_shop == static_cast<int>(i);
 			if (bought) {
-				line.right = GetString(STR_AP_SHOP_BOUGHT);
-				line.right_colour = TC_DARK_GREEN;
+				bought_lines.push_back(std::move(line));
 			} else {
 				line.right = FormatMoney(shop[i].price);
-				line.right_colour = cash >= Money(shop[i].price) ? TC_GREEN : TC_RED;
+				line.right_colour = TC_YELLOW;
+				line.tooltip = help;
+				lines.push_back(std::move(line));
 			}
-			lines.push_back(std::move(line));
+		}
+		if (!bought_lines.empty()) {
+			lines.push_back(TextLine(GetString(STR_AP_SHOP_HEADER_BOUGHT), TC_BLACK, ApLineStyle::Header));
+			for (ApLine &line : bought_lines) lines.push_back(std::move(line));
 		}
 		return lines;
 	}
@@ -552,36 +587,34 @@ struct ApWindow : Window {
 		std::vector<ApLine> lines;
 		const ApStarsData &data = _ap_state.slot_data.stars;
 		if (data.locations.empty()) {
-			lines.push_back(TextLine(GetString(STR_AP_STARS_NONE), TC_GREY, ApLineStyle::Note));
+			lines.push_back(TextLine(GetString(STR_AP_STARS_NONE), DimColour(), ApLineStyle::Note));
 			return lines;
 		}
 
-		ApLine header = TextLine(GetString(STR_AP_STARS_HEADER), TC_GOLD, ApLineStyle::Header);
+		ApLine header = TextLine(GetString(STR_AP_STARS_HEADER), TC_BLACK, ApLineStyle::Header);
 		lines.push_back(std::move(header));
-		ApLine collected = TextLine(GetString(STR_AP_STARS_COLLECTED), TC_WHITE);
+		ApLine collected = TextLine(GetString(STR_AP_STARS_COLLECTED), TC_BLACK);
 		collected.right = FormatNumber(ApStarsCollected()) + " / " + FormatNumber(static_cast<int64_t>(data.locations.size()));
-		collected.right_colour = TC_LIGHT_BLUE;
 		collected.progress = Permille(ApStarsCollected(), static_cast<int64_t>(data.locations.size()));
 		collected.bar_colour = COLOUR_YELLOW;
 		lines.push_back(std::move(collected));
-		ApLine on_map = TextLine(GetString(STR_AP_STARS_ON_MAP), TC_WHITE);
+		ApLine on_map = TextLine(GetString(STR_AP_STARS_ON_MAP), TC_BLACK);
 		on_map.right = FormatNumber(static_cast<int64_t>(_ap_state.stars.size()));
-		on_map.right_colour = TC_LIGHT_BLUE;
 		lines.push_back(std::move(on_map));
 
 		static const StringID hints[] = {STR_AP_STARS_VISIBILITY_0, STR_AP_STARS_VISIBILITY_1, STR_AP_STARS_VISIBILITY_2, STR_AP_STARS_VISIBILITY_3};
 		int level = std::min<int>(ApStarVisibility(), std::size(hints) - 1);
-		lines.push_back(TextLine(GetString(hints[level]), TC_GREY, ApLineStyle::Note));
+		lines.push_back(TextLine(GetString(hints[level]), DimColour(), ApLineStyle::Note));
 
 		if (level >= 3) {
-			lines.push_back(TextLine(GetString(STR_AP_STARS_LIST_HEADER), TC_GOLD, ApLineStyle::Header));
+			lines.push_back(TextLine(GetString(STR_AP_STARS_LIST_HEADER), TC_BLACK, ApLineStyle::Header));
 			for (const ApStar &star : _ap_state.stars) {
 				TileIndex tile{star.tile};
 				const Town *town = ClosestTownFromTile(tile, UINT_MAX);
-				ApLine line = TextLine(town != nullptr ? GetString(STR_AP_STARS_NEAR_TOWN, town->index) : GetString(STR_AP_STARS_SOMEWHERE), TC_YELLOW);
+				ApLine line = TextLine(town != nullptr ? GetString(STR_AP_STARS_NEAR_TOWN, town->index) : GetString(STR_AP_STARS_SOMEWHERE), TC_BLACK);
 				line.tile = star.tile;
 				line.right = fmt::format("{}, {}", TileX(tile), TileY(tile));
-				line.right_colour = TC_GREY;
+				line.right_colour = DimColour();
 				lines.push_back(std::move(line));
 			}
 		}
@@ -593,15 +626,15 @@ struct ApWindow : Window {
 		std::vector<ApLine> lines;
 		const ApRuinsData &data = _ap_state.slot_data.ruins;
 		if (data.list.empty()) {
-			lines.push_back(TextLine(GetString(STR_AP_RUINS_NONE), TC_GREY, ApLineStyle::Note));
+			lines.push_back(TextLine(GetString(STR_AP_RUINS_NONE), DimColour(), ApLineStyle::Note));
 			return lines;
 		}
-		ApLine excavated = TextLine(GetString(STR_AP_RUINS_EXCAVATED), TC_WHITE);
+		ApLine excavated = TextLine(GetString(STR_AP_RUINS_EXCAVATED), TC_BLACK);
 		excavated.right = FormatNumber(ApRuinsExcavated()) + " / " + FormatNumber(static_cast<int64_t>(data.list.size()));
 		excavated.progress = Permille(ApRuinsExcavated(), static_cast<int64_t>(data.list.size()));
 		excavated.bar_colour = COLOUR_BROWN;
 		lines.push_back(std::move(excavated));
-		lines.push_back(TextLine(GetString(STR_AP_RUINS_HELP), TC_GREY, ApLineStyle::Note));
+		lines.push_back(TextLine(GetString(STR_AP_RUINS_HELP), DimColour(), ApLineStyle::Note));
 
 		for (const ApRuin &ruin : _ap_state.ruins) {
 			const ApRuinData *ruin_data = nullptr;
@@ -611,7 +644,7 @@ struct ApWindow : Window {
 			if (ruin_data == nullptr) continue;
 			TileIndex tile{ruin.tile};
 			const Town *town = ClosestTownFromTile(tile, UINT_MAX);
-			ApLine header = TextLine(town != nullptr ? GetString(STR_AP_RUINS_NEAR_TOWN, town->index) : GetString(STR_AP_RUINS_SOMEWHERE), TC_GOLD, ApLineStyle::Header);
+			ApLine header = TextLine(town != nullptr ? GetString(STR_AP_RUINS_NEAR_TOWN, town->index) : GetString(STR_AP_RUINS_SOMEWHERE), TC_BLACK, ApLineStyle::Header);
 			header.tile = ruin.tile;
 			lines.push_back(std::move(header));
 			for (size_t i = 0; i < ruin_data->cargo.size(); i++) {
@@ -624,10 +657,10 @@ struct ApWindow : Window {
 				CargoType cargo = GetCargoTypeByLabel(label);
 				std::string name = IsValidCargoType(cargo) ? GetString(CargoSpec::Get(cargo)->name) : ruin_data->cargo[i].first;
 				bool done = delivered >= needed;
-				ApLine line = TextLine(name, done ? TC_DARK_GREEN : TC_WHITE);
+				ApLine line = TextLine(name, done ? DoneColour() : TC_BLACK);
 				line.tile = ruin.tile;
 				line.right = FormatNumber(delivered) + " / " + FormatNumber(needed);
-				line.right_colour = done ? TC_GREEN : TC_LIGHT_BLUE;
+				line.right_colour = done ? DoneColour() : TC_BLACK;
 				line.progress = Permille(delivered, needed);
 				line.bar_colour = done ? COLOUR_DARK_GREEN : COLOUR_BROWN;
 				lines.push_back(std::move(line));
@@ -636,32 +669,61 @@ struct ApWindow : Window {
 		return lines;
 	}
 
-	std::vector<ApLine> BuildGoalLines() const
+	std::vector<ApLine> BuildCargoLines() const
 	{
+		struct Entry {
+			std::string name;
+			bool unlocked;
+		};
+		std::vector<Entry> entries;
+		for (const auto &[item, label] : _ap_state.slot_data.cargo_items) {
+			uint32_t raw = 0;
+			for (size_t c = 0; c < 4; c++) raw = (raw << 8) | static_cast<uint8_t>(c < label.size() ? label[c] : ' ');
+			CargoType cargo = GetCargoTypeByLabel(CargoLabel{raw});
+			entries.push_back({IsValidCargoType(cargo) ? GetString(CargoSpec::Get(cargo)->name) : label, ApItemCount(item) > 0});
+		}
+		std::sort(entries.begin(), entries.end(), [](const Entry &a, const Entry &b) { return a.name < b.name; });
+		int unlocked = static_cast<int>(std::count_if(entries.begin(), entries.end(), [](const Entry &e) { return e.unlocked; }));
+
 		std::vector<ApLine> lines;
-		lines.push_back(TextLine(_ap_state.goal_reached ? GetString(STR_AP_GOAL_REACHED) : GetString(STR_AP_GOAL_HELP, Money(_ap_state.slot_data.goal.monument_cost)), _ap_state.goal_reached ? TC_GREEN : TC_GOLD, ApLineStyle::Header));
-		for (const ApGoalPart &part : ApGoalProgress()) {
-			bool met = part.progress.current >= part.progress.target;
-			ApLine line = TextLine(part.name, met ? TC_GREEN : TC_WHITE);
-			line.right = part.is_money ? FormatMoney(part.progress.current) + " / " + FormatMoney(part.progress.target)
-					: FormatNumber(part.progress.current) + " / " + FormatNumber(part.progress.target);
-			line.right_colour = met ? TC_GREEN : TC_ORANGE;
-			line.progress = Permille(part.progress.current, part.progress.target);
-			line.bar_colour = met ? COLOUR_GREEN : COLOUR_ORANGE;
-			lines.push_back(std::move(line));
+		ApLine summary = TextLine(GetString(STR_AP_CARGO_UNLOCKED_COUNT), TC_BLACK);
+		summary.right = FormatNumber(unlocked) + " / " + FormatNumber(static_cast<int64_t>(entries.size()));
+		summary.progress = Permille(unlocked, static_cast<int64_t>(entries.size()));
+		lines.push_back(std::move(summary));
+		for (bool want_unlocked : {true, false}) {
+			lines.push_back(TextLine(GetString(want_unlocked ? STR_AP_CARGO_HEADER_UNLOCKED : STR_AP_CARGO_HEADER_LOCKED), TC_BLACK, ApLineStyle::Header));
+			for (const Entry &e : entries) {
+				if (e.unlocked != want_unlocked) continue;
+				lines.push_back(TextLine(e.name, e.unlocked ? TC_BLACK : DimColour()));
+			}
 		}
 		return lines;
 	}
 
-	std::vector<ApLine> BuildMessageLines() const
+	std::vector<ApLine> BuildGoalLines() const
 	{
 		std::vector<ApLine> lines;
-		for (const ApLogLine &log : ApGetLog()) {
-			ApLine line;
-			for (const apnet::TextPart &part : log.parts) line.segments.push_back({part.text, KindColour(part.kind, part.colour)});
+		for (const ApGoalPart &part : ApGoalProgress()) {
+			bool met = part.progress.current >= part.progress.target;
+			ApLine line = TextLine(part.name, met ? DoneColour() : TC_BLACK);
+			line.right = part.is_money ? FormatMoney(part.progress.current) + " / " + FormatMoney(part.progress.target)
+					: FormatNumber(part.progress.current) + " / " + FormatNumber(part.progress.target);
+			line.right_colour = met ? DoneColour() : TC_BLACK;
+			line.progress = Permille(part.progress.current, part.progress.target);
+			line.bar_colour = met ? COLOUR_GREEN : COLOUR_ORANGE;
 			lines.push_back(std::move(line));
 		}
-		if (lines.empty()) lines.push_back(TextLine(GetString(STR_AP_NO_MESSAGES), TC_GREY, ApLineStyle::Note));
+
+		/* The monument gets a section of its own, since building it is what wins once the targets above are met. */
+		const std::string help = GetString(STR_AP_GOAL_TOOLTIP, Money(_ap_state.slot_data.goal.monument_cost));
+		ApLine rule = TextLine({}, TC_BLACK, ApLineStyle::Header);
+		rule.tooltip = help;
+		lines.push_back(std::move(rule));
+		ApLine monument = TextLine(GetString(STR_AP_GOAL_FINAL), TC_BLACK);
+		monument.right = GetString(_ap_state.goal_reached ? STR_AP_GOAL_YES : STR_AP_GOAL_NOT_YET);
+		monument.right_colour = _ap_state.goal_reached ? TC_GREEN : TC_YELLOW;
+		monument.tooltip = help;
+		lines.push_back(std::move(monument));
 		return lines;
 	}
 
@@ -672,8 +734,8 @@ struct ApWindow : Window {
 		this->layout_width = static_cast<int>(list->current_x) - WidgetDimensions::scaled.framerect.Horizontal();
 
 		std::vector<ApLine> lines;
-		if (!_ap_state.active && this->tab != ApTab::Messages) {
-			lines.push_back(TextLine(GetString(STR_AP_NOT_IN_GAME), TC_GREY, ApLineStyle::Note));
+		if (!_ap_state.active) {
+			lines.push_back(TextLine(GetString(STR_AP_NOT_IN_GAME), DimColour(), ApLineStyle::Note));
 		} else {
 			switch (this->tab) {
 				case ApTab::Missions: lines = this->BuildMissionLines(); break;
@@ -681,9 +743,10 @@ struct ApWindow : Window {
 				case ApTab::Stars: lines = this->BuildStarLines(); break;
 				case ApTab::Ruins: lines = this->BuildRuinLines(); break;
 				case ApTab::Goal: lines = this->BuildGoalLines(); break;
-				case ApTab::Messages: lines = this->BuildMessageLines(); break;
+				case ApTab::Cargo: lines = this->BuildCargoLines(); break;
 			}
 		}
+		this->SetWidgetDisabledState(WID_APW_BUY, !this->CanBuySelected());
 
 		/* The right-hand column is as wide as its widest entry, plus room for a bar when any line has one. */
 		int text_width = 0;
@@ -697,17 +760,27 @@ struct ApWindow : Window {
 
 		this->rows = WrapLines(lines, std::max(1, this->layout_width), this->right_width);
 
-		bool at_bottom = this->vscroll->GetPosition() + this->vscroll->GetCapacity() >= this->vscroll->GetCount();
 		this->vscroll->SetCount(this->rows.size());
-		if (this->tab == ApTab::Messages && this->follow_log && at_bottom) {
-			this->vscroll->SetPosition(std::max<int>(0, static_cast<int>(this->rows.size()) - this->vscroll->GetCapacity()));
-		}
 		this->SetDirty();
+	}
+
+	/** Whether the selected shop slot can be bought right now. */
+	bool CanBuySelected() const
+	{
+		const auto &shop = _ap_state.slot_data.shop;
+		if (this->selected_shop < 0 || static_cast<size_t>(this->selected_shop) >= shop.size()) return false;
+		size_t index = static_cast<size_t>(this->selected_shop);
+		return ApIsShopSlotVisible(index) && !ApIsShopSlotBought(index) && GetAvailableMoney(_local_company) >= Money(shop[index].price);
 	}
 
 	std::string GetWidgetString(WidgetID widget, StringID stringid) const override
 	{
 		if (widget == WID_APW_CAPTION) return GetString(STR_AP_WINDOW_CAPTION);
+		if (widget == WID_APW_BUY) {
+			const auto &shop = _ap_state.slot_data.shop;
+			if (this->selected_shop < 0 || static_cast<size_t>(this->selected_shop) >= shop.size()) return GetString(STR_AP_SHOP_BUY_NOTHING);
+			return GetString(STR_AP_SHOP_BUY, Money(shop[this->selected_shop].price));
+		}
 		return this->Window::GetWidgetString(widget, stringid);
 	}
 
@@ -753,8 +826,6 @@ struct ApWindow : Window {
 		}
 		if (widget != WID_APW_LIST) return;
 
-		/* A black background keeps the light Archipelago text colours readable. */
-		GfxFillRect(r.Shrink(WidgetDimensions::scaled.bevel), PC_BLACK);
 		Rect tr = r.Shrink(WidgetDimensions::scaled.framerect);
 		const int line_height = this->resize.step_height;
 		const int text_offset = (line_height - GetCharacterHeight(FS_NORMAL)) / 2;
@@ -776,22 +847,23 @@ struct ApWindow : Window {
 					int bar_right = text_left - gap;
 					int bar_left = bar_right - bar_width;
 					int bar_top = tr.top + (line_height - bar_height) / 2;
-					GfxFillRect(bar_left, bar_top, bar_right, bar_top + bar_height - 1, PC_DARK_GREY);
+					GfxFillRect(bar_left, bar_top, bar_right, bar_top + bar_height - 1, GREY_SCALE(12));
 					int fill = (bar_right - bar_left) * row.progress / 1000;
 					if (fill > 0) GfxFillRect(bar_left, bar_top, bar_left + fill, bar_top + bar_height - 1, GetColourGradient(row.bar_colour, SHADE_LIGHTER));
 				}
 				right_edge = tr.right - this->right_width;
 			}
 
-			int x_offset = row.style == ApLineStyle::Normal && this->tab != ApTab::Messages ? WidgetDimensions::scaled.hsep_indent : 0;
+			int x_offset = row.style == ApLineStyle::Normal ? WidgetDimensions::scaled.hsep_indent : 0;
 			int text_end = tr.left;
 			for (const ApRowPiece &piece : row.pieces) {
-				text_end = DrawString(tr.left + x_offset + piece.x, right_edge, y, piece.text, piece.colour);
+				/* Selected lines are white like the game's own lists. */
+				text_end = DrawString(tr.left + x_offset + piece.x, right_edge, y, piece.text, row.selected ? TC_WHITE : piece.colour);
 			}
 			if (row.style == ApLineStyle::Header && row.first) {
 				/* A rule after the title separates the sections. */
 				int rule_y = tr.top + line_height / 2;
-				if (text_end + gap < tr.right) GfxFillRect(text_end + gap, rule_y, tr.right, rule_y, PC_DARK_GREY);
+				if (text_end + gap < right_edge) GfxFillRect(text_end + gap, rule_y, right_edge, rule_y, PC_DARK_GREY);
 			}
 			tr.top += line_height;
 		}
@@ -803,15 +875,24 @@ struct ApWindow : Window {
 		this->Rebuild();
 	}
 
+	bool OnTooltip(Point pt, WidgetID widget, TooltipCloseCondition close_cond) override
+	{
+		if (widget != WID_APW_LIST) return false;
+		auto it = this->vscroll->GetScrolledItemFromWidget(this->rows, pt.y, this, WID_APW_LIST, WidgetDimensions::scaled.framerect.top);
+		if (it == this->rows.end() || it->tooltip.empty()) return false;
+		GuiShowTooltips(this, GetEncodedString(STR_JUST_RAW_STRING, it->tooltip), close_cond);
+		return true;
+	}
+
 	void OnClick([[maybe_unused]] Point pt, WidgetID widget, [[maybe_unused]] int click_count) override
 	{
 		switch (widget) {
 			case WID_APW_TAB_MISSIONS: this->SetTab(ApTab::Missions); break;
 			case WID_APW_TAB_SHOP: this->SetTab(ApTab::Shop); break;
+			case WID_APW_TAB_CARGO: this->SetTab(ApTab::Cargo); break;
 			case WID_APW_TAB_STARS: this->SetTab(ApTab::Stars); break;
 			case WID_APW_TAB_RUINS: this->SetTab(ApTab::Ruins); break;
 			case WID_APW_TAB_GOAL: this->SetTab(ApTab::Goal); break;
-			case WID_APW_TAB_MESSAGES: this->SetTab(ApTab::Messages); break;
 			case WID_APW_TAB_CONNECTION: ShowApConnectWindow(); break;
 
 			case WID_APW_TIER_ALL: case WID_APW_TIER_EASY: case WID_APW_TIER_MEDIUM: case WID_APW_TIER_HARD: case WID_APW_TIER_EXTREME:
@@ -840,19 +921,20 @@ struct ApWindow : Window {
 					break;
 				}
 				if (this->tab != ApTab::Shop || it->shop_index < 0) break;
-				std::string error = ApBuyShopSlot(it->shop_index);
+				this->selected_shop = it->shop_index;
+				this->Rebuild();
+				this->SetWidgetDirty(WID_APW_BUY);
+				break;
+			}
+
+			case WID_APW_BUY: {
+				if (this->selected_shop < 0) break;
+				std::string error = ApBuyShopSlot(this->selected_shop);
 				if (!error.empty()) {
 					ShowErrorMessage(GetEncodedString(STR_AP_CANNOT_BUY), GetEncodedString(STR_JUST_RAW_STRING, error), WL_INFO);
 				}
 				this->Rebuild();
-				break;
-			}
-
-			case WID_APW_SEND: {
-				std::string text{this->chat_editbox.text.GetText()};
-				if (!text.empty()) ApSay(text);
-				this->chat_editbox.text.Assign("");
-				this->SetWidgetDirty(WID_APW_CHAT);
+				this->SetWidgetDirty(WID_APW_BUY);
 				break;
 			}
 		}
@@ -863,21 +945,21 @@ struct ApWindow : Window {
 		if (widget == WID_APW_FILTER) this->Rebuild();
 	}
 
-	void OnScrollbarScroll([[maybe_unused]] WidgetID widget) override
-	{
-		this->follow_log = this->vscroll->GetPosition() + this->vscroll->GetCapacity() >= this->vscroll->GetCount();
-	}
-
 	void OnInvalidateData([[maybe_unused]] int data = 0, [[maybe_unused]] bool gui_scope = true) override
 	{
 		if (!gui_scope) return;
+		/* Connecting to a different seed can change which tabs there are. */
+		if (this->UpdateTabVisibility() || !IsTabAvailable(this->tab)) {
+			this->SetTab(IsTabAvailable(this->tab) ? this->tab : ApTab::Missions);
+			return;
+		}
 		this->SetWidgetDirty(WID_APW_SUMMARY);
 		this->Rebuild();
 	}
 
 	/** Progress and money change continuously while the game runs, so keep the numbers fresh. */
 	const IntervalTimer<TimerWindow> refresh_interval = {std::chrono::seconds(1), [this](auto) {
-		if (this->tab != ApTab::Messages) this->Rebuild();
+		this->Rebuild();
 		this->SetWidgetDirty(WID_APW_SUMMARY);
 	}};
 };
@@ -894,10 +976,16 @@ static constexpr std::initializer_list<NWidgetPart> _nested_ap_window_widgets = 
 		NWidget(NWID_HORIZONTAL, NWidContainerFlag::EqualSize), SetPadding(WidgetDimensions::unscaled.framerect), SetPIP(0, WidgetDimensions::unscaled.hsep_normal, 0),
 			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_MISSIONS), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_MISSIONS, STR_AP_TAB_TOOLTIP),
 			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_SHOP), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_SHOP, STR_AP_TAB_TOOLTIP),
-			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_STARS), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_STARS, STR_AP_TAB_TOOLTIP),
-			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_RUINS), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_RUINS, STR_AP_TAB_TOOLTIP),
+			NWidget(NWID_SELECTION, INVALID_COLOUR, WID_APW_TAB_CARGO_SEL),
+				NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_CARGO), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_CARGO, STR_AP_TAB_TOOLTIP),
+			EndContainer(),
+			NWidget(NWID_SELECTION, INVALID_COLOUR, WID_APW_TAB_STARS_SEL),
+				NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_STARS), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_STARS, STR_AP_TAB_TOOLTIP),
+			EndContainer(),
+			NWidget(NWID_SELECTION, INVALID_COLOUR, WID_APW_TAB_RUINS_SEL),
+				NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_RUINS), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_RUINS, STR_AP_TAB_TOOLTIP),
+			EndContainer(),
 			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_GOAL), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_GOAL, STR_AP_TAB_TOOLTIP),
-			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_MESSAGES), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_MESSAGES, STR_AP_TAB_TOOLTIP),
 			NWidget(WWT_PUSHTXTBTN, COLOUR_BROWN, WID_APW_TAB_CONNECTION), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_CONNECTION, STR_AP_TAB_TOOLTIP),
 		EndContainer(),
 		NWidget(NWID_SELECTION, INVALID_COLOUR, WID_APW_TOP_SELECTION),
@@ -910,10 +998,10 @@ static constexpr std::initializer_list<NWidgetPart> _nested_ap_window_widgets = 
 					NWidget(WWT_TEXTBTN, COLOUR_RED, WID_APW_TIER_EXTREME), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TIER_EXTREME, STR_AP_TIER_TOOLTIP),
 				EndContainer(),
 				NWidget(NWID_HORIZONTAL), SetPIP(0, WidgetDimensions::unscaled.hsep_normal, 0),
+					NWidget(WWT_TEXTBTN, COLOUR_GREY, WID_APW_SHOW_DONE), SetFill(0, 1), SetStringTip(STR_AP_SHOW_DONE, STR_AP_SHOW_DONE_TOOLTIP),
+					NWidget(WWT_TEXTBTN, COLOUR_GREY, WID_APW_SHOW_LOCKED), SetFill(0, 1), SetStringTip(STR_AP_SHOW_LOCKED, STR_AP_SHOW_LOCKED_TOOLTIP),
 					NWidget(WWT_EDITBOX, COLOUR_GREY, WID_APW_FILTER), SetMinimalSize(120, 0), SetFill(1, 0), SetResize(1, 0),
 							SetStringTip(STR_AP_FILTER_OSKTITLE, STR_AP_FILTER_TOOLTIP),
-					NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_SHOW_DONE), SetFill(0, 1), SetStringTip(STR_AP_SHOW_DONE, STR_AP_SHOW_DONE_TOOLTIP),
-					NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_SHOW_LOCKED), SetFill(0, 1), SetStringTip(STR_AP_SHOW_LOCKED, STR_AP_SHOW_LOCKED_TOOLTIP),
 				EndContainer(),
 			EndContainer(),
 		EndContainer(),
@@ -923,13 +1011,7 @@ static constexpr std::initializer_list<NWidgetPart> _nested_ap_window_widgets = 
 		NWidget(NWID_VSCROLLBAR, COLOUR_BROWN, WID_APW_SCROLLBAR),
 	EndContainer(),
 	NWidget(NWID_SELECTION, INVALID_COLOUR, WID_APW_BOTTOM_SELECTION),
-		NWidget(WWT_PANEL, COLOUR_BROWN),
-			NWidget(NWID_HORIZONTAL), SetPadding(WidgetDimensions::unscaled.framerect), SetPIP(0, WidgetDimensions::unscaled.hsep_normal, 0),
-				NWidget(WWT_EDITBOX, COLOUR_GREY, WID_APW_CHAT), SetMinimalSize(120, 0), SetFill(1, 0), SetResize(1, 0),
-						SetStringTip(STR_AP_CHAT_OSKTITLE, STR_AP_CHAT_TOOLTIP),
-				NWidget(WWT_PUSHTXTBTN, COLOUR_BROWN, WID_APW_SEND), SetFill(0, 1), SetStringTip(STR_AP_SEND, STR_AP_SEND_TOOLTIP),
-			EndContainer(),
-		EndContainer(),
+		NWidget(WWT_PUSHTXTBTN, COLOUR_BROWN, WID_APW_BUY), SetFill(1, 0), SetResize(1, 0), SetToolTip(STR_AP_SHOP_BUY_TOOLTIP),
 	EndContainer(),
 	NWidget(NWID_HORIZONTAL),
 		NWidget(WWT_PANEL, COLOUR_BROWN, WID_APW_SUMMARY), SetFill(1, 0), SetResize(1, 0), EndContainer(),
@@ -952,7 +1034,7 @@ void ShowApWindow(int tab)
 	}
 	ApWindow *w = AllocateWindowDescFront<ApWindow>(_ap_window_desc, 0);
 	if (w == nullptr) w = dynamic_cast<ApWindow *>(FindWindowById(WC_ARCHIPELAGO, 0));
-	if (w != nullptr && tab >= 0 && tab <= static_cast<int>(ApTab::Messages)) w->SetTab(static_cast<ApTab>(tab));
+	if (w != nullptr && tab >= 0 && tab <= static_cast<int>(ApTab::Cargo)) w->SetTab(static_cast<ApTab>(tab));
 }
 
 bool ApOnRuinTileClicked(TileIndex tile)

@@ -17,7 +17,7 @@ void ShowApConnectWindow();
 
 /**
  * Open the window with missions, shop, goal and messages; falls back to the connect window outside a game.
- * @param tab The tab to show: 0 missions, 1 shop, 2 stars, 3 ruins, 4 goal, 5 messages, 6 the connection window; negative keeps the current one.
+ * @param tab The tab to show: 0 missions, 1 shop, 2 stars, 3 ruins, 4 goal, 5 cargo, 6 the connection window; negative keeps the current one.
  */
 void ShowApWindow(int tab = -1);
 

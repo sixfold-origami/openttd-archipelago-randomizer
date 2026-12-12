@@ -18,11 +18,15 @@
 #include "../3rdparty/nlohmann/json.hpp"
 #include "../company_base.h"
 #include "../console_func.h"
+#include "../core/utf8.hpp"
 #include "../debug.h"
 #include "../fileio_func.h"
 #include "../ini_type.h"
+#include "../network/network_func.h"
 #include "../openttd.h"
 #include "../saveload/saveload.h"
+#include "../settings_type.h"
+#include "../table/control_codes.h"
 #include "../timer/timer.h"
 #include "../timer/timer_game_realtime.h"
 #include "../viewport_func.h"
@@ -39,7 +43,6 @@ using json = nlohmann::json;
 /** Game name the Archipelago world registers under. */
 static const std::string AP_GAME_NAME = "OpenTTD";
 static const char *AP_CONFIG_FILE = "archipelago.cfg";
-static const size_t AP_LOG_LIMIT = 500;
 
 /** Repaint every Archipelago window; defined with the windows. */
 extern void ApInvalidateWindows();
@@ -67,7 +70,6 @@ static std::optional<ApPendingGame> _ap_pending;
 
 /** Every item the server has sent this connection, by index. */
 static std::vector<apnet::NetworkItem> _ap_received;
-static std::deque<ApLogLine> _ap_log;
 static bool _ap_death_link_pending_kill = false;
 static double _ap_last_death_link_sent = 0;
 
@@ -123,26 +125,63 @@ void ApSaveConnectionSettings()
 /* Log                                                                               */
 /* -------------------------------------------------------------------------------- */
 
+/**
+ * The standard text colour closest to the one the Archipelago text client uses for part of a message.
+ *
+ * The chat box can only switch between the game's standard text colours within a message.
+ */
+static StringControlCode ChatColourCode(const apnet::TextPart &part)
+{
+	using apnet::TextKind;
+	switch (part.kind) {
+		case TextKind::PlayerSelf: return SCC_AP_MAGENTA;
+		case TextKind::PlayerOther: return SCC_YELLOW;
+		case TextKind::ItemProgression: return SCC_PURPLE;
+		case TextKind::ItemUseful: return SCC_BLUE;
+		case TextKind::ItemTrap: return SCC_RED;
+		case TextKind::ItemFiller: return SCC_LTBLUE;
+		case TextKind::Location: return SCC_GREEN;
+		case TextKind::Entrance: return SCC_BLUE;
+		case TextKind::Colour: {
+			static const std::pair<const char *, StringControlCode> colours[] = {
+				{"black", SCC_BLACK}, {"red", SCC_RED}, {"green", SCC_GREEN}, {"yellow", SCC_YELLOW}, {"blue", SCC_BLUE},
+				{"magenta", SCC_AP_MAGENTA}, {"cyan", SCC_LTBLUE}, {"white", SCC_WHITE}, {"slateblue", SCC_BLUE},
+				{"plum", SCC_PURPLE}, {"salmon", SCC_RED}, {"orange", SCC_ORANGE},
+			};
+			for (const auto &[name, code] : colours) {
+				if (part.colour == name) return code;
+			}
+			return SCC_WHITE;
+		}
+		default: return SCC_WHITE;
+	}
+}
+
+/** Show a message in the chat box at the bottom of the screen, where multiplayer chat appears. */
+static void ShowInChatBox(const ApLogLine &line)
+{
+	if (_game_mode != GM_NORMAL) return;
+	std::string text;
+	for (const auto &part : line.parts) {
+		auto [buf, len] = EncodeUtf8(ChatColourCode(part));
+		text.append(buf, len);
+		text += part.text;
+	}
+	NetworkAddChatMessage(TC_WHITE, _settings_client.gui.network_chat_timeout, text);
+}
+
 static void AddLogLine(ApLogLine line)
 {
 	std::string plain;
 	for (const auto &part : line.parts) plain += part.text;
 	IConsolePrint(CC_INFO, "[AP] {}", plain);
 	Debug(misc, 1, "[archipelago] {}", plain);
-
-	_ap_log.push_back(std::move(line));
-	while (_ap_log.size() > AP_LOG_LIMIT) _ap_log.pop_front();
-	ApInvalidateWindows();
+	ShowInChatBox(line);
 }
 
 void ApLog(const std::string &text)
 {
 	AddLogLine({{apnet::TextPart{apnet::TextKind::Plain, text, {}}}});
-}
-
-const std::deque<ApLogLine> &ApGetLog()
-{
-	return _ap_log;
 }
 
 /* -------------------------------------------------------------------------------- */

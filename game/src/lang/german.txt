@@ -5995,7 +5995,6 @@ STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}Verbindu
 STR_AP_TAB_MISSIONS                                             :{BLACK}Missionen
 STR_AP_TAB_SHOP                                                 :{BLACK}Laden
 STR_AP_TAB_GOAL                                                 :{BLACK}Ziel
-STR_AP_TAB_MESSAGES                                             :{BLACK}Nachrichten
 STR_AP_TAB_CONNECTION                                           :{BLACK}Verbindung
 STR_AP_TAB_TOOLTIP                                              :{BLACK}Wählen, was das Fenster anzeigt
 STR_AP_FILTER_OSKTITLE                                          :Missionen filtern
@@ -6010,11 +6009,6 @@ STR_AP_SHOW_DONE                                                :{BLACK}Erledigt
 STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}Auch bereits erledigte Missionen anzeigen
 STR_AP_SHOW_LOCKED                                              :{BLACK}Gesperrt
 STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}Auch Missionen von Stufen anzeigen, die noch nicht freigeschaltet sind
-STR_AP_CHAT_OSKTITLE                                            :Nachricht
-STR_AP_CHAT_TOOLTIP                                             :{BLACK}Eine Chatnachricht oder einen Befehl wie !hint an die Multiwelt senden
-STR_AP_SEND                                                     :{BLACK}Senden
-STR_AP_SEND_TOOLTIP                                             :{BLACK}Nachricht senden
-STR_AP_LIST_TOOLTIP                                             :{BLACK}Auf einen Ladenplatz klicken, um ihn zu kaufen
 STR_AP_CANNOT_BUY                                               :{WHITE}Dieser Ladenplatz kann nicht gekauft werden
 STR_AP_MISSION_VEHICLES                                         :{COMMA} Fahrzeug{P "" e} in Betrieb haben
 STR_AP_MISSION_TRAINS                                           :{COMMA} Z{P ug üge} in Betrieb haben
@@ -6054,14 +6048,9 @@ STR_AP_TIER_HEADER_EXTREME                                      :Extreme Mission
 STR_AP_TIER_LOCKED                                              :(gesperrt: noch {COMMA} Mission{P "" en} der vorherigen Stufe erledigen)
 STR_AP_MISSION_DONE                                             :erledigt
 STR_AP_NO_MISSIONS                                              :Keine passenden Missionen.
-STR_AP_SHOP_HELP                                                :Auf einen Platz klicken, um ihn zu kaufen. Erledigte Missionen schalten weitere Plätze frei.
 STR_AP_SHOP_MORE_SLOTS                                          :{COMMA} weitere{P r ""} Pl{P atz ätze} werden mit erledigten Missionen freigeschaltet.
 STR_AP_SHOP_FOR                                                 :für
 STR_AP_SHOP_UNSCOUTED                                           :(verbinden, um den Inhalt zu sehen)
-STR_AP_SHOP_BOUGHT                                              :gekauft
-STR_AP_GOAL_REACHED                                             :Ziel erreicht!
-STR_AP_GOAL_HELP                                                :Erfülle alle Vorgaben gleichzeitig, um zu gewinnen.
-STR_AP_NO_MESSAGES                                              :Noch keine Nachrichten.
 STR_AP_NOT_IN_GAME                                              :Kein Archipelago-Spiel. Über „Verbindung“ deinem Slot beitreten.
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Archipelago-Fenster öffnen: Missionen, Laden, Ziel und Nachrichten
 STR_AP_SUMMARY                                                  :Missionen {COMMA}/{COMMA}   Laden {COMMA}/{COMMA}   Gegenstände {COMMA}

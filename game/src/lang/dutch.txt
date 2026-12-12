@@ -5994,7 +5994,6 @@ STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}Verbindi
 STR_AP_TAB_MISSIONS                                             :{BLACK}Missies
 STR_AP_TAB_SHOP                                                 :{BLACK}Winkel
 STR_AP_TAB_GOAL                                                 :{BLACK}Doel
-STR_AP_TAB_MESSAGES                                             :{BLACK}Berichten
 STR_AP_TAB_CONNECTION                                           :{BLACK}Verbinding
 STR_AP_TAB_TOOLTIP                                              :{BLACK}Kiezen wat het venster toont
 STR_AP_FILTER_OSKTITLE                                          :Missies filteren
@@ -6009,11 +6008,6 @@ STR_AP_SHOW_DONE                                                :{BLACK}Voltooid
 STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}Ook al voltooide missies tonen
 STR_AP_SHOW_LOCKED                                              :{BLACK}Vergrendeld
 STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}Ook missies tonen van niveaus die nog niet open zijn
-STR_AP_CHAT_OSKTITLE                                            :Bericht
-STR_AP_CHAT_TOOLTIP                                             :{BLACK}Een chatbericht of een opdracht zoals !hint naar de multiwereld sturen
-STR_AP_SEND                                                     :{BLACK}Versturen
-STR_AP_SEND_TOOLTIP                                             :{BLACK}Bericht versturen
-STR_AP_LIST_TOOLTIP                                             :{BLACK}Klik op een winkelplek om die te kopen
 STR_AP_CANNOT_BUY                                               :{WHITE}Deze winkelplek kan niet gekocht worden
 STR_AP_MISSION_VEHICLES                                         :{COMMA} voertuig{P "" en} in bedrijf hebben
 STR_AP_MISSION_TRAINS                                           :{COMMA} trein{P "" en} in bedrijf hebben
@@ -6053,14 +6047,9 @@ STR_AP_TIER_HEADER_EXTREME                                      :Extreme missies
 STR_AP_TIER_LOCKED                                              :(vergrendeld: voltooi nog {COMMA} missie{P "" s} van het vorige niveau)
 STR_AP_MISSION_DONE                                             :voltooid
 STR_AP_NO_MISSIONS                                              :Geen missies gevonden.
-STR_AP_SHOP_HELP                                                :Klik op een plek om die te kopen. Voltooide missies maken meer plekken vrij.
 STR_AP_SHOP_MORE_SLOTS                                          :Nog {COMMA} plek{P "" ken} komen vrij naarmate je missies voltooit.
 STR_AP_SHOP_FOR                                                 :voor
 STR_AP_SHOP_UNSCOUTED                                           :(verbind om te zien wat hier ligt)
-STR_AP_SHOP_BOUGHT                                              :gekocht
-STR_AP_GOAL_REACHED                                             :Doel bereikt!
-STR_AP_GOAL_HELP                                                :Haal alle doelen tegelijk om te winnen.
-STR_AP_NO_MESSAGES                                              :Nog geen berichten.
 STR_AP_NOT_IN_GAME                                              :Geen Archipelago-spel. Gebruik Verbinding om je slot te betreden.
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Archipelago-venster openen: missies, winkel, doel en berichten
 STR_AP_SUMMARY                                                  :Missies {COMMA}/{COMMA}   Winkel {COMMA}/{COMMA}   Voorwerpen {COMMA}

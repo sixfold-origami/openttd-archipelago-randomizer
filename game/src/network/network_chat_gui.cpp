@@ -25,6 +25,7 @@
 #include "network_base.h"
 
 #include "../widgets/network_chat_widget.h"
+#include "../archipelago/ap_session.h"
 
 #include "table/strings.h"
 
@@ -253,6 +254,11 @@ void NetworkDrawChatMessage()
 static void SendChat(std::string_view buf, DestType type, int dest)
 {
 	if (buf.empty()) return;
+	/* Outside a multiplayer game the chat box talks to the Archipelago server. */
+	if (!_networking) {
+		ApSay(std::string{buf});
+		return;
+	}
 	if (!_network_server) {
 		MyClient::SendChat((NetworkAction)(NETWORK_ACTION_CHAT + type), type, dest, buf, 0);
 	} else {
@@ -319,6 +325,8 @@ struct NetworkChatWindow : public Window {
 
 		this->SetFocusedWidget(WID_NC_TEXTBOX);
 		InvalidateWindowData(WC_NEWS_WINDOW, 0, this->height);
+		/* Older messages are shown while the window is open. */
+		_chatmessage_dirty = true;
 
 		PositionNetworkChatWindow(this);
 	}
@@ -326,6 +334,7 @@ struct NetworkChatWindow : public Window {
 	void Close([[maybe_unused]] int data = 0) override
 	{
 		InvalidateWindowData(WC_NEWS_WINDOW, 0, 0);
+		_chatmessage_dirty = true;
 		this->Window::Close();
 	}
 
@@ -361,6 +370,7 @@ struct NetworkChatWindow : public Window {
 		};
 		assert((uint)this->dtype < lengthof(chat_captions));
 
+		if (!_networking) return GetString(STR_AP_CHAT_CAPTION);
 		if (this->dtype == DESTTYPE_CLIENT) {
 			return GetString(STR_NETWORK_CHAT_CLIENT_CAPTION, NetworkClientInfo::GetByClientID((ClientID)this->dest)->client_name);
 		}

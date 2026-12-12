@@ -86,6 +86,8 @@ static inline void GetLayouter(Layouter::LineCacheItem &line, std::string_view s
 			NOT_REACHED();
 		} else if (c >= SCC_BLUE && c <= SCC_BLACK) {
 			state.SetColour((TextColour)(c - SCC_BLUE));
+		} else if (c == SCC_AP_MAGENTA) {
+			state.SetColour(TC_AP_MAGENTA);
 		} else if (c == SCC_PUSH_COLOUR) {
 			state.PushColour();
 		} else if (c == SCC_POP_COLOUR) {
@@ -221,6 +223,7 @@ Dimension Layouter::GetBounds()
 static bool IsConsumedFormattingCode(char32_t ch)
 {
 	if (ch >= SCC_BLUE && ch <= SCC_BLACK) return true;
+	if (ch == SCC_AP_MAGENTA) return true;
 	if (ch == SCC_PUSH_COLOUR) return true;
 	if (ch == SCC_POP_COLOUR) return true;
 	if (ch >= SCC_FIRST_FONT && ch <= SCC_LAST_FONT) return true;

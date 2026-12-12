@@ -413,6 +413,7 @@ STR_TOOLBAR_TOOLTIP_LANDSCAPING                                 :{BLACK}Open lan
 STR_TOOLBAR_TOOLTIP_SHOW_SOUND_MUSIC_WINDOW                     :{BLACK}Open sound/music window
 STR_TOOLBAR_TOOLTIP_SHOW_LAST_MESSAGE_NEWS                      :{BLACK}Open last message/news report, messages history or delete all messages
 STR_TOOLBAR_TOOLTIP_LAND_BLOCK_INFORMATION                      :{BLACK}Open land information, screenshot menu, OpenTTD credits, or developer tools
+STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Open the Archipelago window: missions, shop, goal and messages
 STR_TOOLBAR_TOOLTIP_SWITCH_TOOLBAR                              :{BLACK}Switch toolbars
 
 # Extra tooltips for the scenario editor toolbar
@@ -5994,8 +5995,8 @@ STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}Stop tal
 STR_AP_WINDOW_CAPTION                                           :{WHITE}Archipelago
 STR_AP_TAB_MISSIONS                                             :{BLACK}Missions
 STR_AP_TAB_SHOP                                                 :{BLACK}Shop
+STR_AP_TAB_CARGO                                                :{BLACK}Cargo
 STR_AP_TAB_GOAL                                                 :{BLACK}Goal
-STR_AP_TAB_MESSAGES                                             :{BLACK}Messages
 STR_AP_TAB_CONNECTION                                           :{BLACK}Connection
 STR_AP_TAB_TOOLTIP                                              :{BLACK}Switch what the window shows
 STR_AP_FILTER_OSKTITLE                                          :Filter missions
@@ -6010,11 +6011,11 @@ STR_AP_SHOW_DONE                                                :{BLACK}Complete
 STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}Also show missions that are already completed
 STR_AP_SHOW_LOCKED                                              :{BLACK}Locked
 STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}Also show missions of tiers that are not open yet
-STR_AP_CHAT_OSKTITLE                                            :Message
-STR_AP_CHAT_TOOLTIP                                             :{BLACK}Send a chat message or a command such as !hint to the multiworld
-STR_AP_SEND                                                     :{BLACK}Send
-STR_AP_SEND_TOOLTIP                                             :{BLACK}Send the message
-STR_AP_LIST_TOOLTIP                                             :{BLACK}Click a shop slot to buy it
+STR_AP_SHOP_BUY                                                 :{BLACK}Buy for {CURRENCY_LONG}
+STR_AP_SHOP_BUY_NOTHING                                         :{BLACK}Select a shop slot to buy
+STR_AP_SHOP_BUY_TOOLTIP                                         :{BLACK}Buy the selected shop slot
+STR_AP_CHAT_CAPTION                                             :[Archipelago] :
+STR_AP_LIST_TOOLTIP                                             :{BLACK}Click a shop slot to select it, or a star or ruin to scroll to it
 STR_AP_CANNOT_BUY                                               :{WHITE}Cannot buy this shop slot
 STR_AP_WINDOW_CAPTION_STATUS                                    :{WHITE}Archipelago - {RAW_STRING}
 STR_AP_MISSION_VEHICLES                                         :Have {COMMA} vehicle{P "" s} running
@@ -6031,6 +6032,10 @@ STR_AP_MISSION_STATIONS                                         :Have {COMMA} st
 STR_AP_MISSION_TOWNS_SERVED                                     :Serve {COMMA} different town{P "" s}
 STR_AP_MISSION_RAIL_TOWNS                                       :Have train stations in {COMMA} different town{P "" s}
 STR_AP_MISSION_TRANSPORT                                        :Transport {CARGO_LONG}
+STR_AP_MISSION_TRANSPORT_BY_TRAIN                               :Transport {CARGO_LONG} by train
+STR_AP_MISSION_TRANSPORT_BY_ROAD                                :Transport {CARGO_LONG} by road vehicle
+STR_AP_MISSION_TRANSPORT_BY_SHIP                                :Transport {CARGO_LONG} by ship
+STR_AP_MISSION_TRANSPORT_BY_AIRCRAFT                            :Transport {CARGO_LONG} by aircraft
 STR_AP_MISSION_DELIVER_TO_TOWN                                  :Deliver {CARGO_LONG} to {TOWN}
 STR_AP_MISSION_DELIVER_TO_STATION                               :Deliver {CARGO_LONG} to a single station
 STR_AP_MISSION_SUPPLY_INDUSTRY                                  :Supply {CARGO_LONG} to {INDUSTRY}
@@ -6051,6 +6056,11 @@ STR_AP_GOAL_VEHICLES                                            :Vehicles runnin
 STR_AP_GOAL_CARGO                                               :Cargo delivered
 STR_AP_GOAL_YEARLY_PROFIT                                       :Profit over the last year
 STR_AP_GOAL_MISSIONS                                            :Missions completed
+STR_AP_GOAL_FIGURINES                                           :Miniature Train Figurines found
+STR_AP_MONUMENT_BUILT                                           :The Best Transport Company in the World monument was built in {TOWN}!
+STR_AP_MONUMENT_BUTTON                                          :{BLACK}Build Best Transport Company in the World monument ({CURRENCY_LONG})
+STR_AP_MONUMENT_TOOLTIP                                         :{BLACK}Wins the Archipelago game. Every goal requirement must be met when you build it
+STR_AP_CANNOT_BUILD_MONUMENT                                    :{WHITE}Can't build the monument...
 STR_AP_TIER_HEADER_EASY                                         :Easy missions: {COMMA} of {COMMA} completed
 STR_AP_TIER_HEADER_MEDIUM                                       :Medium missions: {COMMA} of {COMMA} completed
 STR_AP_TIER_HEADER_HARD                                         :Hard missions: {COMMA} of {COMMA} completed
@@ -6058,18 +6068,23 @@ STR_AP_TIER_HEADER_EXTREME                                      :Extreme mission
 STR_AP_TIER_LOCKED                                              :(locked: complete {COMMA} more mission{P "" s} of the previous tier)
 STR_AP_MISSION_DONE                                             :done
 STR_AP_NO_MISSIONS                                              :No missions match.
-STR_AP_SHOP_HELP                                                :Click a slot to buy it. Completed missions open more slots.
+STR_AP_SHOP_HELP                                                :Select a slot, then buy it with the button below. Completed missions open more slots.
 STR_AP_SHOP_MORE_SLOTS                                          :{COMMA} more slot{P "" s} open as you complete missions.
+STR_AP_SHOP_HEADER_SHOP                                         :Shop
+STR_AP_SHOP_HEADER_BOUGHT                                       :Bought
+STR_AP_GOAL_FINAL                                               :Are you the best transport company in the world?
+STR_AP_GOAL_NOT_YET                                             :Not yet...
+STR_AP_GOAL_YES                                                 :Yes!
+STR_AP_GOAL_TOOLTIP                                             :Once every requirement above is met, build the Best Transport Company in the World monument ({CURRENCY_LONG}) from any town's local authority window to win.
 STR_AP_SHOP_FOR                                                 :for
 STR_AP_SHOP_UNSCOUTED                                           :(connect to see what this holds)
-STR_AP_SHOP_BOUGHT                                              :bought
-STR_AP_GOAL_REACHED                                             :Goal reached!
-STR_AP_GOAL_HELP                                                :Meet every target at the same time to win.
-STR_AP_NO_MESSAGES                                              :No messages yet.
 STR_AP_NOT_IN_GAME                                              :Not in an Archipelago game. Use Connection to join your slot.
 STR_AP_SUMMARY                                                  :Missions {COMMA}/{COMMA}   Shop {COMMA}/{COMMA}   Items {COMMA}
 STR_AP_TAB_STARS                                                :{BLACK}Stars
 STR_AP_STARS_NONE                                               :This seed has no stars.
+STR_AP_CARGO_UNLOCKED_COUNT                                     :Cargo unlocked
+STR_AP_CARGO_HEADER_UNLOCKED                                    :Unlocked
+STR_AP_CARGO_HEADER_LOCKED                                      :Locked
 STR_AP_STARS_HEADER                                             :Stars
 STR_AP_STARS_COLLECTED                                          :Collected
 STR_AP_STARS_ON_MAP                                             :Waiting on the map

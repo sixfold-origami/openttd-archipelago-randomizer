@@ -5995,7 +5995,6 @@ STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}Desligar
 STR_AP_TAB_MISSIONS                                             :{BLACK}Missões
 STR_AP_TAB_SHOP                                                 :{BLACK}Loja
 STR_AP_TAB_GOAL                                                 :{BLACK}Objetivo
-STR_AP_TAB_MESSAGES                                             :{BLACK}Mensagens
 STR_AP_TAB_CONNECTION                                           :{BLACK}Ligação
 STR_AP_TAB_TOOLTIP                                              :{BLACK}Mudar o que a janela mostra
 STR_AP_FILTER_OSKTITLE                                          :Filtrar missões
@@ -6010,11 +6009,6 @@ STR_AP_SHOW_DONE                                                :{BLACK}Concluí
 STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}Mostrar também as missões já concluídas
 STR_AP_SHOW_LOCKED                                              :{BLACK}Bloqueadas
 STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}Mostrar também missões de níveis ainda não desbloqueados
-STR_AP_CHAT_OSKTITLE                                            :Mensagem
-STR_AP_CHAT_TOOLTIP                                             :{BLACK}Enviar uma mensagem ou um comando como !hint ao multimundo
-STR_AP_SEND                                                     :{BLACK}Enviar
-STR_AP_SEND_TOOLTIP                                             :{BLACK}Enviar a mensagem
-STR_AP_LIST_TOOLTIP                                             :{BLACK}Clica num espaço da loja para o comprar
 STR_AP_CANNOT_BUY                                               :{WHITE}Não é possível comprar este espaço da loja
 STR_AP_MISSION_VEHICLES                                         :Ter {COMMA} veículo{P "" s} em serviço
 STR_AP_MISSION_TRAINS                                           :Ter {COMMA} comboio{P "" s} em serviço
@@ -6054,14 +6048,9 @@ STR_AP_TIER_HEADER_EXTREME                                      :Missões extrem
 STR_AP_TIER_LOCKED                                              :(bloqueado: conclui mais {COMMA} miss{P ão ões} do nível anterior)
 STR_AP_MISSION_DONE                                             :concluída
 STR_AP_NO_MISSIONS                                              :Nenhuma missão corresponde.
-STR_AP_SHOP_HELP                                                :Clica num espaço para o comprar. As missões concluídas desbloqueiam mais espaços.
 STR_AP_SHOP_MORE_SLOTS                                          :Mais {COMMA} espaço{P "" s} ser{P á ão} desbloqueado{P "" s} ao concluíres missões.
 STR_AP_SHOP_FOR                                                 :para
 STR_AP_SHOP_UNSCOUTED                                           :(liga-te para ver o conteúdo)
-STR_AP_SHOP_BOUGHT                                              :comprado
-STR_AP_GOAL_REACHED                                             :Objetivo alcançado!
-STR_AP_GOAL_HELP                                                :Cumpre todos os objetivos ao mesmo tempo para ganhar.
-STR_AP_NO_MESSAGES                                              :Ainda não há mensagens.
 STR_AP_NOT_IN_GAME                                              :Não estás num jogo Archipelago. Usa Ligação para entrar no teu slot.
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Abrir a janela do Archipelago: missões, loja, objetivo e mensagens
 STR_AP_SUMMARY                                                  :Missões {COMMA}/{COMMA}   Loja {COMMA}/{COMMA}   Itens {COMMA}
