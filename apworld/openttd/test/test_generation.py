@@ -55,13 +55,13 @@ class TestSmallSeed(OpenTTDTestBase):
 
 
 class TestNothingExpected(OpenTTDTestBase):
-    options = {"signals_expected_from": "never", "crossings_expected_from": "never",
+    options = {"crossings_expected_from": "never",
                "terraform_expected_from": "never", "canals_expected_from": "never",
                "expected_vehicle_unlocks": {"easy": 0, "medium": 0, "hard": 0, "extreme": 0}}
 
 
 class TestEverythingExpectedEarly(OpenTTDTestBase):
-    options = {"signals_expected_from": "medium", "crossings_expected_from": "medium",
+    options = {"crossings_expected_from": "medium",
                "terraform_expected_from": "medium", "canals_expected_from": "medium",
                "expected_vehicle_unlocks": {"easy": 0, "medium": 30, "hard": 60, "extreme": 80}}
 

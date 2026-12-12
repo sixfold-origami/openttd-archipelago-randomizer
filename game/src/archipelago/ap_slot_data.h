@@ -87,15 +87,12 @@ struct ApRuinsData {
 struct ApInfraData {
 	std::map<int64_t, std::pair<std::string, int>> rail_tracks; ///< Item to rail type label and Track.
 	std::map<int64_t, std::pair<bool, int>> road_pieces; ///< Item to whether it is tram track, and Axis.
-	int64_t signals_item = 0;
-	std::vector<std::vector<int>> signal_levels; ///< SignalTypes unlocked by each copy of the signals item.
 	int64_t bridges_item = 0;
 	std::vector<int> bridge_order; ///< BridgeTypes in the order copies of the bridge item unlock them.
 	int64_t tunnel_item = 0;
 	int64_t terraform_item = 0;
 	int64_t canal_item = 0; ///< Unlocks canals, locks and aqueducts.
 	std::map<int64_t, int> airports; ///< Item to airport type.
-	std::map<int64_t, std::vector<int>> town_actions; ///< Item to TownActions.
 	std::map<int64_t, std::vector<int>> trees; ///< Item to tree types.
 };
 
@@ -123,7 +120,7 @@ struct ApSlotData {
 };
 
 /** The slot data version this build understands. */
-static constexpr int AP_SLOT_DATA_VERSION = 2;
+static constexpr int AP_SLOT_DATA_VERSION = 3;
 
 /**
  * Parse slot data as sent by the server.

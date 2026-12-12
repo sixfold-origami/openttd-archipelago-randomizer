@@ -66,7 +66,6 @@
 #include "table/strings.h"
 #include "table/town_land.h"
 
-#include "archipelago/ap_infra.h"
 
 #include "safeguards.h"
 
@@ -3741,9 +3740,6 @@ TownActions GetMaskOfTownActions(CompanyID cid, const Town *t)
 		/* Check the action bits for validity and
 		 * if they are valid add them */
 		for (TownAction cur = {}; cur != TownAction::End; ++cur) {
-			/* Archipelago items unlock town actions in groups. */
-			if (cid == _local_company && !ApCanDoTownAction(to_underlying(cur))) continue;
-
 
 			/* Is the company prohibited from bribing ? */
 			if (cur == TownAction::Bribe) {

@@ -66,18 +66,6 @@ bool ApCanBuildRoad(RoadType roadtype, RoadBits pieces)
 	return true;
 }
 
-bool ApCanBuildSignal(SignalType type)
-{
-	if (!Restricts() || Infra().signals_item == 0) return true;
-	int levels = std::min<int>(ApItemCount(Infra().signals_item), static_cast<int>(Infra().signal_levels.size()));
-	for (int i = 0; i < levels; i++) {
-		for (int unlocked : Infra().signal_levels[i]) {
-			if (unlocked == type) return true;
-		}
-	}
-	return false;
-}
-
 std::optional<bool> ApIsBridgeUnlocked(uint bridge_type)
 {
 	if (!Restricts() || Infra().bridges_item == 0) return std::nullopt;
@@ -114,18 +102,6 @@ std::optional<bool> ApIsAirportUnlocked(uint8_t airport_type)
 	}
 	/* Airports without an item of their own (from NewGRFs, or the oil rig) keep their usual rules. */
 	return known ? std::optional<bool>(false) : std::nullopt;
-}
-
-bool ApCanDoTownAction(uint8_t action)
-{
-	if (!Restricts() || Infra().town_actions.empty()) return true;
-	for (const auto &[item, actions] : Infra().town_actions) {
-		if (ApItemCount(item) == 0) continue;
-		for (int a : actions) {
-			if (a == action) return true;
-		}
-	}
-	return false;
 }
 
 bool ApAreTreesLocked()

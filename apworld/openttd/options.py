@@ -154,13 +154,6 @@ class EnableRoadDirectionUnlocks(Toggle):
     default = 0
 
 
-class EnableSignalUnlocks(Toggle):
-    """Lock signals behind Progressive Signals: block signals, then pre-signals, then path signals, then
-    one-way path signals. Signals Expected From says when train missions expect them."""
-    display_name = "Enable Signal Unlocks"
-    default = 1
-
-
 class EnableBridgeUnlocks(Toggle):
     """Lock bridges behind Progressive Bridge, which unlocks the bridge types one at a time from the simplest
     up. Crossings Expected From says when missions expect a bridge or a tunnel."""
@@ -191,14 +184,6 @@ class ExpectedFrom(Choice):
     option_extreme = 3
     option_never = 4
     default = 4
-
-
-class SignalsExpectedFrom(ExpectedFrom):
-    """From which mission tier train missions expect Progressive Signals, when signals are locked.
-
-    Never means signals are never needed in logic."""
-    display_name = "Signals Expected From"
-    default = 1
 
 
 class CrossingsExpectedFrom(ExpectedFrom):
@@ -250,13 +235,6 @@ class EnableTerraformUnlocks(Toggle):
     """Lock raising, lowering and levelling land behind a Terraforming item. Terraforming Expected From says
     when missions expect it."""
     display_name = "Enable Terraform Unlocks"
-    default = 1
-
-
-class EnableTownActionUnlocks(Toggle):
-    """Lock town actions behind three items: publicity (advertising and statues), development (funding
-    buildings and road reconstruction) and influence (exclusive rights and bribes)."""
-    display_name = "Enable Town Action Unlocks"
     default = 1
 
 
@@ -997,18 +975,15 @@ class OpenTTDOptions(PerGameCommonOptions):
     firs_economy: FIRSEconomy
     enable_rail_direction_unlocks: EnableRailDirectionUnlocks
     enable_road_direction_unlocks: EnableRoadDirectionUnlocks
-    enable_signal_unlocks: EnableSignalUnlocks
     enable_bridge_unlocks: EnableBridgeUnlocks
     enable_tunnel_unlocks: EnableTunnelUnlocks
     enable_airport_unlocks: EnableAirportUnlocks
     enable_canal_unlocks: EnableCanalUnlocks
-    signals_expected_from: SignalsExpectedFrom
     crossings_expected_from: CrossingsExpectedFrom
     terraform_expected_from: TerraformExpectedFrom
     canals_expected_from: CanalsExpectedFrom
     expected_vehicle_unlocks: ExpectedVehicleUnlocks
     enable_terraform_unlocks: EnableTerraformUnlocks
-    enable_town_action_unlocks: EnableTownActionUnlocks
     tree_unlocks: TreeUnlocks
     ruin_count: RuinCount
     max_active_ruins: MaxActiveRuins
@@ -1101,12 +1076,12 @@ option_groups = [
         GoalMissionsCompleted, GoalMiniatureFigurines, MiniatureFigurineCount,
     ]),
     OptionGroup("Logic", [
-        ExpectedVehicleUnlocks, SignalsExpectedFrom, CrossingsExpectedFrom, TerraformExpectedFrom, CanalsExpectedFrom,
+        ExpectedVehicleUnlocks, CrossingsExpectedFrom, TerraformExpectedFrom, CanalsExpectedFrom,
     ]),
     OptionGroup("Items", [FillerWeights, HighDemandMonths, HighDemandPaymentPercent, IndustryBoostMonths]),
     OptionGroup("Infrastructure", [
-        EnableRailDirectionUnlocks, EnableRoadDirectionUnlocks, EnableSignalUnlocks, EnableBridgeUnlocks,
-        EnableTunnelUnlocks, EnableCanalUnlocks, EnableAirportUnlocks, EnableTerraformUnlocks, EnableTownActionUnlocks, TreeUnlocks,
+        EnableRailDirectionUnlocks, EnableRoadDirectionUnlocks, EnableBridgeUnlocks, EnableTunnelUnlocks,
+        EnableCanalUnlocks, EnableAirportUnlocks, EnableTerraformUnlocks, TreeUnlocks,
     ]),
     OptionGroup("Stars", [EnableStars, StarCount, MaxActiveStars]),
     OptionGroup("Ruins", [RuinCount, MaxActiveRuins, RuinCargoTypesMin, RuinCargoTypesMax]),

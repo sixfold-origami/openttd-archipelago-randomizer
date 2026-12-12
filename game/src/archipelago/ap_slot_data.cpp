@@ -83,10 +83,6 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 		auto item_key = [](const std::string &key) { return ParseInteger<int64_t>(key).value_or(0); };
 		for (const auto &[item, v] : infra.at("rail_tracks").items()) data.infra.rail_tracks[item_key(item)] = {v.at(0).get<std::string>(), v.at(1).get<int>()};
 		for (const auto &[item, v] : infra.at("road_pieces").items()) data.infra.road_pieces[item_key(item)] = {v.at(0).get<bool>(), v.at(1).get<int>()};
-		if (!infra.at("signals").is_null()) {
-			data.infra.signals_item = infra.at("signals").at("item").get<int64_t>();
-			data.infra.signal_levels = infra.at("signals").at("levels").get<std::vector<std::vector<int>>>();
-		}
 		if (!infra.at("bridges").is_null()) {
 			data.infra.bridges_item = infra.at("bridges").at("item").get<int64_t>();
 			data.infra.bridge_order = infra.at("bridges").at("order").get<std::vector<int>>();
@@ -95,7 +91,6 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 		data.infra.terraform_item = infra.at("terraform_item").get<int64_t>();
 		data.infra.canal_item = infra.value("canal_item", int64_t{0});
 		for (const auto &[item, v] : infra.at("airports").items()) data.infra.airports[item_key(item)] = v.get<int>();
-		for (const auto &[item, v] : infra.at("town_actions").items()) data.infra.town_actions[item_key(item)] = v.get<std::vector<int>>();
 		for (const auto &[item, v] : infra.at("trees").items()) data.infra.trees[item_key(item)] = v.get<std::vector<int>>();
 
 		const json &stars = j.at("stars");

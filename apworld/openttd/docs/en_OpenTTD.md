@@ -16,7 +16,7 @@ Mission examples include things like transporting a total amount of cargo to spe
 There is also an in-game shop which contains Archipelago items for purchase, with more of the shop opening up as you complete missions.
 
 Filler items are a mix of helpful utilities (cash, demand boosts, town and industry boosts) and traps (recessions, strikes, disasters, etc.), whose frequency can be tuned in the YAML.
-The YAML also controls when the logic expects you to have certain infrastructure, such as signals or bridges, and how many vehicle unlocks you should have for each mission tier, although the defaults should be sensible.
+The YAML also controls when the logic expects you to have certain infrastructure, such as bridges or canals, and how many vehicle unlocks you should have for each mission tier, although the defaults should be sensible.
 
 ## What is the goal?
 

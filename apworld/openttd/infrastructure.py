@@ -1,5 +1,5 @@
-"""Infrastructure that can be locked behind items: track and road directions, signals, bridges, tunnels,
-canals, airports, terraforming, town actions and trees."""
+"""Infrastructure that can be locked behind items: track and road directions, bridges, tunnels, canals,
+airports, terraforming and trees."""
 
 from __future__ import annotations
 
@@ -16,10 +16,6 @@ RAILTYPES: List[Tuple[str, str]] = [("RAIL", "Rail"), ("ELRL", "Electrified Rail
 TRACKS: List[str] = ["NE-SW", "NW-SE", "North Curve", "South Curve", "West Curve", "East Curve"]
 # Road and tram axes in the order of the game's Axis enum.
 AXES: List[str] = ["NE-SW", "NW-SE"]
-
-# Signal types unlocked by each copy of Progressive Signals, as the game's SignalType values.
-SIGNAL_LEVELS: List[List[int]] = [[0], [1, 2, 3], [4], [5]]
-SIGNAL_ITEM = "Progressive Signals"
 
 BRIDGE_COUNT = 13
 BRIDGE_ITEM = "Progressive Bridge"
@@ -47,13 +43,6 @@ AIRPORTS: List[Airport] = [
     Airport("Helidepot", 6, False, False),
     Airport("Intercontinental Airport", 7, True, True),
     Airport("Helistation", 8, False, False),
-]
-
-# Town actions grouped into items, as the game's TownAction values.
-TOWN_ACTION_GROUPS: List[Tuple[str, List[int]]] = [
-    ("Town Publicity (Advertising and Statues)", [0, 1, 2, 4]),
-    ("Town Development (Fund Buildings and Roads)", [5, 3]),
-    ("Town Influence (Exclusive Rights and Bribes)", [6, 7]),
 ]
 
 # Plantable trees by the game's tree type, named after the sprite on their button in the tree window.
@@ -107,15 +96,12 @@ def _registry() -> Dict[str, Tuple[int, ItemClassification]]:
     for axis in range(len(AXES)):
         items[road_item(False, axis)] = (INFRA_ITEM_ID_BASE + 40 + axis, progression)
         items[road_item(True, axis)] = (INFRA_ITEM_ID_BASE + 42 + axis, useful)
-    items[SIGNAL_ITEM] = (INFRA_ITEM_ID_BASE + 50, progression)
     items[BRIDGE_ITEM] = (INFRA_ITEM_ID_BASE + 51, progression)
     items[TUNNEL_ITEM] = (INFRA_ITEM_ID_BASE + 52, progression)
     items[TERRAFORM_ITEM] = (INFRA_ITEM_ID_BASE + 53, progression)
     items[CANAL_ITEM] = (INFRA_ITEM_ID_BASE + 54, progression)
     for airport in AIRPORTS:
         items[airport.name] = (INFRA_ITEM_ID_BASE + 60 + airport.game_type, progression)
-    for i, (name, _) in enumerate(TOWN_ACTION_GROUPS):
-        items[name] = (INFRA_ITEM_ID_BASE + 70 + i, useful)
     for i, (name, _) in enumerate(TREE_SETS):
         items[tree_set_item(name)] = (INFRA_ITEM_ID_BASE + 80 + i, filler)
     for game_type, name in TREES:
@@ -132,13 +118,11 @@ class InfraPlan:
 
     rail_directions: bool = False
     road_directions: bool = False
-    signals: bool = False
     bridges: bool = False
     tunnels: bool = False
     airports: bool = False
     terraform: bool = False
     canals: bool = False
-    town_actions: bool = False
     trees: str = "off"  # "off", "sets" or "full"
     landscape: int = 0
     counts: Dict[str, int] = field(default_factory=dict)
@@ -153,8 +137,6 @@ class InfraPlan:
             for axis in range(len(AXES)):
                 counts[road_item(False, axis)] = 1
                 counts[road_item(True, axis)] = 1
-        if self.signals:
-            counts[SIGNAL_ITEM] = len(SIGNAL_LEVELS)
         if self.bridges:
             counts[BRIDGE_ITEM] = BRIDGE_COUNT
         if self.tunnels:
@@ -166,9 +148,6 @@ class InfraPlan:
         if self.airports:
             for airport in AIRPORTS:
                 counts[airport.name] = 1
-        if self.town_actions:
-            for name, _ in TOWN_ACTION_GROUPS:
-                counts[name] = 1
         first, count = TREES_BY_LANDSCAPE[self.landscape]
         climate_trees = set(range(first, first + count))
         if self.trees == "sets":
@@ -212,13 +191,11 @@ class InfraPlan:
                             for r in range(len(RAILTYPES)) for t in range(len(TRACKS))} if self.rail_directions else {},
             "road_pieces": {str(item_ids[road_item(tram, axis)]): [tram, axis]
                             for tram in (False, True) for axis in range(len(AXES))} if self.road_directions else {},
-            "signals": {"item": item_ids[SIGNAL_ITEM], "levels": SIGNAL_LEVELS} if self.signals else None,
             "bridges": {"item": item_ids[BRIDGE_ITEM], "order": list(range(BRIDGE_COUNT))} if self.bridges else None,
             "tunnel_item": item_ids[TUNNEL_ITEM] if self.tunnels else 0,
             "terraform_item": item_ids[TERRAFORM_ITEM] if self.terraform else 0,
             "canal_item": item_ids[CANAL_ITEM] if self.canals else 0,
             "airports": {str(item_ids[a.name]): a.game_type for a in AIRPORTS} if self.airports else {},
-            "town_actions": {str(item_ids[name]): actions for name, actions in TOWN_ACTION_GROUPS} if self.town_actions else {},
             "trees": ({str(item_ids[tree_set_item(name)]): members for name, members in TREE_SETS if tree_set_item(name) in self.counts}
                       if self.trees == "sets" else
                       {str(item_ids[tree_item(name)]): [game_type] for game_type, name in TREES if tree_item(name) in self.counts}

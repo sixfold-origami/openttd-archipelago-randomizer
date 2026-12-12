@@ -10,14 +10,14 @@ from .data import WAGON_COMPATIBLE_LOCO_RAILTYPES, Engine, VEHICLE_TYPES
 from .missions import (MISSION_KINDS_BY_KEY, REQ_ANY, REQ_CARGO, REQ_CLASS, REQ_CLASS_CARGO, REQ_CLASS_FREIGHT,
                        REQ_VEHICLE_CARGO, TIERS, MissionKind)
 from .items import FIGURINE
-from .infrastructure import BRIDGE_ITEM, CANAL_ITEM, SIGNAL_ITEM, TERRAFORM_ITEM, TUNNEL_ITEM, InfraPlan
+from .infrastructure import BRIDGE_ITEM, CANAL_ITEM, TERRAFORM_ITEM, TUNNEL_ITEM, InfraPlan
 from .vehicles import VehicleUnlocks
 
 if TYPE_CHECKING:
     from . import OpenTTDWorld
 
 # Infrastructure whose expectation only applies to missions for one vehicle class, by that class.
-CLASS_INFRA: Dict[str, str] = {"signals": "train", "canals": "ship"}
+CLASS_INFRA: Dict[str, str] = {"canals": "ship"}
 
 # One alternative way of meeting a requirement: every listed item at the given count.
 Alternative = FrozenSet[Tuple[str, int]]
@@ -294,13 +294,6 @@ def terraform_rule(world: "OpenTTDWorld") -> Optional[Rule]:
     return lambda state: state.has(TERRAFORM_ITEM, player)
 
 
-def signal_rule(world: "OpenTTDWorld") -> Optional[Rule]:
-    if not world.logic.infra.signals:
-        return None
-    player = world.player
-    return lambda state: state.has(SIGNAL_ITEM, player)
-
-
 def canal_rule(world: "OpenTTDWorld") -> Optional[Rule]:
     if not world.logic.infra.canals:
         return None
@@ -309,7 +302,7 @@ def canal_rule(world: "OpenTTDWorld") -> Optional[Rule]:
 
 
 INFRA_RULES: Dict[str, Callable[["OpenTTDWorld"], Optional[Rule]]] = {
-    "signals": signal_rule, "crossings": crossing_rule, "terraform": terraform_rule, "canals": canal_rule,
+    "crossings": crossing_rule, "terraform": terraform_rule, "canals": canal_rule,
 }
 
 

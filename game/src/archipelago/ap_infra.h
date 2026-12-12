@@ -12,7 +12,6 @@
 
 #include "../rail_type.h"
 #include "../road_type.h"
-#include "../signal_type.h"
 #include "../track_type.h"
 #include "../direction_type.h"
 
@@ -24,11 +23,9 @@
 
 bool ApCanBuildTrack(RailType railtype, Track track);
 bool ApCanBuildRoad(RoadType roadtype, RoadBits pieces);
-bool ApCanBuildSignal(SignalType type);
 bool ApCanBuildTunnel();
 bool ApCanTerraform();
 bool ApCanBuildCanal();
-bool ApCanDoTownAction(uint8_t action);
 bool ApCanPlantTree(uint8_t tree_type);
 
 /**

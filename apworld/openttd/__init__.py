@@ -11,7 +11,7 @@ from Options import OptionError
 from worlds.AutoWorld import WebWorld, World
 
 from .data import LANDSCAPES, VEHICLE_TYPES, Engine, data_name, load_climate
-from .infrastructure import BRIDGE_ITEM, CANAL_ITEM, SIGNAL_ITEM, TERRAFORM_ITEM, TUNNEL_ITEM, InfraPlan
+from .infrastructure import BRIDGE_ITEM, CANAL_ITEM, TERRAFORM_ITEM, TUNNEL_ITEM, InfraPlan
 from .items import (EFFECT_ITEMS, FIGURINE, FIGURINE_ITEM_ID, GAME_NAME, ITEM_NAME_GROUPS, ITEM_NAME_TO_ID, STAR_VISIBILITY, STAR_VISIBILITY_LEVELS,
                     TRAP_ITEMS, UTILITY_ITEMS, EffectItem, OpenTTDItem, classification_of)
 from .locations import LOCATION_NAME_TO_ID, ruin_location_name, shop_location_name, star_location_name
@@ -20,7 +20,7 @@ from .options import CLASS_OPTION_KEYS, ExpectedFrom, OpenTTDOptions, Progressiv
 from .rules import OpenTTDLogic, all_of, deliverable_event, mission_rule, shop_rule, tier_done_item, victory_rule
 from .vehicles import MODE_PER_CLASS, MODE_INDIVIDUAL, VehicleUnlocks, build_vehicle_unlocks
 
-SLOT_DATA_VERSION = 2
+SLOT_DATA_VERSION = 3
 
 # Keyed by the VehicleUnlockMode option value.
 VEHICLE_MODES = {0: MODE_PER_CLASS, 1: MODE_INDIVIDUAL}
@@ -39,8 +39,7 @@ STARTING_PASSENGER_MAX_EXTRA_COST = 1
 
 # Infrastructure items that are only needed in logic when their expectation option is not Never.
 INFRA_EXPECTATION_ITEMS: Dict[str, Tuple[str, ...]] = {
-    "signals": (SIGNAL_ITEM,), "crossings": (BRIDGE_ITEM, TUNNEL_ITEM), "terraform": (TERRAFORM_ITEM,),
-    "canals": (CANAL_ITEM,),
+    "crossings": (BRIDGE_ITEM, TUNNEL_ITEM), "terraform": (TERRAFORM_ITEM,), "canals": (CANAL_ITEM,),
 }
 
 # Options that the game applies to its settings when it creates the world; the keys are the option names.
@@ -110,9 +109,9 @@ class OpenTTDWorld(World):
         o = self.options
         self.infra = InfraPlan(
             rail_directions=bool(o.enable_rail_direction_unlocks.value), road_directions=bool(o.enable_road_direction_unlocks.value),
-            signals=bool(o.enable_signal_unlocks.value), bridges=bool(o.enable_bridge_unlocks.value),
-            tunnels=bool(o.enable_tunnel_unlocks.value), airports=bool(o.enable_airport_unlocks.value),
-            terraform=bool(o.enable_terraform_unlocks.value), canals=bool(o.enable_canal_unlocks.value), town_actions=bool(o.enable_town_action_unlocks.value),
+            bridges=bool(o.enable_bridge_unlocks.value), tunnels=bool(o.enable_tunnel_unlocks.value),
+            airports=bool(o.enable_airport_unlocks.value), terraform=bool(o.enable_terraform_unlocks.value),
+            canals=bool(o.enable_canal_unlocks.value),
             trees=o.tree_unlocks.current_key, landscape=o.landscape.value,
         )
         self.logic = OpenTTDLogic(self.player, self.unlocks, self.infra, bool(o.cargolock.value))
@@ -161,8 +160,8 @@ class OpenTTDWorld(World):
     def infra_expected_from(self, name: str) -> Optional[int]:
         """The first mission tier index that expects a kind of infrastructure, or None when none ever does."""
         option = {
-            "signals": self.options.signals_expected_from, "crossings": self.options.crossings_expected_from,
-            "terraform": self.options.terraform_expected_from, "canals": self.options.canals_expected_from,
+            "crossings": self.options.crossings_expected_from, "terraform": self.options.terraform_expected_from,
+            "canals": self.options.canals_expected_from,
         }[name]
         return None if option.value == ExpectedFrom.option_never else option.value
 
