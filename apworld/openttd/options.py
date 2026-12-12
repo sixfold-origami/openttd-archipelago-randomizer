@@ -358,7 +358,7 @@ class OpenTTDDeathLink(DeathLink):
 class StartingVehicleType(Choice):
     """Which vehicle type you start with.
     'any' picks randomly from all transport types.
-    For all options, Starting Vehicle Count controls how many vehicle packs you receive."""
+    For all options, Starting Vehicle Packs controls how many vehicle packs you receive."""
     display_name = "Starting Vehicle Type"
     option_any           = 0
     option_train         = 1
@@ -380,14 +380,14 @@ class StartingCargoType(TextChoice):
     default = 0
 
 
-class StartingVehicleCount(Range):
+class StartingVehiclePacks(Range):
     """How many vehicle packs to start with.
     For 'any', packs are drawn from all transport types.
     For a specific type, all packs come from that type, up to as many as it has."""
-    display_name = "Starting Vehicle Count"
+    display_name = "Starting Vehicle Packs"
     range_start = 1
     range_end   = 5
-    default     = 2
+    default     = 1
 
 
 class GoalAmount(NamedRange):
@@ -935,7 +935,7 @@ class OpenTTDOptions(PerGameCommonOptions):
     death_link: OpenTTDDeathLink
     starting_vehicle_type: StartingVehicleType
     starting_cargo_type: StartingCargoType
-    starting_vehicle_count: StartingVehicleCount
+    starting_vehicle_packs: StartingVehiclePacks
     monument_cost: MonumentCost
     goal_company_value: GoalCompanyValue
     goal_town_population: GoalTownPopulation
@@ -996,7 +996,7 @@ class OpenTTDOptions(PerGameCommonOptions):
 option_groups = [
     OptionGroup("Randomizer", [
         Cargolock, MissionCount, MissionTierUnlockCount, ShopSlots, ShopPriceMin, ShopPriceMax,
-        StartingVehicleType, StartingCargoType, StartingVehicleCount, StartingCashBonus,
+        StartingVehicleType, StartingCargoType, StartingVehiclePacks, StartingCashBonus,
     ]),
     OptionGroup("Goal", [
         MonumentCost, GoalCompanyValue, GoalTownPopulation, GoalVehicleCount, GoalCargoDelivered, GoalYearlyProfit,

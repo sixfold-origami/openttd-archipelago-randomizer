@@ -168,7 +168,7 @@ class OpenTTDWorld(World):
         return label
 
     def _choose_starting_items(self) -> List[str]:
-        """Pick items that give the player `starting_vehicle_count` usable vehicles, preferring passenger service."""
+        """Pick items that give the player `starting_vehicle_packs` vehicle packs, preferring passenger service."""
         owned: Counter = Counter()
         chosen: List[str] = []
         fixed_type = STARTING_VEHICLE_TYPES.get(self.options.starting_vehicle_type.value)
@@ -187,9 +187,9 @@ class OpenTTDWorld(World):
         def extra_cost(alternative) -> int:
             return sum(max(0, count - owned[item]) for item, count in alternative)
 
-        for pick in range(self.options.starting_vehicle_count.value):
+        for pick in range(self.options.starting_vehicle_packs.value):
             vehicle_type = fixed_type or self.random.choice(usable_types)
-            # The first vehicle has to be able to carry something; later ones are simply one more engine.
+            # The first vehicle has to be able to carry something; later ones are simply one more pack.
             if pick == 0 and cargo is not None:
                 candidates = [a for a in self.logic.carry_alternatives(vehicle_type, cargo) if extra_cost(a) > 0]
             elif pick == 0:

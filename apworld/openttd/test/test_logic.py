@@ -28,6 +28,14 @@ class TestTierGates(OpenTTDTestBase):
         self.assertTrue(self.multiworld.get_location("Medium Mission 1", self.player).can_reach(state))
 
 
+class TestStartingPacks(OpenTTDTestBase):
+    options = {"starting_vehicle_packs": 3, "starting_vehicle_type": "train"}
+
+    def test_start_with_packs_of_the_chosen_class(self) -> None:
+        packs = [item for item in self.world.starting_items if item in CLASS_ITEM_NAMES.values()]
+        self.assertEqual(packs, [CLASS_ITEM_NAMES["train"]] * 3)
+
+
 class TestExpectedPacks(OpenTTDTestBase):
     options = {"landscape": "temperate", "expected_vehicle_packs": {"easy": 1, "medium": 1, "hard": 2, "extreme": 4}}
 
