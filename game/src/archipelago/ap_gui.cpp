@@ -112,6 +112,7 @@ enum class ApLineStyle : uint8_t {
 	Normal,
 	Header, ///< A section title with a rule after it.
 	Note, ///< Explanatory text, indented less and never clickable.
+	Detail, ///< Belongs to the line above it: indented further, with its progress bar in front of the text.
 };
 
 /** One logical line before wrapping. */
@@ -130,6 +131,16 @@ struct ApLine {
 	bool selected = false; ///< Whether the line is the selected one, drawn highlighted.
 	std::string tooltip; ///< Text shown when hovering the line, if any.
 };
+
+/** How far lines of a style are drawn from the left edge of the list, not counting a progress bar. */
+static int LineIndent(ApLineStyle style)
+{
+	switch (style) {
+		case ApLineStyle::Normal: return WidgetDimensions::scaled.hsep_indent;
+		case ApLineStyle::Detail: return WidgetDimensions::scaled.hsep_indent * 3;
+		default: return 0;
+	}
+}
 
 /** A logical line consisting of one run of text. */
 static ApLine TextLine(std::string text, TextColour colour, ApLineStyle style = ApLineStyle::Normal)
@@ -200,10 +211,12 @@ static std::vector<ApRow> WrapLines(const std::vector<ApLine> &lines, int width,
 	std::vector<ApRow> rows;
 	const int indent = GetCharacterWidth(FS_NORMAL, ' ') * 3;
 	for (const ApLine &line : lines) {
-		bool has_right = !line.right.empty() || line.progress >= 0;
+		bool has_right = line.style != ApLineStyle::Detail && (!line.right.empty() || line.progress >= 0);
 		int limit = std::max(indent * 2, has_right ? width - right_width : width);
-		/* Normal lines are drawn a little to the right, which leaves them less room. */
-		if (line.style == ApLineStyle::Normal) limit = std::max(indent * 2, limit - WidgetDimensions::scaled.hsep_indent);
+		/* Indented lines have less room, and a bar in front of the text takes some more. */
+		int taken = LineIndent(line.style);
+		if (line.style == ApLineStyle::Detail && line.progress >= 0) taken += ProgressBarWidth() + WidgetDimensions::scaled.hsep_wide;
+		limit = std::max(indent * 2, limit - taken);
 
 		ApRow row;
 		row.style = line.style;
@@ -242,6 +255,7 @@ static std::vector<ApRow> WrapLines(const std::vector<ApLine> &lines, int width,
 					row.selected = line.selected;
 					row.tooltip = line.tooltip;
 					row.first = false;
+					if (line.style == ApLineStyle::Detail) row.progress = line.progress;
 					x = indent;
 				}
 				if (!row.pieces.empty() && row.pieces.back().colour == segment.colour && row.pieces.back().tile == segment.tile) {
@@ -578,12 +592,14 @@ struct ApWindow : Window {
 			}
 			if (!this->MatchesFilter(line)) continue;
 			std::array<int64_t, 3> targets = ApContractTargets(round, offer);
-			line.right = ApContractAmountText(contract, targets[0]) + " / " + ApContractAmountText(contract, targets[1]) + " / " + ApContractAmountText(contract, targets[2]);
-			line.right_colour = chosen ? TC_WHITE : TC_BLACK;
-			line.offer_round = static_cast<int>(round);
-			line.offer = static_cast<int>(offer);
-			line.selected = chosen;
+			ApLine amounts = TextLine(GetString(STR_AP_CONTRACTS_TIERS_TOOLTIP, ApContractAmountText(contract, targets[0]), ApContractAmountText(contract, targets[1]), ApContractAmountText(contract, targets[2])), TC_BLACK, ApLineStyle::Detail);
+			for (ApLine *l : {&line, &amounts}) {
+				l->offer_round = static_cast<int>(round);
+				l->offer = static_cast<int>(offer);
+				l->selected = chosen;
+			}
 			lines.push_back(std::move(line));
+			lines.push_back(std::move(amounts));
 		}
 	}
 
@@ -604,21 +620,20 @@ struct ApWindow : Window {
 
 			ApLine line = ContractLine(round, offer, hidden ? DimColour() : done ? DoneColour() : TC_BROWN, hidden ? DimColour() : done ? DoneColour() : TC_BLACK);
 			if (!this->MatchesFilter(line)) continue;
-			line.location = location;
-			line.selected = this->selected_contract == location;
 			std::array<int64_t, 3> targets = ApContractTargets(round, offer);
-			line.tooltip = GetString(STR_AP_CONTRACTS_TIERS_TOOLTIP, ApContractAmountText(contract, targets[0]), ApContractAmountText(contract, targets[1]), ApContractAmountText(contract, targets[2]));
-			if (done) {
-				line.right = GetString(STR_AP_CONTRACT_DONE);
-				line.progress = 1000;
-			} else {
-				int64_t progress = std::clamp<int64_t>(ApContractProgress(round, pick), 0, targets[tier]);
-				line.right = GetString(STR_AP_CONTRACTS_PROGRESS, static_cast<int>(tier + 1), ApContractAmountText(contract, progress), ApContractAmountText(contract, targets[tier]));
-				line.progress = Permille(progress, targets[tier]);
+			int64_t progress = done ? 0 : std::clamp<int64_t>(ApContractProgress(round, pick), 0, targets[tier]);
+			std::string text = done ? GetString(STR_AP_CONTRACT_DONE) :
+					GetString(STR_AP_CONTRACTS_PROGRESS, static_cast<int>(tier + 1), ApContractAmountText(contract, progress), ApContractAmountText(contract, targets[tier]));
+			ApLine status = TextLine(std::move(text), hidden ? DimColour() : done ? DoneColour() : TC_BLACK, ApLineStyle::Detail);
+			status.progress = done ? 1000 : Permille(progress, targets[tier]);
+			status.bar_colour = hidden ? COLOUR_GREY : done ? COLOUR_DARK_GREEN : TIER_BAR_COLOURS[tier];
+			for (ApLine *l : {&line, &status}) {
+				l->location = location;
+				l->selected = this->selected_contract == location;
+				l->tooltip = GetString(STR_AP_CONTRACTS_TIERS_TOOLTIP, ApContractAmountText(contract, targets[0]), ApContractAmountText(contract, targets[1]), ApContractAmountText(contract, targets[2]));
 			}
-			line.right_colour = hidden ? DimColour() : done ? DoneColour() : TC_BLACK;
-			line.bar_colour = hidden ? COLOUR_GREY : done ? COLOUR_DARK_GREEN : TIER_BAR_COLOURS[tier];
 			lines.push_back(std::move(line));
+			lines.push_back(std::move(status));
 		}
 	}
 
@@ -886,7 +901,7 @@ struct ApWindow : Window {
 		bool bars = false;
 		for (const ApLine &line : lines) {
 			if (!line.right.empty()) text_width = std::max<int>(text_width, GetStringBoundingBox(line.right).width);
-			bars |= line.progress >= 0;
+			bars |= line.progress >= 0 && line.style != ApLineStyle::Detail;
 		}
 		const int gap = WidgetDimensions::scaled.hsep_wide;
 		this->right_width = text_width == 0 && !bars ? 0 : text_width + gap * 2 + (bars ? ProgressBarWidth() + gap : 0);
@@ -998,22 +1013,29 @@ struct ApWindow : Window {
 			int y = tr.top + text_offset;
 			int right_edge = tr.right;
 
-			if (row.first && (!row.right.empty() || row.progress >= 0)) {
+			auto draw_bar = [&](int bar_left) {
+				int bar_right = bar_left + bar_width;
+				int bar_top = tr.top + (line_height - bar_height) / 2;
+				GfxFillRect(bar_left, bar_top, bar_right, bar_top + bar_height - 1, GREY_SCALE(12));
+				int fill = bar_width * row.progress / 1000;
+				if (fill > 0) GfxFillRect(bar_left, bar_top, bar_left + fill, bar_top + bar_height - 1, GetColourGradient(row.bar_colour, SHADE_LIGHTER));
+			};
+			int x_offset = LineIndent(row.style);
+			if (row.style == ApLineStyle::Detail) {
+				if (row.progress >= 0) {
+					if (row.first) draw_bar(tr.left + x_offset);
+					x_offset += bar_width + gap;
+				}
+			} else if (row.first && (!row.right.empty() || row.progress >= 0)) {
 				/* Right-hand column: the number, and to its left a bar showing how far along it is. */
 				int text_left = tr.right - (this->right_width - gap - (row.progress >= 0 ? bar_width + gap : 0));
 				if (!row.right.empty()) DrawString(text_left, tr.right, y, row.right, row.right_colour, SA_RIGHT);
 				if (row.progress >= 0) {
-					int bar_right = text_left - gap;
-					int bar_left = bar_right - bar_width;
-					int bar_top = tr.top + (line_height - bar_height) / 2;
-					GfxFillRect(bar_left, bar_top, bar_right, bar_top + bar_height - 1, GREY_SCALE(12));
-					int fill = (bar_right - bar_left) * row.progress / 1000;
-					if (fill > 0) GfxFillRect(bar_left, bar_top, bar_left + fill, bar_top + bar_height - 1, GetColourGradient(row.bar_colour, SHADE_LIGHTER));
+					draw_bar(text_left - gap - bar_width);
 				}
 				right_edge = tr.right - this->right_width;
 			}
 
-			int x_offset = row.style == ApLineStyle::Normal ? WidgetDimensions::scaled.hsep_indent : 0;
 			int text_end = tr.left;
 			for (const ApRowPiece &piece : row.pieces) {
 				/* Selected lines are white like the game's own lists. */
@@ -1038,7 +1060,7 @@ struct ApWindow : Window {
 	uint32_t PieceTileAt(const ApRow &row, int x) const
 	{
 		const NWidgetBase *list = this->GetWidget<NWidgetBase>(WID_APW_LIST);
-		int left = list->pos_x + WidgetDimensions::scaled.framerect.left + (row.style == ApLineStyle::Normal ? WidgetDimensions::scaled.hsep_indent : 0);
+		int left = list->pos_x + WidgetDimensions::scaled.framerect.left + LineIndent(row.style);
 		for (const ApRowPiece &piece : row.pieces) {
 			if (piece.tile == UINT32_MAX) continue;
 			int piece_left = left + piece.x;
