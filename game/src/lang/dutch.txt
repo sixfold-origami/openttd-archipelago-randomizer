@@ -6052,6 +6052,7 @@ STR_AP_CONTRACTS_CHOOSE                                         :Kies {COMMA} co
 STR_AP_CONTRACTS_EARLY                                          :Je hebt {COMMA} van de {COMMA} ontgrendelingen waarvoor deze ronde bedoeld is. Sommige contracten moeten misschien wachten.
 STR_AP_CONTRACTS_CHOSEN                                         :[gekozen]
 STR_AP_CONTRACTS_NEEDS                                          :(vereist {STRING})
+STR_AP_CONTRACTS_NO_PLACES                                      :(nog geen op deze kaart)
 STR_AP_CONTRACTS_PROGRESS                                       :Niveau {COMMA}: {STRING} / {STRING}
 STR_AP_CONTRACTS_TIERS_TOOLTIP                                  :Niveaus: {STRING} / {STRING} / {STRING}
 STR_AP_CONTRACTS_NEXT_ROUND                                     :Ronde {COMMA} opent na nog {COMMA} voltooid{P "" e} niveau{P "" s}.

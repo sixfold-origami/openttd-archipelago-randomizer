@@ -66,8 +66,9 @@ class TestRandomStartingCargo(OpenTTDTestBase):
         return permits
 
     def test_any_primary_cargo_can_be_first(self) -> None:
+        """Every primary cargo has a chance, except Valuables: without a big town there is no bank to bring them to."""
         expected = {self.world.logic.cargo_item(label) for label in self.world.logic.primary_cargoes}
-        self.assertEqual(self.starting_permits(150), expected)
+        self.assertEqual(self.starting_permits(150), expected - {"Valuables Transportation Permit"})
 
 
 class TestStartingCargoWithoutIndustries(TestRandomStartingCargo):

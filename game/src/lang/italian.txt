@@ -5997,6 +5997,7 @@ STR_AP_CONTRACTS_CHOOSE                                         :Scegli {COMMA} 
 STR_AP_CONTRACTS_EARLY                                          :Hai {COMMA} dei {COMMA} sblocchi per cui è pensato questo turno. Alcuni contratti potrebbero dover aspettare.
 STR_AP_CONTRACTS_CHOSEN                                         :[scelto]
 STR_AP_CONTRACTS_NEEDS                                          :(richiede {STRING})
+STR_AP_CONTRACTS_NO_PLACES                                      :(ancora nessuno su questa mappa)
 STR_AP_CONTRACTS_PROGRESS                                       :Livello {COMMA}: {STRING} / {STRING}
 STR_AP_CONTRACTS_TIERS_TOOLTIP                                  :Livelli: {STRING} / {STRING} / {STRING}
 STR_AP_CONTRACTS_NEXT_ROUND                                     :Il turno {COMMA} si apre dopo altr{P 1 o i} {COMMA} livell{P o i} completat{P o i}.

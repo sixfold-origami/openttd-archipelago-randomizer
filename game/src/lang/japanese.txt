@@ -5632,6 +5632,7 @@ STR_AP_CONTRACTS_CHOOSE                                         :契約を{COMMA
 STR_AP_CONTRACTS_EARLY                                          :現在の解放数は{COMMA}個で、このラウンドの目安は{COMMA}個です。すぐには進められない契約もあります。
 STR_AP_CONTRACTS_CHOSEN                                         :[選択中]
 STR_AP_CONTRACTS_NEEDS                                          :(必要: {STRING})
+STR_AP_CONTRACTS_NO_PLACES                                      :(このマップにはまだありません)
 STR_AP_CONTRACTS_PROGRESS                                       :第{COMMA}段階: {STRING} / {STRING}
 STR_AP_CONTRACTS_TIERS_TOOLTIP                                  :段階: {STRING} / {STRING} / {STRING}
 STR_AP_CONTRACTS_NEXT_ROUND                                     :ラウンド{COMMA}は、あと{COMMA}段階を達成すると始まります。

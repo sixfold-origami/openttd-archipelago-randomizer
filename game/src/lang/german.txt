@@ -6053,6 +6053,7 @@ STR_AP_CONTRACTS_CHOOSE                                         :Wähle {COMMA} 
 STR_AP_CONTRACTS_EARLY                                          :Du hast {COMMA} der {COMMA} Freischaltungen, für die diese Runde gedacht ist. Manche Aufträge müssen vielleicht warten.
 STR_AP_CONTRACTS_CHOSEN                                         :[gewählt]
 STR_AP_CONTRACTS_NEEDS                                          :(benötigt {STRING})
+STR_AP_CONTRACTS_NO_PLACES                                      :(noch keine auf dieser Karte)
 STR_AP_CONTRACTS_PROGRESS                                       :Stufe {COMMA}: {STRING} / {STRING}
 STR_AP_CONTRACTS_TIERS_TOOLTIP                                  :Stufen: {STRING} / {STRING} / {STRING}
 STR_AP_CONTRACTS_NEXT_ROUND                                     :Runde {COMMA} öffnet nach {COMMA} weiteren erledigten Stufe{P "" n}.

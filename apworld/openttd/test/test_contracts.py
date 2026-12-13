@@ -64,6 +64,12 @@ class TestOffers(ContractTestBase):
                     self.assertFalse(contract.map_dependent, contract.text)
                     self.assertNotIn(contract.key, offered)
 
+    def test_maps_without_big_towns_leave_backups(self) -> None:
+        """Even when every offer that needs a big town has to be replaced, there are backups left."""
+        for rounds in self.rounds_of_many_seeds():
+            for r in rounds:
+                self.assertLess(sum(c.needs_big_town for c in r.offers), len(r.backups))
+
     def test_no_category_takes_over(self) -> None:
         """Cargo and vehicle class offers stay close to their limits; avoiding repeats can cost a few."""
         for rounds in self.rounds_of_many_seeds():

@@ -167,6 +167,9 @@ class OpenTTDWorld(World):
         if label not in self.logic.primary_cargoes or label not in self.logic.deliverable_cargoes:
             raise OptionError(f"{self.player_name}: {climate.cargo_name(label)} cannot be the starting cargo, "
                               "because it is only made from other cargo or nothing can carry it")
+        if self.logic.needs_big_town(label):
+            raise OptionError(f"{self.player_name}: {climate.cargo_name(label)} cannot be the starting cargo, "
+                              "because it needs a bank and a new map may not have a town big enough for one")
         return label
 
     def _map_has_industries(self) -> bool:

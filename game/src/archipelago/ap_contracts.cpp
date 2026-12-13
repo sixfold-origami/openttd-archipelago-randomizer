@@ -196,9 +196,16 @@ static bool IsPossibleOnMap(const ApContract &contract)
 	if (contract.cargo.empty()) return true;
 	CargoType cargo = CargoFromLabel(contract.cargo);
 	if (!IsValidCargoType(cargo)) return false;
-	if (contract.kind == "service_to") return !IndustriesHandling(contract.cargo, true).empty();
-	if (contract.kind == "service_from") return !IndustriesHandling(contract.cargo, false).empty();
-	return TownsProduce(cargo) || !IndustriesHandling(contract.cargo, false).empty();
+
+	std::vector<int32_t> sources = IndustriesHandling(contract.cargo, false);
+	std::vector<int32_t> destinations = IndustriesHandling(contract.cargo, true);
+	if (contract.kind == "service_from" && sources.empty()) return false;
+	if (contract.kind == "service_to" && destinations.empty()) return false;
+	bool from_town = TownsProduce(cargo);
+	bool to_town = CargoSpec::Get(cargo)->town_acceptance_effect != TAE_NONE;
+	if ((!from_town && sources.empty()) || (!to_town && destinations.empty())) return false;
+	/* Industries such as banks both hand out and take the same cargo, but not from themselves. */
+	return from_town || to_town || sources.size() > 1 || destinations.size() > 1 || sources[0] != destinations[0];
 }
 
 /** Towns that grow without needing deliveries, and preferably not the very smallest ones. */

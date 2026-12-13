@@ -6053,6 +6053,7 @@ STR_AP_CONTRACTS_CHOOSE                                         :Choose {COMMA} 
 STR_AP_CONTRACTS_EARLY                                          :You have {COMMA} of the {COMMA} unlocks this round is meant for. Some contracts may have to wait.
 STR_AP_CONTRACTS_CHOSEN                                         :[chosen]
 STR_AP_CONTRACTS_NEEDS                                          :(needs {RAW_STRING})
+STR_AP_CONTRACTS_NO_PLACES                                      :(none on this map yet)
 STR_AP_CONTRACTS_PROGRESS                                       :Tier {COMMA}: {RAW_STRING} / {RAW_STRING}
 STR_AP_CONTRACTS_TIERS_TOOLTIP                                  :Tiers: {RAW_STRING} / {RAW_STRING} / {RAW_STRING}
 STR_AP_CONTRACTS_NEXT_ROUND                                     :Round {COMMA} opens after {COMMA} more completed tier{P "" s}.

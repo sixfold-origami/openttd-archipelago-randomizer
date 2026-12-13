@@ -22,6 +22,9 @@ Rule = Callable[[CollectionState], bool]
 # Ways of delivering a cargo that are kept; leaving some out only makes logic more careful.
 MAX_DELIVERY_ALTERNATIVES = 40
 
+# Industries that are only built in towns of 1200 people or more, which a new map does not always have.
+BIG_TOWN_INDUSTRIES = frozenset({"Bank"})
+
 # The event item for every completed contract tier.
 TIER_DONE = "Contract Tier Completed"
 
@@ -83,7 +86,7 @@ class OpenTTDLogic:
     def _static_deliverable(self) -> FrozenSet[str]:
         """Cargoes that can be delivered once every item has been found."""
         carriable = {label for label in self.climate.cargoes
-                     if any(self.vehicle_alternatives(t, label) for t in VEHICLE_TYPES)}
+                     if self._has_destination(label) and any(self.vehicle_alternatives(t, label) for t in VEHICLE_TYPES)}
         deliverable = set(self.primary_cargoes & carriable)
         changed = True
         while changed:
@@ -93,6 +96,20 @@ class OpenTTDLogic:
                     deliverable.add(label)
                     changed = True
         return frozenset(deliverable)
+
+    def _accepting_industries(self, label: str) -> List[str]:
+        return [industry.name for industry in self.climate.industries if label in industry.accepts]
+
+    def _has_destination(self, label: str) -> bool:
+        """Whether towns or any industry take a cargo."""
+        return self.climate.cargoes[label].town_effect != 0 or bool(self._accepting_industries(label))
+
+    def needs_big_town(self, label: str) -> bool:
+        """Whether a cargo can only be moved once the map has a town big enough for the industries that handle it."""
+        cargo = self.climate.cargoes[label]
+        producers = [industry.name for industry in self.climate.industries if label in industry.produces]
+        return (not cargo.town_produced and BIG_TOWN_INDUSTRIES.issuperset(producers)) or (
+            cargo.town_effect == 0 and BIG_TOWN_INDUSTRIES.issuperset(self._accepting_industries(label)))
 
     def cargo_item(self, label: str) -> str:
         """The name of the item that unlocks carrying `label`."""
@@ -142,10 +159,11 @@ class OpenTTDLogic:
     def starter_alternatives(self, vehicle_type: str, industries: bool = True) -> Tuple[Alternative, ...]:
         """Ways to start carrying something with a vehicle of `vehicle_type`, without needing any other cargo.
 
-        Without `industries`, only cargo that towns produce is considered.
+        Cargo that needs a big town is left out, as a new map may not have one. Without `industries`, only cargo that
+        towns produce is considered.
         """
         alts = [dict(a) for label in sorted(self.primary_cargoes & self.deliverable_cargoes)
-                if industries or self.climate.cargoes[label].town_produced
+                if not self.needs_big_town(label) and (industries or self.climate.cargoes[label].town_produced)
                 for a in self.carry_alternatives(vehicle_type, label)]
         return tuple(_prune(alts))
 

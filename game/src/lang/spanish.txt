@@ -6053,6 +6053,7 @@ STR_AP_CONTRACTS_CHOOSE                                         :Elige {COMMA} c
 STR_AP_CONTRACTS_EARLY                                          :Tienes {COMMA} de los {COMMA} desbloqueos para los que está pensada esta ronda. Puede que algunos contratos tengan que esperar.
 STR_AP_CONTRACTS_CHOSEN                                         :[elegido]
 STR_AP_CONTRACTS_NEEDS                                          :(necesita {STRING})
+STR_AP_CONTRACTS_NO_PLACES                                      :(aún no hay ninguno en este mapa)
 STR_AP_CONTRACTS_PROGRESS                                       :Nivel {COMMA}: {STRING} / {STRING}
 STR_AP_CONTRACTS_TIERS_TOOLTIP                                  :Niveles: {STRING} / {STRING} / {STRING}
 STR_AP_CONTRACTS_NEXT_ROUND                                     :La ronda {COMMA} se abre tras completar {COMMA} nivel{P "" es} más.

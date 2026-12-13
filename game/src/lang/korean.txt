@@ -6053,6 +6053,7 @@ STR_AP_CONTRACTS_CHOOSE                                         :계약 {COMMA}�
 STR_AP_CONTRACTS_EARLY                                          :현재 잠금 해제 {COMMA}개, 이 라운드의 기준은 {COMMA}개입니다. 일부 계약은 기다려야 할 수 있습니다.
 STR_AP_CONTRACTS_CHOSEN                                         :[선택됨]
 STR_AP_CONTRACTS_NEEDS                                          :(필요: {STRING})
+STR_AP_CONTRACTS_NO_PLACES                                      :(이 지도에는 아직 없음)
 STR_AP_CONTRACTS_PROGRESS                                       :{COMMA}단계: {STRING} / {STRING}
 STR_AP_CONTRACTS_TIERS_TOOLTIP                                  :단계: {STRING} / {STRING} / {STRING}
 STR_AP_CONTRACTS_NEXT_ROUND                                     :{COMMA}라운드는 {COMMA}단계를 더 완료하면 열립니다.

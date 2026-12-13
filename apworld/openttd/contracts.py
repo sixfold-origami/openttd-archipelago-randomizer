@@ -20,6 +20,8 @@ TIERS_PER_CONTRACT = 3
 # Completed tiers, from any round, that open each further round.
 TIERS_PER_ROUND_OPENING = 10
 BACKUPS_PER_ROUND = 3
+# Offers per round that a map without big towns has no place for, which has to leave some backups for other trouble.
+MAX_BIG_TOWN_OFFERS = 2
 
 # How many offers of a round may be about one cargo or one vehicle class, as long as enough other kinds are left.
 CATEGORY_LIMITS: Dict[str, int] = {"cargo": 6, "vehicle": 5}
@@ -68,6 +70,7 @@ class Contract:
     vehicle_type: str = ""
     station: str = ""
     map_dependent: bool = False  # Whether the generated map can turn out not to have what it needs.
+    needs_big_town: bool = False  # Whether that is likely, because it takes a town bigger than most at the start.
 
     @property
     def key(self) -> Tuple[str, str, str, str]:
@@ -133,22 +136,23 @@ def all_contracts(logic: "OpenTTDLogic", max_towns: int, fund_roads: bool, indus
     for label in sorted(logic.deliverable_cargoes):
         cargo = climate.cargoes[label]
         delivering = logic.deliver_alternatives(label)
+        big_town = logic.needs_big_town(label)
         add("courier", "cargo", _scaled(COURIER_AMOUNTS, label), f"{cargo.name} Courier: deliver {{}} {cargo.name}",
-            delivering, cargo=label, map_dependent=not cargo.town_produced)
+            delivering, cargo=label, map_dependent=not cargo.town_produced, needs_big_town=big_town)
         if industries and cargo.is_freight:
             amounts = _scaled(SERVICE_AMOUNTS, label)
             if label in produced:
                 add("service_from", "cargo", amounts,
                     f"Service Request: deliver {{}} {cargo.name} from specific industries", delivering, cargo=label,
-                    map_dependent=True)
+                    map_dependent=True, needs_big_town=big_town)
             if label in accepted:
                 add("service_to", "cargo", amounts, f"Service Request: deliver {{}} {cargo.name} to specific industries",
-                    delivering, cargo=label, map_dependent=True)
+                    delivering, cargo=label, map_dependent=True, needs_big_town=big_town)
         for vehicle_type in VEHICLE_TYPES:
             add("specialized", "cargo", _scaled(SPECIALIZED_AMOUNTS[vehicle_type], label),
                 f"Specialized Delivery: deliver {{}} {cargo.name} by {VEHICLE_NOUNS[vehicle_type]}",
                 logic.deliver_alternatives(label, vehicle_type), cargo=label, vehicle_type=vehicle_type,
-                map_dependent=not cargo.town_produced)
+                map_dependent=not cargo.town_produced, needs_big_town=big_town)
 
     for vehicle_type in VEHICLE_TYPES:
         usable = logic.usable_alternatives(vehicle_type)
@@ -226,6 +230,13 @@ def _mixed_order(groups: Sequence[Sequence[str]], rng: random.Random) -> List[st
     return [item for _, item in sorted(placed)]
 
 
+def _limit_big_town(contracts: Sequence[Contract], rng: random.Random) -> List[Contract]:
+    """Leave out contracts that need a big town beyond the few that a round can have backups for."""
+    needing = [c for c in contracts if c.needs_big_town]
+    kept = rng.sample(needing, min(len(needing), MAX_BIG_TOWN_OFFERS))
+    return [c for c in contracts if not c.needs_big_town or c in kept]
+
+
 def _draw_offers(available: Sequence[Contract], rounds_left: int, rng: random.Random) -> List[Contract]:
     """Choose the offers of one round, leaving later rounds their share of the general contracts."""
     pools = {category: _by_kind([c for c in available if c.category == category], rng)
@@ -264,11 +275,11 @@ def generate_rounds(rng: random.Random, contracts: Sequence[Contract], round_cou
         expected = math.floor(len(order) * final_share * index / max(1, round_count - 1))
         while found < expected:
             find_next()
-        available = [c for c in contracts if c.key not in used and c.possible_with(items)]
+        available = _limit_big_town([c for c in contracts if c.key not in used and c.possible_with(items)], rng)
         # A selection that happens to allow too little is extended until it fills the round.
         while len(available) < OFFERS_PER_ROUND and found < len(order):
             find_next()
-            available = [c for c in contracts if c.key not in used and c.possible_with(items)]
+            available = _limit_big_town([c for c in contracts if c.key not in used and c.possible_with(items)], rng)
         if len(available) < OFFERS_PER_ROUND:
             raise RuntimeError(f"only {len(available)} contracts are left for round {index + 1}")
         offers = _draw_offers(available, round_count - index, rng)

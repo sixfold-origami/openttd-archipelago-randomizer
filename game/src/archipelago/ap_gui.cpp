@@ -152,6 +152,10 @@ static ApLine ContractLine(size_t round, size_t offer, TextColour name_colour, T
 		line.segments.push_back({place.name, TC_ORANGE, place.tile.base()});
 		first = false;
 	}
+	/* The industries a contract needs can be missing until the map has a town big enough for them. */
+	if (first && (contract.kind == "service_from" || contract.kind == "service_to")) {
+		line.segments.push_back({" " + GetString(STR_AP_CONTRACTS_NO_PLACES), TC_RED});
+	}
 	return line;
 }
 

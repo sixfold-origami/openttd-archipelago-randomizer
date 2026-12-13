@@ -6493,6 +6493,7 @@ STR_AP_CONTRACTS_CHOOSE                                         :Liczba kontrakt
 STR_AP_CONTRACTS_EARLY                                          :Masz {COMMA} z {COMMA} odblokowań, dla których przewidziano tę rundę. Niektóre kontrakty mogą musieć poczekać.
 STR_AP_CONTRACTS_CHOSEN                                         :[wybrany]
 STR_AP_CONTRACTS_NEEDS                                          :(wymaga: {STRING})
+STR_AP_CONTRACTS_NO_PLACES                                      :(na razie brak na tej mapie)
 STR_AP_CONTRACTS_PROGRESS                                       :Poziom {COMMA}: {STRING} / {STRING}
 STR_AP_CONTRACTS_TIERS_TOOLTIP                                  :Poziomy: {STRING} / {STRING} / {STRING}
 STR_AP_CONTRACTS_NEXT_ROUND                                     :Runda {COMMA} otworzy się po ukończeniu jeszcze {COMMA} poziom{P u ów ów}.

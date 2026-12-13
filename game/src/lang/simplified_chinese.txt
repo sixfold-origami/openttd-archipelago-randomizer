@@ -6052,6 +6052,7 @@ STR_AP_CONTRACTS_CHOOSE                                         :请选择 {COMM
 STR_AP_CONTRACTS_EARLY                                          :你已有 {COMMA} 项解锁，本轮预期为 {COMMA} 项。部分合同可能需要等待。
 STR_AP_CONTRACTS_CHOSEN                                         :[已选]
 STR_AP_CONTRACTS_NEEDS                                          :（需要 {STRING}）
+STR_AP_CONTRACTS_NO_PLACES                                      :（此地图上尚无）
 STR_AP_CONTRACTS_PROGRESS                                       :第 {COMMA} 级：{STRING} / {STRING}
 STR_AP_CONTRACTS_TIERS_TOOLTIP                                  :各级：{STRING} / {STRING} / {STRING}
 STR_AP_CONTRACTS_NEXT_ROUND                                     :第 {COMMA} 轮将在再完成 {COMMA} 个等级后开放。
