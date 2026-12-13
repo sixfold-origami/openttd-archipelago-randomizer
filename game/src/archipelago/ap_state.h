@@ -20,23 +20,11 @@
 /** What a delivery statistic is counted against. */
 enum class ApStatScope : uint8_t {
 	Total, ///< Everything the company delivered.
-	Station, ///< Deliveries to one station.
-	Town, ///< Deliveries to stations belonging to one town.
-	ToIndustry, ///< Cargo handed to one industry.
-	FromIndustry, ///< Cargo that originated at one industry.
-	ByVehicleType, ///< Deliveries made by one type of vehicle, keyed by VehicleType.
 };
 
-/** Running totals that missions and the goal are measured against. */
+/** Running totals that the goal is measured against. */
 struct ApStats {
 	std::map<uint64_t, uint64_t> deliveries; ///< Keyed by #ApStatKey.
-	int64_t income_total = 0; ///< Cargo income since the game started.
-	int64_t income_this_month = 0;
-	int64_t best_month_income = 0;
-	int rating_streak_75 = 0; ///< Consecutive months with a station rated at least 75%.
-	int rating_streak_90 = 0;
-	int best_rating_streak_75 = 0;
-	int best_rating_streak_90 = 0;
 };
 
 /** Build the key under which a delivery statistic is stored. */
@@ -89,6 +77,27 @@ struct ApRuin {
 	std::vector<int64_t> delivered; ///< Per cargo, in the order of the slot data's requirements.
 };
 
+/** One contract as it is offered on this map. */
+struct ApOffer {
+	int contract = 0; ///< Position in the round's slot data, counting the backups after the offers.
+	std::vector<int32_t> targets; ///< Towns or industries it names, for contracts that name any.
+	int64_t base = 0; ///< Population of the named town when it was chosen, for contracts about its growth.
+};
+
+/** A contract the player has accepted. */
+struct ApAcceptedContract {
+	int offer = 0; ///< Position in the round's offers.
+	int64_t progress = 0; ///< The best result so far, for contracts that count what happens.
+	int32_t year = 0; ///< Economy year that the counts of contracts about a year's results belong to.
+	std::map<int64_t, int64_t> counts; ///< Partial results, such as per station or per route; what the keys are depends on the kind of contract.
+};
+
+/** One round of contracts that has opened. */
+struct ApRoundState {
+	std::vector<ApOffer> offers;
+	std::vector<ApAcceptedContract> accepted; ///< In the order accepted; empty until the player has chosen.
+};
+
 /** All Archipelago state of the running game. */
 struct ApGameState {
 	bool active = false; ///< Whether the running game is an Archipelago game at all.
@@ -101,8 +110,8 @@ struct ApGameState {
 	std::map<int64_t, int> item_counts; ///< Copies received of each item id.
 	std::set<int64_t> checked; ///< Locations completed, by us or as reported by the server.
 	std::set<int64_t> unsent; ///< Locations completed while the server could not be told.
-	std::map<int64_t, int32_t> mission_targets; ///< Town or industry a named mission was bound to.
-	std::set<int64_t> hidden; ///< Missions and shop slots the player has hidden from the lists, by location.
+	std::vector<ApRoundState> rounds; ///< Rounds of contracts that have opened so far, in order.
+	std::set<int64_t> hidden; ///< Contracts, by their first tier, and shop slots the player has hidden from the lists, by location.
 	int shop_slots_announced = -1; ///< Open shop slots the player has been told about, or -1 before the first count.
 	bool goal_reached = false;
 	ApStats stats;

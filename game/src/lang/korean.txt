@@ -5995,24 +5995,16 @@ STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}서버�
 STR_AP_ONLY_OWN_MESSAGES                                        :{BLACK}내 메시지만 표시
 STR_AP_ONLY_OWN_MESSAGES_TOOLTIP                                :{BLACK}채팅창에 나와 관련된 서버 메시지만 표시하고 다른 플레이어끼리의 메시지는 제외합니다. 콘솔에는 항상 모두 표시됩니다
 STR_AP_WINDOW_CAPTION                                           :{WHITE}Archipelago
-STR_AP_TAB_MISSIONS                                             :{BLACK}미션
+STR_AP_TAB_CONTRACTS                                            :{BLACK}계약
 STR_AP_TAB_SHOP                                                 :{BLACK}상점
 STR_AP_TAB_CARGO                                                :{BLACK}화물
 STR_AP_TAB_GOAL                                                 :{BLACK}목표
 STR_AP_TAB_CONNECTION                                           :{BLACK}접속
 STR_AP_TAB_TOOLTIP                                              :{BLACK}창에 표시할 내용을 바꿉니다
-STR_AP_FILTER_OSKTITLE                                          :미션 검색
-STR_AP_FILTER_TOOLTIP                                           :{BLACK}설명에 이 글자가 들어 있는 미션만 표시합니다
-STR_AP_TIER_ALL                                                 :{BLACK}모든 난이도
-STR_AP_TIER_EASY                                                :{BLACK}쉬움
-STR_AP_TIER_MEDIUM                                              :{BLACK}보통
-STR_AP_TIER_HARD                                                :{BLACK}어려움
-STR_AP_TIER_EXTREME                                             :{BLACK}극한
-STR_AP_TIER_TOOLTIP                                             :{BLACK}한 난이도의 미션만 표시합니다
+STR_AP_FILTER_OSKTITLE                                          :계약 필터
+STR_AP_FILTER_TOOLTIP                                           :{BLACK}설명에 이 글자가 들어 있는 계약만 표시합니다
 STR_AP_SHOW_DONE                                                :{BLACK}완료됨
-STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}이미 완료한 미션도 표시합니다
-STR_AP_SHOW_LOCKED                                              :{BLACK}잠김
-STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}아직 열리지 않은 난이도의 미션도 표시합니다
+STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}이미 완료한 계약도 표시합니다
 STR_AP_HIDE                                                     :{BLACK}숨김
 STR_AP_DISPLAY                                                  :{BLACK}보이기
 STR_AP_HIDE_TOOLTIP                                             :{BLACK}선택한 줄을 숨기거나 다시 표시합니다. 줄을 Ctrl+클릭하면 바로 전환됩니다
@@ -6023,35 +6015,6 @@ STR_AP_SHOP_BUY_NOTHING                                         :{BLACK}구매�
 STR_AP_SHOP_BUY_TOOLTIP                                         :{BLACK}선택한 칸을 구매합니다
 STR_AP_CHAT_CAPTION                                             :[Archipelago] :
 STR_AP_CANNOT_BUY                                               :{WHITE}이 상점 칸을 구매할 수 없습니다
-STR_AP_MISSION_VEHICLES                                         :운행 중인 차량 {COMMA}대 보유하기
-STR_AP_MISSION_TRAINS                                           :운행 중인 열차 {COMMA}대 보유하기
-STR_AP_MISSION_ROAD_VEHICLES                                    :운행 중인 도로 차량 {COMMA}대 보유하기
-STR_AP_MISSION_SHIPS                                            :운행 중인 선박 {COMMA}척 보유하기
-STR_AP_MISSION_AIRCRAFT                                         :운행 중인 항공기 {COMMA}대 보유하기
-STR_AP_MISSION_TRAIN_STATIONS                                   :운영 중인 철도역 {COMMA}곳 보유하기
-STR_AP_MISSION_BUS_STOPS                                        :운영 중인 버스 정류장 {COMMA}곳 보유하기
-STR_AP_MISSION_TRUCK_STOPS                                      :운영 중인 트럭 적하장 {COMMA}곳 보유하기
-STR_AP_MISSION_HARBOURS                                         :운영 중인 항구 {COMMA}곳 보유하기
-STR_AP_MISSION_AIRPORTS                                         :운영 중인 공항 {COMMA}곳 보유하기
-STR_AP_MISSION_STATIONS                                         :종류에 상관없이 운영 중인 역 {COMMA}곳 보유하기
-STR_AP_MISSION_TOWNS_SERVED                                     :서로 다른 도시 {COMMA}곳에 서비스하기
-STR_AP_MISSION_RAIL_TOWNS                                       :서로 다른 도시 {COMMA}곳에 철도역 보유하기
-STR_AP_MISSION_TRANSPORT                                        :{CARGO_LONG} 수송하기
-STR_AP_MISSION_TRANSPORT_BY_TRAIN                               :열차로 {CARGO_LONG} 수송하기
-STR_AP_MISSION_TRANSPORT_BY_ROAD                                :자동차로 {CARGO_LONG} 수송하기
-STR_AP_MISSION_TRANSPORT_BY_SHIP                                :선박으로 {CARGO_LONG} 수송하기
-STR_AP_MISSION_TRANSPORT_BY_AIRCRAFT                            :항공기로 {CARGO_LONG} 수송하기
-STR_AP_MISSION_DELIVER_TO_TOWN                                  :{1:TOWN}에 {0:CARGO_LONG} 배달하기
-STR_AP_MISSION_DELIVER_TO_STATION                               :한 역에 {CARGO_LONG} 배달하기
-STR_AP_MISSION_SUPPLY_INDUSTRY                                  :{1:INDUSTRY}에 {0:CARGO_LONG} 공급하기
-STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY                          :{1:INDUSTRY}에서 {0:CARGO_LONG} 수송하기
-STR_AP_MISSION_DELIVER_TO_TOWN_UNBOUND                          :게임 시작 시 정해지는 도시에 {CARGO_LONG} 배달하기
-STR_AP_MISSION_SUPPLY_INDUSTRY_UNBOUND                          :아직 존재하지 않는 산업 시설에 {CARGO_LONG} 공급하기
-STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY_UNBOUND                  :아직 존재하지 않는 산업 시설에서 {CARGO_LONG} 수송하기
-STR_AP_MISSION_PROFIT_TOTAL                                     :화물 수송으로 총 {CURRENCY_LONG} 벌기
-STR_AP_MISSION_PROFIT_MONTH                                     :화물 수송으로 한 달에 {CURRENCY_LONG} 벌기
-STR_AP_MISSION_RATING_75                                        :한 역의 평가를 {COMMA}개월 연속 75% 이상으로 유지하기
-STR_AP_MISSION_RATING_90                                        :한 역의 평가를 {COMMA}개월 연속 90% 이상으로 유지하기
 STR_AP_MONEY                                                    :{CURRENCY_LONG}
 STR_AP_NUMBER                                                   :{COMMA}
 STR_AP_GOAL_COMPANY_VALUE                                       :회사가치
@@ -6059,27 +6022,20 @@ STR_AP_GOAL_TOWN_POPULATION                                     :모든 도시�
 STR_AP_GOAL_VEHICLES                                            :운행 중인 차량
 STR_AP_GOAL_CARGO                                               :배달한 화물
 STR_AP_GOAL_YEARLY_PROFIT                                       :지난 1년간의 이익
-STR_AP_GOAL_MISSIONS                                            :완료한 미션
+STR_AP_GOAL_CONTRACT_TIERS                                      :완료한 계약 단계
 STR_AP_GOAL_FIGURINES                                           :찾은 미니어처 열차 피규어
 STR_AP_MONUMENT_BUILT                                           :{TOWN}에 '세계 최고의 운송 회사' 기념비가 세워졌습니다!
 STR_AP_MONUMENT_ACTION                                          :'세계 최고의 운송 회사' 기념비 건설
 STR_AP_MONUMENT_ACTION_TOOLTIP                                  :{PUSH_COLOUR}{YELLOW}Archipelago 게임에서 승리합니다. 건설할 때 모든 목표 조건을 충족해야 합니다.{}{POP_COLOUR}가격: {CURRENCY_LONG}
 STR_AP_CANNOT_BUILD_MONUMENT                                    :{WHITE}기념비를 건설할 수 없습니다...
-STR_AP_TIER_HEADER_EASY                                         :쉬운 미션: {COMMA}/{COMMA} 완료
-STR_AP_TIER_HEADER_MEDIUM                                       :보통 미션: {COMMA}/{COMMA} 완료
-STR_AP_TIER_HEADER_HARD                                         :어려운 미션: {COMMA}/{COMMA} 완료
-STR_AP_TIER_HEADER_EXTREME                                      :극한 미션: {COMMA}/{COMMA} 완료
-STR_AP_TIER_LOCKED                                              :(잠김: 이전 난이도의 미션을 {COMMA}개 더 완료하세요)
-STR_AP_MISSION_DONE                                             :완료
-STR_AP_NO_MISSIONS                                              :일치하는 미션이 없습니다.
-STR_AP_SHOP_HELP                                                :칸을 선택한 뒤 아래 버튼으로 구매하세요. 미션을 완료하면 칸이 더 열립니다.
+STR_AP_SHOP_HELP                                                :칸을 선택한 뒤 아래 버튼으로 구매하세요. 계약 단계를 완료하면 칸이 더 열립니다.
 STR_AP_ITEM_CLASS                                               :아이템 분류: {STRING}
 STR_AP_ITEM_CLASS_PROGRESSION                                   :진행
 STR_AP_ITEM_CLASS_PROGRESSION_USEFUL                            :진행 및 유용
 STR_AP_ITEM_CLASS_USEFUL                                        :유용
 STR_AP_ITEM_CLASS_TRAP                                          :함정
 STR_AP_ITEM_CLASS_FILLER                                        :채우기
-STR_AP_SHOP_MORE_SLOTS                                          :미션을 완료하면 {COMMA}칸이 더 열립니다.
+STR_AP_SHOP_MORE_SLOTS                                          :계약 단계를 완료하면 {COMMA}칸이 더 열립니다.
 STR_AP_NEWS_SHOP_SLOTS                                          :{BIG_FONT}{BLACK}Archipelago 상점 소식:{}{}새로운 칸 {COMMA}개가 열렸습니다!
 STR_AP_SHOP_HEADER_SHOP                                         :상점
 STR_AP_SHOP_HEADER_BOUGHT                                       :구매함
@@ -6090,9 +6046,96 @@ STR_AP_GOAL_TOOLTIP                                             :위의 조건�
 STR_AP_SHOP_FOR                                                 :→
 STR_AP_SHOP_UNSCOUTED                                           :(접속하면 내용을 볼 수 있습니다)
 STR_AP_NOT_IN_GAME                                              :Archipelago 게임이 아닙니다. "접속"을 눌러 슬롯에 참가하세요.
+STR_AP_SUMMARY                                                  :계약 단계 {COMMA}/{COMMA}   상점 {COMMA}/{COMMA}   아이템 {COMMA}
+STR_AP_NEWS_CONTRACTS                                           :{BIG_FONT}{BLACK}새 계약이 나왔습니다!{}{}{COMMA}라운드가 열렸습니다. Archipelago 창에서 계약 {COMMA}개를 고르세요
+STR_AP_CONTRACTS_ROUND                                          :{COMMA}라운드
+STR_AP_CONTRACTS_CHOOSE                                         :계약 {COMMA}개를 고르세요. 진행도는 계약을 수락한 뒤부터 집계됩니다.
+STR_AP_CONTRACTS_EARLY                                          :현재 잠금 해제 {COMMA}개, 이 라운드의 기준은 {COMMA}개입니다. 일부 계약은 기다려야 할 수 있습니다.
+STR_AP_CONTRACTS_CHOSEN                                         :[선택됨]
+STR_AP_CONTRACTS_NEEDS                                          :(필요: {STRING})
+STR_AP_CONTRACTS_PROGRESS                                       :{COMMA}단계: {STRING} / {STRING}
+STR_AP_CONTRACTS_TIERS_TOOLTIP                                  :단계: {STRING} / {STRING} / {STRING}
+STR_AP_CONTRACTS_NEXT_ROUND                                     :{COMMA}라운드는 {COMMA}단계를 더 완료하면 열립니다.
+STR_AP_CONTRACTS_ACCEPT                                         :{BLACK}계약 수락 ({COMMA}/{COMMA}개 선택)
+STR_AP_CONTRACTS_ACCEPT_TOOLTIP                                 :{BLACK}선택한 계약을 수락합니다. 되돌릴 수 없습니다
+STR_AP_CANNOT_ACCEPT                                            :{WHITE}이 계약들을 수락할 수 없습니다
+STR_AP_CONTRACT_DONE                                            :완료
+STR_AP_PERCENT                                                  :{COMMA}%
+STR_AP_KILOMETRES                                               :{COMMA}km
+STR_AP_CUBIC_KILOMETRES                                         :{COMMA}km³
+STR_AP_DAYS                                                     :{COMMA}일
+STR_AP_MONTHS                                                   :{COMMA}개월
+STR_AP_CONTRACT_COURIER                                         :{STRING} 배달부
+STR_AP_CONTRACT_COURIER_TEXT                                    :{STRING} 배달하기
+STR_AP_CONTRACT_SERVICE                                         :운송 의뢰
+STR_AP_CONTRACT_SERVICE_FROM_TEXT                               :다음 중 한 곳에서 실은 {STRING} 배달하기:
+STR_AP_CONTRACT_SERVICE_TO_TEXT                                 :다음 중 한 곳으로 {STRING} 배달하기:
+STR_AP_CONTRACT_SPECIALIZED                                     :전문 배송
+STR_AP_CONTRACT_SPECIALIZED_TRAIN                               :열차로 {STRING} 배달하기
+STR_AP_CONTRACT_SPECIALIZED_ROAD                                :자동차로 {STRING} 배달하기
+STR_AP_CONTRACT_SPECIALIZED_SHIP                                :선박으로 {STRING} 배달하기
+STR_AP_CONTRACT_SPECIALIZED_AIRCRAFT                            :항공기로 {STRING} 배달하기
+STR_AP_CONTRACT_LONGHAUL                                        :장거리 운송
+STR_AP_CONTRACT_LONGHAUL_TEXT                                   :화물을 먼 거리로 나릅니다. 화물 하나마다 두 역 사이의 칸 수만큼 집계됩니다
+STR_AP_CONTRACT_CARAVAN                                         :대상 행렬
+STR_AP_CONTRACT_CARAVAN_TEXT                                    :같은 역에서 같은 다음 역으로 가는 차량을 동시에 이만큼 운행하기
+STR_AP_CONTRACT_OPINIONATED                                     :확고한 취향
+STR_AP_CONTRACT_OPINIONATED_TRAIN                               :운행 중인 열차 이만큼 보유하기
+STR_AP_CONTRACT_OPINIONATED_ROAD                                :운행 중인 자동차 이만큼 보유하기
+STR_AP_CONTRACT_OPINIONATED_SHIP                                :운행 중인 선박 이만큼 보유하기
+STR_AP_CONTRACT_OPINIONATED_AIRCRAFT                            :운행 중인 항공기 이만큼 보유하기
+STR_AP_CONTRACT_EMPIRE                                          :제국
+STR_AP_CONTRACT_EMPIRE_TRAIN                                    :운영 중인 기차역 이만큼 보유하기
+STR_AP_CONTRACT_EMPIRE_BUS                                      :운영 중인 버스 정류장 이만큼 보유하기
+STR_AP_CONTRACT_EMPIRE_TRUCK                                    :운영 중인 트럭 적하장 이만큼 보유하기
+STR_AP_CONTRACT_EMPIRE_DOCK                                     :운영 중인 항구 이만큼 보유하기
+STR_AP_CONTRACT_EMPIRE_AIRPORT                                  :운영 중인 공항 이만큼 보유하기
+STR_AP_CONTRACT_TRANSIT_HUB                                     :교통 중심지
+STR_AP_CONTRACT_TRANSIT_HUB_TRAIN                               :1년 안에 한 역에 열차를 이 횟수만큼 정차시키기
+STR_AP_CONTRACT_TRANSIT_HUB_ROAD                                :1년 안에 한 역에 자동차를 이 횟수만큼 정차시키기
+STR_AP_CONTRACT_TRANSIT_HUB_SHIP                                :1년 안에 한 역에 선박을 이 횟수만큼 정차시키기
+STR_AP_CONTRACT_TRANSIT_HUB_AIRCRAFT                            :1년 안에 한 역에 항공기를 이 횟수만큼 정차시키기
+STR_AP_CONTRACT_SILK_ROAD                                       :비단길
+STR_AP_CONTRACT_SILK_ROAD_TRAIN                                 :한 달 안에 열차 노선 하나로 이만큼 벌기. 경로를 공유하는 차량은 함께 집계됩니다
+STR_AP_CONTRACT_SILK_ROAD_ROAD                                  :한 달 안에 자동차 노선 하나로 이만큼 벌기. 경로를 공유하는 차량은 함께 집계됩니다
+STR_AP_CONTRACT_SILK_ROAD_SHIP                                  :한 달 안에 선박 노선 하나로 이만큼 벌기. 경로를 공유하는 차량은 함께 집계됩니다
+STR_AP_CONTRACT_SILK_ROAD_AIRCRAFT                              :한 달 안에 항공 노선 하나로 이만큼 벌기. 경로를 공유하는 차량은 함께 집계됩니다
+STR_AP_CONTRACT_ODYSSEY                                         :오디세이
+STR_AP_CONTRACT_ODYSSEY_TEXT                                    :선박으로 운하를 이 거리만큼 운항하기
+STR_AP_CONTRACT_OVER_RIVER                                      :강을 건너
+STR_AP_CONTRACT_OVER_RIVER_TEXT                                 :열차로 다리나 터널을 이 거리만큼 달리기
+STR_AP_CONTRACT_THROUGH_WOOD                                    :숲을 지나
+STR_AP_CONTRACT_THROUGH_WOOD_TEXT                               :자동차로 다리나 터널을 이 거리만큼 달리기
+STR_AP_CONTRACT_IN_THE_BLACK                                    :흑자 경영
+STR_AP_CONTRACT_IN_THE_BLACK_TEXT                               :1년 안에 이만큼 영업 이익 내기
+STR_AP_CONTRACT_GOOD_RETURNS                                    :높은 수익률
+STR_AP_CONTRACT_GOOD_RETURNS_TEXT                               :수입 {CURRENCY_LONG} 이상에서 이 영업 이익률로 한 해 마치기
+STR_AP_CONTRACT_BIG_SPENDER                                     :큰손
+STR_AP_CONTRACT_BIG_SPENDER_TEXT                                :1년 안에 이만큼 수입 올리기
+STR_AP_CONTRACT_HOUSEHOLD_NAME                                  :유명 기업
+STR_AP_CONTRACT_HOUSEHOLD_NAME_TEXT                             :서로 다른 도시 이만큼 운행하기
+STR_AP_CONTRACT_BOOM_TOWN                                       :신흥 도시
+STR_AP_CONTRACT_BOOM_TOWN_TEXT                                  :다음 도시의 인구 늘리기:
+STR_AP_CONTRACT_EFFICIENT_SERVICE                               :효율적인 서비스
+STR_AP_CONTRACT_EFFICIENT_SERVICE_TEXT                          :평가 {COMMA}% 이상인 역을 합계 이 기간만큼 유지하기
+STR_AP_CONTRACT_BELOVED                                         :사랑받는 기업
+STR_AP_CONTRACT_BELOVED_TEXT                                    :한 지역 당국에서 매우 우수한 평가를 합계 이 기간만큼 받기
+STR_AP_CONTRACT_VILIFIED                                        :미움받는 기업
+STR_AP_CONTRACT_VILIFIED_TEXT                                   :이만큼의 도시에서 각각 180일 동안 매우 나쁨 이하의 평가 받기
+STR_AP_CONTRACT_MICHELIN_STAR                                   :미슐랭 별
+STR_AP_CONTRACT_MICHELIN_STAR_TEXT                              :광고 캠페인에 이만큼 쓰기
+STR_AP_CONTRACT_EARTHSHATTERING                                 :천지개벽
+STR_AP_CONTRACT_EARTHSHATTERING_TEXT                            :땅을 이만큼 올리거나 내리기
+STR_AP_CONTRACT_SHINKANSEN                                      :신칸센
+STR_AP_CONTRACT_SHINKANSEN_TEXT                                 :여객 열차로 {VELOCITY} 이상의 속도로 이 거리만큼 달리기
+STR_AP_CONTRACT_HIGH_FIVE                                       :하이파이브
+STR_AP_CONTRACT_HIGH_FIVE_TEXT                                  :두 차량이 반대 방향으로 서로 지나치게 하기. 바로 옆이나 다리가 교차하는 곳에서 집계됩니다
+STR_AP_CONTRACT_FOOTGUN                                         :제 발등 찍기
+STR_AP_CONTRACT_FOOTGUN_TEXT                                    :내 버스 정류장이나 트럭 적하장이 있는 도시에서 합계 이 기간만큼 도로 공사 지원하기
+STR_AP_CONTRACT_BUCKET_BRIGADE                                  :양동이 나르기
+STR_AP_CONTRACT_BUCKET_BRIGADE_TEXT                             :다른 차량이 이어서 나르도록 역에서 화물을 이만큼 환승시키기
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Archipelago 창을 엽니다: 미션, 상점, 목표, 메시지
 STR_AP_INTRO_BUTTON                                             :Archipelago
-STR_AP_SUMMARY                                                  :미션 {COMMA}/{COMMA}   상점 {COMMA}/{COMMA}   아이템 {COMMA}
 STR_AP_TAB_STARS                                                :{BLACK}별
 STR_AP_STARS_NONE                                               :이 시드에는 별이 없습니다.
 STR_AP_CARGO_UNLOCKED_COUNT                                     :잠금 해제된 화물

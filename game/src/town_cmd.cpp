@@ -63,6 +63,8 @@
 #include "timer/timer_game_economy.h"
 #include "timer/timer_game_tick.h"
 
+#include "archipelago/ap_contracts.h"
+
 #include "table/strings.h"
 #include "table/town_land.h"
 
@@ -3797,6 +3799,7 @@ CommandCost CmdDoTownAction(DoCommandFlags flags, TownID town_id, TownAction act
 
 	if (flags.Test(DoCommandFlag::Execute)) {
 		SetWindowDirty(WC_TOWN_AUTHORITY, town_id);
+		ApOnTownAction(town_id, action, cost.GetCost());
 	}
 
 	return cost;

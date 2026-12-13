@@ -2,15 +2,20 @@
 
 from typing import Dict
 
-from .missions import MAX_MISSIONS_PER_TIER, TIERS, mission_location_name
+from .contracts import MAX_ROUNDS, PICKS_PER_ROUND, TIERS_PER_CONTRACT
 
-# Mission ids are 1000 * (tier index + 1) + mission number; shop ids start at SHOP_ID_BASE.
+# Contract ids are 1000 * round + 10 * contract + tier; shop ids start at SHOP_ID_BASE.
 SHOP_ID_BASE = 10_000
 MAX_SHOP_SLOTS = 2_000
 STAR_ID_BASE = 20_000
 MAX_STARS = 500
 RUIN_ID_BASE = 30_000
 MAX_RUINS = 200
+
+
+def contract_location_name(round_number: int, contract: int, tier: int) -> str:
+    """The check for one tier of one of the contracts accepted in a round, numbered from 1 in the order accepted."""
+    return f"Round {round_number} Contract {contract} Tier {tier}"
 
 
 def shop_location_name(number: int) -> str:
@@ -27,9 +32,10 @@ def ruin_location_name(number: int) -> str:
 
 def _build_registry() -> Dict[str, int]:
     registry: Dict[str, int] = {}
-    for tier_index, tier in enumerate(TIERS):
-        for number in range(1, MAX_MISSIONS_PER_TIER + 1):
-            registry[mission_location_name(tier, number)] = 1_000 * (tier_index + 1) + number
+    for round_number in range(1, MAX_ROUNDS + 1):
+        for contract in range(1, PICKS_PER_ROUND + 1):
+            for tier in range(1, TIERS_PER_CONTRACT + 1):
+                registry[contract_location_name(round_number, contract, tier)] = 1_000 * round_number + 10 * contract + tier
     for number in range(1, MAX_SHOP_SLOTS + 1):
         registry[shop_location_name(number)] = SHOP_ID_BASE + number
     for number in range(1, MAX_STARS + 1):

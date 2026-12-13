@@ -61,7 +61,8 @@
 #include "table/pricebase.h"
 
 #include "archipelago/ap_items.h"
-#include "archipelago/ap_missions.h"
+#include "archipelago/ap_company.h"
+#include "archipelago/ap_contracts.h"
 
 #include "safeguards.h"
 
@@ -1137,7 +1138,7 @@ static Money DeliverGoods(int num_pieces, CargoType cargo_type, StationID dest, 
 	}
 
 	profit = ApAdjustCargoProfit(profit);
-	ApOnCargoDelivered(company->index, cargo_type, accepted_total, st, src, profit, vehicle_type);
+	ApOnCargoDelivered(company->index, cargo_type, accepted_total, st, src, vehicle_type);
 
 	return profit;
 }
@@ -1226,6 +1227,7 @@ void CargoPayment::PayFinalDelivery(CargoType cargo, const CargoPacket *cp, uint
 {
 	/* Handle end of route payment */
 	Money profit = DeliverGoods(count, cargo, this->current_station, cp->GetDistance(current_tile), cp->GetPeriodsInTransit(), Company::Get(this->front->owner), cp->GetSource(), this->front->type);
+	ApOnVehicleIncome(this->front, count, cp->GetDistance(current_tile), profit);
 	this->route_profit += profit;
 
 	/* The vehicle's profit is whatever route profit there is minus feeder shares. */
@@ -1251,6 +1253,7 @@ Money CargoPayment::PayTransfer(CargoType cargo, const CargoPacket *cp, uint cou
 			cargo);
 
 	profit = profit * _settings_game.economy.feeder_payment_share / 100;
+	ApOnCargoTransferred(this->front, count);
 
 	this->visual_transfer += profit; // accumulate transfer profits for whole vehicle
 	return profit; // account for the (virtual) profit already made for the cargo packet

@@ -8,10 +8,11 @@
 /** @file ap_console.cpp Console commands for the Archipelago integration. */
 
 #include "../stdafx.h"
+#include "ap_company.h"
 #include "ap_console.h"
+#include "ap_contracts.h"
 #include "ap_dump.h"
 #include "ap_gui.h"
-#include "ap_missions.h"
 #include "ap_session.h"
 #include "ap_stars.h"
 #include "../viewport_func.h"
@@ -39,10 +40,35 @@ static bool ConApDumpGameData(std::span<std::string_view> argv)
 	return true;
 }
 
+/** List every open round with its offers or, once chosen, the accepted contracts and their progress. */
+static void PrintContracts()
+{
+	for (size_t round = 0; round < _ap_state.rounds.size(); round++) {
+		const ApRoundState &state = _ap_state.rounds[round];
+		IConsolePrint(CC_INFO, "Round {}{}", round + 1, state.accepted.empty() ? ", choose with 'ap accept'" : "");
+		auto line = [&](size_t number, size_t offer, const std::string &progress) {
+			const ApContract &contract = ApGetOfferedContract(round, offer);
+			std::string text = fmt::format("{}. {}: {}", number, ApContractName(contract), ApContractDescription(contract));
+			for (const ApContractPlace &place : ApContractPlaces(round, offer)) text += fmt::format(" [{}]", place.name);
+			text += " " + progress;
+			for (int64_t target : ApContractTargets(round, offer)) text += " / " + ApContractAmountText(contract, target);
+			for (const std::string &item : ApContractMissingItems(contract)) text += " (needs " + item + ")";
+			IConsolePrint(CC_DEFAULT, "{}", text);
+		};
+		if (state.accepted.empty()) {
+			for (size_t offer = 0; offer < state.offers.size(); offer++) line(offer + 1, offer, "-");
+		}
+		for (size_t pick = 0; pick < state.accepted.size(); pick++) {
+			size_t offer = state.accepted[pick].offer;
+			line(pick + 1, offer, ApContractAmountText(ApGetOfferedContract(round, offer), ApContractProgress(round, pick)) + " of");
+		}
+	}
+}
+
 static bool ConAp(std::span<std::string_view> argv)
 {
 	if (argv.size() < 2) {
-		IConsolePrint(CC_HELP, "Archipelago. Usage: 'ap connect [<server> <slot> [<password>]]', 'ap disconnect', 'ap status', 'ap say <text>', 'ap window [<tab>]', 'ap missions', 'ap buy <slot>', 'ap star <n>', 'ap ruin <n>'.");
+		IConsolePrint(CC_HELP, "Archipelago. Usage: 'ap connect [<server> <slot> [<password>]]', 'ap disconnect', 'ap status', 'ap say <text>', 'ap window [<tab>]', 'ap contracts', 'ap accept <round> <contract> x5', 'ap buy <slot>', 'ap star <n>', 'ap ruin <n>'.");
 		return true;
 	}
 
@@ -66,11 +92,15 @@ static bool ConAp(std::span<std::string_view> argv)
 		ApSay(text);
 	} else if (command == "window") {
 		ShowApWindow(argv.size() >= 3 ? ParseInteger<int>(argv[2]).value_or(-1) : -1);
-	} else if (command == "missions") {
-		for (const ApMission &m : _ap_state.slot_data.missions) {
-			ApProgress p = ApMissionProgress(m);
-			IConsolePrint(ApIsMissionDone(m) ? CC_INFO : CC_DEFAULT, "[{}] {}{}: {} / {}", m.tier, ApMissionText(m), ApIsTierOpen(m.tier) ? "" : " (locked)", p.current, p.target);
-		}
+	} else if (command == "contracts") {
+		PrintContracts();
+	} else if (command == "accept" && argv.size() >= 3) {
+		auto round = ParseInteger<size_t>(argv[2]);
+		if (!round.has_value() || *round == 0) return false;
+		std::vector<int> offers;
+		for (size_t i = 3; i < argv.size(); i++) offers.push_back(ParseInteger<int>(argv[i]).value_or(0) - 1);
+		std::string error = ApAcceptContracts(*round - 1, offers);
+		IConsolePrint(error.empty() ? CC_INFO : CC_ERROR, "{}", error.empty() ? std::string("Accepted.") : error);
 	} else if (command == "star" && argv.size() == 3) {
 		/* Jumping to stars is what the highest Star Visibility level allows in the Stars tab. */
 		auto index = ParseInteger<size_t>(argv[2]);

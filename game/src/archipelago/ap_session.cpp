@@ -10,7 +10,8 @@
 #include "../stdafx.h"
 #include "ap_session.h"
 #include "ap_items.h"
-#include "ap_missions.h"
+#include "ap_company.h"
+#include "ap_contracts.h"
 #include "ap_ruins.h"
 #include "ap_stars.h"
 #include "ap_state.h"
@@ -290,7 +291,8 @@ void ApOnStartGame()
 		ApLog("The loaded game belongs to a different slot than the one connected; progress will not be sent.");
 	}
 	SyncWithServer();
-	ApMissionsOnStartGame();
+	ApContractsOnStartGame();
+	ApCompanyOnStartGame();
 	ApTopUpStars();
 	ApTopUpRuins();
 	ApSaveGame();

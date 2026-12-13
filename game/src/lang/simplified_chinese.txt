@@ -5994,24 +5994,16 @@ STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}断开�
 STR_AP_ONLY_OWN_MESSAGES                                        :{BLACK}只显示与我有关的消息
 STR_AP_ONLY_OWN_MESSAGES_TOOLTIP                                :{BLACK}聊天框中只显示与你有关的服务器消息，不显示其他玩家之间的消息。控制台始终显示全部消息
 STR_AP_WINDOW_CAPTION                                           :{WHITE}Archipelago
-STR_AP_TAB_MISSIONS                                             :{BLACK}任务
+STR_AP_TAB_CONTRACTS                                            :{BLACK}合同
 STR_AP_TAB_SHOP                                                 :{BLACK}商店
 STR_AP_TAB_CARGO                                                :{BLACK}货物
 STR_AP_TAB_GOAL                                                 :{BLACK}目标
 STR_AP_TAB_CONNECTION                                           :{BLACK}连接
 STR_AP_TAB_TOOLTIP                                              :{BLACK}切换窗口显示的内容
-STR_AP_FILTER_OSKTITLE                                          :筛选任务
-STR_AP_FILTER_TOOLTIP                                           :{BLACK}只显示描述中包含此文字的任务
-STR_AP_TIER_ALL                                                 :{BLACK}所有难度
-STR_AP_TIER_EASY                                                :{BLACK}简单
-STR_AP_TIER_MEDIUM                                              :{BLACK}中等
-STR_AP_TIER_HARD                                                :{BLACK}困难
-STR_AP_TIER_EXTREME                                             :{BLACK}极难
-STR_AP_TIER_TOOLTIP                                             :{BLACK}只显示一个难度的任务
+STR_AP_FILTER_OSKTITLE                                          :筛选合同
+STR_AP_FILTER_TOOLTIP                                           :{BLACK}只显示描述中包含此文字的合同
 STR_AP_SHOW_DONE                                                :{BLACK}已完成
-STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}同时显示已完成的任务
-STR_AP_SHOW_LOCKED                                              :{BLACK}未解锁
-STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}同时显示尚未解锁的难度中的任务
+STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}同时显示已完成的合同
 STR_AP_HIDE                                                     :{BLACK}隐藏
 STR_AP_DISPLAY                                                  :{BLACK}显示
 STR_AP_HIDE_TOOLTIP                                             :{BLACK}隐藏所选行，或重新显示。按住 Ctrl 单击某行可直接切换
@@ -6022,35 +6014,6 @@ STR_AP_SHOP_BUY_NOTHING                                         :{BLACK}请选�
 STR_AP_SHOP_BUY_TOOLTIP                                         :{BLACK}购买所选格子
 STR_AP_CHAT_CAPTION                                             :[Archipelago] :
 STR_AP_CANNOT_BUY                                               :{WHITE}无法购买此商店格子
-STR_AP_MISSION_VEHICLES                                         :拥有 {COMMA} 辆运营中的载具
-STR_AP_MISSION_TRAINS                                           :拥有 {COMMA} 列运营中的列车
-STR_AP_MISSION_ROAD_VEHICLES                                    :拥有 {COMMA} 辆运营中的汽车
-STR_AP_MISSION_SHIPS                                            :拥有 {COMMA} 艘运营中的船只
-STR_AP_MISSION_AIRCRAFT                                         :拥有 {COMMA} 架运营中的飞机
-STR_AP_MISSION_TRAIN_STATIONS                                   :拥有 {COMMA} 个投入使用的火车站
-STR_AP_MISSION_BUS_STOPS                                        :拥有 {COMMA} 个投入使用的公共汽车站
-STR_AP_MISSION_TRUCK_STOPS                                      :拥有 {COMMA} 个投入使用的汽车货场
-STR_AP_MISSION_HARBOURS                                         :拥有 {COMMA} 个投入使用的码头
-STR_AP_MISSION_AIRPORTS                                         :拥有 {COMMA} 个投入使用的机场
-STR_AP_MISSION_STATIONS                                         :拥有 {COMMA} 个投入使用的任意类型车站
-STR_AP_MISSION_TOWNS_SERVED                                     :为 {COMMA} 个不同的城镇提供服务
-STR_AP_MISSION_RAIL_TOWNS                                       :在 {COMMA} 个不同的城镇拥有火车站
-STR_AP_MISSION_TRANSPORT                                        :运输{CARGO_LONG}
-STR_AP_MISSION_TRANSPORT_BY_TRAIN                               :用列车运输{CARGO_LONG}
-STR_AP_MISSION_TRANSPORT_BY_ROAD                                :用汽车运输{CARGO_LONG}
-STR_AP_MISSION_TRANSPORT_BY_SHIP                                :用船只运输{CARGO_LONG}
-STR_AP_MISSION_TRANSPORT_BY_AIRCRAFT                            :用飞机运输{CARGO_LONG}
-STR_AP_MISSION_DELIVER_TO_TOWN                                  :向{1:TOWN}运送{0:CARGO_LONG}
-STR_AP_MISSION_DELIVER_TO_STATION                               :向同一个车站运送{CARGO_LONG}
-STR_AP_MISSION_SUPPLY_INDUSTRY                                  :向{1:INDUSTRY}供应{0:CARGO_LONG}
-STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY                          :从{1:INDUSTRY}运出{0:CARGO_LONG}
-STR_AP_MISSION_DELIVER_TO_TOWN_UNBOUND                          :向游戏开始时选定的城镇运送{CARGO_LONG}
-STR_AP_MISSION_SUPPLY_INDUSTRY_UNBOUND                          :向一个尚未出现的工业设施供应{CARGO_LONG}
-STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY_UNBOUND                  :从一个尚未出现的工业设施运出{CARGO_LONG}
-STR_AP_MISSION_PROFIT_TOTAL                                     :通过货运累计赚取{CURRENCY_LONG}
-STR_AP_MISSION_PROFIT_MONTH                                     :在一个月内通过货运赚取{CURRENCY_LONG}
-STR_AP_MISSION_RATING_75                                        :使一个车站的评价连续 {COMMA} 个月保持在 75% 或以上
-STR_AP_MISSION_RATING_90                                        :使一个车站的评价连续 {COMMA} 个月保持在 90% 或以上
 STR_AP_MONEY                                                    :{CURRENCY_LONG}
 STR_AP_NUMBER                                                   :{COMMA}
 STR_AP_GOAL_COMPANY_VALUE                                       :公司市值
@@ -6058,27 +6021,20 @@ STR_AP_GOAL_TOWN_POPULATION                                     :所有城镇的
 STR_AP_GOAL_VEHICLES                                            :运营中的载具
 STR_AP_GOAL_CARGO                                               :已运送货物
 STR_AP_GOAL_YEARLY_PROFIT                                       :过去一年的利润
-STR_AP_GOAL_MISSIONS                                            :已完成的任务
+STR_AP_GOAL_CONTRACT_TIERS                                      :已完成的合同等级
 STR_AP_GOAL_FIGURINES                                           :已找到的迷你火车手办
 STR_AP_MONUMENT_BUILT                                           :“世界最佳运输公司”纪念碑已在{TOWN}落成！
 STR_AP_MONUMENT_ACTION                                          :建造“世界最佳运输公司”纪念碑
 STR_AP_MONUMENT_ACTION_TOOLTIP                                  :{PUSH_COLOUR}{YELLOW}赢得 Archipelago 游戏。建造时必须满足所有目标要求。{}{POP_COLOUR}费用：{CURRENCY_LONG}
 STR_AP_CANNOT_BUILD_MONUMENT                                    :{WHITE}无法建造纪念碑……
-STR_AP_TIER_HEADER_EASY                                         :简单任务：已完成 {COMMA} / {COMMA}
-STR_AP_TIER_HEADER_MEDIUM                                       :中等任务：已完成 {COMMA} / {COMMA}
-STR_AP_TIER_HEADER_HARD                                         :困难任务：已完成 {COMMA} / {COMMA}
-STR_AP_TIER_HEADER_EXTREME                                      :极难任务：已完成 {COMMA} / {COMMA}
-STR_AP_TIER_LOCKED                                              :（未解锁：还需完成上一难度的 {COMMA} 个任务）
-STR_AP_MISSION_DONE                                             :已完成
-STR_AP_NO_MISSIONS                                              :没有符合条件的任务。
-STR_AP_SHOP_HELP                                                :选择一个格子，然后用下方按钮购买。完成任务会解锁更多格子。
+STR_AP_SHOP_HELP                                                :选择一个格子，然后用下方按钮购买。完成合同等级会解锁更多格子。
 STR_AP_ITEM_CLASS                                               :物品类别：{STRING}
 STR_AP_ITEM_CLASS_PROGRESSION                                   :进度
 STR_AP_ITEM_CLASS_PROGRESSION_USEFUL                            :进度与有用
 STR_AP_ITEM_CLASS_USEFUL                                        :有用
 STR_AP_ITEM_CLASS_TRAP                                          :陷阱
 STR_AP_ITEM_CLASS_FILLER                                        :填充
-STR_AP_SHOP_MORE_SLOTS                                          :还有 {COMMA} 个格子会随着任务完成而解锁。
+STR_AP_SHOP_MORE_SLOTS                                          :还有 {COMMA} 个格子会随着合同等级完成而解锁。
 STR_AP_NEWS_SHOP_SLOTS                                          :{BIG_FONT}{BLACK}Archipelago 商店上新：{}{}新开放了 {COMMA} 个格子！
 STR_AP_SHOP_HEADER_SHOP                                         :商店
 STR_AP_SHOP_HEADER_BOUGHT                                       :已购买
@@ -6089,9 +6045,96 @@ STR_AP_GOAL_TOOLTIP                                             :满足上方所
 STR_AP_SHOP_FOR                                                 :→
 STR_AP_SHOP_UNSCOUTED                                           :（连接后即可查看内容）
 STR_AP_NOT_IN_GAME                                              :当前不是 Archipelago 游戏。请使用“连接”加入你的槽位。
+STR_AP_SUMMARY                                                  :合同等级 {COMMA}/{COMMA}   商店 {COMMA}/{COMMA}   物品 {COMMA}
+STR_AP_NEWS_CONTRACTS                                           :{BIG_FONT}{BLACK}新合同来了！{}{}第 {COMMA} 轮已开放：请在 Archipelago 窗口中选择 {COMMA} 份合同
+STR_AP_CONTRACTS_ROUND                                          :第 {COMMA} 轮
+STR_AP_CONTRACTS_CHOOSE                                         :请选择 {COMMA} 份合同。接受合同之后的进度才会计入。
+STR_AP_CONTRACTS_EARLY                                          :你已有 {COMMA} 项解锁，本轮预期为 {COMMA} 项。部分合同可能需要等待。
+STR_AP_CONTRACTS_CHOSEN                                         :[已选]
+STR_AP_CONTRACTS_NEEDS                                          :（需要 {STRING}）
+STR_AP_CONTRACTS_PROGRESS                                       :第 {COMMA} 级：{STRING} / {STRING}
+STR_AP_CONTRACTS_TIERS_TOOLTIP                                  :各级：{STRING} / {STRING} / {STRING}
+STR_AP_CONTRACTS_NEXT_ROUND                                     :第 {COMMA} 轮将在再完成 {COMMA} 个等级后开放。
+STR_AP_CONTRACTS_ACCEPT                                         :{BLACK}接受合同（已选 {COMMA}/{COMMA}）
+STR_AP_CONTRACTS_ACCEPT_TOOLTIP                                 :{BLACK}接受所选合同。此操作无法撤销
+STR_AP_CANNOT_ACCEPT                                            :{WHITE}无法接受这些合同
+STR_AP_CONTRACT_DONE                                            :已完成
+STR_AP_PERCENT                                                  :{COMMA}%
+STR_AP_KILOMETRES                                               :{COMMA} 千米
+STR_AP_CUBIC_KILOMETRES                                         :{COMMA} 立方千米
+STR_AP_DAYS                                                     :{COMMA} 天
+STR_AP_MONTHS                                                   :{COMMA} 个月
+STR_AP_CONTRACT_COURIER                                         :{STRING}快递员
+STR_AP_CONTRACT_COURIER_TEXT                                    :运送{STRING}
+STR_AP_CONTRACT_SERVICE                                         :服务请求
+STR_AP_CONTRACT_SERVICE_FROM_TEXT                               :运送从以下任一地点装载的{STRING}：
+STR_AP_CONTRACT_SERVICE_TO_TEXT                                 :将{STRING}运送到以下任一地点：
+STR_AP_CONTRACT_SPECIALIZED                                     :专项运输
+STR_AP_CONTRACT_SPECIALIZED_TRAIN                               :用列车运送{STRING}
+STR_AP_CONTRACT_SPECIALIZED_ROAD                                :用汽车运送{STRING}
+STR_AP_CONTRACT_SPECIALIZED_SHIP                                :用船只运送{STRING}
+STR_AP_CONTRACT_SPECIALIZED_AIRCRAFT                            :用飞机运送{STRING}
+STR_AP_CONTRACT_LONGHAUL                                        :长途运输
+STR_AP_CONTRACT_LONGHAUL_TEXT                                   :远距离运输货物。每单位货物按两站之间的格数计算
+STR_AP_CONTRACT_CARAVAN                                         :商队
+STR_AP_CONTRACT_CARAVAN_TEXT                                    :让这么多载具同时从同一车站驶往同一个下一站
+STR_AP_CONTRACT_OPINIONATED                                     :固执己见
+STR_AP_CONTRACT_OPINIONATED_TRAIN                               :拥有这么多运营中的列车
+STR_AP_CONTRACT_OPINIONATED_ROAD                                :拥有这么多运营中的汽车
+STR_AP_CONTRACT_OPINIONATED_SHIP                                :拥有这么多运营中的船只
+STR_AP_CONTRACT_OPINIONATED_AIRCRAFT                            :拥有这么多运营中的飞机
+STR_AP_CONTRACT_EMPIRE                                          :帝国
+STR_AP_CONTRACT_EMPIRE_TRAIN                                    :拥有这么多投入使用的火车站
+STR_AP_CONTRACT_EMPIRE_BUS                                      :拥有这么多投入使用的公共汽车站
+STR_AP_CONTRACT_EMPIRE_TRUCK                                    :拥有这么多投入使用的汽车货场
+STR_AP_CONTRACT_EMPIRE_DOCK                                     :拥有这么多投入使用的码头
+STR_AP_CONTRACT_EMPIRE_AIRPORT                                  :拥有这么多投入使用的机场
+STR_AP_CONTRACT_TRANSIT_HUB                                     :交通枢纽
+STR_AP_CONTRACT_TRANSIT_HUB_TRAIN                               :一年内让列车在同一车站停靠这么多次
+STR_AP_CONTRACT_TRANSIT_HUB_ROAD                                :一年内让汽车在同一车站停靠这么多次
+STR_AP_CONTRACT_TRANSIT_HUB_SHIP                                :一年内让船只在同一车站停靠这么多次
+STR_AP_CONTRACT_TRANSIT_HUB_AIRCRAFT                            :一年内让飞机在同一车站停靠这么多次
+STR_AP_CONTRACT_SILK_ROAD                                       :丝绸之路
+STR_AP_CONTRACT_SILK_ROAD_TRAIN                                 :一个月内用一条列车线路赚取这么多。共享调度计划的载具合并计算
+STR_AP_CONTRACT_SILK_ROAD_ROAD                                  :一个月内用一条汽车线路赚取这么多。共享调度计划的载具合并计算
+STR_AP_CONTRACT_SILK_ROAD_SHIP                                  :一个月内用一条船只线路赚取这么多。共享调度计划的载具合并计算
+STR_AP_CONTRACT_SILK_ROAD_AIRCRAFT                              :一个月内用一条飞机线路赚取这么多。共享调度计划的载具合并计算
+STR_AP_CONTRACT_ODYSSEY                                         :奥德赛
+STR_AP_CONTRACT_ODYSSEY_TEXT                                    :让船只在运河上航行这么远
+STR_AP_CONTRACT_OVER_RIVER                                      :越过河流
+STR_AP_CONTRACT_OVER_RIVER_TEXT                                 :让列车在桥梁或隧道中行驶这么远
+STR_AP_CONTRACT_THROUGH_WOOD                                    :穿过树林
+STR_AP_CONTRACT_THROUGH_WOOD_TEXT                               :让汽车在桥梁或隧道中行驶这么远
+STR_AP_CONTRACT_IN_THE_BLACK                                    :扭亏为盈
+STR_AP_CONTRACT_IN_THE_BLACK_TEXT                               :一年内获得这么多营业利润
+STR_AP_CONTRACT_GOOD_RETURNS                                    :丰厚回报
+STR_AP_CONTRACT_GOOD_RETURNS_TEXT                               :以此营业利润率结束一年，且收入至少为 {CURRENCY_LONG}
+STR_AP_CONTRACT_BIG_SPENDER                                     :财大气粗
+STR_AP_CONTRACT_BIG_SPENDER_TEXT                                :一年内获得这么多收入
+STR_AP_CONTRACT_HOUSEHOLD_NAME                                  :家喻户晓
+STR_AP_CONTRACT_HOUSEHOLD_NAME_TEXT                             :为这么多不同的城镇提供服务
+STR_AP_CONTRACT_BOOM_TOWN                                       :繁荣小镇
+STR_AP_CONTRACT_BOOM_TOWN_TEXT                                  :增加以下城镇的人口：
+STR_AP_CONTRACT_EFFICIENT_SERVICE                               :高效服务
+STR_AP_CONTRACT_EFFICIENT_SERVICE_TEXT                          :累计在这么长时间内拥有评价达到 {COMMA}% 或以上的车站
+STR_AP_CONTRACT_BELOVED                                         :备受爱戴
+STR_AP_CONTRACT_BELOVED_TEXT                                    :累计在这么长时间内获得任一地方政府的极佳评价
+STR_AP_CONTRACT_VILIFIED                                        :声名狼藉
+STR_AP_CONTRACT_VILIFIED_TEXT                                   :让这么多城镇各有 180 天对你的评价为很差或更低
+STR_AP_CONTRACT_MICHELIN_STAR                                   :米其林之星
+STR_AP_CONTRACT_MICHELIN_STAR_TEXT                              :在广告宣传上花费这么多
+STR_AP_CONTRACT_EARTHSHATTERING                                 :惊天动地
+STR_AP_CONTRACT_EARTHSHATTERING_TEXT                            :升高或降低这么多土地
+STR_AP_CONTRACT_SHINKANSEN                                      :新干线
+STR_AP_CONTRACT_SHINKANSEN_TEXT                                 :让客运列车以 {VELOCITY} 或更高速度行驶这么远
+STR_AP_CONTRACT_HIGH_FIVE                                       :击掌
+STR_AP_CONTRACT_HIGH_FIVE_TEXT                                  :让两辆载具相向而行、彼此擦肩而过，须紧邻或在桥梁交叉处
+STR_AP_CONTRACT_FOOTGUN                                         :搬起石头砸自己的脚
+STR_AP_CONTRACT_FOOTGUN_TEXT                                    :在设有你的公共汽车站或汽车货场的城镇，累计资助这么长时间的道路施工
+STR_AP_CONTRACT_BUCKET_BRIGADE                                  :传水救火
+STR_AP_CONTRACT_BUCKET_BRIGADE_TEXT                             :在车站中转这么多货物，交由其他载具继续运送
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}打开 Archipelago 窗口：任务、商店、目标和消息
 STR_AP_INTRO_BUTTON                                             :Archipelago
-STR_AP_SUMMARY                                                  :任务 {COMMA}/{COMMA}   商店 {COMMA}/{COMMA}   物品 {COMMA}
 STR_AP_TAB_STARS                                                :{BLACK}星星
 STR_AP_STARS_NONE                                               :这个种子没有星星。
 STR_AP_CARGO_UNLOCKED_COUNT                                     :已解锁的货物

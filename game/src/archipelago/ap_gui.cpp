@@ -10,7 +10,8 @@
 #include "../stdafx.h"
 #include "ap_gui.h"
 #include "ap_items.h"
-#include "ap_missions.h"
+#include "ap_company.h"
+#include "ap_contracts.h"
 #include "ap_session.h"
 #include "ap_ruins.h"
 #include "ap_stars.h"
@@ -35,6 +36,7 @@
 #include "../table/strings.h"
 
 #include <cctype>
+#include <set>
 
 #include "../safeguards.h"
 
@@ -121,7 +123,9 @@ struct ApLine {
 	int progress = -1; ///< Progress bar fill in permille, or -1 for no bar.
 	Colours bar_colour = COLOUR_GREEN;
 	int shop_index = -1;
-	int64_t location = -1; ///< Mission or shop slot the line shows, which can be selected and hidden.
+	int64_t location = -1; ///< Contract or shop slot the line shows, which can be selected and hidden.
+	int offer_round = -1; ///< Round of the contract on offer that the line shows, which can be chosen.
+	int offer = -1; ///< Position of that contract among the offers of its round.
 	uint32_t tile = UINT32_MAX; ///< Map tile the line points at, scrolled to when the line is clicked.
 	bool selected = false; ///< Whether the line is the selected one, drawn highlighted.
 	std::string tooltip; ///< Text shown when hovering the line, if any.
@@ -136,20 +140,18 @@ static ApLine TextLine(std::string text, TextColour colour, ApLineStyle style = 
 	return line;
 }
 
-/**
- * A line for a mission's description, with the town or industry it names shown like the directory windows do.
- *
- * The name is clickable and scrolls the main view to the place it names.
- */
-static ApLine MissionLine(const std::string &text, TextColour colour, const std::optional<ApMissionPlace> &place)
+/** A line that starts with a contract's name and says what has to be done, with the places it names being clickable. */
+static ApLine ContractLine(size_t round, size_t offer, TextColour name_colour, TextColour text_colour)
 {
-	size_t at = place.has_value() && !place->name.empty() ? text.find(place->name) : std::string::npos;
-	if (at == std::string::npos) return TextLine(text, colour);
-	ApLine line;
-	if (at > 0) line.segments.push_back({text.substr(0, at), colour});
-	line.segments.push_back({place->name, TC_ORANGE, place->tile.base()});
-	size_t end = at + place->name.size();
-	if (end < text.size()) line.segments.push_back({text.substr(end), colour});
+	const ApContract &contract = ApGetOfferedContract(round, offer);
+	ApLine line = TextLine(ApContractName(contract), name_colour);
+	line.segments.push_back({": " + ApContractDescription(contract), text_colour});
+	bool first = true;
+	for (const ApContractPlace &place : ApContractPlaces(round, offer)) {
+		line.segments.push_back({first ? " " : ", ", text_colour});
+		line.segments.push_back({place.name, TC_ORANGE, place.tile.base()});
+		first = false;
+	}
 	return line;
 }
 
@@ -171,6 +173,8 @@ struct ApRow {
 	Colours bar_colour = COLOUR_GREEN;
 	int shop_index = -1;
 	int64_t location = -1;
+	int offer_round = -1;
+	int offer = -1;
 	uint32_t tile = UINT32_MAX;
 	bool selected = false;
 	std::string tooltip;
@@ -194,6 +198,8 @@ static std::vector<ApRow> WrapLines(const std::vector<ApLine> &lines, int width,
 	for (const ApLine &line : lines) {
 		bool has_right = !line.right.empty() || line.progress >= 0;
 		int limit = std::max(indent * 2, has_right ? width - right_width : width);
+		/* Normal lines are drawn a little to the right, which leaves them less room. */
+		if (line.style == ApLineStyle::Normal) limit = std::max(indent * 2, limit - WidgetDimensions::scaled.hsep_indent);
 
 		ApRow row;
 		row.style = line.style;
@@ -203,6 +209,8 @@ static std::vector<ApRow> WrapLines(const std::vector<ApLine> &lines, int width,
 		row.bar_colour = line.bar_colour;
 		row.shop_index = line.shop_index;
 		row.location = line.location;
+		row.offer_round = line.offer_round;
+		row.offer = line.offer;
 		row.tile = line.tile;
 		row.selected = line.selected;
 		row.tooltip = line.tooltip;
@@ -224,6 +232,8 @@ static std::vector<ApRow> WrapLines(const std::vector<ApLine> &lines, int width,
 					row.style = line.style;
 					row.shop_index = line.shop_index;
 					row.location = line.location;
+					row.offer_round = line.offer_round;
+					row.offer = line.offer;
 					row.tile = line.tile;
 					row.selected = line.selected;
 					row.tooltip = line.tooltip;
@@ -407,7 +417,7 @@ void ShowApConnectWindow()
 
 enum ApWindowWidgets : WidgetID {
 	WID_APW_CAPTION,
-	WID_APW_TAB_MISSIONS,
+	WID_APW_TAB_CONTRACTS,
 	WID_APW_TAB_SHOP,
 	WID_APW_TAB_CARGO_SEL,
 	WID_APW_TAB_CARGO,
@@ -419,18 +429,14 @@ enum ApWindowWidgets : WidgetID {
 	WID_APW_TAB_CONNECTION,
 	WID_APW_TOP_SELECTION,
 	WID_APW_FILTER,
-	WID_APW_TIER_ALL,
-	WID_APW_TIER_EASY,
-	WID_APW_TIER_MEDIUM,
-	WID_APW_TIER_HARD,
-	WID_APW_TIER_EXTREME,
 	WID_APW_SHOW_DONE,
-	WID_APW_SHOW_LOCKED,
 	WID_APW_LIST,
 	WID_APW_SCROLLBAR,
 	WID_APW_BOTTOM_SELECTION,
 	WID_APW_BUY_SELECTION,
 	WID_APW_BUY,
+	WID_APW_ACCEPT_SELECTION,
+	WID_APW_ACCEPT,
 	WID_APW_HIDE,
 	WID_APW_SHOW_HIDDEN,
 	WID_APW_SUMMARY,
@@ -438,7 +444,7 @@ enum ApWindowWidgets : WidgetID {
 
 /** What the main window is showing. */
 enum class ApTab : uint8_t {
-	Missions,
+	Contracts,
 	Shop,
 	Stars,
 	Ruins,
@@ -446,30 +452,22 @@ enum class ApTab : uint8_t {
 	Cargo,
 };
 
-static const std::string TIER_KEYS[] = {"easy", "medium", "hard", "extreme"};
-static const StringID TIER_HEADERS[] = {STR_AP_TIER_HEADER_EASY, STR_AP_TIER_HEADER_MEDIUM, STR_AP_TIER_HEADER_HARD, STR_AP_TIER_HEADER_EXTREME};
-/** Text colours of the tiers, matching their filter buttons. */
-static TextColour TierColour(size_t tier)
-{
-	static const TextColour colours[] = {TC_BLACK, TC_BROWN, TC_ORANGE, TC_RED};
-	return tier == 0 ? DoneColour() : colours[tier];
-}
-/** Progress bar colours of the tiers. */
-static const Colours TIER_BAR_COLOURS[] = {COLOUR_GREEN, COLOUR_YELLOW, COLOUR_ORANGE, COLOUR_RED};
+/** Progress bar colours while working on each tier of a contract. */
+static const Colours TIER_BAR_COLOURS[] = {COLOUR_GREEN, COLOUR_YELLOW, COLOUR_ORANGE};
 
 struct ApWindow : Window {
-	ApTab tab = ApTab::Missions;
+	ApTab tab = ApTab::Contracts;
 	QueryString filter_editbox{256, 64};
-	int tier_filter = 0; ///< 0 for every tier, otherwise one more than the tier index.
-	bool show_done = false;
-	bool show_locked = true;
+	bool show_done = true;
 	Scrollbar *vscroll = nullptr;
 	std::vector<ApRow> rows;
 	int layout_width = 0;
 	int right_width = 0; ///< Width of the right-hand column, including the progress bar.
 	int selected_shop = -1; ///< Shop slot selected for buying, or -1.
-	int64_t selected_mission = -1; ///< Location of the selected mission, or -1.
-	bool show_hidden_missions = false;
+	int64_t selected_contract = -1; ///< Location of the first tier of the selected contract, or -1.
+	int choosing_round = -1; ///< Round that the chosen offers belong to, or -1.
+	std::set<int> chosen; ///< Positions of the offers chosen so far.
+	bool show_hidden_contracts = false;
 	bool show_hidden_shop = false;
 
 	ApWindow(WindowDesc &desc, WindowNumber number) : Window(desc)
@@ -479,14 +477,8 @@ struct ApWindow : Window {
 		this->FinishInitNested(number);
 		this->querystrings[WID_APW_FILTER] = &this->filter_editbox;
 		this->filter_editbox.cancel_button = QueryString::ACTION_CLEAR;
-		this->SetWidgetLoweredState(WID_APW_SHOW_LOCKED, this->show_locked);
-		this->UpdateTierButtons();
-		this->SetTab(ApTab::Missions);
-	}
-
-	void UpdateTierButtons()
-	{
-		for (int i = 0; i <= 4; i++) this->SetWidgetLoweredState(WID_APW_TIER_ALL + i, this->tier_filter == i);
+		this->SetWidgetLoweredState(WID_APW_SHOW_DONE, this->show_done);
+		this->SetTab(ApTab::Contracts);
 	}
 
 	/** Whether a tab has anything to show in this seed. */
@@ -522,87 +514,143 @@ struct ApWindow : Window {
 	void SetTab(ApTab new_tab)
 	{
 		this->UpdateTabVisibility();
-		if (!IsTabAvailable(new_tab)) new_tab = ApTab::Missions;
+		if (!IsTabAvailable(new_tab)) new_tab = ApTab::Contracts;
 		this->tab = new_tab;
 		this->selected_shop = -1;
-		this->selected_mission = -1;
-		this->SetWidgetLoweredState(WID_APW_TAB_MISSIONS, new_tab == ApTab::Missions);
+		this->selected_contract = -1;
+		this->SetWidgetLoweredState(WID_APW_TAB_CONTRACTS, new_tab == ApTab::Contracts);
 		this->SetWidgetLoweredState(WID_APW_TAB_SHOP, new_tab == ApTab::Shop);
 		this->SetWidgetLoweredState(WID_APW_TAB_CARGO, new_tab == ApTab::Cargo);
 		this->SetWidgetLoweredState(WID_APW_TAB_STARS, new_tab == ApTab::Stars);
 		this->SetWidgetLoweredState(WID_APW_TAB_RUINS, new_tab == ApTab::Ruins);
 		this->SetWidgetLoweredState(WID_APW_TAB_GOAL, new_tab == ApTab::Goal);
-		this->GetWidget<NWidgetStacked>(WID_APW_TOP_SELECTION)->SetDisplayedPlane(new_tab == ApTab::Missions ? 0 : SZSP_HORIZONTAL);
-		bool hideable = new_tab == ApTab::Missions || new_tab == ApTab::Shop;
+		this->GetWidget<NWidgetStacked>(WID_APW_TOP_SELECTION)->SetDisplayedPlane(new_tab == ApTab::Contracts ? 0 : SZSP_HORIZONTAL);
+		bool hideable = new_tab == ApTab::Contracts || new_tab == ApTab::Shop;
 		this->GetWidget<NWidgetStacked>(WID_APW_BOTTOM_SELECTION)->SetDisplayedPlane(hideable ? 0 : SZSP_HORIZONTAL);
 		this->GetWidget<NWidgetStacked>(WID_APW_BUY_SELECTION)->SetDisplayedPlane(new_tab == ApTab::Shop ? 0 : SZSP_NONE);
+		this->GetWidget<NWidgetStacked>(WID_APW_ACCEPT_SELECTION)->SetDisplayedPlane(new_tab == ApTab::Contracts && RoundToChoose() >= 0 ? 0 : SZSP_NONE);
 		this->SetWidgetLoweredState(WID_APW_SHOW_HIDDEN, this->ShowHidden());
 		this->ReInit();
 		this->Rebuild();
 		this->vscroll->SetPosition(0);
 	}
 
-	std::vector<ApLine> BuildMissionLines() const
+	/** The first open round whose contracts the player still has to choose, or -1. */
+	static int RoundToChoose()
+	{
+		if (!_ap_state.active) return -1;
+		for (size_t round = 0; round < _ap_state.rounds.size(); round++) {
+			if (!ApIsRoundAccepted(round)) return static_cast<int>(round);
+		}
+		return -1;
+	}
+
+	/** Whether a line contains the text the player is looking for. */
+	bool MatchesFilter(const ApLine &line) const
+	{
+		std::string text;
+		for (const ApSegment &segment : line.segments) text += segment.text;
+		return ContainsIgnoringCase(text, std::string{this->filter_editbox.text.GetText()});
+	}
+
+	/** The contracts on offer in a round, with what is missing for the ones that are not possible yet. */
+	void AddOfferLines(std::vector<ApLine> &lines, size_t round) const
+	{
+		lines.push_back(TextLine(GetString(STR_AP_CONTRACTS_CHOOSE, static_cast<int>(AP_CONTRACT_PICKS)), DimColour(), ApLineStyle::Note));
+		ApUnlockCount unlocks = ApRoundUnlocks(round);
+		if (unlocks.found < unlocks.expected) {
+			lines.push_back(TextLine(GetString(STR_AP_CONTRACTS_EARLY, unlocks.found, unlocks.expected), TC_ORANGE, ApLineStyle::Note));
+		}
+		for (size_t offer = 0; offer < _ap_state.rounds[round].offers.size(); offer++) {
+			const ApContract &contract = ApGetOfferedContract(round, offer);
+			std::vector<std::string> missing = ApContractMissingItems(contract);
+			bool chosen = this->choosing_round == static_cast<int>(round) && this->chosen.contains(static_cast<int>(offer));
+			ApLine line = ContractLine(round, offer, missing.empty() ? DoneColour() : TC_RED, TC_BLACK);
+			if (chosen) line.segments.insert(line.segments.begin(), {GetString(STR_AP_CONTRACTS_CHOSEN) + " ", TC_WHITE});
+			if (!missing.empty()) {
+				std::string items;
+				for (const std::string &item : missing) items += (items.empty() ? "" : ", ") + item;
+				line.segments.push_back({" " + GetString(STR_AP_CONTRACTS_NEEDS, items), TC_RED});
+			}
+			if (!this->MatchesFilter(line)) continue;
+			std::array<int64_t, 3> targets = ApContractTargets(round, offer);
+			line.right = ApContractAmountText(contract, targets[0]) + " / " + ApContractAmountText(contract, targets[1]) + " / " + ApContractAmountText(contract, targets[2]);
+			line.right_colour = chosen ? TC_WHITE : TC_BLACK;
+			line.offer_round = static_cast<int>(round);
+			line.offer = static_cast<int>(offer);
+			line.selected = chosen;
+			lines.push_back(std::move(line));
+		}
+	}
+
+	/** The contracts the player has accepted in a round. */
+	void AddAcceptedLines(std::vector<ApLine> &lines, size_t round) const
+	{
+		const ApRoundState &state = _ap_state.rounds[round];
+		for (size_t pick = 0; pick < state.accepted.size(); pick++) {
+			size_t offer = state.accepted[pick].offer;
+			const ApContract &contract = ApGetOfferedContract(round, offer);
+			size_t tier = 0;
+			while (tier < 3 && ApIsTierDone(round, pick, tier)) tier++;
+			bool done = tier == 3;
+			if (done && !this->show_done) continue;
+			int64_t location = _ap_state.slot_data.contracts.rounds[round].locations[pick][0];
+			bool hidden = _ap_state.hidden.contains(location);
+			if (hidden && !this->show_hidden_contracts) continue;
+
+			ApLine line = ContractLine(round, offer, hidden ? DimColour() : done ? DoneColour() : TC_BROWN, hidden ? DimColour() : done ? DoneColour() : TC_BLACK);
+			if (!this->MatchesFilter(line)) continue;
+			line.location = location;
+			line.selected = this->selected_contract == location;
+			std::array<int64_t, 3> targets = ApContractTargets(round, offer);
+			line.tooltip = GetString(STR_AP_CONTRACTS_TIERS_TOOLTIP, ApContractAmountText(contract, targets[0]), ApContractAmountText(contract, targets[1]), ApContractAmountText(contract, targets[2]));
+			if (done) {
+				line.right = GetString(STR_AP_CONTRACT_DONE);
+				line.progress = 1000;
+			} else {
+				int64_t progress = std::clamp<int64_t>(ApContractProgress(round, pick), 0, targets[tier]);
+				line.right = GetString(STR_AP_CONTRACTS_PROGRESS, static_cast<int>(tier + 1), ApContractAmountText(contract, progress), ApContractAmountText(contract, targets[tier]));
+				line.progress = Permille(progress, targets[tier]);
+			}
+			line.right_colour = hidden ? DimColour() : done ? DoneColour() : TC_BLACK;
+			line.bar_colour = hidden ? COLOUR_GREY : done ? COLOUR_DARK_GREEN : TIER_BAR_COLOURS[tier];
+			lines.push_back(std::move(line));
+		}
+	}
+
+	std::vector<ApLine> BuildContractLines() const
 	{
 		std::vector<ApLine> lines;
-		std::string filter{this->filter_editbox.text.GetText()};
-		for (size_t t = 0; t < std::size(TIER_KEYS); t++) {
-			if (this->tier_filter != 0 && this->tier_filter != static_cast<int>(t) + 1) continue;
-			const std::string &tier = TIER_KEYS[t];
-			bool open = ApIsTierOpen(tier);
-			int total = 0;
-			for (const ApMission &m : _ap_state.slot_data.missions) total += m.tier == tier;
-			if (total == 0) continue;
-
-			ApLine header = TextLine(GetString(TIER_HEADERS[t], ApMissionsDone(tier), total), open ? TierColour(t) : DimColour(), ApLineStyle::Header);
-			std::vector<ApLine> tier_lines;
-			if (!open && t > 0) {
-				auto it = _ap_state.slot_data.tier_unlock_count.find(TIER_KEYS[t - 1]);
-				int needed = (it == _ap_state.slot_data.tier_unlock_count.end() ? 0 : it->second) - ApMissionsDone(TIER_KEYS[t - 1]);
-				tier_lines.push_back(TextLine(GetString(STR_AP_TIER_LOCKED, needed), DimColour(), ApLineStyle::Note));
+		auto add_round = [&](size_t round) {
+			lines.push_back(TextLine(GetString(STR_AP_CONTRACTS_ROUND, static_cast<int>(round + 1)), TC_BLACK, ApLineStyle::Header));
+			if (ApIsRoundAccepted(round)) {
+				this->AddAcceptedLines(lines, round);
+			} else {
+				this->AddOfferLines(lines, round);
 			}
-
-			if (open || this->show_locked) {
-				for (const ApMission &m : _ap_state.slot_data.missions) {
-					if (m.tier != tier) continue;
-					bool done = ApIsMissionDone(m);
-					if (done && !this->show_done) continue;
-					bool hidden = _ap_state.hidden.contains(m.location);
-					if (hidden && !this->show_hidden_missions) continue;
-					std::string text = ApMissionText(m);
-					if (!ContainsIgnoringCase(text, filter)) continue;
-
-					ApProgress p = ApMissionProgress(m);
-					TextColour colour = hidden ? DimColour() : done ? DoneColour() : (open ? TC_BLACK : DimColour());
-					ApLine line = MissionLine(text, colour, ApGetMissionPlace(m));
-					line.location = m.location;
-					line.selected = this->selected_mission == m.location;
-					if (hidden) {
-						/* Hidden missions are greyed out like hidden vehicles. */
-						line.right = done ? GetString(STR_AP_MISSION_DONE) : FormatNumber(std::min(p.current, p.target)) + " / " + FormatNumber(p.target);
-						line.right_colour = DimColour();
-						line.progress = done ? 1000 : Permille(p.current, p.target);
-						line.bar_colour = COLOUR_GREY;
-					} else if (done) {
-						line.right = GetString(STR_AP_MISSION_DONE);
-						line.right_colour = DoneColour();
-						line.progress = 1000;
-						line.bar_colour = COLOUR_DARK_GREEN;
-					} else {
-						line.right = FormatNumber(std::min(p.current, p.target)) + " / " + FormatNumber(p.target);
-						line.right_colour = open ? TC_BLACK : DimColour();
-						line.progress = Permille(p.current, p.target);
-						line.bar_colour = open ? TIER_BAR_COLOURS[t] : COLOUR_GREY;
-					}
-					tier_lines.push_back(std::move(line));
-				}
-			}
-			if (!filter.empty() && std::none_of(tier_lines.begin(), tier_lines.end(), [](const ApLine &l) { return l.style == ApLineStyle::Normal; })) continue;
-			lines.push_back(std::move(header));
-			lines.insert(lines.end(), tier_lines.begin(), tier_lines.end());
+		};
+		/* A round that needs a decision comes first, then the rest from the newest to the oldest. */
+		int choose = RoundToChoose();
+		if (choose >= 0) add_round(choose);
+		for (size_t round = _ap_state.rounds.size(); round-- > 0;) {
+			if (ApIsRoundAccepted(round)) add_round(round);
 		}
-		if (lines.empty()) lines.push_back(TextLine(GetString(STR_AP_NO_MISSIONS), DimColour(), ApLineStyle::Note));
+		size_t next = _ap_state.rounds.size();
+		if (next < _ap_state.slot_data.contracts.rounds.size()) {
+			lines.push_back(TextLine(GetString(STR_AP_CONTRACTS_NEXT_ROUND, static_cast<int>(next + 1), ApTiersUntilRound(next)), DimColour(), ApLineStyle::Note));
+		}
 		return lines;
+	}
+
+	/** Choose a contract on offer, or take the choice back. */
+	void ToggleOffer(int round, int offer)
+	{
+		if (this->choosing_round != round) {
+			this->choosing_round = round;
+			this->chosen.clear();
+		}
+		if (!this->chosen.erase(offer) && this->chosen.size() < AP_CONTRACT_PICKS) this->chosen.insert(offer);
+		this->Rebuild();
 	}
 
 	std::vector<ApLine> BuildShopLines() const
@@ -817,7 +865,7 @@ struct ApWindow : Window {
 			lines.push_back(TextLine(GetString(STR_AP_NOT_IN_GAME), DimColour(), ApLineStyle::Note));
 		} else {
 			switch (this->tab) {
-				case ApTab::Missions: lines = this->BuildMissionLines(); break;
+				case ApTab::Contracts: lines = this->BuildContractLines(); break;
 				case ApTab::Shop: lines = this->BuildShopLines(); break;
 				case ApTab::Stars: lines = this->BuildStarLines(); break;
 				case ApTab::Ruins: lines = this->BuildRuinLines(); break;
@@ -827,6 +875,7 @@ struct ApWindow : Window {
 		}
 		this->SetWidgetDisabledState(WID_APW_BUY, !this->CanBuySelected());
 		this->SetWidgetDisabledState(WID_APW_HIDE, this->SelectedLocation() < 0);
+		this->SetWidgetDisabledState(WID_APW_ACCEPT, this->chosen.size() != AP_CONTRACT_PICKS || this->choosing_round != RoundToChoose());
 
 		/* The right-hand column is as wide as its widest entry, plus room for a bar when any line has one. */
 		int text_width = 0;
@@ -856,19 +905,19 @@ struct ApWindow : Window {
 	/** Whether hidden lines are listed on the current tab. */
 	bool ShowHidden() const
 	{
-		return this->tab == ApTab::Shop ? this->show_hidden_shop : this->show_hidden_missions;
+		return this->tab == ApTab::Shop ? this->show_hidden_shop : this->show_hidden_contracts;
 	}
 
-	/** Location of the selected mission or shop slot on the current tab, or -1. */
+	/** Location of the selected contract or shop slot on the current tab, or -1. */
 	int64_t SelectedLocation() const
 	{
-		if (this->tab == ApTab::Missions) return this->selected_mission;
+		if (this->tab == ApTab::Contracts) return this->selected_contract;
 		const auto &shop = _ap_state.slot_data.shop;
 		if (this->tab == ApTab::Shop && this->selected_shop >= 0 && static_cast<size_t>(this->selected_shop) < shop.size()) return shop[this->selected_shop].location;
 		return -1;
 	}
 
-	/** Hide the selected mission or shop slot, or show it again when it is hidden. */
+	/** Hide the selected contract or shop slot, or show it again when it is hidden. */
 	void ToggleSelectedHidden()
 	{
 		int64_t location = this->SelectedLocation();
@@ -881,6 +930,7 @@ struct ApWindow : Window {
 	{
 		if (widget == WID_APW_CAPTION) return GetString(STR_AP_WINDOW_CAPTION);
 		if (widget == WID_APW_HIDE) return GetString(_ap_state.hidden.contains(this->SelectedLocation()) ? STR_AP_DISPLAY : STR_AP_HIDE);
+		if (widget == WID_APW_ACCEPT) return GetString(STR_AP_CONTRACTS_ACCEPT, static_cast<int>(this->chosen.size()), static_cast<int>(AP_CONTRACT_PICKS));
 		if (widget == WID_APW_BUY) {
 			const auto &shop = _ap_state.slot_data.shop;
 			if (this->selected_shop < 0 || static_cast<size_t>(this->selected_shop) >= shop.size()) return GetString(STR_AP_SHOP_BUY_NOTHING);
@@ -918,7 +968,7 @@ struct ApWindow : Window {
 
 		int shop_bought = 0;
 		for (size_t i = 0; i < _ap_state.slot_data.shop.size(); i++) shop_bought += ApIsShopSlotBought(i);
-		std::string summary = GetString(STR_AP_SUMMARY, ApMissionsDone(), static_cast<int>(_ap_state.slot_data.missions.size()),
+		std::string summary = GetString(STR_AP_SUMMARY, ApContractTiersDone(), ApContractTiersTotal(),
 				shop_bought, static_cast<int>(_ap_state.slot_data.shop.size()), _ap_state.items_applied);
 		DrawString(std::max(x + WidgetDimensions::scaled.hsep_wide, tr.left), tr.right, y, summary, TC_BLACK, SA_RIGHT);
 	}
@@ -1005,7 +1055,7 @@ struct ApWindow : Window {
 	void OnClick([[maybe_unused]] Point pt, WidgetID widget, [[maybe_unused]] int click_count) override
 	{
 		switch (widget) {
-			case WID_APW_TAB_MISSIONS: this->SetTab(ApTab::Missions); break;
+			case WID_APW_TAB_CONTRACTS: this->SetTab(ApTab::Contracts); break;
 			case WID_APW_TAB_SHOP: this->SetTab(ApTab::Shop); break;
 			case WID_APW_TAB_CARGO: this->SetTab(ApTab::Cargo); break;
 			case WID_APW_TAB_STARS: this->SetTab(ApTab::Stars); break;
@@ -1013,21 +1063,9 @@ struct ApWindow : Window {
 			case WID_APW_TAB_GOAL: this->SetTab(ApTab::Goal); break;
 			case WID_APW_TAB_CONNECTION: ShowApConnectWindow(); break;
 
-			case WID_APW_TIER_ALL: case WID_APW_TIER_EASY: case WID_APW_TIER_MEDIUM: case WID_APW_TIER_HARD: case WID_APW_TIER_EXTREME:
-				this->tier_filter = widget - WID_APW_TIER_ALL;
-				this->UpdateTierButtons();
-				this->Rebuild();
-				break;
-
 			case WID_APW_SHOW_DONE:
 				this->show_done = !this->show_done;
 				this->SetWidgetLoweredState(WID_APW_SHOW_DONE, this->show_done);
-				this->Rebuild();
-				break;
-
-			case WID_APW_SHOW_LOCKED:
-				this->show_locked = !this->show_locked;
-				this->SetWidgetLoweredState(WID_APW_SHOW_LOCKED, this->show_locked);
 				this->Rebuild();
 				break;
 
@@ -1047,11 +1085,15 @@ struct ApWindow : Window {
 					ScrollMainWindowToTile(TileIndex{it->tile});
 					break;
 				}
+				if (it->offer >= 0) {
+					this->ToggleOffer(it->offer_round, it->offer);
+					break;
+				}
 				if (it->location < 0) break;
 				if (this->tab == ApTab::Shop) {
 					this->selected_shop = it->shop_index;
 				} else {
-					this->selected_mission = it->location;
+					this->selected_contract = it->location;
 				}
 				/* Like the vehicle lists, a ctrl-click hides or shows the line straight away. */
 				if (_ctrl_pressed) {
@@ -1070,10 +1112,22 @@ struct ApWindow : Window {
 				break;
 
 			case WID_APW_SHOW_HIDDEN: {
-				bool &show = this->tab == ApTab::Shop ? this->show_hidden_shop : this->show_hidden_missions;
+				bool &show = this->tab == ApTab::Shop ? this->show_hidden_shop : this->show_hidden_contracts;
 				show = !show;
 				this->SetWidgetLoweredState(WID_APW_SHOW_HIDDEN, show);
 				this->Rebuild();
+				break;
+			}
+
+			case WID_APW_ACCEPT: {
+				std::string error = ApAcceptContracts(this->choosing_round, {this->chosen.begin(), this->chosen.end()});
+				if (!error.empty()) {
+					ShowErrorMessage(GetEncodedString(STR_AP_CANNOT_ACCEPT), GetEncodedString(STR_JUST_RAW_STRING, error), WL_INFO);
+					break;
+				}
+				this->choosing_round = -1;
+				this->chosen.clear();
+				this->SetTab(ApTab::Contracts);
 				break;
 			}
 
@@ -1100,7 +1154,13 @@ struct ApWindow : Window {
 		if (!gui_scope) return;
 		/* Connecting to a different seed can change which tabs there are. */
 		if (this->UpdateTabVisibility() || !IsTabAvailable(this->tab)) {
-			this->SetTab(IsTabAvailable(this->tab) ? this->tab : ApTab::Missions);
+			this->SetTab(IsTabAvailable(this->tab) ? this->tab : ApTab::Contracts);
+			return;
+		}
+		/* The button for accepting contracts comes and goes with the rounds. */
+		bool choosing = this->tab == ApTab::Contracts && RoundToChoose() >= 0;
+		if (choosing != (this->GetWidget<NWidgetStacked>(WID_APW_ACCEPT_SELECTION)->shown_plane == 0)) {
+			this->SetTab(this->tab);
 			return;
 		}
 		this->SetWidgetDirty(WID_APW_SUMMARY);
@@ -1124,7 +1184,7 @@ static constexpr std::initializer_list<NWidgetPart> _nested_ap_window_widgets = 
 	EndContainer(),
 	NWidget(WWT_PANEL, COLOUR_BROWN),
 		NWidget(NWID_HORIZONTAL, NWidContainerFlag::EqualSize), SetPadding(WidgetDimensions::unscaled.framerect), SetPIP(0, WidgetDimensions::unscaled.hsep_normal, 0),
-			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_MISSIONS), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_MISSIONS, STR_AP_TAB_TOOLTIP),
+			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_CONTRACTS), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_CONTRACTS, STR_AP_TAB_TOOLTIP),
 			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_SHOP), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_SHOP, STR_AP_TAB_TOOLTIP),
 			NWidget(NWID_SELECTION, INVALID_COLOUR, WID_APW_TAB_CARGO_SEL),
 				NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_TAB_CARGO), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TAB_CARGO, STR_AP_TAB_TOOLTIP),
@@ -1140,16 +1200,8 @@ static constexpr std::initializer_list<NWidgetPart> _nested_ap_window_widgets = 
 		EndContainer(),
 		NWidget(NWID_SELECTION, INVALID_COLOUR, WID_APW_TOP_SELECTION),
 			NWidget(NWID_VERTICAL), SetPadding(0, WidgetDimensions::unscaled.framerect.right, WidgetDimensions::unscaled.framerect.bottom, WidgetDimensions::unscaled.framerect.left), SetPIP(0, WidgetDimensions::unscaled.vsep_normal, 0),
-				NWidget(NWID_HORIZONTAL, NWidContainerFlag::EqualSize), SetPIP(0, WidgetDimensions::unscaled.hsep_normal, 0),
-					NWidget(WWT_TEXTBTN, COLOUR_GREY, WID_APW_TIER_ALL), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TIER_ALL, STR_AP_TIER_TOOLTIP),
-					NWidget(WWT_TEXTBTN, COLOUR_GREEN, WID_APW_TIER_EASY), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TIER_EASY, STR_AP_TIER_TOOLTIP),
-					NWidget(WWT_TEXTBTN, COLOUR_YELLOW, WID_APW_TIER_MEDIUM), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TIER_MEDIUM, STR_AP_TIER_TOOLTIP),
-					NWidget(WWT_TEXTBTN, COLOUR_ORANGE, WID_APW_TIER_HARD), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TIER_HARD, STR_AP_TIER_TOOLTIP),
-					NWidget(WWT_TEXTBTN, COLOUR_RED, WID_APW_TIER_EXTREME), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_TIER_EXTREME, STR_AP_TIER_TOOLTIP),
-				EndContainer(),
 				NWidget(NWID_HORIZONTAL), SetPIP(0, WidgetDimensions::unscaled.hsep_normal, 0),
 					NWidget(WWT_TEXTBTN, COLOUR_GREY, WID_APW_SHOW_DONE), SetFill(0, 1), SetStringTip(STR_AP_SHOW_DONE, STR_AP_SHOW_DONE_TOOLTIP),
-					NWidget(WWT_TEXTBTN, COLOUR_GREY, WID_APW_SHOW_LOCKED), SetFill(0, 1), SetStringTip(STR_AP_SHOW_LOCKED, STR_AP_SHOW_LOCKED_TOOLTIP),
 					NWidget(WWT_EDITBOX, COLOUR_GREY, WID_APW_FILTER), SetMinimalSize(120, 0), SetFill(1, 0), SetResize(1, 0),
 							SetStringTip(STR_AP_FILTER_OSKTITLE, STR_AP_FILTER_TOOLTIP),
 				EndContainer(),
@@ -1164,6 +1216,9 @@ static constexpr std::initializer_list<NWidgetPart> _nested_ap_window_widgets = 
 		NWidget(NWID_HORIZONTAL),
 			NWidget(NWID_SELECTION, INVALID_COLOUR, WID_APW_BUY_SELECTION),
 				NWidget(WWT_PUSHTXTBTN, COLOUR_BROWN, WID_APW_BUY), SetFill(1, 0), SetResize(1, 0), SetToolTip(STR_AP_SHOP_BUY_TOOLTIP),
+			EndContainer(),
+			NWidget(NWID_SELECTION, INVALID_COLOUR, WID_APW_ACCEPT_SELECTION),
+				NWidget(WWT_PUSHTXTBTN, COLOUR_BROWN, WID_APW_ACCEPT), SetFill(1, 0), SetResize(1, 0), SetToolTip(STR_AP_CONTRACTS_ACCEPT_TOOLTIP),
 			EndContainer(),
 			NWidget(WWT_PUSHTXTBTN, COLOUR_BROWN, WID_APW_HIDE), SetFill(1, 0), SetResize(1, 0), SetToolTip(STR_AP_HIDE_TOOLTIP),
 			NWidget(WWT_TEXTBTN, COLOUR_BROWN, WID_APW_SHOW_HIDDEN), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_AP_SHOW_HIDDEN, STR_AP_SHOW_HIDDEN_TOOLTIP),

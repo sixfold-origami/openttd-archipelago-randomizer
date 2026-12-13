@@ -5,10 +5,10 @@
  * See the GNU General Public License for more details. You should have received a copy of the GNU General Public License along with OpenTTD. If not, see <https://www.gnu.org/licenses/old-licenses/gpl-2.0>.
  */
 
-/** @file ap_missions.h Missions, the shop, the goal and the statistics they are measured by. */
+/** @file ap_company.h The shop, the goal and the statistics it is measured by, and Death Link. */
 
-#ifndef ARCHIPELAGO_AP_MISSIONS_H
-#define ARCHIPELAGO_AP_MISSIONS_H
+#ifndef ARCHIPELAGO_AP_COMPANY_H
+#define ARCHIPELAGO_AP_COMPANY_H
 
 #include "ap_slot_data.h"
 #include "../cargo_type.h"
@@ -27,14 +27,14 @@
 struct Station;
 struct Vehicle;
 
-/** How far a mission has come. */
+/** How far something has come towards its target. */
 struct ApProgress {
 	int64_t current = 0;
 	int64_t target = 0;
 };
 
 /** Record a delivery the company was paid for. */
-void ApOnCargoDelivered(CompanyID company, CargoType cargo, uint amount, const Station *st, Source source, Money profit, VehicleType vehicle_type);
+void ApOnCargoDelivered(CompanyID company, CargoType cargo, uint amount, const Station *st, Source source, VehicleType vehicle_type);
 
 /** Record cargo an industry accepted from the company. */
 void ApOnCargoDeliveredToIndustry(CompanyID company, CargoType cargo, uint amount, IndustryID industry);
@@ -45,27 +45,8 @@ void ApOnVehicleCrashed(const Vehicle *v);
 /** Destroy one of the company's vehicles because someone else died. */
 void ApKillRandomVehicle();
 
-/** Bind named missions to towns and industries, and evaluate everything once; call when a game starts. */
-void ApMissionsOnStartGame();
-
-/** The mission's description, with its bound town or industry filled in. */
-std::string ApMissionText(const ApMission &mission);
-
-/** A town or industry on the map that a mission names. */
-struct ApMissionPlace {
-	std::string name; ///< The name as it appears in the mission's description.
-	TileIndex tile; ///< Where it is on the map.
-};
-
-/** The town or industry a mission names, if it has one that still exists. */
-std::optional<ApMissionPlace> ApGetMissionPlace(const ApMission &mission);
-
-ApProgress ApMissionProgress(const ApMission &mission);
-bool ApIsMissionDone(const ApMission &mission);
-bool ApIsTierOpen(const std::string &tier);
-
-/** Completed missions of a tier, or of every tier when `tier` is empty. */
-int ApMissionsDone(const std::string &tier = {});
+/** Catch up on shop slots that opened while the game was not running; call when a game starts. */
+void ApCompanyOnStartGame();
 
 /** Whether a shop slot (cheapest first) can be seen and bought yet. */
 bool ApIsShopSlotVisible(size_t index);
@@ -96,4 +77,4 @@ bool ApGoalRequirementsMet();
  */
 std::string ApBuildMonument(TownID town_id);
 
-#endif /* ARCHIPELAGO_AP_MISSIONS_H */
+#endif /* ARCHIPELAGO_AP_COMPANY_H */

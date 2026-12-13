@@ -50,7 +50,7 @@
 
 #include "widgets/town_widget.h"
 #include "archipelago/ap_items.h"
-#include "archipelago/ap_missions.h"
+#include "archipelago/ap_company.h"
 #include "archipelago/ap_state.h"
 
 #include "table/strings.h"

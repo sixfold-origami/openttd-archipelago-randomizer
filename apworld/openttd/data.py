@@ -70,6 +70,7 @@ class Engine:
     is_tram: bool
     is_helicopter: bool
     is_large: bool
+    max_speed: int  # In km/h for trains; 0 for wagons without a speed limit.
 
     @property
     def key(self) -> EngineKey:
@@ -78,6 +79,10 @@ class Engine:
     @property
     def is_locomotive(self) -> bool:
         return self.type == "train" and not self.is_wagon
+
+    def can_reach(self, speed: int) -> bool:
+        """Whether the engine goes at least this fast, or is a wagon that does not hold a train below it."""
+        return self.max_speed >= speed or (self.is_wagon and self.max_speed == 0)
 
     def carries(self, cargo: str) -> bool:
         """Whether the engine has its own cargo hold that can take `cargo`."""
@@ -121,6 +126,7 @@ def _parse_engine(raw: dict) -> Engine:
         is_tram=bool(raw.get("is_tram", False)),
         is_helicopter=bool(raw.get("is_helicopter", False)),
         is_large=bool(raw.get("is_large", False)),
+        max_speed=int(raw["max_speed"]),
     )
 
 

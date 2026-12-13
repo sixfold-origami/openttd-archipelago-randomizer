@@ -34,13 +34,6 @@ std::string ApStateToJson()
 	const ApStats &s = _ap_state.stats;
 	json stats = {
 		{"deliveries", json::array()},
-		{"income_total", s.income_total},
-		{"income_this_month", s.income_this_month},
-		{"best_month_income", s.best_month_income},
-		{"rating_streak_75", s.rating_streak_75},
-		{"rating_streak_90", s.rating_streak_90},
-		{"best_rating_streak_75", s.best_rating_streak_75},
-		{"best_rating_streak_90", s.best_rating_streak_90},
 	};
 	for (const auto &[key, value] : s.deliveries) stats["deliveries"].push_back({key, value});
 
@@ -50,8 +43,18 @@ std::string ApStateToJson()
 	for (const auto &[location, scout] : _ap_state.scouts) {
 		scouts.push_back({location, scout.item_name, scout.player_name, scout.flags, scout.for_self});
 	}
-	json targets = json::array();
-	for (const auto &[location, target] : _ap_state.mission_targets) targets.push_back({location, target});
+	json rounds = json::array();
+	for (const ApRoundState &round : _ap_state.rounds) {
+		json offers = json::array();
+		for (const ApOffer &offer : round.offers) offers.push_back({offer.contract, offer.targets, offer.base});
+		json accepted = json::array();
+		for (const ApAcceptedContract &contract : round.accepted) {
+			json counts = json::array();
+			for (const auto &[key, count] : contract.counts) counts.push_back({key, count});
+			accepted.push_back({contract.offer, contract.progress, contract.year, counts});
+		}
+		rounds.push_back({{"offers", offers}, {"accepted", accepted}});
+	}
 
 	json j = {
 		{"version", 1},
@@ -62,7 +65,7 @@ std::string ApStateToJson()
 		{"item_counts", item_counts},
 		{"checked", _ap_state.checked},
 		{"unsent", _ap_state.unsent},
-		{"mission_targets", targets},
+		{"rounds", rounds},
 		{"hidden", _ap_state.hidden},
 		{"shop_slots_announced", _ap_state.shop_slots_announced},
 		{"goal_reached", _ap_state.goal_reached},
@@ -115,7 +118,19 @@ std::string ApStateFromJson(const std::string &text)
 		for (const json &pair : j.at("item_counts")) state.item_counts[pair.at(0).get<int64_t>()] = pair.at(1).get<int>();
 		state.checked = j.at("checked").get<std::set<int64_t>>();
 		state.unsent = j.at("unsent").get<std::set<int64_t>>();
-		for (const json &pair : j.at("mission_targets")) state.mission_targets[pair.at(0).get<int64_t>()] = pair.at(1).get<int32_t>();
+		for (const json &r : j.at("rounds")) {
+			ApRoundState &round = state.rounds.emplace_back();
+			for (const json &o : r.at("offers")) {
+				round.offers.push_back({o.at(0).get<int>(), o.at(1).get<std::vector<int32_t>>(), o.at(2).get<int64_t>()});
+			}
+			for (const json &a : r.at("accepted")) {
+				ApAcceptedContract &contract = round.accepted.emplace_back();
+				contract.offer = a.at(0).get<int>();
+				contract.progress = a.at(1).get<int64_t>();
+				contract.year = a.at(2).get<int32_t>();
+				for (const json &count : a.at(3)) contract.counts[count.at(0).get<int64_t>()] = count.at(1).get<int64_t>();
+			}
+		}
 		state.goal_reached = j.at("goal_reached").get<bool>();
 		state.shop_slots_announced = j.value("shop_slots_announced", -1);
 		if (j.contains("hidden")) state.hidden = j.at("hidden").get<std::set<int64_t>>();
@@ -155,13 +170,6 @@ std::string ApStateFromJson(const std::string &text)
 
 		const json &stats = j.at("stats");
 		for (const json &pair : stats.at("deliveries")) state.stats.deliveries[pair.at(0).get<uint64_t>()] = pair.at(1).get<uint64_t>();
-		state.stats.income_total = stats.at("income_total").get<int64_t>();
-		state.stats.income_this_month = stats.at("income_this_month").get<int64_t>();
-		state.stats.best_month_income = stats.at("best_month_income").get<int64_t>();
-		state.stats.rating_streak_75 = stats.at("rating_streak_75").get<int>();
-		state.stats.rating_streak_90 = stats.at("rating_streak_90").get<int>();
-		state.stats.best_rating_streak_75 = stats.at("best_rating_streak_75").get<int>();
-		state.stats.best_rating_streak_90 = stats.at("best_rating_streak_90").get<int>();
 		_ap_state = std::move(state);
 		return {};
 	} catch (const std::exception &e) {

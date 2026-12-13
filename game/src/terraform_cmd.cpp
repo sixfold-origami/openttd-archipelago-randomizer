@@ -22,6 +22,7 @@
 
 #include "table/strings.h"
 
+#include "archipelago/ap_contracts.h"
 #include "archipelago/ap_infra.h"
 
 #include "safeguards.h"
@@ -301,6 +302,7 @@ std::tuple<CommandCost, Money, TileIndex> CmdTerraformLand(DoCommandFlags flags,
 		}
 
 		if (c != nullptr) c->terraform_limit -= (uint32_t)ts.tile_to_new_height.size() << 16;
+		ApOnTerraformed(static_cast<uint>(ts.tile_to_new_height.size()));
 	}
 	return { total_cost, 0, total_cost.Succeeded() ? tile : INVALID_TILE };
 }

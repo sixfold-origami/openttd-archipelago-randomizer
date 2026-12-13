@@ -35,6 +35,21 @@ static ApEngineRef ParseEngineRef(const json &j)
 	return ref;
 }
 
+static ApContract ParseContract(const json &j)
+{
+	ApContract contract;
+	contract.kind = j.at("kind").get<std::string>();
+	contract.amounts = j.at("amounts").get<std::array<int64_t, 3>>();
+	contract.cargo = j.at("cargo").get<std::string>();
+	contract.vehicle_type = j.at("vehicle_type").get<std::string>();
+	contract.station = j.at("station").get<std::string>();
+	for (const json &way : j.at("requires")) {
+		auto &unlocks = contract.requires_any.emplace_back();
+		for (const json &unlock : way) unlocks.push_back({unlock.at(0).get<int64_t>(), unlock.at(1).get<int>()});
+	}
+	return contract;
+}
+
 std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 {
 	try {
@@ -65,18 +80,19 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 			e.index = effect.value("index", 0);
 		}
 		for (const auto &[item, label] : j.at("cargo_items").items()) data.cargo_items[ParseInteger<int64_t>(item).value_or(0)] = label.get<std::string>();
-		for (const json &m : j.at("missions")) {
-			ApMission mission;
-			mission.location = m.at("location").get<int64_t>();
-			mission.tier = m.at("tier").get<std::string>();
-			mission.kind = m.at("kind").get<std::string>();
-			mission.amount = m.at("amount").get<int64_t>();
-			if (!m.at("cargo").is_null()) mission.cargo = m.at("cargo").get<std::string>();
-			if (m.contains("vehicle_type") && !m.at("vehicle_type").is_null()) mission.vehicle_type = m.at("vehicle_type").get<std::string>();
-			data.missions.push_back(std::move(mission));
+		const json &contracts = j.at("contracts");
+		data.contracts.tiers_per_round = contracts.at("tiers_per_round").get<int>();
+		for (const auto &[item, name] : contracts.at("unlock_names").items()) {
+			data.contracts.unlock_names[ParseInteger<int64_t>(item).value_or(0)] = name.get<std::string>();
 		}
-		for (const auto &[tier, count] : j.at("tier_unlock_count").items()) data.tier_unlock_count[tier] = count.get<int>();
-		for (const json &s : j.at("shop")) data.shop.push_back({s.at("location").get<int64_t>(), s.at("price").get<int64_t>(), s.at("missions").get<int>()});
+		for (const json &r : contracts.at("rounds")) {
+			ApContractRound &round = data.contracts.rounds.emplace_back();
+			round.unlocks_expected = r.at("unlocks_expected").get<int>();
+			for (const json &c : r.at("offers")) round.offers.push_back(ParseContract(c));
+			for (const json &c : r.at("backups")) round.backups.push_back(ParseContract(c));
+			round.locations = r.at("locations").get<std::vector<std::array<int64_t, 3>>>();
+		}
+		for (const json &s : j.at("shop")) data.shop.push_back({s.at("location").get<int64_t>(), s.at("price").get<int64_t>(), s.at("tiers").get<int>()});
 		const json &infra = j.at("infra");
 		auto item_key = [](const std::string &key) { return ParseInteger<int64_t>(key).value_or(0); };
 		for (const auto &[item, v] : infra.at("rail_tracks").items()) data.infra.rail_tracks[item_key(item)] = {v.at(0).get<std::string>(), v.at(1).get<int>()};
@@ -108,7 +124,7 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 		data.goal.vehicle_count = goal.at("vehicle_count").get<int64_t>();
 		data.goal.cargo_delivered = goal.at("cargo_delivered").get<int64_t>();
 		data.goal.yearly_profit = goal.at("yearly_profit").get<int64_t>();
-		data.goal.missions = goal.at("missions").get<int64_t>();
+		data.goal.contract_tiers = goal.at("contract_tiers").get<int64_t>();
 		data.goal.figurines = goal.value("figurines", int64_t{0});
 		data.goal.figurine_item = goal.value("figurine_item", int64_t{0});
 		data.goal.monument_cost = goal.value("monument_cost", int64_t{0});

@@ -2,34 +2,28 @@
 
 from __future__ import annotations
 
-import math
-from typing import TYPE_CHECKING, Callable, Dict, FrozenSet, List, Optional, Tuple
+from typing import TYPE_CHECKING, Callable, Dict, FrozenSet, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from BaseClasses import CollectionState
 
+from .contracts import TIERS_PER_ROUND_OPENING
 from .data import WAGON_COMPATIBLE_LOCO_RAILTYPES, Engine, VEHICLE_TYPES
-from .missions import (MISSION_KINDS_BY_KEY, REQ_ANY, REQ_CARGO, REQ_CLASS, REQ_CLASS_CARGO, REQ_CLASS_FREIGHT,
-                       REQ_VEHICLE_CARGO, TIERS, MissionKind)
 from .items import FIGURINE, cargo_item_name
 from .infrastructure import BRIDGE_ITEM, CANAL_ITEM, TERRAFORM_ITEM, TUNNEL_ITEM, InfraPlan
-from .vehicles import CLASS_ITEM_NAMES, VehicleUnlocks
+from .vehicles import VehicleUnlocks
 
 if TYPE_CHECKING:
     from . import OpenTTDWorld
-
-# Infrastructure whose expectation only applies to missions for one vehicle class, by that class.
-CLASS_INFRA: Dict[str, str] = {"canals": "ship"}
 
 # One alternative way of meeting a requirement: every listed item at the given count.
 Alternative = FrozenSet[Tuple[str, int]]
 Rule = Callable[[CollectionState], bool]
 
+# Ways of delivering a cargo that are kept; leaving some out only makes logic more careful.
+MAX_DELIVERY_ALTERNATIVES = 40
 
-def tier_done_item(tier: str) -> str:
-    return f"{tier.capitalize()} Mission Completed"
-
-
-ALL_TIER_DONE_ITEMS: Tuple[str, ...] = tuple(tier_done_item(t) for t in TIERS)
+# The event item for every completed contract tier.
+TIER_DONE = "Contract Tier Completed"
 
 
 def _merge(*parts: Dict[str, int]) -> Dict[str, int]:
@@ -53,16 +47,10 @@ def _prune(alternatives: List[Dict[str, int]]) -> List[Alternative]:
     return kept
 
 
-def resolve_requirement(kind: MissionKind, cargo: Optional[str], vehicle_type: Optional[str]) -> Tuple[str, ...]:
-    """A mission's requirement with the vehicle class and cargo filled in for kinds that take them per mission."""
-    if kind.requirement[0] == REQ_VEHICLE_CARGO:
-        return (REQ_CLASS_CARGO, vehicle_type or "", cargo or "")
-    return kind.requirement
+def _shortest(alternatives: Iterable[Alternative]) -> Tuple[Alternative, ...]:
+    """Keep only the alternatives that need the fewest items."""
+    return tuple(sorted(alternatives, key=lambda a: (sum(count for _, count in a), sorted(a)))[:MAX_DELIVERY_ALTERNATIVES])
 
-
-def deliverable_event(cargo_name: str) -> str:
-    """The event item that stands for being able to produce and carry a cargo."""
-    return f"Can Deliver {cargo_name}"
 
 
 class OpenTTDLogic:
@@ -78,7 +66,6 @@ class OpenTTDLogic:
         self.unlocks = unlocks
         self.infra = infra
         self.climate = unlocks.climate
-
         self._vehicle_cache: Dict[Tuple[str, str], Tuple[Alternative, ...]] = {}
 
         # Cargoes produced without help, and for the others, the inputs any of which lets them be produced.
@@ -91,6 +78,7 @@ class OpenTTDLogic:
                 for label in ind.produces:
                     self.cargo_inputs[label] = self.cargo_inputs.get(label, frozenset()) | ind.accepts
         self.deliverable_cargoes: FrozenSet[str] = self._static_deliverable()
+        self._deliveries = self._delivery_alternatives()
 
     def _static_deliverable(self) -> FrozenSet[str]:
         """Cargoes that can be delivered once every item has been found."""
@@ -128,19 +116,21 @@ class OpenTTDLogic:
         return self._vehicle_cache[key]
 
     def _compute_vehicle_alternatives(self, vehicle_type: str, cargo: str) -> Tuple[Alternative, ...]:
-        alternatives: List[Dict[str, int]] = []
         engines = [e for e in self.climate.engines if e.type == vehicle_type]
-        if vehicle_type != "train":
-            alternatives = [self._needs(e) for e in engines if e.carries(cargo)]
-        else:
-            locos = [e for e in engines if e.is_locomotive]
-            wagons = [e for e in engines if e.is_wagon and e.carries(cargo)]
-            for loco in locos:
-                if loco.carries(cargo):
-                    alternatives.append(self._needs(loco))
-                for wagon in wagons:
-                    if loco.railtype in WAGON_COMPATIBLE_LOCO_RAILTYPES.get(wagon.railtype or "RAIL", frozenset()):
-                        alternatives.append(_merge(self._needs(loco), self._needs(wagon)))
+        if vehicle_type == "train":
+            return self._train_alternatives(cargo, engines)
+        return tuple(_prune([self._needs(e) for e in engines if e.carries(cargo)]))
+
+    def _train_alternatives(self, cargo: str, engines: Sequence[Engine]) -> Tuple[Alternative, ...]:
+        """Ways to put together a train from some engines and wagons that carries `cargo`."""
+        alternatives: List[Dict[str, int]] = []
+        wagons = [e for e in engines if e.is_wagon and e.carries(cargo)]
+        for loco in (e for e in engines if e.is_locomotive):
+            if loco.carries(cargo):
+                alternatives.append(self._needs(loco))
+            for wagon in wagons:
+                if loco.railtype in WAGON_COMPATIBLE_LOCO_RAILTYPES.get(wagon.railtype or "RAIL", frozenset()):
+                    alternatives.append(_merge(self._needs(loco), self._needs(wagon)))
         return tuple(_prune(alternatives))
 
     def carry_alternatives(self, vehicle_type: str, cargo: str) -> Tuple[Alternative, ...]:
@@ -165,90 +155,76 @@ class OpenTTDLogic:
             alternatives.append(frozenset(needs.items()))
         return alternatives
 
-    def produced_rule(self, cargo: str) -> Optional[Rule]:
-        """What it takes for something to produce `cargo`, or None when it is produced without help."""
+    @staticmethod
+    def combine(first: Iterable[Alternative], second: Iterable[Alternative]) -> Tuple[Alternative, ...]:
+        """Ways to meet two requirements at once."""
+        second = list(second)
+        return tuple(_prune([_merge(dict(a), dict(b)) for a in first for b in second]))
+
+    def _delivery_alternatives(self) -> Dict[str, Tuple[Alternative, ...]]:
+        """Ways to deliver each cargo, including having it produced in the first place."""
+        carry = {label: tuple(_prune([dict(a) for t in VEHICLE_TYPES for a in self.carry_alternatives(t, label)]))
+                 for label in self.deliverable_cargoes}
+        found = {label: _shortest(carry[label]) for label in sorted(self.primary_cargoes & self.deliverable_cargoes)}
+        # Production chains can loop, so ways are added step by step until nothing changes.
+        for _ in range(len(self.deliverable_cargoes)):
+            changed = False
+            for label in sorted(self.deliverable_cargoes - self.primary_cargoes):
+                supply = self._supply_alternatives(label, found)
+                ways = _shortest(self.combine(carry[label], supply)) if supply else ()
+                if ways and ways != found.get(label):
+                    found[label] = ways
+                    changed = True
+            if not changed:
+                break
+        return found
+
+    def _supply_alternatives(self, cargo: str, deliveries: Mapping[str, Tuple[Alternative, ...]]) -> Tuple[Alternative, ...]:
+        """Ways to have something produce a cargo that is only made from other cargo."""
+        return _shortest(_prune([dict(a) for i in sorted(self.cargo_inputs.get(cargo, ())) for a in deliveries.get(i, ())]))
+
+    def deliver_alternatives(self, cargo: str, vehicle_type: Optional[str] = None) -> Tuple[Alternative, ...]:
+        """Ways to have a cargo produced and deliver it, with any vehicle or with one class of vehicle."""
+        if cargo not in self.deliverable_cargoes:
+            return ()
+        if vehicle_type is None:
+            return self._deliveries[cargo]
+        carry = self.carry_alternatives(vehicle_type, cargo)
         if cargo in self.primary_cargoes:
-            return None
-        events = [deliverable_event(self.climate.cargo_name(i)) for i in sorted(self.cargo_inputs.get(cargo, ()))
-                  if i in self.deliverable_cargoes]
-        player = self.player
-        return lambda state: state.has_any(events, player)
+            return _shortest(carry)
+        return _shortest(self.combine(carry, self._supply_alternatives(cargo, self._deliveries)))
 
-    def deliverable_rule(self, cargo: str) -> Rule:
-        """The rule of the event that marks `cargo` as deliverable."""
-        carry = [dict(a) for t in VEHICLE_TYPES for a in self.carry_alternatives(t, cargo)]
-        return all_of(self.alternatives_rule(tuple(_prune(carry))), self.produced_rule(cargo))
+    def usable_alternatives(self, vehicle_type: str, freight: bool = False) -> Tuple[Alternative, ...]:
+        """Ways to have a vehicle of a class with something to carry, or with some freight to carry."""
+        labels = sorted(label for label in self.deliverable_cargoes if not freight or self.climate.cargoes[label].is_freight)
+        return tuple(_prune([dict(a) for label in labels for a in self.deliver_alternatives(label, vehicle_type)]))
 
-    def _cargo_candidates(self, requirement: Tuple[str, ...], cargo: Optional[str]) -> List[str]:
-        """The deliverable cargoes that could satisfy a requirement."""
-        shape = requirement[0]
-        if shape == REQ_CARGO:
-            return [cargo] if cargo in self.deliverable_cargoes else []
-        if shape == REQ_CLASS_CARGO:
-            return [requirement[2]] if requirement[2] in self.deliverable_cargoes else []
-        labels = sorted(self.deliverable_cargoes)
-        if shape == REQ_CLASS_FREIGHT:
-            labels = [label for label in labels if self.climate.cargoes[label].is_freight]
-        return labels
+    def crossing_alternatives(self) -> Tuple[Alternative, ...]:
+        """Ways to build a bridge or a tunnel, whichever of them is locked."""
+        if not self.infra.bridges or not self.infra.tunnels:
+            return (frozenset(),)
+        return (frozenset({(BRIDGE_ITEM, 1)}), frozenset({(TUNNEL_ITEM, 1)}))
 
-    def is_feasible(self, kind: MissionKind, cargo: Optional[str], vehicle_type: Optional[str] = None) -> bool:
-        requirement = resolve_requirement(kind, cargo, vehicle_type)
-        candidates = self._cargo_candidates(requirement, cargo)
-        if requirement[0] in (REQ_ANY, REQ_CARGO):
-            return bool(candidates)
-        return any(self.vehicle_alternatives(requirement[1], label) for label in candidates)
+    def canal_alternatives(self) -> Tuple[Alternative, ...]:
+        return (frozenset({(CANAL_ITEM, 1)}) if self.infra.canals else frozenset(),)
 
-    def requirement_rule(self, requirement: Tuple[str, ...], cargo: Optional[str]) -> Rule:
-        """What it takes to work on a mission with this requirement."""
-        player = self.player
-        candidates = self._cargo_candidates(requirement, cargo)
-        if requirement[0] in (REQ_ANY, REQ_CARGO):
-            events = [deliverable_event(self.climate.cargo_name(label)) for label in candidates]
-            return lambda state: state.has_any(events, player)
+    def terraform_alternatives(self) -> Tuple[Alternative, ...]:
+        return (frozenset({(TERRAFORM_ITEM, 1)}) if self.infra.terraform else frozenset(),)
 
-        # A vehicle of the class must carry a cargo that is produced; cargoes produced without help pool together.
-        vehicle_type = requirement[1]
-        primary = [dict(a) for label in candidates if label in self.primary_cargoes
-                   for a in self.carry_alternatives(vehicle_type, label)]
-        options: List[Rule] = []
-        if primary:
-            options.append(self.alternatives_rule(tuple(_prune(primary))))
-        for label in candidates:
-            if label not in self.primary_cargoes and self.vehicle_alternatives(vehicle_type, label):
-                options.append(all_of(self.alternatives_rule(self.carry_alternatives(vehicle_type, label)),
-                                      self.produced_rule(label)))
-        if not options:
-            return lambda state: False
-        return lambda state: any(option(state) for option in options)
+    def fast_passenger_train_alternatives(self, speed: int) -> Tuple[Alternative, ...]:
+        """Ways to run a passenger train that can reach a speed in km/h."""
+        if "PASS" not in self.deliverable_cargoes:
+            return ()
+        engines = [e for e in self.climate.engines if e.type == "train" and e.can_reach(speed)]
+        trains = self._train_alternatives("PASS", engines)
+        return self.combine(trains, [frozenset({(self.cargo_item("PASS"), 1)})])
 
-    def alternatives_rule(self, alternatives: Tuple[Alternative, ...]) -> Rule:
+    def alternatives_rule(self, alternatives: Sequence[Alternative]) -> Rule:
         player = self.player
         if any(len(a) == 0 for a in alternatives):
             return lambda state: True
         alt_dicts = [dict(a) for a in alternatives]
         return lambda state: any(state.has_all_counts(alt, player) for alt in alt_dicts)
-
-    def fleet_rule(self, packs: int, requirement: Tuple[str, ...], cargo: Optional[str] = None) -> Rule:
-        """What it takes to work on a mission with this requirement, using a class with at least `packs` packs.
-
-        When no class that can do the job has that many packs, all the packs of the largest such class are enough.
-        """
-        if requirement[0] not in (REQ_ANY, REQ_CARGO):
-            classes = {requirement[1]: requirement}
-        else:
-            candidates = self._cargo_candidates(requirement, cargo)
-            classes = {t: (REQ_CLASS, t) if requirement[0] == REQ_ANY else (REQ_CLASS_CARGO, t, cargo or "")
-                       for t in VEHICLE_TYPES if any(self.vehicle_alternatives(t, label) for label in candidates)}
-
-        needed = min(packs, max((self.unlocks.pack_count(t) for t in classes), default=0))
-        # A single pack is already needed to have a vehicle at all.
-        if needed <= 1:
-            return self.requirement_rule(requirement, cargo)
-
-        player = self.player
-        options = [(CLASS_ITEM_NAMES[t], self.requirement_rule(class_requirement, cargo))
-                   for t, class_requirement in classes.items() if self.unlocks.pack_count(t) >= needed]
-        return lambda state: any(state.has(item, player, needed) and rule(state) for item, rule in options)
 
 
 def all_of(*rules: Optional[Rule]) -> Rule:
@@ -260,87 +236,31 @@ def all_of(*rules: Optional[Rule]) -> Rule:
     return lambda state: all(r(state) for r in active)
 
 
-def crossing_rule(world: "OpenTTDWorld") -> Optional[Rule]:
-    """A way across rivers and valleys: any bridge or a tunnel, whichever of them is locked."""
-    infra, player = world.logic.infra, world.player
-    if infra.bridges and infra.tunnels:
-        return lambda state: state.has(BRIDGE_ITEM, player) or state.has(TUNNEL_ITEM, player)
-    if infra.bridges:
-        return lambda state: state.has(BRIDGE_ITEM, player)
-    if infra.tunnels:
-        return lambda state: state.has(TUNNEL_ITEM, player)
-    return None
-
-
-def terraform_rule(world: "OpenTTDWorld") -> Optional[Rule]:
-    if not world.logic.infra.terraform:
-        return None
-    player = world.player
-    return lambda state: state.has(TERRAFORM_ITEM, player)
-
-
-def canal_rule(world: "OpenTTDWorld") -> Optional[Rule]:
-    if not world.logic.infra.canals:
-        return None
-    player = world.player
-    return lambda state: state.has(CANAL_ITEM, player)
-
-
-INFRA_RULES: Dict[str, Callable[["OpenTTDWorld"], Optional[Rule]]] = {
-    "crossings": crossing_rule, "terraform": terraform_rule, "canals": canal_rule,
-}
-
-
-def infra_expectation_rules(world: "OpenTTDWorld", tier_index: int, vehicle_type: Optional[str]) -> List[Optional[Rule]]:
-    """The infrastructure a mission of this tier, for this vehicle class if any, is expected to have."""
-    rules: List[Optional[Rule]] = []
-    for name, rule in INFRA_RULES.items():
-        expected_from = world.infra_expected_from(name)
-        if expected_from is None or tier_index < expected_from:
-            continue
-        if name in CLASS_INFRA and CLASS_INFRA[name] != vehicle_type:
-            continue
-        rules.append(rule(world))
-    return rules
-
-
-def tier_gate_rule(world: "OpenTTDWorld", tier: str) -> Optional[Rule]:
-    """The player must complete some missions of the previous tier before this tier opens in game."""
-    index = TIERS.index(tier)
-    if index == 0:
-        return None
-    needed = world.tier_gate_count(TIERS[index - 1])
-    if needed <= 0:
-        return None
-    item, player = tier_done_item(TIERS[index - 1]), world.player
-    return lambda state: state.has(item, player, needed)
-
-
-def missions_done_rule(player: int, count: int) -> Optional[Rule]:
+def tiers_done_rule(player: int, count: int) -> Optional[Rule]:
+    """Enough contract tiers of any round must be completed."""
     if count <= 0:
         return None
-    return lambda state: state.has_from_list(ALL_TIER_DONE_ITEMS, player, count)
+    return lambda state: state.has(TIER_DONE, player, count)
 
 
-def mission_rule(world: "OpenTTDWorld", tier: str, kind_key: str, cargo: Optional[str],
-                 vehicle_type: Optional[str] = None) -> Rule:
-    logic = world.logic
-    requirement = resolve_requirement(MISSION_KINDS_BY_KEY[kind_key], cargo, vehicle_type)
-    mission_class = requirement[1] if requirement[0] in (REQ_CLASS, REQ_CLASS_CARGO, REQ_CLASS_FREIGHT) else None
+def unlocks_rule(world: "OpenTTDWorld", index: int) -> Optional[Rule]:
+    """Enough of the player's unlocks must be found before a round, counting from 0, is in logic."""
+    expected = world.rounds[index].unlocks_expected
+    if expected <= 0:
+        return None
+    names, player, count = world.unlock_names, world.player, world.starting_unlock_count + expected
+    return lambda state: state.has_from_list(names, player, count)
+
+
+def round_rule(world: "OpenTTDWorld", index: int) -> Rule:
+    """A round, counting from 0, is in logic once it is open and every contract it offers is possible.
+
+    The player chooses which of the offers to accept, so logic has to allow for any choice.
+    """
     return all_of(
-        logic.fleet_rule(world.expected_packs(tier), requirement, cargo),
-        tier_gate_rule(world, tier),
-        *infra_expectation_rules(world, TIERS.index(tier), mission_class),
-    )
-
-
-def shop_rule(world: "OpenTTDWorld", index: int, slot_count: int) -> Rule:
-    """Shop slot `index` (cheapest first) needs enough completed missions to be visible and a fleet to afford it."""
-    logic = world.logic
-    packs = math.ceil(world.expected_packs("extreme") * (index + 1) / max(1, slot_count))
-    return all_of(
-        logic.fleet_rule(packs, (REQ_ANY,)),
-        missions_done_rule(world.player, world.shop_missions_needed(index)),
+        tiers_done_rule(world.player, index * TIERS_PER_ROUND_OPENING),
+        unlocks_rule(world, index),
+        *(world.logic.alternatives_rule(requires) for requires in world.rounds[index].requirements),
     )
 
 
@@ -351,12 +271,8 @@ def figurine_rule(player: int, count: int) -> Optional[Rule]:
 
 
 def victory_rule(world: "OpenTTDWorld") -> Rule:
-    logic = world.logic
     return all_of(
-        logic.fleet_rule(world.expected_packs("extreme"), (REQ_ANY,)),
-        tier_gate_rule(world, "extreme"),
-        missions_done_rule(world.player, world.win_missions_needed()),
+        unlocks_rule(world, len(world.rounds) - 1),
+        tiers_done_rule(world.player, world.goal["contract_tiers"]),
         figurine_rule(world.player, world.goal["figurines"]),
-        crossing_rule(world) if world.infra_expected_from("crossings") is not None else None,
-        terraform_rule(world) if world.infra_expected_from("terraform") is not None else None,
     )

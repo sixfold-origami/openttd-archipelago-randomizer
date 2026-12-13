@@ -63,7 +63,8 @@
 
 #include "table/strings.h"
 
-#include "archipelago/ap_missions.h"
+#include "archipelago/ap_company.h"
+#include "archipelago/ap_contracts.h"
 
 #include "safeguards.h"
 
@@ -2187,6 +2188,7 @@ void Vehicle::DeleteUnreachedImplicitOrders()
 void Vehicle::BeginLoading()
 {
 	assert(IsTileType(this->tile, MP_STATION) || this->type == VEH_SHIP);
+	ApOnStationStop(this);
 
 	TimerGameTick::Ticks travel_time = TimerGameTick::counter - this->last_loading_tick;
 	if (this->current_order.IsType(OT_GOTO_STATION) &&

@@ -5995,24 +5995,16 @@ STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}Verbindu
 STR_AP_ONLY_OWN_MESSAGES                                        :{BLACK}Nur meine Nachrichten anzeigen
 STR_AP_ONLY_OWN_MESSAGES_TOOLTIP                                :{BLACK}Im Chat nur Servernachrichten anzeigen, die dich betreffen, nicht die zwischen anderen Spielern. Die Konsole zeigt immer alles
 STR_AP_WINDOW_CAPTION                                           :{WHITE}Archipelago
-STR_AP_TAB_MISSIONS                                             :{BLACK}Missionen
+STR_AP_TAB_CONTRACTS                                            :{BLACK}Aufträge
 STR_AP_TAB_SHOP                                                 :{BLACK}Laden
 STR_AP_TAB_CARGO                                                :{BLACK}Fracht
 STR_AP_TAB_GOAL                                                 :{BLACK}Ziel
 STR_AP_TAB_CONNECTION                                           :{BLACK}Verbindung
 STR_AP_TAB_TOOLTIP                                              :{BLACK}Wählen, was das Fenster anzeigt
-STR_AP_FILTER_OSKTITLE                                          :Missionen filtern
-STR_AP_FILTER_TOOLTIP                                           :{BLACK}Nur Missionen anzeigen, deren Beschreibung diesen Text enthält
-STR_AP_TIER_ALL                                                 :{BLACK}Alle Stufen
-STR_AP_TIER_EASY                                                :{BLACK}Leicht
-STR_AP_TIER_MEDIUM                                              :{BLACK}Mittel
-STR_AP_TIER_HARD                                                :{BLACK}Schwer
-STR_AP_TIER_EXTREME                                             :{BLACK}Extrem
-STR_AP_TIER_TOOLTIP                                             :{BLACK}Nur Missionen einer Stufe anzeigen
+STR_AP_FILTER_OSKTITLE                                          :Aufträge filtern
+STR_AP_FILTER_TOOLTIP                                           :{BLACK}Nur Aufträge anzeigen, deren Beschreibung diesen Text enthält
 STR_AP_SHOW_DONE                                                :{BLACK}Erledigt
-STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}Auch bereits erledigte Missionen anzeigen
-STR_AP_SHOW_LOCKED                                              :{BLACK}Gesperrt
-STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}Auch Missionen von Stufen anzeigen, die noch nicht freigeschaltet sind
+STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}Auch bereits erledigte Aufträge anzeigen
 STR_AP_HIDE                                                     :{BLACK}Ausblenden
 STR_AP_DISPLAY                                                  :{BLACK}Einblenden
 STR_AP_HIDE_TOOLTIP                                             :{BLACK}Die ausgewählte Zeile ausblenden oder wieder einblenden. Strg+Klick auf eine Zeile tut dies sofort
@@ -6023,35 +6015,6 @@ STR_AP_SHOP_BUY_NOTHING                                         :{BLACK}Einen Pl
 STR_AP_SHOP_BUY_TOOLTIP                                         :{BLACK}Den ausgewählten Platz kaufen
 STR_AP_CHAT_CAPTION                                             :[Archipelago] :
 STR_AP_CANNOT_BUY                                               :{WHITE}Dieser Ladenplatz kann nicht gekauft werden
-STR_AP_MISSION_VEHICLES                                         :{COMMA} Fahrzeug{P "" e} in Betrieb haben
-STR_AP_MISSION_TRAINS                                           :{COMMA} Z{P ug üge} in Betrieb haben
-STR_AP_MISSION_ROAD_VEHICLES                                    :{COMMA} Straßenfahrzeug{P "" e} in Betrieb haben
-STR_AP_MISSION_SHIPS                                            :{COMMA} Schiff{P "" e} in Betrieb haben
-STR_AP_MISSION_AIRCRAFT                                         :{COMMA} Flugzeug{P "" e} in Betrieb haben
-STR_AP_MISSION_TRAIN_STATIONS                                   :{COMMA} Bahnh{P of öfe} in Betrieb haben
-STR_AP_MISSION_BUS_STOPS                                        :{COMMA} Bushaltestelle{P "" n} in Betrieb haben
-STR_AP_MISSION_TRUCK_STOPS                                      :{COMMA} Lkw-Ladepl{P atz ätze} in Betrieb haben
-STR_AP_MISSION_HARBOURS                                         :{COMMA} H{P afen äfen} in Betrieb haben
-STR_AP_MISSION_AIRPORTS                                         :{COMMA} Flugh{P afen äfen} in Betrieb haben
-STR_AP_MISSION_STATIONS                                         :{COMMA} Station{P "" en} beliebiger Art in Betrieb haben
-STR_AP_MISSION_TOWNS_SERVED                                     :{COMMA} verschiedene St{P adt ädte} bedienen
-STR_AP_MISSION_RAIL_TOWNS                                       :Bahnhöfe in {COMMA} verschiedenen St{P adt ädten} haben
-STR_AP_MISSION_TRANSPORT                                        :{CARGO_LONG} transportieren
-STR_AP_MISSION_TRANSPORT_BY_TRAIN                               :{CARGO_LONG} per Zug transportieren
-STR_AP_MISSION_TRANSPORT_BY_ROAD                                :{CARGO_LONG} per Straßenfahrzeug transportieren
-STR_AP_MISSION_TRANSPORT_BY_SHIP                                :{CARGO_LONG} per Schiff transportieren
-STR_AP_MISSION_TRANSPORT_BY_AIRCRAFT                            :{CARGO_LONG} per Flugzeug transportieren
-STR_AP_MISSION_DELIVER_TO_TOWN                                  :{CARGO_LONG} nach {TOWN} liefern
-STR_AP_MISSION_DELIVER_TO_STATION                               :{CARGO_LONG} an eine einzige Station liefern
-STR_AP_MISSION_SUPPLY_INDUSTRY                                  :{CARGO_LONG} an {INDUSTRY} liefern
-STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY                          :{CARGO_LONG} von {INDUSTRY} abtransportieren
-STR_AP_MISSION_DELIVER_TO_TOWN_UNBOUND                          :{CARGO_LONG} in eine Stadt liefern, die bei Spielbeginn gewählt wird
-STR_AP_MISSION_SUPPLY_INDUSTRY_UNBOUND                          :{CARGO_LONG} an eine Industrie liefern, die es noch nicht gibt
-STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY_UNBOUND                  :{CARGO_LONG} von einer Industrie abtransportieren, die es noch nicht gibt
-STR_AP_MISSION_PROFIT_TOTAL                                     :Insgesamt {CURRENCY_LONG} mit Fracht verdienen
-STR_AP_MISSION_PROFIT_MONTH                                     :{CURRENCY_LONG} mit Fracht in einem einzigen Monat verdienen
-STR_AP_MISSION_RATING_75                                        :Eine Station {COMMA} Monat{P "" e} in Folge mit mindestens 75% bewertet halten
-STR_AP_MISSION_RATING_90                                        :Eine Station {COMMA} Monat{P "" e} in Folge mit mindestens 90% bewertet halten
 STR_AP_MONEY                                                    :{CURRENCY_LONG}
 STR_AP_NUMBER                                                   :{COMMA}
 STR_AP_GOAL_COMPANY_VALUE                                       :Firmenwert
@@ -6059,27 +6022,20 @@ STR_AP_GOAL_TOWN_POPULATION                                     :Einwohner aller
 STR_AP_GOAL_VEHICLES                                            :Fahrzeuge in Betrieb
 STR_AP_GOAL_CARGO                                               :Gelieferte Fracht
 STR_AP_GOAL_YEARLY_PROFIT                                       :Gewinn im letzten Jahr
-STR_AP_GOAL_MISSIONS                                            :Erledigte Missionen
+STR_AP_GOAL_CONTRACT_TIERS                                      :Erledigte Auftragsstufen
 STR_AP_GOAL_FIGURINES                                           :Gefundene Miniatur-Zugfiguren
 STR_AP_MONUMENT_BUILT                                           :Das Denkmal für das beste Transportunternehmen der Welt wurde in {TOWN} errichtet!
 STR_AP_MONUMENT_ACTION                                          :Denkmal für das beste Transportunternehmen der Welt bauen
 STR_AP_MONUMENT_ACTION_TOOLTIP                                  :{PUSH_COLOUR}{YELLOW}Gewinnt das Archipelago-Spiel. Beim Bau müssen alle Zielanforderungen erfüllt sein.{}{POP_COLOUR}Kosten: {CURRENCY_LONG}
 STR_AP_CANNOT_BUILD_MONUMENT                                    :{WHITE}Denkmal kann nicht gebaut werden...
-STR_AP_TIER_HEADER_EASY                                         :Leichte Missionen: {COMMA} von {COMMA} erledigt
-STR_AP_TIER_HEADER_MEDIUM                                       :Mittlere Missionen: {COMMA} von {COMMA} erledigt
-STR_AP_TIER_HEADER_HARD                                         :Schwere Missionen: {COMMA} von {COMMA} erledigt
-STR_AP_TIER_HEADER_EXTREME                                      :Extreme Missionen: {COMMA} von {COMMA} erledigt
-STR_AP_TIER_LOCKED                                              :(gesperrt: noch {COMMA} Mission{P "" en} der vorherigen Stufe erledigen)
-STR_AP_MISSION_DONE                                             :erledigt
-STR_AP_NO_MISSIONS                                              :Keine passenden Missionen.
-STR_AP_SHOP_HELP                                                :Einen Platz auswählen und mit der Schaltfläche unten kaufen. Erledigte Missionen schalten weitere Plätze frei.
+STR_AP_SHOP_HELP                                                :Einen Platz auswählen und mit der Schaltfläche unten kaufen. Erledigte Auftragsstufen schalten weitere Plätze frei.
 STR_AP_ITEM_CLASS                                               :Gegenstandsklasse: {STRING}
 STR_AP_ITEM_CLASS_PROGRESSION                                   :Fortschritt
 STR_AP_ITEM_CLASS_PROGRESSION_USEFUL                            :Fortschritt und nützlich
 STR_AP_ITEM_CLASS_USEFUL                                        :Nützlich
 STR_AP_ITEM_CLASS_TRAP                                          :Falle
 STR_AP_ITEM_CLASS_FILLER                                        :Füller
-STR_AP_SHOP_MORE_SLOTS                                          :{COMMA} weitere{P r ""} Pl{P atz ätze} werden mit erledigten Missionen freigeschaltet.
+STR_AP_SHOP_MORE_SLOTS                                          :{COMMA} weitere{P r ""} Pl{P atz ätze} werden mit erledigten Auftragsstufen freigeschaltet.
 STR_AP_NEWS_SHOP_SLOTS                                          :{BIG_FONT}{BLACK}Neu im Archipelago-Laden:{}{}{COMMA} weitere{P r ""} Pl{P atz ätze} freigeschaltet!
 STR_AP_SHOP_HEADER_SHOP                                         :Laden
 STR_AP_SHOP_HEADER_BOUGHT                                       :Gekauft
@@ -6090,9 +6046,96 @@ STR_AP_GOAL_TOOLTIP                                             :Sobald alle obi
 STR_AP_SHOP_FOR                                                 :für
 STR_AP_SHOP_UNSCOUTED                                           :(verbinden, um den Inhalt zu sehen)
 STR_AP_NOT_IN_GAME                                              :Kein Archipelago-Spiel. Über „Verbindung“ deinem Slot beitreten.
+STR_AP_SUMMARY                                                  :Auftragsstufen {COMMA}/{COMMA}   Laden {COMMA}/{COMMA}   Gegenstände {COMMA}
+STR_AP_NEWS_CONTRACTS                                           :{BIG_FONT}{BLACK}Neue Aufträge zu vergeben!{}{}Runde {COMMA} ist offen: Wähle {COMMA} Aufträge im Archipelago-Fenster
+STR_AP_CONTRACTS_ROUND                                          :Runde {COMMA}
+STR_AP_CONTRACTS_CHOOSE                                         :Wähle {COMMA} Aufträge. Fortschritt zählt erst, wenn sie angenommen sind.
+STR_AP_CONTRACTS_EARLY                                          :Du hast {COMMA} der {COMMA} Freischaltungen, für die diese Runde gedacht ist. Manche Aufträge müssen vielleicht warten.
+STR_AP_CONTRACTS_CHOSEN                                         :[gewählt]
+STR_AP_CONTRACTS_NEEDS                                          :(benötigt {STRING})
+STR_AP_CONTRACTS_PROGRESS                                       :Stufe {COMMA}: {STRING} / {STRING}
+STR_AP_CONTRACTS_TIERS_TOOLTIP                                  :Stufen: {STRING} / {STRING} / {STRING}
+STR_AP_CONTRACTS_NEXT_ROUND                                     :Runde {COMMA} öffnet nach {COMMA} weiteren erledigten Stufe{P "" n}.
+STR_AP_CONTRACTS_ACCEPT                                         :{BLACK}Aufträge annehmen ({COMMA} von {COMMA} gewählt)
+STR_AP_CONTRACTS_ACCEPT_TOOLTIP                                 :{BLACK}Die gewählten Aufträge annehmen. Das lässt sich nicht rückgängig machen
+STR_AP_CANNOT_ACCEPT                                            :{WHITE}Diese Aufträge können nicht angenommen werden
+STR_AP_CONTRACT_DONE                                            :erledigt
+STR_AP_PERCENT                                                  :{COMMA}%
+STR_AP_KILOMETRES                                               :{COMMA} km
+STR_AP_CUBIC_KILOMETRES                                         :{COMMA} km³
+STR_AP_DAYS                                                     :{COMMA} Tag{P "" e}
+STR_AP_MONTHS                                                   :{COMMA} Monat{P "" e}
+STR_AP_CONTRACT_COURIER                                         :{STRING}-Kurier
+STR_AP_CONTRACT_COURIER_TEXT                                    :{STRING} liefern
+STR_AP_CONTRACT_SERVICE                                         :Dienstanfrage
+STR_AP_CONTRACT_SERVICE_FROM_TEXT                               :{STRING} liefern, abgeholt bei einem dieser Betriebe:
+STR_AP_CONTRACT_SERVICE_TO_TEXT                                 :{STRING} an einen dieser Betriebe liefern:
+STR_AP_CONTRACT_SPECIALIZED                                     :Speziallieferung
+STR_AP_CONTRACT_SPECIALIZED_TRAIN                               :{STRING} per Zug liefern
+STR_AP_CONTRACT_SPECIALIZED_ROAD                                :{STRING} per Straßenfahrzeug liefern
+STR_AP_CONTRACT_SPECIALIZED_SHIP                                :{STRING} per Schiff liefern
+STR_AP_CONTRACT_SPECIALIZED_AIRCRAFT                            :{STRING} per Flugzeug liefern
+STR_AP_CONTRACT_LONGHAUL                                        :Langstrecke
+STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Fracht über weite Strecken befördern. Jede Einheit zählt einmal pro Feld zwischen ihren Stationen
+STR_AP_CONTRACT_CARAVAN                                         :Karawane
+STR_AP_CONTRACT_CARAVAN_TEXT                                    :So viele Fahrzeuge gleichzeitig von derselben Station zur selben nächsten Station unterwegs haben
+STR_AP_CONTRACT_OPINIONATED                                     :Eigensinnig
+STR_AP_CONTRACT_OPINIONATED_TRAIN                               :So viele Züge in Betrieb haben
+STR_AP_CONTRACT_OPINIONATED_ROAD                                :So viele Straßenfahrzeuge in Betrieb haben
+STR_AP_CONTRACT_OPINIONATED_SHIP                                :So viele Schiffe in Betrieb haben
+STR_AP_CONTRACT_OPINIONATED_AIRCRAFT                            :So viele Flugzeuge in Betrieb haben
+STR_AP_CONTRACT_EMPIRE                                          :Imperium
+STR_AP_CONTRACT_EMPIRE_TRAIN                                    :So viele Bahnhöfe in Betrieb haben
+STR_AP_CONTRACT_EMPIRE_BUS                                      :So viele Bushaltestellen in Betrieb haben
+STR_AP_CONTRACT_EMPIRE_TRUCK                                    :So viele Lkw-Ladeplätze in Betrieb haben
+STR_AP_CONTRACT_EMPIRE_DOCK                                     :So viele Häfen in Betrieb haben
+STR_AP_CONTRACT_EMPIRE_AIRPORT                                  :So viele Flughäfen in Betrieb haben
+STR_AP_CONTRACT_TRANSIT_HUB                                     :Verkehrsknoten
+STR_AP_CONTRACT_TRANSIT_HUB_TRAIN                               :Züge innerhalb eines Jahres so oft an einer einzigen Station halten lassen
+STR_AP_CONTRACT_TRANSIT_HUB_ROAD                                :Straßenfahrzeuge innerhalb eines Jahres so oft an einer einzigen Station halten lassen
+STR_AP_CONTRACT_TRANSIT_HUB_SHIP                                :Schiffe innerhalb eines Jahres so oft an einer einzigen Station halten lassen
+STR_AP_CONTRACT_TRANSIT_HUB_AIRCRAFT                            :Flugzeuge innerhalb eines Jahres so oft an einer einzigen Station halten lassen
+STR_AP_CONTRACT_SILK_ROAD                                       :Seidenstraße
+STR_AP_CONTRACT_SILK_ROAD_TRAIN                                 :So viel in einem Monat mit einer einzigen Zugstrecke einnehmen. Fahrzeuge mit geteilten Aufträgen zählen zusammen
+STR_AP_CONTRACT_SILK_ROAD_ROAD                                  :So viel in einem Monat mit einer einzigen Straßenstrecke einnehmen. Fahrzeuge mit geteilten Aufträgen zählen zusammen
+STR_AP_CONTRACT_SILK_ROAD_SHIP                                  :So viel in einem Monat mit einer einzigen Schiffsroute einnehmen. Fahrzeuge mit geteilten Aufträgen zählen zusammen
+STR_AP_CONTRACT_SILK_ROAD_AIRCRAFT                              :So viel in einem Monat mit einer einzigen Flugroute einnehmen. Fahrzeuge mit geteilten Aufträgen zählen zusammen
+STR_AP_CONTRACT_ODYSSEY                                         :Odyssee
+STR_AP_CONTRACT_ODYSSEY_TEXT                                    :Schiffe so weit auf Kanälen fahren lassen
+STR_AP_CONTRACT_OVER_RIVER                                      :Über den Fluss
+STR_AP_CONTRACT_OVER_RIVER_TEXT                                 :Züge so weit über Brücken oder durch Tunnel fahren lassen
+STR_AP_CONTRACT_THROUGH_WOOD                                    :Durch den Wald
+STR_AP_CONTRACT_THROUGH_WOOD_TEXT                               :Straßenfahrzeuge so weit über Brücken oder durch Tunnel fahren lassen
+STR_AP_CONTRACT_IN_THE_BLACK                                    :Schwarze Zahlen
+STR_AP_CONTRACT_IN_THE_BLACK_TEXT                               :So viel Betriebsgewinn in einem Jahr erzielen
+STR_AP_CONTRACT_GOOD_RETURNS                                    :Gute Rendite
+STR_AP_CONTRACT_GOOD_RETURNS_TEXT                               :Ein Jahr mit dieser Betriebsgewinnspanne abschließen, bei mindestens {CURRENCY_LONG} Einnahmen
+STR_AP_CONTRACT_BIG_SPENDER                                     :Großverdiener
+STR_AP_CONTRACT_BIG_SPENDER_TEXT                                :So viel Einnahmen in einem Jahr erzielen
+STR_AP_CONTRACT_HOUSEHOLD_NAME                                  :In aller Munde
+STR_AP_CONTRACT_HOUSEHOLD_NAME_TEXT                             :So viele verschiedene Städte bedienen
+STR_AP_CONTRACT_BOOM_TOWN                                       :Boomtown
+STR_AP_CONTRACT_BOOM_TOWN_TEXT                                  :Bevölkerung wachsen lassen in
+STR_AP_CONTRACT_EFFICIENT_SERVICE                               :Effizienter Service
+STR_AP_CONTRACT_EFFICIENT_SERVICE_TEXT                          :Insgesamt so lange eine beliebige Station mit mindestens {COMMA}% bewertet haben
+STR_AP_CONTRACT_BELOVED                                         :Beliebt
+STR_AP_CONTRACT_BELOVED_TEXT                                    :Insgesamt so lange bei einer beliebigen Stadtverwaltung ausgezeichnet angesehen sein
+STR_AP_CONTRACT_VILIFIED                                        :Verhasst
+STR_AP_CONTRACT_VILIFIED_TEXT                                   :So viele Städte dich je 180 Tage lang sehr schlecht oder schlechter bewerten lassen
+STR_AP_CONTRACT_MICHELIN_STAR                                   :Michelin-Stern
+STR_AP_CONTRACT_MICHELIN_STAR_TEXT                              :So viel für Werbekampagnen ausgeben
+STR_AP_CONTRACT_EARTHSHATTERING                                 :Weltbewegend
+STR_AP_CONTRACT_EARTHSHATTERING_TEXT                            :So viel Land anheben oder absenken
+STR_AP_CONTRACT_SHINKANSEN                                      :Shinkansen
+STR_AP_CONTRACT_SHINKANSEN_TEXT                                 :Personenzüge so weit mit mindestens {VELOCITY} fahren lassen
+STR_AP_CONTRACT_HIGH_FIVE                                       :Abklatschen
+STR_AP_CONTRACT_HIGH_FIVE_TEXT                                  :Zwei Fahrzeuge in entgegengesetzter Richtung aneinander vorbeifahren lassen, direkt nebeneinander oder wo eine Brücke kreuzt
+STR_AP_CONTRACT_FOOTGUN                                         :Eigentor
+STR_AP_CONTRACT_FOOTGUN_TEXT                                    :Insgesamt so lange Straßenarbeiten in Städten finanzieren, in denen du eine Bushaltestelle oder einen Lkw-Ladeplatz hast
+STR_AP_CONTRACT_BUCKET_BRIGADE                                  :Eimerkette
+STR_AP_CONTRACT_BUCKET_BRIGADE_TEXT                             :So viel Fracht an Stationen umladen, damit andere Fahrzeuge sie weiterbefördern
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Archipelago-Fenster öffnen: Missionen, Laden, Ziel und Nachrichten
 STR_AP_INTRO_BUTTON                                             :Archipelago
-STR_AP_SUMMARY                                                  :Missionen {COMMA}/{COMMA}   Laden {COMMA}/{COMMA}   Gegenstände {COMMA}
 STR_AP_TAB_STARS                                                :{BLACK}Sterne
 STR_AP_STARS_NONE                                               :Dieser Seed hat keine Sterne.
 STR_AP_CARGO_UNLOCKED_COUNT                                     :Freigeschaltete Fracht

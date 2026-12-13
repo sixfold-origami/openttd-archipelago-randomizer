@@ -7,26 +7,33 @@ from Options import (Choice, DeathLink, NamedRange, OptionCounter, OptionGroup, 
 
 from .items import TRAP_ITEMS, UTILITY_ITEMS
 
-class MissionCount(Range):
-    """How many missions the seed contains, split across the easy, medium, hard and extreme tiers."""
-    display_name = "Mission Count"
-    range_start = 20
-    range_end = 400
-    default = 100
+class ContractRounds(Range):
+    """How many rounds of contracts there are, which sets how long the game is.
+
+    Each round offers 15 contracts, of which you accept 5. A contract has 3 tiers, and every tier is a check. The
+    next round opens for every 10 tiers you complete, from any round."""
+    display_name = "Contract Rounds"
+    range_start = 1
+    range_end = 5
+    default = 3
 
 
-class MissionTierUnlockCount(Range):
-    """How many missions of a tier must be completed before the next tier's missions open. 0 opens every tier
-    from the start."""
-    display_name = "Mission Tier Unlock Count"
+class ExpectedUnlocks(Range):
+    """The percentage of your vehicle packs, transportation permits and locked infrastructure you are expected to
+    have found before the last round of contracts is in logic.
+
+    Earlier rounds expect an even share of it: with 3 rounds and 60 percent, the first round expects nothing beyond
+    what you start with, the second 30 percent and the third 60 percent. Contracts never need more unlocks than
+    their round expects, so a higher value gives more varied contracts and a lower value an easier start."""
+    display_name = "Expected Unlocks"
     range_start = 0
-    range_end = 20
-    default = 6
+    range_end = 90
+    default = 60
 
 
 class ShopSlots(Range):
     """How many purchasable slots the shop has. Some slots are open from the start, and more open with each
-    completed mission until the whole shop is open once a quarter of the missions are done. Raised
+    completed contract tier until the whole shop is open when the last round of contracts opens. Raised
     automatically when the seed has more items than locations."""
     display_name = "Shop Slots"
     range_start = 0
@@ -95,7 +102,7 @@ class EnableRoadDirectionUnlocks(Toggle):
 
 class EnableBridgeUnlocks(Toggle):
     """Lock bridges behind Progressive Bridge, which unlocks the bridge types in three packs from the slowest
-    to the fastest. Crossings Expected From says when missions expect a bridge or a tunnel."""
+    to the fastest."""
     display_name = "Enable Bridge Unlocks"
     default = 0
 
@@ -107,66 +114,13 @@ class EnableTunnelUnlocks(Toggle):
 
 
 class EnableCanalUnlocks(Toggle):
-    """Lock canals, ship locks and aqueducts behind a Canal Construction item. Canals Expected From says when
-    ship missions expect it."""
+    """Lock canals, ship locks and aqueducts behind a Canal Construction item."""
     display_name = "Enable Canal Unlocks"
     default = 0
 
 
-class ExpectedFrom(Choice):
-    """The first mission tier whose missions may need a piece of infrastructure in logic, or never.
-
-    Easy leaves very few checks open at the start, which can make a solo seed fail to generate."""
-    option_easy = 0
-    option_medium = 1
-    option_hard = 2
-    option_extreme = 3
-    option_never = 4
-    default = 4
-
-
-class CrossingsExpectedFrom(ExpectedFrom):
-    """From which mission tier missions expect a bridge or a tunnel, when either is locked.
-
-    The goal expects one too, unless this is Never."""
-    display_name = "Crossings Expected From"
-    default = 2
-
-
-class TerraformExpectedFrom(ExpectedFrom):
-    """From which mission tier missions expect Terraforming, when it is locked.
-
-    The goal expects it too, unless this is Never."""
-    display_name = "Terraforming Expected From"
-    default = 3
-
-
-class CanalsExpectedFrom(ExpectedFrom):
-    """From which mission tier ship missions expect Canal Construction, when canals are locked.
-
-    Never means canals are never needed in logic."""
-    display_name = "Canals Expected From"
-    default = 2
-
-
-class ExpectedVehiclePacks(OptionCounter):
-    """How many packs of one vehicle class you are expected to have before each mission tier is in logic.
-
-    Every copy of a progressive vehicle item unlocks one pack. Missions for one vehicle class expect this many
-    packs of that class, and other missions this many packs of any class that can do the job. Classes with fewer
-    packs expect all of theirs. The goal and the most expensive shop slots use the extreme value, and ruins use
-    the medium value. An easy value above 1 leaves very few checks open at the start, which can make a solo seed
-    fail to generate."""
-    display_name = "Expected Vehicle Packs"
-    valid_keys = frozenset(["easy", "medium", "hard", "extreme"])
-    min = 0
-    max = 5
-    default = {"easy": 1, "medium": 1, "hard": 2, "extreme": 3}
-
-
 class EnableTerraformUnlocks(Toggle):
-    """Lock raising, lowering and levelling land behind a Terraforming item. Terraforming Expected From says
-    when missions expect it."""
+    """Lock raising, lowering and levelling land behind a Terraforming item."""
     display_name = "Enable Terraform Unlocks"
     default = 0
 
@@ -387,7 +341,7 @@ class GoalAmount(NamedRange):
     """An amount the goal asks for, or off.
 
     With `percent` set, the value is a percentage of a total that the world supplies, such as the number of
-    missions."""
+    contract tiers."""
     special_range_names = {"off": 0}
     range_start = 1
     percent = False
@@ -441,9 +395,9 @@ class GoalYearlyProfit(GoalAmount):
     default = 10_000_000
 
 
-class GoalMissionsCompleted(GoalAmount):
-    """The percentage of the seed's missions you must complete before you can build the monument."""
-    display_name = "Goal: Missions Completed Percentage"
+class GoalContractTiers(GoalAmount):
+    """The percentage of all contract tiers you must complete before you can build the monument."""
+    display_name = "Goal: Contract Tiers Completed Percentage"
     range_end = 100
     default = 60
     percent = True
@@ -515,7 +469,7 @@ class StartYear(Range):
 
 
 class MapSizeX(Choice):
-    """Width of the generated map. Minimum 512 — smaller maps don't have enough towns and industries for named missions."""
+    """Width of the generated map. Minimum 512 — smaller maps don't have enough towns and industries for named contracts."""
     display_name = "Map Width"
     option_512  = 3
     option_1024 = 4
@@ -529,7 +483,7 @@ class MapSizeX(Choice):
 
 
 class MapSizeY(Choice):
-    """Height of the generated map. Minimum 512 — smaller maps don't have enough towns and industries for named missions."""
+    """Height of the generated map. Minimum 512 — smaller maps don't have enough towns and industries for named contracts."""
     display_name = "Map Height"
     option_512  = 3
     option_1024 = 4
@@ -886,8 +840,8 @@ class VehicleBreakdowns(Choice):
 
 @dataclass
 class OpenTTDOptions(PerGameCommonOptions):
-    mission_count: MissionCount
-    mission_tier_unlock_count: MissionTierUnlockCount
+    contract_rounds: ContractRounds
+    expected_unlocks: ExpectedUnlocks
     shop_slots: ShopSlots
     enable_stars: EnableStars
     star_count: StarCount
@@ -899,10 +853,6 @@ class OpenTTDOptions(PerGameCommonOptions):
     enable_bridge_unlocks: EnableBridgeUnlocks
     enable_tunnel_unlocks: EnableTunnelUnlocks
     enable_canal_unlocks: EnableCanalUnlocks
-    crossings_expected_from: CrossingsExpectedFrom
-    terraform_expected_from: TerraformExpectedFrom
-    canals_expected_from: CanalsExpectedFrom
-    expected_vehicle_packs: ExpectedVehiclePacks
     enable_terraform_unlocks: EnableTerraformUnlocks
     tree_unlocks: TreeUnlocks
     ruin_count: RuinCount
@@ -934,7 +884,7 @@ class OpenTTDOptions(PerGameCommonOptions):
     goal_vehicle_count: GoalVehicleCount
     goal_cargo_delivered: GoalCargoDelivered
     goal_yearly_profit: GoalYearlyProfit
-    goal_missions_completed: GoalMissionsCompleted
+    goal_contract_tiers: GoalContractTiers
     goal_miniature_figurines: GoalMiniatureFigurines
     miniature_figurine_count: MiniatureFigurineCount
     shop_price_min: ShopPriceMin
@@ -987,15 +937,12 @@ class OpenTTDOptions(PerGameCommonOptions):
 
 option_groups = [
     OptionGroup("Randomizer", [
-        MissionCount, MissionTierUnlockCount, ShopSlots, ShopPriceMin, ShopPriceMax,
+        ContractRounds, ExpectedUnlocks, ShopSlots, ShopPriceMin, ShopPriceMax,
         StartingVehicleType, StartingCargoType, StartingVehiclePacks, StartingCashBonus,
     ]),
     OptionGroup("Goal", [
         MonumentCost, GoalCompanyValue, GoalTownPopulation, GoalVehicleCount, GoalCargoDelivered, GoalYearlyProfit,
-        GoalMissionsCompleted, GoalMiniatureFigurines, MiniatureFigurineCount,
-    ]),
-    OptionGroup("Logic", [
-        ExpectedVehiclePacks, CrossingsExpectedFrom, TerraformExpectedFrom, CanalsExpectedFrom,
+        GoalContractTiers, GoalMiniatureFigurines, MiniatureFigurineCount,
     ]),
     OptionGroup("Items", [FillerWeights, HighDemandMonths, HighDemandPaymentPercent, IndustryBoostMonths]),
     OptionGroup("Infrastructure", [

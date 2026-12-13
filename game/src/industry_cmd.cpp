@@ -51,6 +51,7 @@
 #include "timer/timer_game_economy.h"
 #include "timer/timer_game_tick.h"
 
+#include "archipelago/ap_contracts.h"
 #include "archipelago/ap_items.h"
 
 #include "table/strings.h"
@@ -2883,6 +2884,8 @@ static void ChangeIndustryProduction(Industry *i, bool monthly)
 		/* Its abandonment clock stands still too, so it does not close the moment it becomes servable. */
 		if (GetIndustrySpec(i->type)->life_type.Test(IndustryLifeType::Processing)) i->last_prod_year = TimerGameEconomy::year;
 	}
+	/* Industries named by an Archipelago contract stay open until it is completed. */
+	if (ApIsIndustryInContract(i->index)) ctlflags.Set(IndustryControlFlag::NoClosure);
 
 	StringID str = STR_NULL;
 	bool closeit = false;

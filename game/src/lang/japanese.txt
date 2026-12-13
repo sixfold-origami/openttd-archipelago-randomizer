@@ -5574,24 +5574,16 @@ STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}サー�
 STR_AP_ONLY_OWN_MESSAGES                                        :{BLACK}自分に関するメッセージのみ表示
 STR_AP_ONLY_OWN_MESSAGES_TOOLTIP                                :{BLACK}チャット欄には自分に関するサーバーメッセージだけを表示し、他のプレイヤー同士のものは省きます。コンソールには常にすべて表示されます
 STR_AP_WINDOW_CAPTION                                           :{WHITE}Archipelago
-STR_AP_TAB_MISSIONS                                             :{BLACK}ミッション
+STR_AP_TAB_CONTRACTS                                            :{BLACK}契約
 STR_AP_TAB_SHOP                                                 :{BLACK}ショップ
 STR_AP_TAB_CARGO                                                :{BLACK}貨物
 STR_AP_TAB_GOAL                                                 :{BLACK}目標
 STR_AP_TAB_CONNECTION                                           :{BLACK}接続
 STR_AP_TAB_TOOLTIP                                              :{BLACK}ウィンドウの表示内容を切り替えます
-STR_AP_FILTER_OSKTITLE                                          :ミッションを絞り込む
-STR_AP_FILTER_TOOLTIP                                           :{BLACK}説明にこの文字列を含むミッションだけを表示します
-STR_AP_TIER_ALL                                                 :{BLACK}すべての難易度
-STR_AP_TIER_EASY                                                :{BLACK}簡単
-STR_AP_TIER_MEDIUM                                              :{BLACK}普通
-STR_AP_TIER_HARD                                                :{BLACK}難しい
-STR_AP_TIER_EXTREME                                             :{BLACK}極難
-STR_AP_TIER_TOOLTIP                                             :{BLACK}1つの難易度のミッションだけを表示します
+STR_AP_FILTER_OSKTITLE                                          :契約を絞り込む
+STR_AP_FILTER_TOOLTIP                                           :{BLACK}説明にこの文字列を含む契約だけを表示します
 STR_AP_SHOW_DONE                                                :{BLACK}達成済み
-STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}達成済みのミッションも表示します
-STR_AP_SHOW_LOCKED                                              :{BLACK}ロック中
-STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}まだ解放されていない難易度のミッションも表示します
+STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}達成済みの契約も表示します
 STR_AP_HIDE                                                     :{BLACK}非表示
 STR_AP_DISPLAY                                                  :{BLACK}表示
 STR_AP_HIDE_TOOLTIP                                             :{BLACK}選択した行を非表示にするか、再び表示します。行をCtrl+クリックするとすぐに切り替わります
@@ -5602,35 +5594,6 @@ STR_AP_SHOP_BUY_NOTHING                                         :{BLACK}購入�
 STR_AP_SHOP_BUY_TOOLTIP                                         :{BLACK}選択した枠を購入します
 STR_AP_CHAT_CAPTION                                             :[Archipelago] :
 STR_AP_CANNOT_BUY                                               :{WHITE}このショップ枠は購入できません
-STR_AP_MISSION_VEHICLES                                         :運行中の車両を{COMMA}両にする
-STR_AP_MISSION_TRAINS                                           :運行中の列車を{COMMA}編成にする
-STR_AP_MISSION_ROAD_VEHICLES                                    :運行中の道路車両を{COMMA}台にする
-STR_AP_MISSION_SHIPS                                            :運行中の船舶を{COMMA}隻にする
-STR_AP_MISSION_AIRCRAFT                                         :運行中の航空機を{COMMA}機にする
-STR_AP_MISSION_TRAIN_STATIONS                                   :稼働中の駅を{COMMA}か所にする
-STR_AP_MISSION_BUS_STOPS                                        :稼働中のバス停を{COMMA}か所にする
-STR_AP_MISSION_TRUCK_STOPS                                      :稼働中の荷役所を{COMMA}か所にする
-STR_AP_MISSION_HARBOURS                                         :稼働中の埠頭を{COMMA}か所にする
-STR_AP_MISSION_AIRPORTS                                         :稼働中の空港を{COMMA}か所にする
-STR_AP_MISSION_STATIONS                                         :稼働中の駅(種類を問わず)を{COMMA}か所にする
-STR_AP_MISSION_TOWNS_SERVED                                     :{COMMA}か所の異なる町で輸送サービスを行う
-STR_AP_MISSION_RAIL_TOWNS                                       :{COMMA}か所の異なる町に駅を持つ
-STR_AP_MISSION_TRANSPORT                                        :{CARGO_LONG}を輸送する
-STR_AP_MISSION_TRANSPORT_BY_TRAIN                               :列車で{CARGO_LONG}を輸送する
-STR_AP_MISSION_TRANSPORT_BY_ROAD                                :道路車両で{CARGO_LONG}を輸送する
-STR_AP_MISSION_TRANSPORT_BY_SHIP                                :船で{CARGO_LONG}を輸送する
-STR_AP_MISSION_TRANSPORT_BY_AIRCRAFT                            :航空機で{CARGO_LONG}を輸送する
-STR_AP_MISSION_DELIVER_TO_TOWN                                  :{1:TOWN}へ{0:CARGO_LONG}を届ける
-STR_AP_MISSION_DELIVER_TO_STATION                               :1つの駅へ{CARGO_LONG}を届ける
-STR_AP_MISSION_SUPPLY_INDUSTRY                                  :{1:INDUSTRY}へ{0:CARGO_LONG}を供給する
-STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY                          :{1:INDUSTRY}から{0:CARGO_LONG}を輸送する
-STR_AP_MISSION_DELIVER_TO_TOWN_UNBOUND                          :ゲーム開始時に選ばれる町へ{CARGO_LONG}を届ける
-STR_AP_MISSION_SUPPLY_INDUSTRY_UNBOUND                          :まだ存在しない産業へ{CARGO_LONG}を供給する
-STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY_UNBOUND                  :まだ存在しない産業から{CARGO_LONG}を輸送する
-STR_AP_MISSION_PROFIT_TOTAL                                     :貨物輸送で合計{CURRENCY_LONG}を稼ぐ
-STR_AP_MISSION_PROFIT_MONTH                                     :貨物輸送で1か月に{CURRENCY_LONG}を稼ぐ
-STR_AP_MISSION_RATING_75                                        :駅の評価を75%以上に{COMMA}か月連続で保つ
-STR_AP_MISSION_RATING_90                                        :駅の評価を90%以上に{COMMA}か月連続で保つ
 STR_AP_MONEY                                                    :{CURRENCY_LONG}
 STR_AP_NUMBER                                                   :{COMMA}
 STR_AP_GOAL_COMPANY_VALUE                                       :総資産
@@ -5638,27 +5601,20 @@ STR_AP_GOAL_TOWN_POPULATION                                     :全町の人口
 STR_AP_GOAL_VEHICLES                                            :運行中の車両
 STR_AP_GOAL_CARGO                                               :輸送した貨物
 STR_AP_GOAL_YEARLY_PROFIT                                       :直近1年間の利益
-STR_AP_GOAL_MISSIONS                                            :達成したミッション
+STR_AP_GOAL_CONTRACT_TIERS                                      :達成した契約の段階
 STR_AP_GOAL_FIGURINES                                           :見つけたミニチュア列車フィギュア
 STR_AP_MONUMENT_BUILT                                           :{TOWN}に「世界最高の輸送会社」記念碑が建てられました！
 STR_AP_MONUMENT_ACTION                                          :「世界最高の輸送会社」記念碑を建てる
 STR_AP_MONUMENT_ACTION_TOOLTIP                                  :{PUSH_COLOUR}{YELLOW}Archipelagoのゲームに勝利します。建設時にすべての目標条件を満たしている必要があります。{}{POP_COLOUR}費用: {CURRENCY_LONG}
 STR_AP_CANNOT_BUILD_MONUMENT                                    :{WHITE}記念碑を建設できません...
-STR_AP_TIER_HEADER_EASY                                         :簡単なミッション: {COMMA}/{COMMA}達成
-STR_AP_TIER_HEADER_MEDIUM                                       :普通のミッション: {COMMA}/{COMMA}達成
-STR_AP_TIER_HEADER_HARD                                         :難しいミッション: {COMMA}/{COMMA}達成
-STR_AP_TIER_HEADER_EXTREME                                      :極難ミッション: {COMMA}/{COMMA}達成
-STR_AP_TIER_LOCKED                                              :(ロック中: 前の難易度のミッションをあと{COMMA}個達成)
-STR_AP_MISSION_DONE                                             :達成
-STR_AP_NO_MISSIONS                                              :該当するミッションはありません。
-STR_AP_SHOP_HELP                                                :枠を選択し、下のボタンで購入します。ミッションを達成すると枠が増えます。
+STR_AP_SHOP_HELP                                                :枠を選択し、下のボタンで購入します。契約の段階を達成すると枠が増えます。
 STR_AP_ITEM_CLASS                                               :アイテム分類: {STRING}
 STR_AP_ITEM_CLASS_PROGRESSION                                   :進行
 STR_AP_ITEM_CLASS_PROGRESSION_USEFUL                            :進行・有用
 STR_AP_ITEM_CLASS_USEFUL                                        :有用
 STR_AP_ITEM_CLASS_TRAP                                          :罠
 STR_AP_ITEM_CLASS_FILLER                                        :フィラー
-STR_AP_SHOP_MORE_SLOTS                                          :ミッションを達成すると、あと{COMMA}枠が解放されます。
+STR_AP_SHOP_MORE_SLOTS                                          :契約の段階を達成すると、あと{COMMA}枠が解放されます。
 STR_AP_NEWS_SHOP_SLOTS                                          :{BIG_FONT}{BLACK}Archipelagoショップに新着:{}{}新たに{COMMA}枠が解放されました！
 STR_AP_SHOP_HEADER_SHOP                                         :ショップ
 STR_AP_SHOP_HEADER_BOUGHT                                       :購入済み
@@ -5669,9 +5625,96 @@ STR_AP_GOAL_TOOLTIP                                             :上の条件を
 STR_AP_SHOP_FOR                                                 :→
 STR_AP_SHOP_UNSCOUTED                                           :(接続すると内容が表示されます)
 STR_AP_NOT_IN_GAME                                              :Archipelagoのゲーム中ではありません。「接続」からスロットに参加してください。
+STR_AP_SUMMARY                                                  :契約の段階 {COMMA}/{COMMA}   ショップ {COMMA}/{COMMA}   アイテム {COMMA}
+STR_AP_NEWS_CONTRACTS                                           :{BIG_FONT}{BLACK}新しい契約があります！{}{}ラウンド{COMMA}が始まりました。Archipelagoウィンドウで契約を{COMMA}件選んでください
+STR_AP_CONTRACTS_ROUND                                          :ラウンド{COMMA}
+STR_AP_CONTRACTS_CHOOSE                                         :契約を{COMMA}件選んでください。進捗は契約を受けた後の分だけ数えられます。
+STR_AP_CONTRACTS_EARLY                                          :現在の解放数は{COMMA}個で、このラウンドの目安は{COMMA}個です。すぐには進められない契約もあります。
+STR_AP_CONTRACTS_CHOSEN                                         :[選択中]
+STR_AP_CONTRACTS_NEEDS                                          :(必要: {STRING})
+STR_AP_CONTRACTS_PROGRESS                                       :第{COMMA}段階: {STRING} / {STRING}
+STR_AP_CONTRACTS_TIERS_TOOLTIP                                  :段階: {STRING} / {STRING} / {STRING}
+STR_AP_CONTRACTS_NEXT_ROUND                                     :ラウンド{COMMA}は、あと{COMMA}段階を達成すると始まります。
+STR_AP_CONTRACTS_ACCEPT                                         :{BLACK}契約を受ける ({COMMA}/{COMMA}件選択)
+STR_AP_CONTRACTS_ACCEPT_TOOLTIP                                 :{BLACK}選択した契約を受けます。後から取り消すことはできません
+STR_AP_CANNOT_ACCEPT                                            :{WHITE}これらの契約は受けられません
+STR_AP_CONTRACT_DONE                                            :達成
+STR_AP_PERCENT                                                  :{COMMA}%
+STR_AP_KILOMETRES                                               :{COMMA} km
+STR_AP_CUBIC_KILOMETRES                                         :{COMMA} km³
+STR_AP_DAYS                                                     :{COMMA}日
+STR_AP_MONTHS                                                   :{COMMA}か月
+STR_AP_CONTRACT_COURIER                                         :{STRING}の配達人
+STR_AP_CONTRACT_COURIER_TEXT                                    :{STRING}を届ける
+STR_AP_CONTRACT_SERVICE                                         :輸送依頼
+STR_AP_CONTRACT_SERVICE_FROM_TEXT                               :次のいずれかで積んだ{STRING}を届ける:
+STR_AP_CONTRACT_SERVICE_TO_TEXT                                 :次のいずれかに{STRING}を届ける:
+STR_AP_CONTRACT_SPECIALIZED                                     :専門輸送
+STR_AP_CONTRACT_SPECIALIZED_TRAIN                               :列車で{STRING}を届ける
+STR_AP_CONTRACT_SPECIALIZED_ROAD                                :道路車両で{STRING}を届ける
+STR_AP_CONTRACT_SPECIALIZED_SHIP                                :船舶で{STRING}を届ける
+STR_AP_CONTRACT_SPECIALIZED_AIRCRAFT                            :航空機で{STRING}を届ける
+STR_AP_CONTRACT_LONGHAUL                                        :長距離輸送
+STR_AP_CONTRACT_LONGHAUL_TEXT                                   :貨物を遠くまで運ぶ。1単位につき、駅間のタイル数だけ数えられます
+STR_AP_CONTRACT_CARAVAN                                         :キャラバン
+STR_AP_CONTRACT_CARAVAN_TEXT                                    :同じ駅から同じ次の駅へ向かう車両を、同時にこの数だけ走らせる
+STR_AP_CONTRACT_OPINIONATED                                     :こだわり派
+STR_AP_CONTRACT_OPINIONATED_TRAIN                               :稼働中の列車をこの数にする
+STR_AP_CONTRACT_OPINIONATED_ROAD                                :稼働中の道路車両をこの数にする
+STR_AP_CONTRACT_OPINIONATED_SHIP                                :稼働中の船舶をこの数にする
+STR_AP_CONTRACT_OPINIONATED_AIRCRAFT                            :稼働中の航空機をこの数にする
+STR_AP_CONTRACT_EMPIRE                                          :帝国
+STR_AP_CONTRACT_EMPIRE_TRAIN                                    :稼働中の鉄道駅をこの数にする
+STR_AP_CONTRACT_EMPIRE_BUS                                      :稼働中のバス停をこの数にする
+STR_AP_CONTRACT_EMPIRE_TRUCK                                    :稼働中の荷役所をこの数にする
+STR_AP_CONTRACT_EMPIRE_DOCK                                     :稼働中の港をこの数にする
+STR_AP_CONTRACT_EMPIRE_AIRPORT                                  :稼働中の空港をこの数にする
+STR_AP_CONTRACT_TRANSIT_HUB                                     :交通の要所
+STR_AP_CONTRACT_TRANSIT_HUB_TRAIN                               :1年間に1つの駅へ列車をこの回数停車させる
+STR_AP_CONTRACT_TRANSIT_HUB_ROAD                                :1年間に1つの駅へ道路車両をこの回数停車させる
+STR_AP_CONTRACT_TRANSIT_HUB_SHIP                                :1年間に1つの駅へ船舶をこの回数停車させる
+STR_AP_CONTRACT_TRANSIT_HUB_AIRCRAFT                            :1年間に1つの駅へ航空機をこの回数停車させる
+STR_AP_CONTRACT_SILK_ROAD                                       :シルクロード
+STR_AP_CONTRACT_SILK_ROAD_TRAIN                                 :1つの列車路線で1か月にこの額を稼ぐ。指令を共有する車両は合算されます
+STR_AP_CONTRACT_SILK_ROAD_ROAD                                  :1つの道路路線で1か月にこの額を稼ぐ。指令を共有する車両は合算されます
+STR_AP_CONTRACT_SILK_ROAD_SHIP                                  :1つの船舶路線で1か月にこの額を稼ぐ。指令を共有する車両は合算されます
+STR_AP_CONTRACT_SILK_ROAD_AIRCRAFT                              :1つの航空路線で1か月にこの額を稼ぐ。指令を共有する車両は合算されます
+STR_AP_CONTRACT_ODYSSEY                                         :オデッセイ
+STR_AP_CONTRACT_ODYSSEY_TEXT                                    :船舶に運河をこの距離だけ航行させる
+STR_AP_CONTRACT_OVER_RIVER                                      :川を越えて
+STR_AP_CONTRACT_OVER_RIVER_TEXT                                 :列車に橋やトンネルをこの距離だけ走らせる
+STR_AP_CONTRACT_THROUGH_WOOD                                    :森を抜けて
+STR_AP_CONTRACT_THROUGH_WOOD_TEXT                               :道路車両に橋やトンネルをこの距離だけ走らせる
+STR_AP_CONTRACT_IN_THE_BLACK                                    :黒字経営
+STR_AP_CONTRACT_IN_THE_BLACK_TEXT                               :1年間にこの額の営業利益を上げる
+STR_AP_CONTRACT_GOOD_RETURNS                                    :高収益
+STR_AP_CONTRACT_GOOD_RETURNS_TEXT                               :{CURRENCY_LONG}以上の収入で、この営業利益率で1年を終える
+STR_AP_CONTRACT_BIG_SPENDER                                     :大金持ち
+STR_AP_CONTRACT_BIG_SPENDER_TEXT                                :1年間にこの額の収入を上げる
+STR_AP_CONTRACT_HOUSEHOLD_NAME                                  :知名度抜群
+STR_AP_CONTRACT_HOUSEHOLD_NAME_TEXT                             :この数の異なる町に路線を通す
+STR_AP_CONTRACT_BOOM_TOWN                                       :新興都市
+STR_AP_CONTRACT_BOOM_TOWN_TEXT                                  :次の町の人口を増やす:
+STR_AP_CONTRACT_EFFICIENT_SERVICE                               :優良サービス
+STR_AP_CONTRACT_EFFICIENT_SERVICE_TEXT                          :評価{COMMA}%以上の駅がある状態を、合計でこの期間保つ
+STR_AP_CONTRACT_BELOVED                                         :人気者
+STR_AP_CONTRACT_BELOVED_TEXT                                    :いずれかの地方自治体から最高に近い評価を、合計でこの期間受ける
+STR_AP_CONTRACT_VILIFIED                                        :嫌われ者
+STR_AP_CONTRACT_VILIFIED_TEXT                                   :この数の町から、それぞれ180日間「とても悪い」以下の評価を受ける
+STR_AP_CONTRACT_MICHELIN_STAR                                   :ミシュランの星
+STR_AP_CONTRACT_MICHELIN_STAR_TEXT                              :広告キャンペーンにこの額を使う
+STR_AP_CONTRACT_EARTHSHATTERING                                 :大地を動かす
+STR_AP_CONTRACT_EARTHSHATTERING_TEXT                            :この量の土地を上げ下げする
+STR_AP_CONTRACT_SHINKANSEN                                      :新幹線
+STR_AP_CONTRACT_SHINKANSEN_TEXT                                 :旅客列車を{VELOCITY}以上でこの距離だけ走らせる
+STR_AP_CONTRACT_HIGH_FIVE                                       :ハイタッチ
+STR_AP_CONTRACT_HIGH_FIVE_TEXT                                  :2台の車両を逆向きにすれ違わせる。すぐ隣、または橋の交差する場所で数えられます
+STR_AP_CONTRACT_FOOTGUN                                         :自業自得
+STR_AP_CONTRACT_FOOTGUN_TEXT                                    :自社のバス停か荷役所がある町で、合計でこの期間の道路工事に出資する
+STR_AP_CONTRACT_BUCKET_BRIGADE                                  :バケツリレー
+STR_AP_CONTRACT_BUCKET_BRIGADE_TEXT                             :他の車両が運べるように、駅でこの量の貨物を積み替える
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Archipelagoウィンドウを開きます: ミッション、ショップ、目標、メッセージ
 STR_AP_INTRO_BUTTON                                             :Archipelago
-STR_AP_SUMMARY                                                  :ミッション {COMMA}/{COMMA}   ショップ {COMMA}/{COMMA}   アイテム {COMMA}
 STR_AP_TAB_STARS                                                :{BLACK}スター
 STR_AP_STARS_NONE                                               :このシードにはスターがありません。
 STR_AP_CARGO_UNLOCKED_COUNT                                     :解放済みの貨物

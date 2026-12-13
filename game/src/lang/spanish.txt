@@ -5995,24 +5995,16 @@ STR_AP_DISCONNECT_TOOLTIP                                       :{BLACK}Desconec
 STR_AP_ONLY_OWN_MESSAGES                                        :{BLACK}Mostrar solo mis mensajes
 STR_AP_ONLY_OWN_MESSAGES_TOOLTIP                                :{BLACK}Mostrar en el chat solo los mensajes del servidor que te afectan, sin los de otros jugadores entre sí. La consola siempre muestra todo
 STR_AP_WINDOW_CAPTION                                           :{WHITE}Archipelago
-STR_AP_TAB_MISSIONS                                             :{BLACK}Misiones
+STR_AP_TAB_CONTRACTS                                            :{BLACK}Contratos
 STR_AP_TAB_SHOP                                                 :{BLACK}Tienda
 STR_AP_TAB_CARGO                                                :{BLACK}Carga
 STR_AP_TAB_GOAL                                                 :{BLACK}Objetivo
 STR_AP_TAB_CONNECTION                                           :{BLACK}Conexión
 STR_AP_TAB_TOOLTIP                                              :{BLACK}Cambiar lo que muestra la ventana
-STR_AP_FILTER_OSKTITLE                                          :Filtrar misiones
-STR_AP_FILTER_TOOLTIP                                           :{BLACK}Mostrar solo las misiones cuya descripción contenga este texto
-STR_AP_TIER_ALL                                                 :{BLACK}Todos los niveles
-STR_AP_TIER_EASY                                                :{BLACK}Fácil
-STR_AP_TIER_MEDIUM                                              :{BLACK}Medio
-STR_AP_TIER_HARD                                                :{BLACK}Difícil
-STR_AP_TIER_EXTREME                                             :{BLACK}Extremo
-STR_AP_TIER_TOOLTIP                                             :{BLACK}Mostrar solo las misiones de un nivel
+STR_AP_FILTER_OSKTITLE                                          :Filtrar contratos
+STR_AP_FILTER_TOOLTIP                                           :{BLACK}Mostrar solo los contratos cuya descripción contenga este texto
 STR_AP_SHOW_DONE                                                :{BLACK}Completadas
-STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}Mostrar también las misiones ya completadas
-STR_AP_SHOW_LOCKED                                              :{BLACK}Bloqueadas
-STR_AP_SHOW_LOCKED_TOOLTIP                                      :{BLACK}Mostrar también las misiones de niveles aún no desbloqueados
+STR_AP_SHOW_DONE_TOOLTIP                                        :{BLACK}Mostrar también los contratos ya completados
 STR_AP_HIDE                                                     :{BLACK}Ocultar
 STR_AP_DISPLAY                                                  :{BLACK}Mostrar
 STR_AP_HIDE_TOOLTIP                                             :{BLACK}Oculta la línea seleccionada o vuelve a mostrarla. Ctrl+clic en una línea para hacerlo directamente
@@ -6023,35 +6015,6 @@ STR_AP_SHOP_BUY_NOTHING                                         :{BLACK}Seleccio
 STR_AP_SHOP_BUY_TOOLTIP                                         :{BLACK}Comprar el espacio seleccionado
 STR_AP_CHAT_CAPTION                                             :[Archipelago] :
 STR_AP_CANNOT_BUY                                               :{WHITE}No se puede comprar este espacio de la tienda
-STR_AP_MISSION_VEHICLES                                         :Tener {COMMA} vehículo{P "" s} en servicio
-STR_AP_MISSION_TRAINS                                           :Tener {COMMA} tren{P "" es} en servicio
-STR_AP_MISSION_ROAD_VEHICLES                                    :Tener {COMMA} vehículo{P "" s} de carretera en servicio
-STR_AP_MISSION_SHIPS                                            :Tener {COMMA} barco{P "" s} en servicio
-STR_AP_MISSION_AIRCRAFT                                         :Tener {COMMA} aeronave{P "" s} en servicio
-STR_AP_MISSION_TRAIN_STATIONS                                   :Tener {COMMA} estaci{P ón ones} de trenes en servicio
-STR_AP_MISSION_BUS_STOPS                                        :Tener {COMMA} estaci{P ón ones} de autobuses en servicio
-STR_AP_MISSION_TRUCK_STOPS                                      :Tener {COMMA} estaci{P ón ones} de camiones en servicio
-STR_AP_MISSION_HARBOURS                                         :Tener {COMMA} muelle{P "" s} en servicio
-STR_AP_MISSION_AIRPORTS                                         :Tener {COMMA} aeropuerto{P "" s} en servicio
-STR_AP_MISSION_STATIONS                                         :Tener {COMMA} estaci{P ón ones} de cualquier tipo en servicio
-STR_AP_MISSION_TOWNS_SERVED                                     :Dar servicio a {COMMA} ciudad{P "" es} distinta{P "" s}
-STR_AP_MISSION_RAIL_TOWNS                                       :Tener estaciones de trenes en {COMMA} ciudad{P "" es} distinta{P "" s}
-STR_AP_MISSION_TRANSPORT                                        :Transportar {CARGO_LONG}
-STR_AP_MISSION_TRANSPORT_BY_TRAIN                               :Transportar {CARGO_LONG} en tren
-STR_AP_MISSION_TRANSPORT_BY_ROAD                                :Transportar {CARGO_LONG} en vehículo de carretera
-STR_AP_MISSION_TRANSPORT_BY_SHIP                                :Transportar {CARGO_LONG} en barco
-STR_AP_MISSION_TRANSPORT_BY_AIRCRAFT                            :Transportar {CARGO_LONG} en aeronave
-STR_AP_MISSION_DELIVER_TO_TOWN                                  :Entregar {CARGO_LONG} en {TOWN}
-STR_AP_MISSION_DELIVER_TO_STATION                               :Entregar {CARGO_LONG} en una sola estación
-STR_AP_MISSION_SUPPLY_INDUSTRY                                  :Suministrar {CARGO_LONG} a {INDUSTRY}
-STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY                          :Transportar {CARGO_LONG} desde {INDUSTRY}
-STR_AP_MISSION_DELIVER_TO_TOWN_UNBOUND                          :Entregar {CARGO_LONG} en una ciudad elegida al empezar la partida
-STR_AP_MISSION_SUPPLY_INDUSTRY_UNBOUND                          :Suministrar {CARGO_LONG} a una industria que aún no existe
-STR_AP_MISSION_TRANSPORT_FROM_INDUSTRY_UNBOUND                  :Transportar {CARGO_LONG} desde una industria que aún no existe
-STR_AP_MISSION_PROFIT_TOTAL                                     :Ganar {CURRENCY_LONG} en total con el transporte de carga
-STR_AP_MISSION_PROFIT_MONTH                                     :Ganar {CURRENCY_LONG} con el transporte de carga en un solo mes
-STR_AP_MISSION_RATING_75                                        :Mantener una estación con una valoración del 75% o más durante {COMMA} mes{P "" es} seguido{P "" s}
-STR_AP_MISSION_RATING_90                                        :Mantener una estación con una valoración del 90% o más durante {COMMA} mes{P "" es} seguido{P "" s}
 STR_AP_MONEY                                                    :{CURRENCY_LONG}
 STR_AP_NUMBER                                                   :{COMMA}
 STR_AP_GOAL_COMPANY_VALUE                                       :Valor de la empresa
@@ -6059,27 +6022,20 @@ STR_AP_GOAL_TOWN_POPULATION                                     :Población de t
 STR_AP_GOAL_VEHICLES                                            :Vehículos en servicio
 STR_AP_GOAL_CARGO                                               :Carga entregada
 STR_AP_GOAL_YEARLY_PROFIT                                       :Beneficio del último año
-STR_AP_GOAL_MISSIONS                                            :Misiones completadas
+STR_AP_GOAL_CONTRACT_TIERS                                      :Niveles de contrato completados
 STR_AP_GOAL_FIGURINES                                           :Figuritas de tren en miniatura encontradas
 STR_AP_MONUMENT_BUILT                                           :¡Se ha construido en {TOWN} el monumento a la Mejor empresa de transporte del mundo!
 STR_AP_MONUMENT_ACTION                                          :Construir el monumento a la Mejor empresa de transporte del mundo
 STR_AP_MONUMENT_ACTION_TOOLTIP                                  :{PUSH_COLOUR}{YELLOW}Gana la partida de Archipelago. Al construirlo deben cumplirse todos los requisitos del objetivo.{}{POP_COLOUR}Coste: {CURRENCY_LONG}
 STR_AP_CANNOT_BUILD_MONUMENT                                    :{WHITE}No se puede construir el monumento...
-STR_AP_TIER_HEADER_EASY                                         :Misiones fáciles: {COMMA} de {COMMA} completadas
-STR_AP_TIER_HEADER_MEDIUM                                       :Misiones medias: {COMMA} de {COMMA} completadas
-STR_AP_TIER_HEADER_HARD                                         :Misiones difíciles: {COMMA} de {COMMA} completadas
-STR_AP_TIER_HEADER_EXTREME                                      :Misiones extremas: {COMMA} de {COMMA} completadas
-STR_AP_TIER_LOCKED                                              :(bloqueado: completa {COMMA} misi{P ón ones} más del nivel anterior)
-STR_AP_MISSION_DONE                                             :completada
-STR_AP_NO_MISSIONS                                              :Ninguna misión coincide.
-STR_AP_SHOP_HELP                                                :Selecciona un espacio y cómpralo con el botón de abajo. Las misiones completadas abren más espacios.
+STR_AP_SHOP_HELP                                                :Selecciona un espacio y cómpralo con el botón de abajo. Los niveles de contrato completados abren más espacios.
 STR_AP_ITEM_CLASS                                               :Clase del objeto: {STRING}
 STR_AP_ITEM_CLASS_PROGRESSION                                   :Progresión
 STR_AP_ITEM_CLASS_PROGRESSION_USEFUL                            :Progresión y útil
 STR_AP_ITEM_CLASS_USEFUL                                        :Útil
 STR_AP_ITEM_CLASS_TRAP                                          :Trampa
 STR_AP_ITEM_CLASS_FILLER                                        :Relleno
-STR_AP_SHOP_MORE_SLOTS                                          :{COMMA} espacio{P "" s} más se desbloquear{P á án} al completar misiones.
+STR_AP_SHOP_MORE_SLOTS                                          :{COMMA} espacio{P "" s} más se desbloquear{P á án} al completar niveles de contrato.
 STR_AP_NEWS_SHOP_SLOTS                                          :{BIG_FONT}{BLACK}Novedades en la tienda Archipelago:{}{}¡{COMMA} espacio{P "" s} más desbloqueado{P "" s}!
 STR_AP_SHOP_HEADER_SHOP                                         :Tienda
 STR_AP_SHOP_HEADER_BOUGHT                                       :Comprado
@@ -6090,9 +6046,96 @@ STR_AP_GOAL_TOOLTIP                                             :Cuando se cumpl
 STR_AP_SHOP_FOR                                                 :para
 STR_AP_SHOP_UNSCOUTED                                           :(conéctate para ver qué contiene)
 STR_AP_NOT_IN_GAME                                              :No estás en una partida de Archipelago. Usa Conexión para unirte a tu slot.
+STR_AP_SUMMARY                                                  :Niveles {COMMA}/{COMMA}   Tienda {COMMA}/{COMMA}   Objetos {COMMA}
+STR_AP_NEWS_CONTRACTS                                           :{BIG_FONT}{BLACK}¡Contratos disponibles!{}{}La ronda {COMMA} está abierta: elige {COMMA} contratos en la ventana de Archipelago
+STR_AP_CONTRACTS_ROUND                                          :Ronda {COMMA}
+STR_AP_CONTRACTS_CHOOSE                                         :Elige {COMMA} contratos. El progreso solo cuenta una vez aceptados.
+STR_AP_CONTRACTS_EARLY                                          :Tienes {COMMA} de los {COMMA} desbloqueos para los que está pensada esta ronda. Puede que algunos contratos tengan que esperar.
+STR_AP_CONTRACTS_CHOSEN                                         :[elegido]
+STR_AP_CONTRACTS_NEEDS                                          :(necesita {STRING})
+STR_AP_CONTRACTS_PROGRESS                                       :Nivel {COMMA}: {STRING} / {STRING}
+STR_AP_CONTRACTS_TIERS_TOOLTIP                                  :Niveles: {STRING} / {STRING} / {STRING}
+STR_AP_CONTRACTS_NEXT_ROUND                                     :La ronda {COMMA} se abre tras completar {COMMA} nivel{P "" es} más.
+STR_AP_CONTRACTS_ACCEPT                                         :{BLACK}Aceptar contratos ({COMMA} de {COMMA} elegidos)
+STR_AP_CONTRACTS_ACCEPT_TOOLTIP                                 :{BLACK}Aceptar los contratos elegidos. No se puede deshacer
+STR_AP_CANNOT_ACCEPT                                            :{WHITE}No se pueden aceptar estos contratos
+STR_AP_CONTRACT_DONE                                            :completado
+STR_AP_PERCENT                                                  :{COMMA}%
+STR_AP_KILOMETRES                                               :{COMMA} km
+STR_AP_CUBIC_KILOMETRES                                         :{COMMA} km³
+STR_AP_DAYS                                                     :{COMMA} día{P "" s}
+STR_AP_MONTHS                                                   :{COMMA} mes{P "" es}
+STR_AP_CONTRACT_COURIER                                         :Mensajero: {STRING}
+STR_AP_CONTRACT_COURIER_TEXT                                    :Entregar {STRING}
+STR_AP_CONTRACT_SERVICE                                         :Solicitud de servicio
+STR_AP_CONTRACT_SERVICE_FROM_TEXT                               :Entregar {STRING} desde cualquiera de estos lugares:
+STR_AP_CONTRACT_SERVICE_TO_TEXT                                 :Entregar {STRING} en cualquiera de estos lugares:
+STR_AP_CONTRACT_SPECIALIZED                                     :Entrega especializada
+STR_AP_CONTRACT_SPECIALIZED_TRAIN                               :Entregar {STRING} en tren
+STR_AP_CONTRACT_SPECIALIZED_ROAD                                :Entregar {STRING} en vehículo de carretera
+STR_AP_CONTRACT_SPECIALIZED_SHIP                                :Entregar {STRING} en barco
+STR_AP_CONTRACT_SPECIALIZED_AIRCRAFT                            :Entregar {STRING} en avión
+STR_AP_CONTRACT_LONGHAUL                                        :Larga distancia
+STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Transporta carga a largas distancias. Cada unidad cuenta una vez por casilla entre sus estaciones
+STR_AP_CONTRACT_CARAVAN                                         :Caravana
+STR_AP_CONTRACT_CARAVAN_TEXT                                    :Tener esta cantidad de vehículos viajando a la vez desde la misma estación hasta la misma estación siguiente
+STR_AP_CONTRACT_OPINIONATED                                     :Con criterio propio
+STR_AP_CONTRACT_OPINIONATED_TRAIN                               :Tener esta cantidad de trenes en servicio
+STR_AP_CONTRACT_OPINIONATED_ROAD                                :Tener esta cantidad de vehículos de carretera en servicio
+STR_AP_CONTRACT_OPINIONATED_SHIP                                :Tener esta cantidad de barcos en servicio
+STR_AP_CONTRACT_OPINIONATED_AIRCRAFT                            :Tener esta cantidad de aviones en servicio
+STR_AP_CONTRACT_EMPIRE                                          :Imperio
+STR_AP_CONTRACT_EMPIRE_TRAIN                                    :Tener esta cantidad de estaciones de tren en servicio
+STR_AP_CONTRACT_EMPIRE_BUS                                      :Tener esta cantidad de estaciones de autobús en servicio
+STR_AP_CONTRACT_EMPIRE_TRUCK                                    :Tener esta cantidad de estaciones de camiones en servicio
+STR_AP_CONTRACT_EMPIRE_DOCK                                     :Tener esta cantidad de muelles en servicio
+STR_AP_CONTRACT_EMPIRE_AIRPORT                                  :Tener esta cantidad de aeropuertos en servicio
+STR_AP_CONTRACT_TRANSIT_HUB                                     :Nudo de transporte
+STR_AP_CONTRACT_TRANSIT_HUB_TRAIN                               :Hacer que los trenes paren estas veces en una sola estación en un año
+STR_AP_CONTRACT_TRANSIT_HUB_ROAD                                :Hacer que los vehículos de carretera paren estas veces en una sola estación en un año
+STR_AP_CONTRACT_TRANSIT_HUB_SHIP                                :Hacer que los barcos paren estas veces en una sola estación en un año
+STR_AP_CONTRACT_TRANSIT_HUB_AIRCRAFT                            :Hacer que los aviones paren estas veces en una sola estación en un año
+STR_AP_CONTRACT_SILK_ROAD                                       :Ruta de la Seda
+STR_AP_CONTRACT_SILK_ROAD_TRAIN                                 :Ganar esta cantidad en un mes con una sola ruta de tren. Los vehículos con órdenes compartidas cuentan juntos
+STR_AP_CONTRACT_SILK_ROAD_ROAD                                  :Ganar esta cantidad en un mes con una sola ruta de carretera. Los vehículos con órdenes compartidas cuentan juntos
+STR_AP_CONTRACT_SILK_ROAD_SHIP                                  :Ganar esta cantidad en un mes con una sola ruta marítima. Los vehículos con órdenes compartidas cuentan juntos
+STR_AP_CONTRACT_SILK_ROAD_AIRCRAFT                              :Ganar esta cantidad en un mes con una sola ruta aérea. Los vehículos con órdenes compartidas cuentan juntos
+STR_AP_CONTRACT_ODYSSEY                                         :Odisea
+STR_AP_CONTRACT_ODYSSEY_TEXT                                    :Hacer que los barcos recorran esta distancia por canales
+STR_AP_CONTRACT_OVER_RIVER                                      :Sobre el río
+STR_AP_CONTRACT_OVER_RIVER_TEXT                                 :Hacer que los trenes recorran esta distancia por puentes o túneles
+STR_AP_CONTRACT_THROUGH_WOOD                                    :A través del bosque
+STR_AP_CONTRACT_THROUGH_WOOD_TEXT                               :Hacer que los vehículos de carretera recorran esta distancia por puentes o túneles
+STR_AP_CONTRACT_IN_THE_BLACK                                    :Números negros
+STR_AP_CONTRACT_IN_THE_BLACK_TEXT                               :Obtener este beneficio operativo en un año
+STR_AP_CONTRACT_GOOD_RETURNS                                    :Buen rendimiento
+STR_AP_CONTRACT_GOOD_RETURNS_TEXT                               :Terminar un año con este margen de beneficio operativo, con al menos {CURRENCY_LONG} de ingresos
+STR_AP_CONTRACT_BIG_SPENDER                                     :Peces gordos
+STR_AP_CONTRACT_BIG_SPENDER_TEXT                                :Obtener estos ingresos en un año
+STR_AP_CONTRACT_HOUSEHOLD_NAME                                  :En boca de todos
+STR_AP_CONTRACT_HOUSEHOLD_NAME_TEXT                             :Dar servicio a esta cantidad de municipios distintos
+STR_AP_CONTRACT_BOOM_TOWN                                       :Ciudad en auge
+STR_AP_CONTRACT_BOOM_TOWN_TEXT                                  :Hacer crecer la población de
+STR_AP_CONTRACT_EFFICIENT_SERVICE                               :Servicio eficiente
+STR_AP_CONTRACT_EFFICIENT_SERVICE_TEXT                          :Tener una estación valorada al {COMMA}% o más durante este tiempo en total
+STR_AP_CONTRACT_BELOVED                                         :Querido por todos
+STR_AP_CONTRACT_BELOVED_TEXT                                    :Tener una valoración excelente con algún ayuntamiento durante este tiempo en total
+STR_AP_CONTRACT_VILIFIED                                        :Vilipendiado
+STR_AP_CONTRACT_VILIFIED_TEXT                                   :Lograr que esta cantidad de municipios te valore muy mal o peor durante 180 días cada uno
+STR_AP_CONTRACT_MICHELIN_STAR                                   :Estrella Michelin
+STR_AP_CONTRACT_MICHELIN_STAR_TEXT                              :Gastar esta cantidad en campañas publicitarias
+STR_AP_CONTRACT_EARTHSHATTERING                                 :Demoledor
+STR_AP_CONTRACT_EARTHSHATTERING_TEXT                            :Elevar o rebajar esta cantidad de terreno
+STR_AP_CONTRACT_SHINKANSEN                                      :Shinkansen
+STR_AP_CONTRACT_SHINKANSEN_TEXT                                 :Hacer que los trenes de pasajeros recorran esta distancia a {VELOCITY} o más
+STR_AP_CONTRACT_HIGH_FIVE                                       :Choca esos cinco
+STR_AP_CONTRACT_HIGH_FIVE_TEXT                                  :Hacer que dos vehículos se crucen en sentidos opuestos, justo uno al lado del otro o donde cruza un puente
+STR_AP_CONTRACT_FOOTGUN                                         :Tiro en el pie
+STR_AP_CONTRACT_FOOTGUN_TEXT                                    :Financiar obras de carretera durante este tiempo en total en municipios donde tengas una estación de autobús o de camiones
+STR_AP_CONTRACT_BUCKET_BRIGADE                                  :Cadena de cubos
+STR_AP_CONTRACT_BUCKET_BRIGADE_TEXT                             :Transferir esta cantidad de carga en estaciones para que la lleven otros vehículos
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Abrir la ventana de Archipelago: misiones, tienda, objetivo y mensajes
 STR_AP_INTRO_BUTTON                                             :Archipelago
-STR_AP_SUMMARY                                                  :Misiones {COMMA}/{COMMA}   Tienda {COMMA}/{COMMA}   Objetos {COMMA}
 STR_AP_TAB_STARS                                                :{BLACK}Estrellas
 STR_AP_STARS_NONE                                               :Esta semilla no tiene estrellas.
 STR_AP_CARGO_UNLOCKED_COUNT                                     :Carga desbloqueada

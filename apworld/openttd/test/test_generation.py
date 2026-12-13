@@ -39,23 +39,19 @@ class TestAllTraps(OpenTTDTestBase):
 
 
 class TestSmallSeed(OpenTTDTestBase):
-    options = {"mission_count": 20, "shop_slots": 0, "enable_stars": False, "ruin_count": 0, "trap_frequency": 0}
+    options = {"contract_rounds": 1, "shop_slots": 0, "enable_stars": False, "ruin_count": 0, "trap_frequency": 0}
 
 
 class TestNothingExpected(OpenTTDTestBase):
-    options = {"enable_bridge_unlocks": True, "enable_tunnel_unlocks": True,
-               "enable_canal_unlocks": True, "enable_terraform_unlocks": True,
-               "crossings_expected_from": "never",
-               "terraform_expected_from": "never", "canals_expected_from": "never",
-               "expected_vehicle_packs": {"easy": 0, "medium": 0, "hard": 0, "extreme": 0}}
+    options = {"expected_unlocks": 0}
 
 
-class TestEverythingExpectedEarly(OpenTTDTestBase):
-    options = {"enable_bridge_unlocks": True, "enable_tunnel_unlocks": True,
-               "enable_canal_unlocks": True, "enable_terraform_unlocks": True,
-               "crossings_expected_from": "medium",
-               "terraform_expected_from": "medium", "canals_expected_from": "medium",
-               "expected_vehicle_packs": {"easy": 1, "medium": 2, "hard": 4, "extreme": 5}}
+class TestAlmostEverythingExpected(OpenTTDTestBase):
+    options = {"expected_unlocks": 90, "contract_rounds": 2}
+
+
+class TestLongGame(OpenTTDTestBase):
+    options = {"contract_rounds": 5}
 
 
 class TestStartingCoal(OpenTTDTestBase):
@@ -69,7 +65,7 @@ class TestShopPriceRange(OpenTTDTestBase):
 class TestRandomGoal(OpenTTDTestBase):
     options = {"monument_cost": "random-high", "goal_company_value": "random-low", "goal_town_population": "off",
                "goal_vehicle_count": "random-middle", "goal_cargo_delivered": "off", "goal_yearly_profit": 500_000,
-               "goal_missions_completed": "random-high", "goal_miniature_figurines": "random",
+               "goal_contract_tiers": "random-high", "goal_miniature_figurines": "random",
                "miniature_figurine_count": 40}
 
 
@@ -91,8 +87,8 @@ class TestShopRejectsOwnMoney(OpenTTDTestBase):
 class TestMoneyFitsOutsideTheShop(OpenTTDTestBase):
     """A shop much larger than the rest of the seed still leaves room for the money items it refuses."""
 
-    options = {"mission_count": 20, "shop_slots": 200}
+    options = {"contract_rounds": 1, "shop_slots": 200}
 
     def test_money_items_are_limited(self) -> None:
         money = [item for item in self.multiworld.itempool if item.name in MONEY_ITEMS]
-        self.assertLessEqual(len(money), len(self.world.missions) // 2)
+        self.assertLessEqual(len(money), self.world.contract_tier_count() // 2)

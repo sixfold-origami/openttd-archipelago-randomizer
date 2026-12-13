@@ -44,20 +44,28 @@ Updating OpenTTD: `tools/update-openttd.sh <tag>` applies the upstream diff betw
 
 All placement goes through AP's normal fill with real access rules. No `place_locked_item` of our own progression.
 
-- Because the unlock chains are deterministic and known at generation time, "can carry cargo X by class C" is exact:
-  it is `has(Progressive C, k)` where `k` is the position of the first pack in the chain that can carry X.
-- **Mission tiers**: each mission gets a paired event location holding a `"<Tier> Mission Done"` event item.
-  - In-game tier gate "complete N easy missions to see medium" is expressed exactly as `has("Easy Mission Done", N)`.
-  - Shop slot visibility ("slot k opens after m missions") is expressed the same way.
-- **Mission requirements**: cargo / vehicle-class missions require the matching carry capability; generic missions
-  ("earn £X", "N stations") require any cargo capability. Harder tiers additionally require a number of packs of
-  one class that can do the job, set by `expected_vehicle_packs`.
+- Because the unlock chains are deterministic and known at generation time, what a contract needs is exact. It is kept as
+  a list of alternative item sets, e.g. {Progressive Rail Vehicle x1, Coal Transportation Permit x1}. The same lists
+  drive the access rules, the choice of contracts and the missing items shown in game.
+- **Contracts** (`contracts.py`): every round offers 15, the player accepts 5, and each has 3 tiers.
+  - All offers are drawn in `generate_early`, before the fill. Nothing is offered twice in a seed.
+  - Each round has a *kit*: the starting items plus a random set of unlocks, growing evenly to `expected_unlocks` percent
+    for the last round. A round only offers what its kit makes possible, which bounds how many items it can demand.
+  - At most 6 offers about one cargo and 5 about one vehicle class, unless that would force a repeat.
+  - Locations are slots ("Round 2 Contract 3 Tier 1"), because the player decides which contracts fill them. So a round is
+    in logic when all 15 offers are possible, `10 * (round - 1)` tiers are done and its share of unlocks is found.
+  - Tier n needs the event of tier n-1. Tiers are never blocked in game; the amounts make them complete in order.
+  - The map does not exist at generation time, so each round carries 3 backups that work on any map with any items. The
+    game swaps one in when an offer has no industry for its cargo. Only backups may repeat.
+- **In game** (`ap_contracts.cpp`): progress is stored per accepted contract and starts at zero, except for contracts about
+  how things are right now (vehicles running, stations, towns served), which existing vehicles and stations count for.
+- **Shop**: slots open in even steps with completed tiers, and all are open when the last round opens.
 - **Stars**: star locations require `Progressive Star Visibility ≥ 1`.
-- **Victory**: requires the extreme tier to be reachable plus cargo capability.
+- **Victory**: requires the last round's share of unlocks, the goal's share of contract tiers, and the figurines.
 
 ## Locations
 
-- Missions (easy/medium/hard/extreme), shop slots, stars, ruins (later).
+- Contract tiers, shop slots, stars, ruins (later).
 - Location ids are fixed per category block so the class-level registry is stable.
 - The game sends checks by **location id** (it has the data package), never by name.
 

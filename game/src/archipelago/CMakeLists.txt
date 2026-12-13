@@ -1,6 +1,10 @@
 add_files(
+    ap_company.cpp
+    ap_company.h
     ap_console.cpp
     ap_console.h
+    ap_contracts.cpp
+    ap_contracts.h
     ap_dump.cpp
     ap_dump.h
     ap_gui.cpp
@@ -9,8 +13,6 @@ add_files(
     ap_infra.h
     ap_items.cpp
     ap_items.h
-    ap_missions.cpp
-    ap_missions.h
     ap_ruins.cpp
     ap_ruins.h
     ap_session.cpp
