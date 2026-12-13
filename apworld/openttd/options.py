@@ -38,7 +38,7 @@ class ShopSlots(Range):
     display_name = "Shop Slots"
     range_start = 0
     range_end = 1000
-    default = 60
+    default = 40
 
 
 class EnableStars(Toggle):
@@ -68,7 +68,10 @@ class MaxActiveStars(Range):
 
 class EnableFIRS(Toggle):
     """Replace the industries and cargo with FIRS (Firs Industry Replacement Set), which ships with the game.
-    FIRS is not available on Toyland maps; there the option is ignored."""
+    FIRS is not available on Toyland maps; there the option is ignored.
+
+    FIRS has more kinds of cargo, and every one adds a Transportation Permit to the item pool. Consider raising Shop
+    Slots or Contract Rounds to make room for them, above all with the Steeltown economy."""
     display_name = "Enable FIRS Industries"
     default = 0
 
