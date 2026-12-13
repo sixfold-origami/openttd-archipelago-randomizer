@@ -156,7 +156,7 @@ static ApLine ContractLine(size_t round, size_t offer, TextColour name_colour, T
 {
 	const ApContract &contract = ApGetOfferedContract(round, offer);
 	ApLine line = TextLine(ApContractName(contract), name_colour);
-	line.segments.push_back({": " + ApContractDescription(contract), text_colour});
+	line.segments.push_back({": " + ApContractDescription(round, offer), text_colour});
 	bool first = true;
 	for (const ApContractPlace &place : ApContractPlaces(round, offer)) {
 		line.segments.push_back({first ? " " : ", ", text_colour});
@@ -471,7 +471,7 @@ enum class ApTab : uint8_t {
 };
 
 /** Progress bar colours while working on each tier of a contract. */
-static const Colours TIER_BAR_COLOURS[] = {COLOUR_GREEN, COLOUR_YELLOW, COLOUR_ORANGE};
+static const Colours TIER_BAR_COLOURS[] = {COLOUR_GREEN, COLOUR_YELLOW, COLOUR_RED};
 
 struct ApWindow : Window {
 	ApTab tab = ApTab::Contracts;

@@ -6064,10 +6064,14 @@ STR_AP_DAYS                                                     :{COMMA} dag{P "
 STR_AP_MONTHS                                                   :{COMMA} maand{P "" en}
 STR_AP_CONTRACT_COURIER                                         :Koerier: {STRING}
 STR_AP_CONTRACT_COURIER_TEXT                                    :{STRING} afleveren
-STR_AP_CONTRACT_SERVICE                                         :Dienstverzoek
+STR_AP_CONTRACT_SERVICE_FROM                                    :Dienstverzoek (ophalen): {STRING}
+STR_AP_CONTRACT_SERVICE_TO                                      :Dienstverzoek (afleveren): {STRING}
 STR_AP_CONTRACT_SERVICE_FROM_TEXT                               :{STRING} afleveren, opgehaald bij een van deze:
 STR_AP_CONTRACT_SERVICE_TO_TEXT                                 :{STRING} afleveren bij een van deze:
-STR_AP_CONTRACT_SPECIALIZED                                     :Speciale levering
+STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :Speciale levering (treinen): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :Speciale levering (wegvoertuigen): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :Speciale levering (schepen): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :Speciale levering (vliegtuigen): {STRING}
 STR_AP_CONTRACT_SPECIALIZED_TRAIN                               :{STRING} afleveren per trein
 STR_AP_CONTRACT_SPECIALIZED_ROAD                                :{STRING} afleveren per wegvoertuig
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :{STRING} afleveren per schip
@@ -6076,23 +6080,36 @@ STR_AP_CONTRACT_LONGHAUL                                        :Lange afstand
 STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Vervoer vracht over lange afstanden. Elke eenheid telt één keer per tegel tussen haar stations
 STR_AP_CONTRACT_CARAVAN                                         :Karavaan
 STR_AP_CONTRACT_CARAVAN_TEXT                                    :Zoveel voertuigen tegelijk onderweg hebben van hetzelfde station naar hetzelfde volgende station
-STR_AP_CONTRACT_OPINIONATED                                     :Eigenzinnig
+STR_AP_CONTRACT_OPINIONATED_NAME_TRAIN                          :Eigenzinnig (treinen)
+STR_AP_CONTRACT_OPINIONATED_NAME_ROAD                           :Eigenzinnig (wegvoertuigen)
+STR_AP_CONTRACT_OPINIONATED_NAME_SHIP                           :Eigenzinnig (schepen)
+STR_AP_CONTRACT_OPINIONATED_NAME_AIRCRAFT                       :Eigenzinnig (vliegtuigen)
 STR_AP_CONTRACT_OPINIONATED_TRAIN                               :Zoveel treinen in bedrijf hebben
 STR_AP_CONTRACT_OPINIONATED_ROAD                                :Zoveel wegvoertuigen in bedrijf hebben
 STR_AP_CONTRACT_OPINIONATED_SHIP                                :Zoveel schepen in bedrijf hebben
 STR_AP_CONTRACT_OPINIONATED_AIRCRAFT                            :Zoveel vliegtuigen in bedrijf hebben
-STR_AP_CONTRACT_EMPIRE                                          :Imperium
+STR_AP_CONTRACT_EMPIRE_NAME_TRAIN                               :Imperium (treinen)
+STR_AP_CONTRACT_EMPIRE_NAME_BUS                                 :Imperium (bussen)
+STR_AP_CONTRACT_EMPIRE_NAME_TRUCK                               :Imperium (vrachtwagens)
+STR_AP_CONTRACT_EMPIRE_NAME_DOCK                                :Imperium (schepen)
+STR_AP_CONTRACT_EMPIRE_NAME_AIRPORT                             :Imperium (vliegtuigen)
 STR_AP_CONTRACT_EMPIRE_TRAIN                                    :Zoveel treinstations in gebruik hebben
 STR_AP_CONTRACT_EMPIRE_BUS                                      :Zoveel busstations in gebruik hebben
 STR_AP_CONTRACT_EMPIRE_TRUCK                                    :Zoveel vrachtwagenstations in gebruik hebben
 STR_AP_CONTRACT_EMPIRE_DOCK                                     :Zoveel havens in gebruik hebben
 STR_AP_CONTRACT_EMPIRE_AIRPORT                                  :Zoveel vliegvelden in gebruik hebben
-STR_AP_CONTRACT_TRANSIT_HUB                                     :Knooppunt
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_TRAIN                          :Knooppunt (treinen)
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_ROAD                           :Knooppunt (wegvoertuigen)
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_SHIP                           :Knooppunt (schepen)
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_AIRCRAFT                       :Knooppunt (vliegtuigen)
 STR_AP_CONTRACT_TRANSIT_HUB_TRAIN                               :Treinen binnen een jaar zo vaak bij één station laten stoppen
 STR_AP_CONTRACT_TRANSIT_HUB_ROAD                                :Wegvoertuigen binnen een jaar zo vaak bij één station laten stoppen
 STR_AP_CONTRACT_TRANSIT_HUB_SHIP                                :Schepen binnen een jaar zo vaak bij één station laten stoppen
 STR_AP_CONTRACT_TRANSIT_HUB_AIRCRAFT                            :Vliegtuigen binnen een jaar zo vaak bij één station laten stoppen
-STR_AP_CONTRACT_SILK_ROAD                                       :Zijderoute
+STR_AP_CONTRACT_SILK_ROAD_NAME_TRAIN                            :Zijderoute (treinen)
+STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :Zijderoute (wegvoertuigen)
+STR_AP_CONTRACT_SILK_ROAD_NAME_SHIP                             :Zijderoute (schepen)
+STR_AP_CONTRACT_SILK_ROAD_NAME_AIRCRAFT                         :Zijderoute (vliegtuigen)
 STR_AP_CONTRACT_SILK_ROAD_TRAIN                                 :Zoveel verdienen in een maand met één treinroute. Voertuigen met gedeelde orders tellen samen
 STR_AP_CONTRACT_SILK_ROAD_ROAD                                  :Zoveel verdienen in een maand met één wegroute. Voertuigen met gedeelde orders tellen samen
 STR_AP_CONTRACT_SILK_ROAD_SHIP                                  :Zoveel verdienen in een maand met één scheepsroute. Voertuigen met gedeelde orders tellen samen
@@ -6131,6 +6148,20 @@ STR_AP_CONTRACT_FOOTGUN                                         :Eigen doelpunt
 STR_AP_CONTRACT_FOOTGUN_TEXT                                    :In totaal zo lang wegwerkzaamheden betalen in plaatsen waar je een bus- of vrachtwagenstation hebt
 STR_AP_CONTRACT_BUCKET_BRIGADE                                  :Emmerketting
 STR_AP_CONTRACT_BUCKET_BRIGADE_TEXT                             :Zoveel vracht overslaan op stations zodat andere voertuigen die verder vervoeren
+STR_AP_CONTRACT_SMOOTH_BRAINED                                  :Geen enkel signaal
+STR_AP_CONTRACT_SMOOTH_BRAINED_TEXT                             :Vracht per trein afleveren zonder dat de trein onderweg een sein passeert
+STR_AP_CONTRACT_PUDDLE_HOPPER                                   :Plassenspringer
+STR_AP_CONTRACT_PUDDLE_HOPPER_TEXT                              :Vluchten maken tussen vliegvelden die hoogstens {COMMA} tegels uit elkaar liggen
+STR_AP_CONTRACT_ACROSS_LAKE                                     :Naar de overkant
+STR_AP_CONTRACT_ACROSS_LAKE_TEXT                                :Boottochten maken tussen havens die hoogstens {COMMA} tegels uit elkaar liggen
+STR_AP_CONTRACT_RAINBOW                                         :Regenboog
+STR_AP_CONTRACT_RAINBOW_TEXT                                    :Vracht afleveren die onderweg per trein, wegvoertuig, schip en vliegtuig is vervoerd
+STR_AP_CONTRACT_NEPOTISM                                        :Nepotisme
+STR_AP_CONTRACT_NEPOTISM_TEXT                                   :In zoveel plaatsen een standbeeld van de bedrijfseigenaar hebben
+STR_AP_CONTRACT_HOT_POTATO                                      :Hete aardappel
+STR_AP_CONTRACT_HOT_POTATO_TEXT                                 :Vracht afleveren die onderweg minstens {COMMA} keer is overgeslagen
+STR_AP_CONTRACT_COAST_TO_COAST                                  :Van kust tot kust
+STR_AP_CONTRACT_COAST_TO_COAST_TEXT                             :Vracht afleveren op minstens {COMMA} tegels van waar die is opgehaald
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Archipelago-venster openen: missies, winkel, doel en berichten
 STR_AP_INTRO_BUTTON                                             :Archipelago
 STR_AP_TAB_STARS                                                :{BLACK}Sterren

@@ -6065,10 +6065,14 @@ STR_AP_DAYS                                                     :{COMMA} jour{P 
 STR_AP_MONTHS                                                   :{COMMA} mois
 STR_AP_CONTRACT_COURIER                                         :Coursier{NBSP}: {STRING}
 STR_AP_CONTRACT_COURIER_TEXT                                    :Livrer{NBSP}: {STRING}
-STR_AP_CONTRACT_SERVICE                                         :Demande de service
+STR_AP_CONTRACT_SERVICE_FROM                                    :Demande de service (collecte){NBSP}: {STRING}
+STR_AP_CONTRACT_SERVICE_TO                                      :Demande de service (livraison){NBSP}: {STRING}
 STR_AP_CONTRACT_SERVICE_FROM_TEXT                               :Livrer depuis l'un de ces sites ({STRING}){NBSP}:
 STR_AP_CONTRACT_SERVICE_TO_TEXT                                 :Livrer à l'un de ces sites ({STRING}){NBSP}:
-STR_AP_CONTRACT_SPECIALIZED                                     :Livraison spécialisée
+STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :Livraison spécialisée (trains){NBSP}: {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :Livraison spécialisée (véhicules routiers){NBSP}: {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :Livraison spécialisée (navires){NBSP}: {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :Livraison spécialisée (avions){NBSP}: {STRING}
 STR_AP_CONTRACT_SPECIALIZED_TRAIN                               :Livrer par train{NBSP}: {STRING}
 STR_AP_CONTRACT_SPECIALIZED_ROAD                                :Livrer par véhicule routier{NBSP}: {STRING}
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :Livrer par navire{NBSP}: {STRING}
@@ -6077,23 +6081,36 @@ STR_AP_CONTRACT_LONGHAUL                                        :Long-courrier
 STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Transporter des marchandises sur de longues distances. Chaque unité compte une fois par case entre ses stations
 STR_AP_CONTRACT_CARAVAN                                         :Caravane
 STR_AP_CONTRACT_CARAVAN_TEXT                                    :Avoir autant de véhicules en route en même temps de la même station vers la même station suivante
-STR_AP_CONTRACT_OPINIONATED                                     :Idées arrêtées
+STR_AP_CONTRACT_OPINIONATED_NAME_TRAIN                          :Idées arrêtées (trains)
+STR_AP_CONTRACT_OPINIONATED_NAME_ROAD                           :Idées arrêtées (véhicules routiers)
+STR_AP_CONTRACT_OPINIONATED_NAME_SHIP                           :Idées arrêtées (navires)
+STR_AP_CONTRACT_OPINIONATED_NAME_AIRCRAFT                       :Idées arrêtées (avions)
 STR_AP_CONTRACT_OPINIONATED_TRAIN                               :Avoir autant de trains en service
 STR_AP_CONTRACT_OPINIONATED_ROAD                                :Avoir autant de véhicules routiers en service
 STR_AP_CONTRACT_OPINIONATED_SHIP                                :Avoir autant de navires en service
 STR_AP_CONTRACT_OPINIONATED_AIRCRAFT                            :Avoir autant d'avions en service
-STR_AP_CONTRACT_EMPIRE                                          :Empire
+STR_AP_CONTRACT_EMPIRE_NAME_TRAIN                               :Empire (trains)
+STR_AP_CONTRACT_EMPIRE_NAME_BUS                                 :Empire (bus)
+STR_AP_CONTRACT_EMPIRE_NAME_TRUCK                               :Empire (camions)
+STR_AP_CONTRACT_EMPIRE_NAME_DOCK                                :Empire (navires)
+STR_AP_CONTRACT_EMPIRE_NAME_AIRPORT                             :Empire (avions)
 STR_AP_CONTRACT_EMPIRE_TRAIN                                    :Avoir autant de gares en service
 STR_AP_CONTRACT_EMPIRE_BUS                                      :Avoir autant d'arrêts de bus en service
 STR_AP_CONTRACT_EMPIRE_TRUCK                                    :Avoir autant d'aires de chargement en service
 STR_AP_CONTRACT_EMPIRE_DOCK                                     :Avoir autant de ports en service
 STR_AP_CONTRACT_EMPIRE_AIRPORT                                  :Avoir autant d'aéroports en service
-STR_AP_CONTRACT_TRANSIT_HUB                                     :Plaque tournante
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_TRAIN                          :Plaque tournante (trains)
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_ROAD                           :Plaque tournante (véhicules routiers)
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_SHIP                           :Plaque tournante (navires)
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_AIRCRAFT                       :Plaque tournante (avions)
 STR_AP_CONTRACT_TRANSIT_HUB_TRAIN                               :Faire s'arrêter des trains autant de fois à une même station en un an
 STR_AP_CONTRACT_TRANSIT_HUB_ROAD                                :Faire s'arrêter des véhicules routiers autant de fois à une même station en un an
 STR_AP_CONTRACT_TRANSIT_HUB_SHIP                                :Faire s'arrêter des navires autant de fois à une même station en un an
 STR_AP_CONTRACT_TRANSIT_HUB_AIRCRAFT                            :Faire s'arrêter des avions autant de fois à une même station en un an
-STR_AP_CONTRACT_SILK_ROAD                                       :Route de la soie
+STR_AP_CONTRACT_SILK_ROAD_NAME_TRAIN                            :Route de la soie (trains)
+STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :Route de la soie (véhicules routiers)
+STR_AP_CONTRACT_SILK_ROAD_NAME_SHIP                             :Route de la soie (navires)
+STR_AP_CONTRACT_SILK_ROAD_NAME_AIRCRAFT                         :Route de la soie (avions)
 STR_AP_CONTRACT_SILK_ROAD_TRAIN                                 :Gagner autant en un mois avec une seule ligne ferroviaire. Les véhicules aux ordres partagés comptent ensemble
 STR_AP_CONTRACT_SILK_ROAD_ROAD                                  :Gagner autant en un mois avec une seule ligne routière. Les véhicules aux ordres partagés comptent ensemble
 STR_AP_CONTRACT_SILK_ROAD_SHIP                                  :Gagner autant en un mois avec une seule ligne maritime. Les véhicules aux ordres partagés comptent ensemble
@@ -6132,6 +6149,20 @@ STR_AP_CONTRACT_FOOTGUN                                         :Tir dans le pie
 STR_AP_CONTRACT_FOOTGUN_TEXT                                    :Financer des travaux routiers pendant cette durée totale dans des villes où vous avez un arrêt de bus ou une aire de chargement
 STR_AP_CONTRACT_BUCKET_BRIGADE                                  :Chaîne de seaux
 STR_AP_CONTRACT_BUCKET_BRIGADE_TEXT                             :Transférer autant de marchandises dans des stations pour que d'autres véhicules les emportent
+STR_AP_CONTRACT_SMOOTH_BRAINED                                  :Aucun signal
+STR_AP_CONTRACT_SMOOTH_BRAINED_TEXT                             :Livrer des marchandises par train sans que le train passe un seul signal en chemin
+STR_AP_CONTRACT_PUDDLE_HOPPER                                   :Saute-flaques
+STR_AP_CONTRACT_PUDDLE_HOPPER_TEXT                              :Effectuer des vols entre des aéroports distants d'au plus {COMMA} cases
+STR_AP_CONTRACT_ACROSS_LAKE                                     :De l'autre côté du lac
+STR_AP_CONTRACT_ACROSS_LAKE_TEXT                                :Effectuer des trajets en bateau entre des ports distants d'au plus {COMMA} cases
+STR_AP_CONTRACT_RAINBOW                                         :Arc-en-ciel
+STR_AP_CONTRACT_RAINBOW_TEXT                                    :Livrer des marchandises ayant voyagé en train, en véhicule routier, en navire et en avion
+STR_AP_CONTRACT_NEPOTISM                                        :Népotisme
+STR_AP_CONTRACT_NEPOTISM_TEXT                                   :Avoir une statue du propriétaire de la compagnie dans autant de villes
+STR_AP_CONTRACT_HOT_POTATO                                      :Patate chaude
+STR_AP_CONTRACT_HOT_POTATO_TEXT                                 :Livrer des marchandises transférées au moins {COMMA} fois en chemin
+STR_AP_CONTRACT_COAST_TO_COAST                                  :D'une côte à l'autre
+STR_AP_CONTRACT_COAST_TO_COAST_TEXT                             :Livrer des marchandises à au moins {COMMA} cases de leur point de collecte
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Ouvrir la fenêtre Archipelago{NBSP}: missions, boutique, objectif et messages
 STR_AP_INTRO_BUTTON                                             :Archipelago
 STR_AP_TAB_STARS                                                :{BLACK}Étoiles

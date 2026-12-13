@@ -5,9 +5,11 @@ from collections import Counter
 from BaseClasses import CollectionState
 
 from . import OpenTTDTestBase
-from ..contracts import (BACKUPS_PER_ROUND, CATEGORY_LIMITS, OFFERS_PER_ROUND, PICKS_PER_ROUND, TIERS_PER_CONTRACT)
+from ..contracts import (BACKUPS_PER_ROUND, CATEGORY_LIMITS, OFFERS_PER_ROUND, PICKS_PER_ROUND, TIERS_PER_CONTRACT,
+                         all_contracts)
 from ..locations import contract_location_name
 from ..rules import TIER_DONE
+from ..vehicles import CLASS_ITEM_NAMES
 
 
 class ContractTestBase(OpenTTDTestBase):
@@ -77,6 +79,29 @@ class TestOffers(ContractTestBase):
                 counts = Counter(c.category for c in r.offers)
                 for category, limit in CATEGORY_LIMITS.items():
                     self.assertLessEqual(counts[category], limit + 5, category)
+
+
+class TestCatalogue(ContractTestBase):
+    """What the contracts that a seed can draw from need, and how they are called."""
+
+    def catalogue(self):
+        return all_contracts(self.world.logic, 50, fund_roads=True, industries=True)
+
+    def test_names_are_unique(self) -> None:
+        """The text before the colon is the name shown in messages, which has to tell contracts apart."""
+        names = Counter(contract.text.split(":")[0] for contract in self.catalogue())
+        self.assertEqual([name for name, count in names.items() if count > 1], [])
+
+    def test_rainbow_needs_every_vehicle_class(self) -> None:
+        rainbow = next(c for c in self.catalogue() if c.kind == "rainbow")
+        for alternative in rainbow.requires:
+            needed = {name for name, _ in alternative}
+            self.assertLessEqual(set(CLASS_ITEM_NAMES.values()), needed)
+            self.assertTrue(any(name.endswith("Transportation Permit") for name in needed))
+
+
+class TestCatalogueFIRS(TestCatalogue):
+    options = {"landscape": "arctic", "enable_firs": True, "firs_economy": "steeltown"}
 
 
 class TestOffersToyland(TestOffers):

@@ -37,6 +37,7 @@
 #include "misc_cmd.h"
 #include "timer/timer_game_calendar.h"
 #include "timer/timer_game_economy.h"
+#include "archipelago/ap_contracts.h"
 
 #include "table/strings.h"
 #include "table/train_sprites.h"
@@ -3493,6 +3494,8 @@ bool TrainController(Train *v, Vehicle *nomove, bool reverse)
 
 					v->track = chosen_track;
 					assert(v->track);
+
+					if (v->IsFrontEngine() && IsPlainRailTile(gp.new_tile) && HasSignalOnTrack(gp.new_tile, track)) ApOnTrainPassedSignal(v);
 				}
 
 				/* We need to update signal status, but after the vehicle position hash

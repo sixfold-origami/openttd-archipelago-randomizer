@@ -19,6 +19,7 @@
 #include "vehicle_type.h"
 #include "core/multimap.hpp"
 #include "saveload/saveload.h"
+#include "archipelago/ap_cargo.h"
 
 /** Unique identifier for a single cargo packet. */
 using CargoPacketID = PoolID<uint32_t, struct CargoPacketIDTag, 0xFFF000, 0xFFFFFF>;
@@ -70,6 +71,8 @@ private:
 	/** We want this to be saved, right? */
 	friend SaveLoadTable GetCargoPacketDesc();
 public:
+	ApCargoJourney ap_journey{}; ///< How the cargo has travelled, for Archipelago contracts.
+
 	/** Maximum number of items in a single cargo packet. */
 	static const uint16_t MAX_COUNT = UINT16_MAX;
 
@@ -467,6 +470,8 @@ public:
 
 	void AgeCargo();
 
+	void ApMarkPassedSignal();
+
 	void InvalidateCache();
 
 	bool Stage(bool accepted, StationID current_station, std::span<const StationID> next_station, OrderUnloadType unload_type, const GoodsEntry *ge, CargoType cargo, CargoPayment *payment, TileIndex current_tile);
@@ -506,7 +511,8 @@ public:
 		return cp1->source_xy == cp2->source_xy &&
 				cp1->periods_in_transit == cp2->periods_in_transit &&
 				cp1->first_station == cp2->first_station &&
-				cp1->source == cp2->source;
+				cp1->source == cp2->source &&
+				cp1->ap_journey == cp2->ap_journey;
 	}
 };
 
@@ -620,7 +626,8 @@ public:
 		return cp1->source_xy == cp2->source_xy &&
 				cp1->periods_in_transit == cp2->periods_in_transit &&
 				cp1->first_station == cp2->first_station &&
-				cp1->source == cp2->source;
+				cp1->source == cp2->source &&
+				cp1->ap_journey == cp2->ap_journey;
 	}
 };
 

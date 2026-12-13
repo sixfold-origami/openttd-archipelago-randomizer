@@ -138,7 +138,9 @@ struct ApSlotData {
 };
 
 /** The slot data version this build understands. */
-static constexpr int AP_SLOT_DATA_VERSION = 6;
+static constexpr int AP_SLOT_DATA_VERSION = 7;
+/** Oldest version that can still be played; later ones only added kinds of contracts. */
+static constexpr int AP_SLOT_DATA_OLDEST_VERSION = 6;
 
 /**
  * Parse slot data as sent by the server.

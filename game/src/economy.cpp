@@ -1227,7 +1227,7 @@ void CargoPayment::PayFinalDelivery(CargoType cargo, const CargoPacket *cp, uint
 {
 	/* Handle end of route payment */
 	Money profit = DeliverGoods(count, cargo, this->current_station, cp->GetDistance(current_tile), cp->GetPeriodsInTransit(), Company::Get(this->front->owner), cp->GetSource(), this->front->type);
-	ApOnVehicleIncome(this->front, count, cp->GetDistance(current_tile), profit);
+	ApOnVehicleIncome(this->front, count, cp->GetDistance(current_tile), profit, cp->ap_journey);
 	this->route_profit += profit;
 
 	/* The vehicle's profit is whatever route profit there is minus feeder shares. */

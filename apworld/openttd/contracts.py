@@ -28,6 +28,9 @@ MAX_BIG_TOWN_OFFERS = 2
 # How many offers of a round may be about one cargo or one vehicle class, as long as enough other kinds are left.
 CATEGORY_LIMITS: Dict[str, int] = {"cargo": 6, "vehicle": 5}
 
+# Times cargo has to be transferred on its way to count for Hot Potato.
+HOT_POTATO_TRANSFERS = 6
+
 # Speed a train has to keep up for Shinkansen, in km/h.
 SHINKANSEN_SPEED = 150
 
@@ -37,6 +40,10 @@ CARGO_SCALE: Dict[str, float] = {"VALU": 0.1, "GOLD": 0.1, "DIAM": 0.1, "MAIL": 
 VEHICLE_NOUNS: Dict[str, str] = {"train": "train", "road": "road vehicle", "ship": "ship", "aircraft": "aircraft"}
 STATION_NOUNS: Dict[str, str] = {"train": "train stations", "bus": "bus stations", "truck": "lorry stations",
                                  "dock": "docks", "airport": "airports"}
+
+# What contract names call each vehicle class and station kind, as the game does.
+CLASS_WORDS: Dict[str, str] = {"train": "Rail", "road": "Road", "ship": "Sea", "aircraft": "Air"}
+EMPIRE_WORDS: Dict[str, str] = {"train": "Railroad", "bus": "Bus", "truck": "Lorry", "dock": "Sea", "airport": "Air"}
 
 Amounts = Tuple[int, int, int]
 
@@ -145,33 +152,34 @@ def all_contracts(logic: "OpenTTDLogic", max_towns: int, fund_roads: bool, indus
             amounts = _scaled(SERVICE_AMOUNTS, label)
             if label in produced:
                 add("service_from", "cargo", amounts,
-                    f"Service Request: deliver {{}} {cargo.name} from specific industries", delivering, cargo=label,
+                    f"{cargo.name} Service Request (Pickup): deliver {{}} {cargo.name} from specific industries", delivering, cargo=label,
                     map_dependent=True, needs_big_town=big_town)
             if label in accepted:
-                add("service_to", "cargo", amounts, f"Service Request: deliver {{}} {cargo.name} to specific industries",
+                add("service_to", "cargo", amounts, f"{cargo.name} Service Request (Drop-off): deliver {{}} {cargo.name} to specific industries",
                     delivering, cargo=label, map_dependent=True, needs_big_town=big_town)
         for vehicle_type in VEHICLE_TYPES:
             add("specialized", "cargo", _scaled(SPECIALIZED_AMOUNTS[vehicle_type], label),
-                f"Specialized Delivery: deliver {{}} {cargo.name} by {VEHICLE_NOUNS[vehicle_type]}",
+                f"Specialized {cargo.name} Delivery by {CLASS_WORDS[vehicle_type]}: deliver {{}} {cargo.name} by {VEHICLE_NOUNS[vehicle_type]}",
                 logic.deliver_alternatives(label, vehicle_type), cargo=label, vehicle_type=vehicle_type,
                 map_dependent=not cargo.town_produced, needs_big_town=big_town)
 
     for vehicle_type in VEHICLE_TYPES:
         usable = logic.usable_alternatives(vehicle_type)
         noun = VEHICLE_NOUNS[vehicle_type]
-        add("opinionated", "vehicle", OPINIONATED_AMOUNTS[vehicle_type], f"Opinionated: have {{}} {noun if noun == 'aircraft' else noun + 's'} running", usable,
-            vehicle_type=vehicle_type)
+        plural = noun if noun == "aircraft" else noun + "s"
+        add("opinionated", "vehicle", OPINIONATED_AMOUNTS[vehicle_type],
+            f"Opinionated about {plural.title()}: have {{}} {plural} running", usable, vehicle_type=vehicle_type)
         add("transit_hub", "vehicle", TRANSIT_HUB_AMOUNTS[vehicle_type],
-            f"Transit Hub: have {{}} {noun} stops at one station in a year", usable, vehicle_type=vehicle_type)
+            f"{CLASS_WORDS[vehicle_type]} Transit Hub: have {{}} {noun} stops at one station in a year", usable, vehicle_type=vehicle_type)
         add("silk_road", "vehicle", SILK_ROAD_AMOUNTS[vehicle_type],
-            f"Silk Road: earn £{{}} with one {noun} route in a month", usable, vehicle_type=vehicle_type)
+            f"Silk Road ({CLASS_WORDS[vehicle_type]}): earn £{{}} with one {noun} route in a month", usable, vehicle_type=vehicle_type)
 
     for station, usable in {
         "train": logic.usable_alternatives("train"), "bus": logic.deliver_alternatives("PASS", "road"),
         "truck": logic.usable_alternatives("road", freight=True), "dock": logic.usable_alternatives("ship"),
         "airport": logic.usable_alternatives("aircraft"),
     }.items():
-        add("empire", "vehicle", EMPIRE_AMOUNTS[station], f"Empire: have {{}} {STATION_NOUNS[station]} in service", usable,
+        add("empire", "vehicle", EMPIRE_AMOUNTS[station], f"{EMPIRE_WORDS[station]} Empire: have {{}} {STATION_NOUNS[station]} in service", usable,
             station=station)
 
     crossing = logic.crossing_alternatives()
@@ -186,11 +194,21 @@ def all_contracts(logic: "OpenTTDLogic", max_towns: int, fund_roads: bool, indus
         f"Shinkansen: have passenger trains travel {{}} km at {SHINKANSEN_SPEED} km/h or more",
         logic.fast_passenger_train_alternatives(SHINKANSEN_SPEED))
 
+    add("smooth_brained", "vehicle", (10, 1_000, 3_000),
+        "Smooth Brained: deliver {} cargo by train without passing a signal", logic.usable_alternatives("train"))
+    add("puddle_hopper", "vehicle", (20, 250, 750), "Puddle Hopper: make {} short flights",
+        logic.usable_alternatives("aircraft"))
+    add("across_lake", "vehicle", (10, 100, 300), "Across the Lake: make {} short boat trips",
+        logic.usable_alternatives("ship"))
+    add("rainbow", "vehicle", (10, 200, 600),
+        "Rainbow: deliver {} cargo that has travelled by train, road vehicle, ship and aircraft",
+        logic.every_vehicle_alternatives())
+
     add("longhaul", "general", (5_000, 300_000, 900_000), "Longhaul: haul cargo for {} unit-kilometres")
     add("caravan", "general", (2, 5, 10), "Caravan: have {} vehicles on the way from one station to the same next one")
     add("in_the_black", "general", (20_000, 200_000, 600_000), "In the Black: make £{} operating profit in a year")
     add("good_returns", "general", (10, 30, 50), "Good Returns: finish a year with an operating profit margin of {}%")
-    add("big_spender", "general", (50_000, 400_000, 1_200_000), "Big Spender: make £{} revenue in a year")
+    add("big_spender", "general", (50_000, 200_000, 1_000_000), "Big Spender: make £{} revenue in a year")
     add("household_name", "general",
         (min(3, max_towns), min(10, max_towns), min(20, max_towns)), "Household Name: serve {} towns")
     add("boom_town", "general", (115, 140, 180), "Boom Town: grow a specific town to {}% of its population",
@@ -201,6 +219,10 @@ def all_contracts(logic: "OpenTTDLogic", max_towns: int, fund_roads: bool, indus
     add("michelin_star", "general", (1_000, 50_000, 200_000), "Michelin Star: spend £{} on advertising")
     add("high_five", "general", (1, 2, 3), "High Five: have vehicles pass each other {} times")
     add("bucket_brigade", "general", (20, 2_000, 6_000), "Bucket Brigade: transfer {} units of cargo at stations")
+    add("nepotism", "general", (1, min(5, max_towns), min(15, max_towns)), "Nepotism: have statues in {} towns")
+    add("hot_potato", "general", (10, 300, 900),
+        f"Hot Potato: deliver {{}} cargo that was transferred at least {HOT_POTATO_TRANSFERS} times")
+    add("coast_to_coast", "general", (10, 500, 1_500), "Coast to Coast: deliver {} cargo across 80% of the map")
     add("earthshattering", "general", (10, 250, 750), "Earthshattering: move {} cubic kilometres of earth",
         logic.terraform_alternatives())
     if fund_roads:

@@ -14,6 +14,7 @@
 #include "economy_base.h"
 #include "cargoaction.h"
 #include "order_type.h"
+#include "vehicle_base.h"
 
 #include "safeguards.h"
 
@@ -81,7 +82,8 @@ CargoPacket::CargoPacket(uint16_t count, Money feeder_share, CargoPacket &origin
 		in_vehicle(original.in_vehicle),
 #endif /* WITH_ASSERT */
 		first_station(original.first_station),
-		next_hop(original.next_hop)
+		next_hop(original.next_hop),
+		ap_journey(original.ap_journey)
 {
 	assert(count != 0);
 }
@@ -394,6 +396,12 @@ void VehicleCargoList::AgeCargo()
 	}
 }
 
+/** Notes on all cargo in this list that the train carrying it has passed a signal. */
+void VehicleCargoList::ApMarkPassedSignal()
+{
+	for (CargoPacket *cp : this->packets) cp->ap_journey.passed_signal = 1;
+}
+
 /**
  * Choose action to be performed with the given cargo packet.
  * @param cp The packet.
@@ -513,6 +521,7 @@ bool VehicleCargoList::Stage(bool accepted, StationID current_station, std::span
 				/* Add feeder share here to allow reusing field for next station. */
 				share = payment->PayTransfer(cargo, cp, cp->count, current_tile);
 				cp->AddFeederShare(share);
+				cp->ap_journey.AddTransfer(payment->front->type);
 				this->feeder_share += share;
 				cp->next_hop = cargo_next;
 				break;

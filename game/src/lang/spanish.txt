@@ -6065,10 +6065,14 @@ STR_AP_DAYS                                                     :{COMMA} día{P 
 STR_AP_MONTHS                                                   :{COMMA} mes{P "" es}
 STR_AP_CONTRACT_COURIER                                         :Mensajero: {STRING}
 STR_AP_CONTRACT_COURIER_TEXT                                    :Entregar {STRING}
-STR_AP_CONTRACT_SERVICE                                         :Solicitud de servicio
+STR_AP_CONTRACT_SERVICE_FROM                                    :Solicitud de servicio (recogida): {STRING}
+STR_AP_CONTRACT_SERVICE_TO                                      :Solicitud de servicio (entrega): {STRING}
 STR_AP_CONTRACT_SERVICE_FROM_TEXT                               :Entregar {STRING} desde cualquiera de estos lugares:
 STR_AP_CONTRACT_SERVICE_TO_TEXT                                 :Entregar {STRING} en cualquiera de estos lugares:
-STR_AP_CONTRACT_SPECIALIZED                                     :Entrega especializada
+STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :Entrega especializada (trenes): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :Entrega especializada (vehículos de carretera): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :Entrega especializada (barcos): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :Entrega especializada (aviones): {STRING}
 STR_AP_CONTRACT_SPECIALIZED_TRAIN                               :Entregar {STRING} en tren
 STR_AP_CONTRACT_SPECIALIZED_ROAD                                :Entregar {STRING} en vehículo de carretera
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :Entregar {STRING} en barco
@@ -6077,23 +6081,36 @@ STR_AP_CONTRACT_LONGHAUL                                        :Larga distancia
 STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Transporta carga a largas distancias. Cada unidad cuenta una vez por casilla entre sus estaciones
 STR_AP_CONTRACT_CARAVAN                                         :Caravana
 STR_AP_CONTRACT_CARAVAN_TEXT                                    :Tener esta cantidad de vehículos viajando a la vez desde la misma estación hasta la misma estación siguiente
-STR_AP_CONTRACT_OPINIONATED                                     :Con criterio propio
+STR_AP_CONTRACT_OPINIONATED_NAME_TRAIN                          :Con criterio propio (trenes)
+STR_AP_CONTRACT_OPINIONATED_NAME_ROAD                           :Con criterio propio (vehículos de carretera)
+STR_AP_CONTRACT_OPINIONATED_NAME_SHIP                           :Con criterio propio (barcos)
+STR_AP_CONTRACT_OPINIONATED_NAME_AIRCRAFT                       :Con criterio propio (aviones)
 STR_AP_CONTRACT_OPINIONATED_TRAIN                               :Tener esta cantidad de trenes en servicio
 STR_AP_CONTRACT_OPINIONATED_ROAD                                :Tener esta cantidad de vehículos de carretera en servicio
 STR_AP_CONTRACT_OPINIONATED_SHIP                                :Tener esta cantidad de barcos en servicio
 STR_AP_CONTRACT_OPINIONATED_AIRCRAFT                            :Tener esta cantidad de aviones en servicio
-STR_AP_CONTRACT_EMPIRE                                          :Imperio
+STR_AP_CONTRACT_EMPIRE_NAME_TRAIN                               :Imperio (trenes)
+STR_AP_CONTRACT_EMPIRE_NAME_BUS                                 :Imperio (autobuses)
+STR_AP_CONTRACT_EMPIRE_NAME_TRUCK                               :Imperio (camiones)
+STR_AP_CONTRACT_EMPIRE_NAME_DOCK                                :Imperio (barcos)
+STR_AP_CONTRACT_EMPIRE_NAME_AIRPORT                             :Imperio (aviones)
 STR_AP_CONTRACT_EMPIRE_TRAIN                                    :Tener esta cantidad de estaciones de tren en servicio
 STR_AP_CONTRACT_EMPIRE_BUS                                      :Tener esta cantidad de estaciones de autobús en servicio
 STR_AP_CONTRACT_EMPIRE_TRUCK                                    :Tener esta cantidad de estaciones de camiones en servicio
 STR_AP_CONTRACT_EMPIRE_DOCK                                     :Tener esta cantidad de muelles en servicio
 STR_AP_CONTRACT_EMPIRE_AIRPORT                                  :Tener esta cantidad de aeropuertos en servicio
-STR_AP_CONTRACT_TRANSIT_HUB                                     :Nudo de transporte
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_TRAIN                          :Nudo de transporte (trenes)
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_ROAD                           :Nudo de transporte (vehículos de carretera)
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_SHIP                           :Nudo de transporte (barcos)
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_AIRCRAFT                       :Nudo de transporte (aviones)
 STR_AP_CONTRACT_TRANSIT_HUB_TRAIN                               :Hacer que los trenes paren estas veces en una sola estación en un año
 STR_AP_CONTRACT_TRANSIT_HUB_ROAD                                :Hacer que los vehículos de carretera paren estas veces en una sola estación en un año
 STR_AP_CONTRACT_TRANSIT_HUB_SHIP                                :Hacer que los barcos paren estas veces en una sola estación en un año
 STR_AP_CONTRACT_TRANSIT_HUB_AIRCRAFT                            :Hacer que los aviones paren estas veces en una sola estación en un año
-STR_AP_CONTRACT_SILK_ROAD                                       :Ruta de la Seda
+STR_AP_CONTRACT_SILK_ROAD_NAME_TRAIN                            :Ruta de la Seda (trenes)
+STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :Ruta de la Seda (vehículos de carretera)
+STR_AP_CONTRACT_SILK_ROAD_NAME_SHIP                             :Ruta de la Seda (barcos)
+STR_AP_CONTRACT_SILK_ROAD_NAME_AIRCRAFT                         :Ruta de la Seda (aviones)
 STR_AP_CONTRACT_SILK_ROAD_TRAIN                                 :Ganar esta cantidad en un mes con una sola ruta de tren. Los vehículos con órdenes compartidas cuentan juntos
 STR_AP_CONTRACT_SILK_ROAD_ROAD                                  :Ganar esta cantidad en un mes con una sola ruta de carretera. Los vehículos con órdenes compartidas cuentan juntos
 STR_AP_CONTRACT_SILK_ROAD_SHIP                                  :Ganar esta cantidad en un mes con una sola ruta marítima. Los vehículos con órdenes compartidas cuentan juntos
@@ -6132,6 +6149,20 @@ STR_AP_CONTRACT_FOOTGUN                                         :Tiro en el pie
 STR_AP_CONTRACT_FOOTGUN_TEXT                                    :Financiar obras de carretera durante este tiempo en total en municipios donde tengas una estación de autobús o de camiones
 STR_AP_CONTRACT_BUCKET_BRIGADE                                  :Cadena de cubos
 STR_AP_CONTRACT_BUCKET_BRIGADE_TEXT                             :Transferir esta cantidad de carga en estaciones para que la lleven otros vehículos
+STR_AP_CONTRACT_SMOOTH_BRAINED                                  :Sin señales de vida
+STR_AP_CONTRACT_SMOOTH_BRAINED_TEXT                             :Entregar carga en tren sin que el tren pase ni una sola señal por el camino
+STR_AP_CONTRACT_PUDDLE_HOPPER                                   :Saltacharcos
+STR_AP_CONTRACT_PUDDLE_HOPPER_TEXT                              :Hacer vuelos entre aeropuertos separados por {COMMA} casillas como máximo
+STR_AP_CONTRACT_ACROSS_LAKE                                     :Al otro lado del lago
+STR_AP_CONTRACT_ACROSS_LAKE_TEXT                                :Hacer viajes en barco entre muelles separados por {COMMA} casillas como máximo
+STR_AP_CONTRACT_RAINBOW                                         :Arcoíris
+STR_AP_CONTRACT_RAINBOW_TEXT                                    :Entregar carga que haya viajado en tren, vehículo de carretera, barco y avión
+STR_AP_CONTRACT_NEPOTISM                                        :Nepotismo
+STR_AP_CONTRACT_NEPOTISM_TEXT                                   :Tener una estatua del dueño de la empresa en esta cantidad de municipios
+STR_AP_CONTRACT_HOT_POTATO                                      :Patata caliente
+STR_AP_CONTRACT_HOT_POTATO_TEXT                                 :Entregar carga que se haya transferido al menos {COMMA} veces por el camino
+STR_AP_CONTRACT_COAST_TO_COAST                                  :De costa a costa
+STR_AP_CONTRACT_COAST_TO_COAST_TEXT                             :Entregar carga a un mínimo de {COMMA} casillas de donde se recogió
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Abrir la ventana de Archipelago: misiones, tienda, objetivo y mensajes
 STR_AP_INTRO_BUTTON                                             :Archipelago
 STR_AP_TAB_STARS                                                :{BLACK}Estrellas

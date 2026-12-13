@@ -48,7 +48,7 @@ static void PrintContracts()
 		IConsolePrint(CC_INFO, "Round {}{}", round + 1, state.accepted.empty() ? ", choose with 'ap accept'" : "");
 		auto line = [&](size_t number, size_t offer, const std::string &progress) {
 			const ApContract &contract = ApGetOfferedContract(round, offer);
-			std::string text = fmt::format("{}. {}: {}", number, ApContractName(contract), ApContractDescription(contract));
+			std::string text = fmt::format("{}. {}: {}", number, ApContractName(contract), ApContractDescription(round, offer));
 			for (const ApContractPlace &place : ApContractPlaces(round, offer)) text += fmt::format(" [{}]", place.name);
 			text += " " + progress;
 			for (int64_t target : ApContractTargets(round, offer)) text += " / " + ApContractAmountText(contract, target);

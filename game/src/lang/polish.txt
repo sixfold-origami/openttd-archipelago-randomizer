@@ -6505,10 +6505,14 @@ STR_AP_DAYS                                                     :{COMMA} d{P zie
 STR_AP_MONTHS                                                   :{COMMA} miesi{P ąc ące ęcy}
 STR_AP_CONTRACT_COURIER                                         :Kurier: {STRING}
 STR_AP_CONTRACT_COURIER_TEXT                                    :Dostarcz: {STRING}
-STR_AP_CONTRACT_SERVICE                                         :Zlecenie usługi
+STR_AP_CONTRACT_SERVICE_FROM                                    :Zlecenie usługi (odbiór): {STRING}
+STR_AP_CONTRACT_SERVICE_TO                                      :Zlecenie usługi (dostawa): {STRING}
 STR_AP_CONTRACT_SERVICE_FROM_TEXT                               :Dostarcz ładunek ({STRING}) odebrany z dowolnego z tych miejsc:
 STR_AP_CONTRACT_SERVICE_TO_TEXT                                 :Dostarcz ładunek ({STRING}) do dowolnego z tych miejsc:
-STR_AP_CONTRACT_SPECIALIZED                                     :Dostawa specjalna
+STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :Dostawa specjalna (pociągi): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :Dostawa specjalna (pojazdy drogowe): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :Dostawa specjalna (statki): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :Dostawa specjalna (samoloty): {STRING}
 STR_AP_CONTRACT_SPECIALIZED_TRAIN                               :Dostarcz pociągiem: {STRING}
 STR_AP_CONTRACT_SPECIALIZED_ROAD                                :Dostarcz pojazdem drogowym: {STRING}
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :Dostarcz statkiem: {STRING}
@@ -6517,23 +6521,36 @@ STR_AP_CONTRACT_LONGHAUL                                        :Daleki zasięg
 STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Przewoź ładunki na duże odległości. Każda jednostka liczy się raz za każde pole między jej stacjami
 STR_AP_CONTRACT_CARAVAN                                         :Karawana
 STR_AP_CONTRACT_CARAVAN_TEXT                                    :Miej tyle pojazdów jednocześnie w drodze z tej samej stacji do tej samej następnej stacji
-STR_AP_CONTRACT_OPINIONATED                                     :Uparciuch
+STR_AP_CONTRACT_OPINIONATED_NAME_TRAIN                          :Uparciuch (pociągi)
+STR_AP_CONTRACT_OPINIONATED_NAME_ROAD                           :Uparciuch (pojazdy drogowe)
+STR_AP_CONTRACT_OPINIONATED_NAME_SHIP                           :Uparciuch (statki)
+STR_AP_CONTRACT_OPINIONATED_NAME_AIRCRAFT                       :Uparciuch (samoloty)
 STR_AP_CONTRACT_OPINIONATED_TRAIN                               :Miej tyle pociągów w ruchu
 STR_AP_CONTRACT_OPINIONATED_ROAD                                :Miej tyle pojazdów drogowych w ruchu
 STR_AP_CONTRACT_OPINIONATED_SHIP                                :Miej tyle statków w ruchu
 STR_AP_CONTRACT_OPINIONATED_AIRCRAFT                            :Miej tyle samolotów w ruchu
-STR_AP_CONTRACT_EMPIRE                                          :Imperium
+STR_AP_CONTRACT_EMPIRE_NAME_TRAIN                               :Imperium (pociągi)
+STR_AP_CONTRACT_EMPIRE_NAME_BUS                                 :Imperium (autobusy)
+STR_AP_CONTRACT_EMPIRE_NAME_TRUCK                               :Imperium (ciężarówki)
+STR_AP_CONTRACT_EMPIRE_NAME_DOCK                                :Imperium (statki)
+STR_AP_CONTRACT_EMPIRE_NAME_AIRPORT                             :Imperium (samoloty)
 STR_AP_CONTRACT_EMPIRE_TRAIN                                    :Miej tyle stacji kolejowych w użyciu
 STR_AP_CONTRACT_EMPIRE_BUS                                      :Miej tyle przystanków autobusowych w użyciu
 STR_AP_CONTRACT_EMPIRE_TRUCK                                    :Miej tyle stacji ciężarówek w użyciu
 STR_AP_CONTRACT_EMPIRE_DOCK                                     :Miej tyle portów w użyciu
 STR_AP_CONTRACT_EMPIRE_AIRPORT                                  :Miej tyle lotnisk w użyciu
-STR_AP_CONTRACT_TRANSIT_HUB                                     :Węzeł komunikacyjny
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_TRAIN                          :Węzeł komunikacyjny (pociągi)
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_ROAD                           :Węzeł komunikacyjny (pojazdy drogowe)
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_SHIP                           :Węzeł komunikacyjny (statki)
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_AIRCRAFT                       :Węzeł komunikacyjny (samoloty)
 STR_AP_CONTRACT_TRANSIT_HUB_TRAIN                               :Niech pociągi zatrzymają się tyle razy na jednej stacji w ciągu roku
 STR_AP_CONTRACT_TRANSIT_HUB_ROAD                                :Niech pojazdy drogowe zatrzymają się tyle razy na jednej stacji w ciągu roku
 STR_AP_CONTRACT_TRANSIT_HUB_SHIP                                :Niech statki zatrzymają się tyle razy na jednej stacji w ciągu roku
 STR_AP_CONTRACT_TRANSIT_HUB_AIRCRAFT                            :Niech samoloty zatrzymają się tyle razy na jednej stacji w ciągu roku
-STR_AP_CONTRACT_SILK_ROAD                                       :Jedwabny szlak
+STR_AP_CONTRACT_SILK_ROAD_NAME_TRAIN                            :Jedwabny szlak (pociągi)
+STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :Jedwabny szlak (pojazdy drogowe)
+STR_AP_CONTRACT_SILK_ROAD_NAME_SHIP                             :Jedwabny szlak (statki)
+STR_AP_CONTRACT_SILK_ROAD_NAME_AIRCRAFT                         :Jedwabny szlak (samoloty)
 STR_AP_CONTRACT_SILK_ROAD_TRAIN                                 :Zarób tyle w ciągu miesiąca na jednej trasie kolejowej. Pojazdy ze wspólnymi poleceniami liczą się razem
 STR_AP_CONTRACT_SILK_ROAD_ROAD                                  :Zarób tyle w ciągu miesiąca na jednej trasie drogowej. Pojazdy ze wspólnymi poleceniami liczą się razem
 STR_AP_CONTRACT_SILK_ROAD_SHIP                                  :Zarób tyle w ciągu miesiąca na jednej trasie morskiej. Pojazdy ze wspólnymi poleceniami liczą się razem
@@ -6572,6 +6589,20 @@ STR_AP_CONTRACT_FOOTGUN                                         :Strzał w stop�
 STR_AP_CONTRACT_FOOTGUN_TEXT                                    :Finansuj przez taki łączny czas roboty drogowe w miastach, w których masz przystanek autobusowy lub stację ciężarówek
 STR_AP_CONTRACT_BUCKET_BRIGADE                                  :Łańcuch wiader
 STR_AP_CONTRACT_BUCKET_BRIGADE_TEXT                             :Przeładuj tyle ładunku na stacjach, aby inne pojazdy powiozły go dalej
+STR_AP_CONTRACT_SMOOTH_BRAINED                                  :Bez sygnału
+STR_AP_CONTRACT_SMOOTH_BRAINED_TEXT                             :Dostarcz ładunek pociągiem, który po drodze nie minie ani jednego semafora
+STR_AP_CONTRACT_PUDDLE_HOPPER                                   :Skoki przez kałuże
+STR_AP_CONTRACT_PUDDLE_HOPPER_TEXT                              :Wykonuj loty między lotniskami oddalonymi o co najwyżej {COMMA} pól
+STR_AP_CONTRACT_ACROSS_LAKE                                     :Na drugi brzeg
+STR_AP_CONTRACT_ACROSS_LAKE_TEXT                                :Wykonuj rejsy między portami oddalonymi o co najwyżej {COMMA} pól
+STR_AP_CONTRACT_RAINBOW                                         :Tęcza
+STR_AP_CONTRACT_RAINBOW_TEXT                                    :Dostarcz ładunek, który po drodze jechał pociągiem i pojazdem drogowym, płynął statkiem i leciał samolotem
+STR_AP_CONTRACT_NEPOTISM                                        :Nepotyzm
+STR_AP_CONTRACT_NEPOTISM_TEXT                                   :Miej pomnik właściciela firmy w tylu miastach
+STR_AP_CONTRACT_HOT_POTATO                                      :Gorący ziemniak
+STR_AP_CONTRACT_HOT_POTATO_TEXT                                 :Dostarcz ładunek przeładowany po drodze co najmniej {COMMA} razy
+STR_AP_CONTRACT_COAST_TO_COAST                                  :Od wybrzeża do wybrzeża
+STR_AP_CONTRACT_COAST_TO_COAST_TEXT                             :Dostarcz ładunek co najmniej {COMMA} pól od miejsca odbioru
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Otwórz okno Archipelago: misje, sklep, cel i wiadomości
 STR_AP_INTRO_BUTTON                                             :Archipelago
 STR_AP_TAB_STARS                                                :{BLACK}Gwiazdy

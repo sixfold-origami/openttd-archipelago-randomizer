@@ -223,6 +223,18 @@ class OpenTTDLogic:
         labels = sorted(label for label in self.deliverable_cargoes if not freight or self.climate.cargoes[label].is_freight)
         return tuple(_prune([dict(a) for label in labels for a in self.deliver_alternatives(label, vehicle_type)]))
 
+    def every_vehicle_alternatives(self) -> Tuple[Alternative, ...]:
+        """Ways to carry one cargo with every class of vehicle, leaving out cargo that a new map may not have."""
+        ways: List[Dict[str, int]] = []
+        for label in sorted(self.deliverable_cargoes):
+            if self.needs_big_town(label):
+                continue
+            carrying = self.deliver_alternatives(label, VEHICLE_TYPES[0])
+            for vehicle_type in VEHICLE_TYPES[1:]:
+                carrying = _shortest(self.combine(carrying, self.carry_alternatives(vehicle_type, label)))
+            ways.extend(dict(a) for a in carrying)
+        return _shortest(_prune(ways))
+
     def crossing_alternatives(self) -> Tuple[Alternative, ...]:
         """Ways to build a bridge or a tunnel, whichever of them is locked."""
         if not self.infra.bridges or not self.infra.tunnels:

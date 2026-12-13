@@ -59,6 +59,14 @@ All placement goes through AP's normal fill with real access rules. No `place_lo
     game swaps one in when an offer has no industry for its cargo. Only backups may repeat.
 - **In game** (`ap_contracts.cpp`): progress is stored per accepted contract and starts at zero, except for contracts about
   how things are right now (vehicles running, stations, towns served), which existing vehicles and stations count for.
+  - How cargo has travelled (times transferred, vehicle classes used, signals passed) is kept on each cargo packet in
+    `ap_cargo.h`, as it survives transfers and splitting there. Packets with different histories are not merged.
+    Savegames store the fields by name, so saves without them still load.
+  - Short trips are measured against the map: up to the average distance from a town to its 3 nearest for flights, and
+    1.5 times that for boats.
+  - A station is in service when cargo was picked up or dropped off there recently. The game only rates pickups.
+- New kinds of contracts raise the slot data version, so older games refuse such seeds. The game still accepts versions
+  from `AP_SLOT_DATA_OLDEST_VERSION` on.
 - **Shop**: slots open in even steps with completed tiers, and all are open when the last round opens.
 - **Stars**: star locations require `Progressive Star Visibility ≥ 1`.
 - **Victory**: the monument needs 10 contract tiers per round (as if to open one more round), a sixth as many third tiers,

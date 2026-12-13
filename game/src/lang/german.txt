@@ -6065,10 +6065,14 @@ STR_AP_DAYS                                                     :{COMMA} Tag{P "
 STR_AP_MONTHS                                                   :{COMMA} Monat{P "" e}
 STR_AP_CONTRACT_COURIER                                         :{STRING}-Kurier
 STR_AP_CONTRACT_COURIER_TEXT                                    :{STRING} liefern
-STR_AP_CONTRACT_SERVICE                                         :Dienstanfrage
+STR_AP_CONTRACT_SERVICE_FROM                                    :Dienstanfrage (Abholung): {STRING}
+STR_AP_CONTRACT_SERVICE_TO                                      :Dienstanfrage (Lieferung): {STRING}
 STR_AP_CONTRACT_SERVICE_FROM_TEXT                               :{STRING} liefern, abgeholt bei einem dieser Betriebe:
 STR_AP_CONTRACT_SERVICE_TO_TEXT                                 :{STRING} an einen dieser Betriebe liefern:
-STR_AP_CONTRACT_SPECIALIZED                                     :Speziallieferung
+STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :Speziallieferung (Züge): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :Speziallieferung (Straßenfahrzeuge): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :Speziallieferung (Schiffe): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :Speziallieferung (Flugzeuge): {STRING}
 STR_AP_CONTRACT_SPECIALIZED_TRAIN                               :{STRING} per Zug liefern
 STR_AP_CONTRACT_SPECIALIZED_ROAD                                :{STRING} per Straßenfahrzeug liefern
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :{STRING} per Schiff liefern
@@ -6077,23 +6081,36 @@ STR_AP_CONTRACT_LONGHAUL                                        :Langstrecke
 STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Fracht über weite Strecken befördern. Jede Einheit zählt einmal pro Feld zwischen ihren Stationen
 STR_AP_CONTRACT_CARAVAN                                         :Karawane
 STR_AP_CONTRACT_CARAVAN_TEXT                                    :So viele Fahrzeuge gleichzeitig von derselben Station zur selben nächsten Station unterwegs haben
-STR_AP_CONTRACT_OPINIONATED                                     :Eigensinnig
+STR_AP_CONTRACT_OPINIONATED_NAME_TRAIN                          :Eigensinnig (Züge)
+STR_AP_CONTRACT_OPINIONATED_NAME_ROAD                           :Eigensinnig (Straßenfahrzeuge)
+STR_AP_CONTRACT_OPINIONATED_NAME_SHIP                           :Eigensinnig (Schiffe)
+STR_AP_CONTRACT_OPINIONATED_NAME_AIRCRAFT                       :Eigensinnig (Flugzeuge)
 STR_AP_CONTRACT_OPINIONATED_TRAIN                               :So viele Züge in Betrieb haben
 STR_AP_CONTRACT_OPINIONATED_ROAD                                :So viele Straßenfahrzeuge in Betrieb haben
 STR_AP_CONTRACT_OPINIONATED_SHIP                                :So viele Schiffe in Betrieb haben
 STR_AP_CONTRACT_OPINIONATED_AIRCRAFT                            :So viele Flugzeuge in Betrieb haben
-STR_AP_CONTRACT_EMPIRE                                          :Imperium
+STR_AP_CONTRACT_EMPIRE_NAME_TRAIN                               :Imperium (Züge)
+STR_AP_CONTRACT_EMPIRE_NAME_BUS                                 :Imperium (Busse)
+STR_AP_CONTRACT_EMPIRE_NAME_TRUCK                               :Imperium (Lkw)
+STR_AP_CONTRACT_EMPIRE_NAME_DOCK                                :Imperium (Schiffe)
+STR_AP_CONTRACT_EMPIRE_NAME_AIRPORT                             :Imperium (Flugzeuge)
 STR_AP_CONTRACT_EMPIRE_TRAIN                                    :So viele Bahnhöfe in Betrieb haben
 STR_AP_CONTRACT_EMPIRE_BUS                                      :So viele Bushaltestellen in Betrieb haben
 STR_AP_CONTRACT_EMPIRE_TRUCK                                    :So viele Lkw-Ladeplätze in Betrieb haben
 STR_AP_CONTRACT_EMPIRE_DOCK                                     :So viele Häfen in Betrieb haben
 STR_AP_CONTRACT_EMPIRE_AIRPORT                                  :So viele Flughäfen in Betrieb haben
-STR_AP_CONTRACT_TRANSIT_HUB                                     :Verkehrsknoten
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_TRAIN                          :Verkehrsknoten (Züge)
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_ROAD                           :Verkehrsknoten (Straßenfahrzeuge)
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_SHIP                           :Verkehrsknoten (Schiffe)
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_AIRCRAFT                       :Verkehrsknoten (Flugzeuge)
 STR_AP_CONTRACT_TRANSIT_HUB_TRAIN                               :Züge innerhalb eines Jahres so oft an einer einzigen Station halten lassen
 STR_AP_CONTRACT_TRANSIT_HUB_ROAD                                :Straßenfahrzeuge innerhalb eines Jahres so oft an einer einzigen Station halten lassen
 STR_AP_CONTRACT_TRANSIT_HUB_SHIP                                :Schiffe innerhalb eines Jahres so oft an einer einzigen Station halten lassen
 STR_AP_CONTRACT_TRANSIT_HUB_AIRCRAFT                            :Flugzeuge innerhalb eines Jahres so oft an einer einzigen Station halten lassen
-STR_AP_CONTRACT_SILK_ROAD                                       :Seidenstraße
+STR_AP_CONTRACT_SILK_ROAD_NAME_TRAIN                            :Seidenstraße (Züge)
+STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :Seidenstraße (Straßenfahrzeuge)
+STR_AP_CONTRACT_SILK_ROAD_NAME_SHIP                             :Seidenstraße (Schiffe)
+STR_AP_CONTRACT_SILK_ROAD_NAME_AIRCRAFT                         :Seidenstraße (Flugzeuge)
 STR_AP_CONTRACT_SILK_ROAD_TRAIN                                 :So viel in einem Monat mit einer einzigen Zugstrecke einnehmen. Fahrzeuge mit geteilten Aufträgen zählen zusammen
 STR_AP_CONTRACT_SILK_ROAD_ROAD                                  :So viel in einem Monat mit einer einzigen Straßenstrecke einnehmen. Fahrzeuge mit geteilten Aufträgen zählen zusammen
 STR_AP_CONTRACT_SILK_ROAD_SHIP                                  :So viel in einem Monat mit einer einzigen Schiffsroute einnehmen. Fahrzeuge mit geteilten Aufträgen zählen zusammen
@@ -6132,6 +6149,20 @@ STR_AP_CONTRACT_FOOTGUN                                         :Eigentor
 STR_AP_CONTRACT_FOOTGUN_TEXT                                    :Insgesamt so lange Straßenarbeiten in Städten finanzieren, in denen du eine Bushaltestelle oder einen Lkw-Ladeplatz hast
 STR_AP_CONTRACT_BUCKET_BRIGADE                                  :Eimerkette
 STR_AP_CONTRACT_BUCKET_BRIGADE_TEXT                             :So viel Fracht an Stationen umladen, damit andere Fahrzeuge sie weiterbefördern
+STR_AP_CONTRACT_SMOOTH_BRAINED                                  :Signallos
+STR_AP_CONTRACT_SMOOTH_BRAINED_TEXT                             :Fracht per Zug liefern, ohne dass der Zug unterwegs ein einziges Signal passiert
+STR_AP_CONTRACT_PUDDLE_HOPPER                                   :Pfützenspringer
+STR_AP_CONTRACT_PUDDLE_HOPPER_TEXT                              :Flüge zwischen Flughäfen durchführen, die höchstens {COMMA} Felder voneinander entfernt sind
+STR_AP_CONTRACT_ACROSS_LAKE                                     :Über den See
+STR_AP_CONTRACT_ACROSS_LAKE_TEXT                                :Schiffsfahrten zwischen Häfen durchführen, die höchstens {COMMA} Felder voneinander entfernt sind
+STR_AP_CONTRACT_RAINBOW                                         :Regenbogen
+STR_AP_CONTRACT_RAINBOW_TEXT                                    :Fracht liefern, die unterwegs per Zug, Straßenfahrzeug, Schiff und Flugzeug befördert wurde
+STR_AP_CONTRACT_NEPOTISM                                        :Vetternwirtschaft
+STR_AP_CONTRACT_NEPOTISM_TEXT                                   :In so vielen Städten eine Statue des Firmeninhabers haben
+STR_AP_CONTRACT_HOT_POTATO                                      :Heiße Kartoffel
+STR_AP_CONTRACT_HOT_POTATO_TEXT                                 :Fracht liefern, die unterwegs mindestens {COMMA}-mal umgeladen wurde
+STR_AP_CONTRACT_COAST_TO_COAST                                  :Von Küste zu Küste
+STR_AP_CONTRACT_COAST_TO_COAST_TEXT                             :Fracht mindestens {COMMA} Felder von ihrem Abholort entfernt abliefern
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Archipelago-Fenster öffnen: Missionen, Laden, Ziel und Nachrichten
 STR_AP_INTRO_BUTTON                                             :Archipelago
 STR_AP_TAB_STARS                                                :{BLACK}Sterne

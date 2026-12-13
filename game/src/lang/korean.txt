@@ -6065,10 +6065,14 @@ STR_AP_DAYS                                                     :{COMMA}일
 STR_AP_MONTHS                                                   :{COMMA}개월
 STR_AP_CONTRACT_COURIER                                         :{STRING} 배달부
 STR_AP_CONTRACT_COURIER_TEXT                                    :{STRING} 배달하기
-STR_AP_CONTRACT_SERVICE                                         :운송 의뢰
+STR_AP_CONTRACT_SERVICE_FROM                                    :운송 의뢰 (수거): {STRING}
+STR_AP_CONTRACT_SERVICE_TO                                      :운송 의뢰 (배달): {STRING}
 STR_AP_CONTRACT_SERVICE_FROM_TEXT                               :다음 중 한 곳에서 실은 {STRING} 배달하기:
 STR_AP_CONTRACT_SERVICE_TO_TEXT                                 :다음 중 한 곳으로 {STRING} 배달하기:
-STR_AP_CONTRACT_SPECIALIZED                                     :전문 배송
+STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :전문 배송 (열차): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :전문 배송 (자동차): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :전문 배송 (선박): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :전문 배송 (항공기): {STRING}
 STR_AP_CONTRACT_SPECIALIZED_TRAIN                               :열차로 {STRING} 배달하기
 STR_AP_CONTRACT_SPECIALIZED_ROAD                                :자동차로 {STRING} 배달하기
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :선박으로 {STRING} 배달하기
@@ -6077,23 +6081,36 @@ STR_AP_CONTRACT_LONGHAUL                                        :장거리 운�
 STR_AP_CONTRACT_LONGHAUL_TEXT                                   :화물을 먼 거리로 나릅니다. 화물 하나마다 두 역 사이의 칸 수만큼 집계됩니다
 STR_AP_CONTRACT_CARAVAN                                         :대상 행렬
 STR_AP_CONTRACT_CARAVAN_TEXT                                    :같은 역에서 같은 다음 역으로 가는 차량을 동시에 이만큼 운행하기
-STR_AP_CONTRACT_OPINIONATED                                     :확고한 취향
+STR_AP_CONTRACT_OPINIONATED_NAME_TRAIN                          :확고한 취향 (열차)
+STR_AP_CONTRACT_OPINIONATED_NAME_ROAD                           :확고한 취향 (자동차)
+STR_AP_CONTRACT_OPINIONATED_NAME_SHIP                           :확고한 취향 (선박)
+STR_AP_CONTRACT_OPINIONATED_NAME_AIRCRAFT                       :확고한 취향 (항공기)
 STR_AP_CONTRACT_OPINIONATED_TRAIN                               :운행 중인 열차 이만큼 보유하기
 STR_AP_CONTRACT_OPINIONATED_ROAD                                :운행 중인 자동차 이만큼 보유하기
 STR_AP_CONTRACT_OPINIONATED_SHIP                                :운행 중인 선박 이만큼 보유하기
 STR_AP_CONTRACT_OPINIONATED_AIRCRAFT                            :운행 중인 항공기 이만큼 보유하기
-STR_AP_CONTRACT_EMPIRE                                          :제국
+STR_AP_CONTRACT_EMPIRE_NAME_TRAIN                               :제국 (열차)
+STR_AP_CONTRACT_EMPIRE_NAME_BUS                                 :제국 (버스)
+STR_AP_CONTRACT_EMPIRE_NAME_TRUCK                               :제국 (트럭)
+STR_AP_CONTRACT_EMPIRE_NAME_DOCK                                :제국 (선박)
+STR_AP_CONTRACT_EMPIRE_NAME_AIRPORT                             :제국 (항공기)
 STR_AP_CONTRACT_EMPIRE_TRAIN                                    :운영 중인 기차역 이만큼 보유하기
 STR_AP_CONTRACT_EMPIRE_BUS                                      :운영 중인 버스 정류장 이만큼 보유하기
 STR_AP_CONTRACT_EMPIRE_TRUCK                                    :운영 중인 트럭 적하장 이만큼 보유하기
 STR_AP_CONTRACT_EMPIRE_DOCK                                     :운영 중인 항구 이만큼 보유하기
 STR_AP_CONTRACT_EMPIRE_AIRPORT                                  :운영 중인 공항 이만큼 보유하기
-STR_AP_CONTRACT_TRANSIT_HUB                                     :교통 중심지
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_TRAIN                          :교통 중심지 (열차)
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_ROAD                           :교통 중심지 (자동차)
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_SHIP                           :교통 중심지 (선박)
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_AIRCRAFT                       :교통 중심지 (항공기)
 STR_AP_CONTRACT_TRANSIT_HUB_TRAIN                               :1년 안에 한 역에 열차를 이 횟수만큼 정차시키기
 STR_AP_CONTRACT_TRANSIT_HUB_ROAD                                :1년 안에 한 역에 자동차를 이 횟수만큼 정차시키기
 STR_AP_CONTRACT_TRANSIT_HUB_SHIP                                :1년 안에 한 역에 선박을 이 횟수만큼 정차시키기
 STR_AP_CONTRACT_TRANSIT_HUB_AIRCRAFT                            :1년 안에 한 역에 항공기를 이 횟수만큼 정차시키기
-STR_AP_CONTRACT_SILK_ROAD                                       :비단길
+STR_AP_CONTRACT_SILK_ROAD_NAME_TRAIN                            :비단길 (열차)
+STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :비단길 (자동차)
+STR_AP_CONTRACT_SILK_ROAD_NAME_SHIP                             :비단길 (선박)
+STR_AP_CONTRACT_SILK_ROAD_NAME_AIRCRAFT                         :비단길 (항공기)
 STR_AP_CONTRACT_SILK_ROAD_TRAIN                                 :한 달 안에 열차 노선 하나로 이만큼 벌기. 경로를 공유하는 차량은 함께 집계됩니다
 STR_AP_CONTRACT_SILK_ROAD_ROAD                                  :한 달 안에 자동차 노선 하나로 이만큼 벌기. 경로를 공유하는 차량은 함께 집계됩니다
 STR_AP_CONTRACT_SILK_ROAD_SHIP                                  :한 달 안에 선박 노선 하나로 이만큼 벌기. 경로를 공유하는 차량은 함께 집계됩니다
@@ -6132,6 +6149,20 @@ STR_AP_CONTRACT_FOOTGUN                                         :제 발등 찍�
 STR_AP_CONTRACT_FOOTGUN_TEXT                                    :내 버스 정류장이나 트럭 적하장이 있는 도시에서 합계 이 기간만큼 도로 공사 지원하기
 STR_AP_CONTRACT_BUCKET_BRIGADE                                  :양동이 나르기
 STR_AP_CONTRACT_BUCKET_BRIGADE_TEXT                             :다른 차량이 이어서 나르도록 역에서 화물을 이만큼 환승시키기
+STR_AP_CONTRACT_SMOOTH_BRAINED                                  :무신호
+STR_AP_CONTRACT_SMOOTH_BRAINED_TEXT                             :도중에 신호기를 하나도 지나지 않고 열차로 화물 배달하기
+STR_AP_CONTRACT_PUDDLE_HOPPER                                   :물웅덩이 건너뛰기
+STR_AP_CONTRACT_PUDDLE_HOPPER_TEXT                              :{COMMA}칸 이내로 떨어진 공항 사이를 비행하기
+STR_AP_CONTRACT_ACROSS_LAKE                                     :호수 건너편
+STR_AP_CONTRACT_ACROSS_LAKE_TEXT                                :{COMMA}칸 이내로 떨어진 항구 사이를 선박으로 운항하기
+STR_AP_CONTRACT_RAINBOW                                         :무지개
+STR_AP_CONTRACT_RAINBOW_TEXT                                    :열차, 자동차, 선박, 항공기를 모두 거친 화물 배달하기
+STR_AP_CONTRACT_NEPOTISM                                        :족벌주의
+STR_AP_CONTRACT_NEPOTISM_TEXT                                   :이만큼의 도시에 회사 소유주의 동상 세우기
+STR_AP_CONTRACT_HOT_POTATO                                      :뜨거운 감자
+STR_AP_CONTRACT_HOT_POTATO_TEXT                                 :도중에 {COMMA}번 이상 환승한 화물 배달하기
+STR_AP_CONTRACT_COAST_TO_COAST                                  :해안에서 해안까지
+STR_AP_CONTRACT_COAST_TO_COAST_TEXT                             :수거한 곳에서 {COMMA}칸 이상 떨어진 곳에 화물 배달하기
 STR_TOOLBAR_TOOLTIP_ARCHIPELAGO                                 :{BLACK}Archipelago 창을 엽니다: 미션, 상점, 목표, 메시지
 STR_AP_INTRO_BUTTON                                             :Archipelago
 STR_AP_TAB_STARS                                                :{BLACK}별

@@ -1,4 +1,5 @@
 add_files(
+    ap_cargo.h
     ap_company.cpp
     ap_company.h
     ap_console.cpp

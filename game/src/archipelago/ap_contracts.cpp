@@ -9,6 +9,7 @@
 
 #include "../stdafx.h"
 #include "ap_contracts.h"
+#include "ap_cargo.h"
 #include "ap_gui.h"
 #include "ap_items.h"
 #include "ap_session.h"
@@ -16,6 +17,7 @@
 #include "../company_base.h"
 #include "../company_func.h"
 #include "../industry.h"
+#include "../map_func.h"
 #include "../news_func.h"
 #include "../order_base.h"
 #include "../roadveh.h"
@@ -50,6 +52,15 @@ static constexpr int VILIFIED_DAYS = 180;
 static constexpr int64_t GOOD_RETURNS_MIN_REVENUE = 20'000;
 /** Towns smaller than this are not chosen for Boom Town when there are others. */
 static constexpr uint32_t BOOM_TOWN_MIN_POPULATION = 200;
+
+/** Times cargo has to be transferred on its way to count for Hot Potato. */
+static constexpr int HOT_POTATO_TRANSFERS = 6;
+/** Share of the map's shorter side that Coast to Coast deliveries have to cover, in percent. */
+static constexpr uint COAST_TO_COAST_PERCENT = 80;
+/** How many of its nearest towns count as a town's neighbours when measuring how far apart towns are. */
+static constexpr size_t TOWN_NEIGHBOURS = 3;
+/** Shortest limit for the length of short trips, in tiles, so there is always room for two airports. */
+static constexpr int64_t SHORT_TRIP_MIN_LIMIT = 25;
 
 static void StartMoneyContracts(ApRoundState &state, size_t round);
 
@@ -229,10 +240,45 @@ static std::vector<int32_t> BoomTownCandidates()
 	return good.empty() ? any : good;
 }
 
+/** Average distance between towns and the ones nearest to them, in tiles. */
+static int64_t NeighbouringTownDistance()
+{
+	int64_t total = 0;
+	int64_t count = 0;
+	std::vector<uint> distances;
+	for (const Town *t : Town::Iterate()) {
+		distances.clear();
+		for (const Town *other : Town::Iterate()) {
+			if (other != t) distances.push_back(DistanceManhattan(t->xy, other->xy));
+		}
+		size_t nearest = std::min(distances.size(), TOWN_NEIGHBOURS);
+		std::partial_sort(distances.begin(), distances.begin() + nearest, distances.end());
+		for (size_t i = 0; i < nearest; i++) total += distances[i];
+		count += nearest;
+	}
+	return count == 0 ? 0 : total / count;
+}
+
+/** The longest trip that counts for a contract about short trips, rounded up to a multiple of 5 tiles. */
+static int64_t ShortTripLimit(const ApContract &contract)
+{
+	int64_t distance = NeighbouringTownDistance();
+	/* Boats have to go around land, and fewer towns are on the coast. */
+	if (contract.kind == "across_lake") distance = distance * 3 / 2;
+	return std::max(SHORT_TRIP_MIN_LIMIT, (distance + 4) / 5 * 5);
+}
+
+static uint CoastToCoastDistance()
+{
+	return std::min(Map::SizeX(), Map::SizeY()) * COAST_TO_COAST_PERCENT / 100;
+}
+
 /** Choose the towns or industries an offer is about, when it needs some and does not have them yet. */
 static void BindOffer(size_t round, size_t position, ApOffer &offer)
 {
 	const ApContract &contract = ContractByNumber(round, offer.contract);
+	if (offer.base == 0 && (contract.kind == "puddle_hopper" || contract.kind == "across_lake")) offer.base = ShortTripLimit(contract);
+
 	bool boom_town = contract.kind == "boom_town";
 	if (!boom_town && !IsServiceRequest(contract)) return;
 
@@ -372,12 +418,20 @@ void ApContractsOnIndustryDelivery(CargoType cargo, uint amount, IndustryID indu
 	});
 }
 
-void ApOnVehicleIncome(const Vehicle *front, uint amount, uint distance, Money income)
+void ApOnVehicleIncome(const Vehicle *front, uint amount, uint distance, Money income, const ApCargoJourney &journey)
 {
 	if (!IsOwn(front)) return;
 	ForEachRunning("longhaul", [&](const ApContract &, const ApOffer &, ApAcceptedContract &accepted) {
 		accepted.progress += static_cast<int64_t>(amount) * distance;
 	});
+	auto count_delivery = [amount](std::string_view kind) {
+		ForEachRunning(kind, [amount](const ApContract &, const ApOffer &, ApAcceptedContract &accepted) { accepted.progress += amount; });
+	};
+	if (front->type == VEH_TRAIN && journey.passed_signal == 0) count_delivery("smooth_brained");
+	if (journey.UsedEveryVehicleType(front->type)) count_delivery("rainbow");
+	if (journey.transfers >= HOT_POTATO_TRANSFERS) count_delivery("hot_potato");
+	if (distance >= CoastToCoastDistance()) count_delivery("coast_to_coast");
+
 	if (front->orders == nullptr) return;
 	/* Vehicles that share their orders share the list, so it stands for the route. */
 	int64_t route = front->orders->index.base();
@@ -387,6 +441,12 @@ void ApOnVehicleIncome(const Vehicle *front, uint amount, uint distance, Money i
 		earned += income;
 		accepted.progress = std::max(accepted.progress, earned);
 	});
+}
+
+void ApOnTrainPassedSignal(Vehicle *front)
+{
+	if (!IsOwn(front)) return;
+	for (Vehicle *v = front; v != nullptr; v = v->Next()) v->cargo.ApMarkPassedSignal();
 }
 
 void ApOnCargoTransferred(const Vehicle *front, uint amount)
@@ -405,6 +465,15 @@ void ApOnStationStop(const Vehicle *front)
 	ForEachRunning("transit_hub", [&](const ApContract &contract, const ApOffer &, ApAcceptedContract &accepted) {
 		if (ContractVehicleType(contract) != front->type) return;
 		accepted.progress = std::max(accepted.progress, ++accepted.counts[st->index.base()]);
+	});
+
+	if (front->type != VEH_AIRCRAFT && front->type != VEH_SHIP) return;
+	ForEachRunning(front->type == VEH_AIRCRAFT ? "puddle_hopper" : "across_lake", [&](const ApContract &, const ApOffer &offer, ApAcceptedContract &accepted) {
+		/* The station each vehicle stopped at last is kept, as a trip is from one stop to the next. */
+		auto [last, first_stop] = accepted.counts.try_emplace(front->index.base(), st->index.base());
+		const Station *from = first_stop ? nullptr : Station::GetIfValid(StationID(last->second));
+		last->second = st->index.base();
+		if (from != nullptr && from != st && DistanceManhattan(from->xy, st->xy) <= offer.base) accepted.progress++;
 	});
 }
 
@@ -696,10 +765,11 @@ static void UpdateMoneyContracts()
 /* The state of the company                                                          */
 /* -------------------------------------------------------------------------------- */
 
-/** Whether a station has been served, i.e. some cargo has a rating there. */
+/** Whether cargo has been picked up or dropped off at a station in the last year and a half or so. */
 static bool IsStationInService(const Station *st)
 {
-	return std::any_of(std::begin(st->goods), std::end(st->goods), [](const GoodsEntry &ge) { return ge.HasRating(); });
+	/* Only cargo that is picked up has a rating, and the time since the last drop-off stops counting after as long as a rating lasts. */
+	return st->time_since_unload != UINT8_MAX || std::any_of(std::begin(st->goods), std::end(st->goods), [](const GoodsEntry &ge) { return ge.HasRating(); });
 }
 
 static bool HasStationRatingAtLeast(int percent)
@@ -746,6 +816,13 @@ static int CountTownsServed()
 	return static_cast<int>(towns.size());
 }
 
+static int CountStatues()
+{
+	int count = 0;
+	for (const Town *t : Town::Iterate()) count += t->statues.Test(_local_company);
+	return count;
+}
+
 /** The most vehicles that are on their way between the same two stations, in the same direction. */
 static int LargestCaravan()
 {
@@ -764,7 +841,7 @@ static int LargestCaravan()
 /** Whether a contract is measured by how things are right now, rather than by counting what happens. */
 static bool IsMeasuredLive(const ApContract &contract)
 {
-	static const std::set<std::string> kinds = {"opinionated", "empire", "household_name", "caravan", "boom_town"};
+	static const std::set<std::string> kinds = {"opinionated", "empire", "household_name", "caravan", "boom_town", "nepotism"};
 	return kinds.contains(contract.kind);
 }
 
@@ -774,6 +851,7 @@ static int64_t MeasureLive(const ApContract &contract, const ApOffer &offer)
 	if (contract.kind == "empire") return CountStations(contract.station);
 	if (contract.kind == "household_name") return CountTownsServed();
 	if (contract.kind == "caravan") return LargestCaravan();
+	if (contract.kind == "nepotism") return CountStatues();
 	if (contract.kind == "boom_town" && !offer.targets.empty() && Town::IsValidID(offer.targets[0])) return Town::Get(offer.targets[0])->cache.population;
 	return 0;
 }
@@ -942,11 +1020,7 @@ static std::string CargoName(const ApContract &contract)
 std::string ApContractName(const ApContract &contract)
 {
 	static const std::map<std::string, StringID> names = {
-		{"service_from", STR_AP_CONTRACT_SERVICE}, {"service_to", STR_AP_CONTRACT_SERVICE},
-		{"specialized", STR_AP_CONTRACT_SPECIALIZED}, {"longhaul", STR_AP_CONTRACT_LONGHAUL},
-		{"caravan", STR_AP_CONTRACT_CARAVAN}, {"opinionated", STR_AP_CONTRACT_OPINIONATED},
-		{"empire", STR_AP_CONTRACT_EMPIRE}, {"transit_hub", STR_AP_CONTRACT_TRANSIT_HUB},
-		{"silk_road", STR_AP_CONTRACT_SILK_ROAD}, {"odyssey", STR_AP_CONTRACT_ODYSSEY},
+		{"longhaul", STR_AP_CONTRACT_LONGHAUL}, {"caravan", STR_AP_CONTRACT_CARAVAN}, {"odyssey", STR_AP_CONTRACT_ODYSSEY},
 		{"over_river", STR_AP_CONTRACT_OVER_RIVER}, {"through_wood", STR_AP_CONTRACT_THROUGH_WOOD},
 		{"in_the_black", STR_AP_CONTRACT_IN_THE_BLACK}, {"good_returns", STR_AP_CONTRACT_GOOD_RETURNS},
 		{"big_spender", STR_AP_CONTRACT_BIG_SPENDER}, {"household_name", STR_AP_CONTRACT_HOUSEHOLD_NAME},
@@ -955,14 +1029,36 @@ std::string ApContractName(const ApContract &contract)
 		{"michelin_star", STR_AP_CONTRACT_MICHELIN_STAR}, {"earthshattering", STR_AP_CONTRACT_EARTHSHATTERING},
 		{"shinkansen", STR_AP_CONTRACT_SHINKANSEN}, {"high_five", STR_AP_CONTRACT_HIGH_FIVE},
 		{"footgun", STR_AP_CONTRACT_FOOTGUN}, {"bucket_brigade", STR_AP_CONTRACT_BUCKET_BRIGADE},
+		{"smooth_brained", STR_AP_CONTRACT_SMOOTH_BRAINED}, {"puddle_hopper", STR_AP_CONTRACT_PUDDLE_HOPPER},
+		{"across_lake", STR_AP_CONTRACT_ACROSS_LAKE}, {"rainbow", STR_AP_CONTRACT_RAINBOW},
+		{"nepotism", STR_AP_CONTRACT_NEPOTISM}, {"hot_potato", STR_AP_CONTRACT_HOT_POTATO},
+		{"coast_to_coast", STR_AP_CONTRACT_COAST_TO_COAST},
 	};
-	if (contract.kind == "courier") return GetString(STR_AP_CONTRACT_COURIER, CargoName(contract));
+	const std::string &k = contract.kind;
+	if (k == "courier") return GetString(STR_AP_CONTRACT_COURIER, CargoName(contract));
+	if (k == "service_from") return GetString(STR_AP_CONTRACT_SERVICE_FROM, CargoName(contract));
+	if (k == "service_to") return GetString(STR_AP_CONTRACT_SERVICE_TO, CargoName(contract));
+	if (k == "specialized") {
+		return GetString(ByVehicleType(contract, STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN, STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD, STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP, STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT), CargoName(contract));
+	}
+	if (k == "opinionated") return GetString(ByVehicleType(contract, STR_AP_CONTRACT_OPINIONATED_NAME_TRAIN, STR_AP_CONTRACT_OPINIONATED_NAME_ROAD, STR_AP_CONTRACT_OPINIONATED_NAME_SHIP, STR_AP_CONTRACT_OPINIONATED_NAME_AIRCRAFT));
+	if (k == "transit_hub") return GetString(ByVehicleType(contract, STR_AP_CONTRACT_TRANSIT_HUB_NAME_TRAIN, STR_AP_CONTRACT_TRANSIT_HUB_NAME_ROAD, STR_AP_CONTRACT_TRANSIT_HUB_NAME_SHIP, STR_AP_CONTRACT_TRANSIT_HUB_NAME_AIRCRAFT));
+	if (k == "silk_road") return GetString(ByVehicleType(contract, STR_AP_CONTRACT_SILK_ROAD_NAME_TRAIN, STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD, STR_AP_CONTRACT_SILK_ROAD_NAME_SHIP, STR_AP_CONTRACT_SILK_ROAD_NAME_AIRCRAFT));
+	if (k == "empire") {
+		if (contract.station == "train") return GetString(STR_AP_CONTRACT_EMPIRE_NAME_TRAIN);
+		if (contract.station == "bus") return GetString(STR_AP_CONTRACT_EMPIRE_NAME_BUS);
+		if (contract.station == "truck") return GetString(STR_AP_CONTRACT_EMPIRE_NAME_TRUCK);
+		if (contract.station == "dock") return GetString(STR_AP_CONTRACT_EMPIRE_NAME_DOCK);
+		return GetString(STR_AP_CONTRACT_EMPIRE_NAME_AIRPORT);
+	}
 	auto name = names.find(contract.kind);
 	return name == names.end() ? contract.kind : GetString(name->second);
 }
 
-std::string ApContractDescription(const ApContract &contract)
+std::string ApContractDescription(size_t round, size_t offer)
 {
+	const ApContract &contract = ApGetOfferedContract(round, offer);
+	int64_t base = _ap_state.rounds[round].offers[offer].base;
 	const std::string &k = contract.kind;
 	if (k == "courier") return GetString(STR_AP_CONTRACT_COURIER_TEXT, CargoName(contract));
 	if (k == "service_from") return GetString(STR_AP_CONTRACT_SERVICE_FROM_TEXT, CargoName(contract));
@@ -982,6 +1078,10 @@ std::string ApContractDescription(const ApContract &contract)
 	}
 	if (k == "good_returns") return GetString(STR_AP_CONTRACT_GOOD_RETURNS_TEXT, Money(GOOD_RETURNS_MIN_REVENUE));
 	if (k == "shinkansen") return GetString(STR_AP_CONTRACT_SHINKANSEN_TEXT, PackVelocity(SHINKANSEN_SPEED, VEH_TRAIN));
+	if (k == "puddle_hopper") return GetString(STR_AP_CONTRACT_PUDDLE_HOPPER_TEXT, base);
+	if (k == "across_lake") return GetString(STR_AP_CONTRACT_ACROSS_LAKE_TEXT, base);
+	if (k == "hot_potato") return GetString(STR_AP_CONTRACT_HOT_POTATO_TEXT, HOT_POTATO_TRANSFERS);
+	if (k == "coast_to_coast") return GetString(STR_AP_CONTRACT_COAST_TO_COAST_TEXT, CoastToCoastDistance());
 	if (k == "efficient_service") return GetString(STR_AP_CONTRACT_EFFICIENT_SERVICE_TEXT, EFFICIENT_SERVICE_RATING);
 
 	static const std::map<std::string, StringID> texts = {
@@ -993,6 +1093,8 @@ std::string ApContractDescription(const ApContract &contract)
 		{"vilified", STR_AP_CONTRACT_VILIFIED_TEXT}, {"michelin_star", STR_AP_CONTRACT_MICHELIN_STAR_TEXT},
 		{"earthshattering", STR_AP_CONTRACT_EARTHSHATTERING_TEXT}, {"high_five", STR_AP_CONTRACT_HIGH_FIVE_TEXT},
 		{"footgun", STR_AP_CONTRACT_FOOTGUN_TEXT}, {"bucket_brigade", STR_AP_CONTRACT_BUCKET_BRIGADE_TEXT},
+		{"smooth_brained", STR_AP_CONTRACT_SMOOTH_BRAINED_TEXT}, {"rainbow", STR_AP_CONTRACT_RAINBOW_TEXT},
+		{"nepotism", STR_AP_CONTRACT_NEPOTISM_TEXT},
 	};
 	auto text = texts.find(k);
 	return text == texts.end() ? std::string{} : GetString(text->second);

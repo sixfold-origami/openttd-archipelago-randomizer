@@ -21,7 +21,7 @@ from .options import OpenTTDOptions, option_groups
 from .rules import FINAL_TIER_DONE, TIER_DONE, OpenTTDLogic, all_of, round_rule, tiers_done_rule, victory_rule
 from .vehicles import VehicleUnlocks, build_vehicle_unlocks
 
-SLOT_DATA_VERSION = 6
+SLOT_DATA_VERSION = 7
 
 # Option value of StartingVehicleType mapped to a vehicle class; 0 ("any") picks at random.
 STARTING_VEHICLE_TYPES = {1: "train", 2: "road", 3: "aircraft", 4: "ship"}

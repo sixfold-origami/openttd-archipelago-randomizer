@@ -68,7 +68,7 @@ struct ApRuin {
 struct ApOffer {
 	int contract = 0; ///< Position in the round's slot data, counting the backups after the offers.
 	std::vector<int32_t> targets; ///< Towns or industries it names, for contracts that name any.
-	int64_t base = 0; ///< Population of the named town when it was chosen, for contracts about its growth.
+	int64_t base = 0; ///< Population of the named town when it was chosen, for contracts about its growth; longest trip in tiles that counts, for contracts about short trips.
 };
 
 /** A contract the player has accepted. */

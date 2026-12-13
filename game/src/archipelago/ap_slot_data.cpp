@@ -56,7 +56,7 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 		json j = json::parse(text);
 		ApSlotData data;
 		data.version = j.at("version").get<int>();
-		if (data.version != AP_SLOT_DATA_VERSION) {
+		if (data.version < AP_SLOT_DATA_OLDEST_VERSION || data.version > AP_SLOT_DATA_VERSION) {
 			return "this seed was generated for slot data version " + fmt::format("{}", data.version) + ", but this game understands version " + fmt::format("{}", AP_SLOT_DATA_VERSION);
 		}
 		data.world_seed = j.at("world_seed").get<uint32_t>();

@@ -138,6 +138,10 @@ SaveLoadTable GetCargoPacketDesc()
 		SLE_CONDVARNAME(CargoPacket, source.id, "source_id", SLE_UINT16, SLV_125, SL_MAX_VERSION),
 		SLE_CONDVAR(CargoPacket, travelled.x, SLE_INT16, SLV_CARGO_TRAVELLED, SL_MAX_VERSION),
 		SLE_CONDVAR(CargoPacket, travelled.y, SLE_INT16, SLV_CARGO_TRAVELLED, SL_MAX_VERSION),
+		/* Fields are found by name, so saves from before these were added simply leave them at zero. */
+		SLE_VAR(CargoPacket, ap_journey.transfers, SLE_UINT8),
+		SLE_VAR(CargoPacket, ap_journey.vehicle_types, SLE_UINT8),
+		SLE_VAR(CargoPacket, ap_journey.passed_signal, SLE_UINT8),
 	};
 	return _cargopacket_desc;
 }

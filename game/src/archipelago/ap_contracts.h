@@ -25,6 +25,7 @@
 #include <string>
 #include <vector>
 
+struct ApCargoJourney;
 struct CommandCost;
 struct Industry;
 struct Vehicle;
@@ -85,8 +86,8 @@ const ApContract &ApGetOfferedContract(size_t round, size_t offer);
 
 std::string ApContractName(const ApContract &contract);
 
-/** What has to be done, without the amounts and without the places that #ApContractPlaces lists. */
-std::string ApContractDescription(const ApContract &contract);
+/** What has to be done for an offered contract, without the amounts and without the places that #ApContractPlaces lists. */
+std::string ApContractDescription(size_t round, size_t offer);
 
 /** The towns or industries an offered contract is about; empty for contracts that can be done anywhere. */
 std::vector<ApContractPlace> ApContractPlaces(size_t round, size_t offer);
@@ -125,7 +126,9 @@ void ApContractsOnIndustryDelivery(CargoType cargo, uint amount, IndustryID indu
 /* These can be called for any company's vehicles and actions; only the local company's count. */
 
 /** Count the income from one final delivery of a vehicle. */
-void ApOnVehicleIncome(const Vehicle *front, uint amount, uint distance, Money income);
+void ApOnVehicleIncome(const Vehicle *front, uint amount, uint distance, Money income, const ApCargoJourney &journey);
+/** Note that a train has passed a signal, in either direction. */
+void ApOnTrainPassedSignal(Vehicle *front);
 /** Count cargo a vehicle drops at a station for another vehicle to pick up. */
 void ApOnCargoTransferred(const Vehicle *front, uint amount);
 /** Count a vehicle stopping at a station. */
