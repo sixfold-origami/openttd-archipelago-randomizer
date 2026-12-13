@@ -359,7 +359,7 @@ class GoalMiniatureFigurines(NamedRange):
     special_range_names = {"off": 0}
     range_start = 1
     range_end = 100
-    default = 50
+    default = 67
 
 
 class MiniatureFigurineCount(Range):

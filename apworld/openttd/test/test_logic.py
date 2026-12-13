@@ -131,7 +131,7 @@ class TestGoalLogic(OpenTTDTestBase):
     def test_every_part_is_needed(self) -> None:
         victory = self.multiworld.get_location("Victory", self.player)
         self.assertTrue(victory.can_reach(self.multiworld.get_all_state()))
-        for name, needed in ((TIER_DONE, 30), (FINAL_TIER_DONE, 5), ("Miniature Train Figurine", 15)):
+        for name, needed in ((TIER_DONE, 30), (FINAL_TIER_DONE, 5), ("Miniature Train Figurine", 20)):
             state = self.multiworld.get_all_state()
             state.prog_items[self.player][name] = needed - 1
             self.assertFalse(victory.can_reach(state), name)
