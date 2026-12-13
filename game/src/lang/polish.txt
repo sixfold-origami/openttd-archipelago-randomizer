@@ -6509,10 +6509,10 @@ STR_AP_CONTRACT_SERVICE_FROM                                    :Zlecenie usług
 STR_AP_CONTRACT_SERVICE_TO                                      :Zlecenie usługi (dostawa): {STRING}
 STR_AP_CONTRACT_SERVICE_FROM_TEXT                               :Dostarcz ładunek ({STRING}) odebrany z dowolnego z tych miejsc:
 STR_AP_CONTRACT_SERVICE_TO_TEXT                                 :Dostarcz ładunek ({STRING}) do dowolnego z tych miejsc:
-STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :Dostawa specjalna (pociągi): {STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :Dostawa specjalna (pojazdy drogowe): {STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :Dostawa specjalna (statki): {STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :Dostawa specjalna (samoloty): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :Dostawa (pociągi): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :Dostawa (pojazdy drogowe): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :Dostawa (statki): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :Dostawa (samoloty): {STRING}
 STR_AP_CONTRACT_SPECIALIZED_TRAIN                               :Dostarcz pociągiem: {STRING}
 STR_AP_CONTRACT_SPECIALIZED_ROAD                                :Dostarcz pojazdem drogowym: {STRING}
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :Dostarcz statkiem: {STRING}
@@ -6548,7 +6548,7 @@ STR_AP_CONTRACT_TRANSIT_HUB_ROAD                                :Niech pojazdy d
 STR_AP_CONTRACT_TRANSIT_HUB_SHIP                                :Niech statki zatrzymają się tyle razy na jednej stacji w ciągu roku
 STR_AP_CONTRACT_TRANSIT_HUB_AIRCRAFT                            :Niech samoloty zatrzymają się tyle razy na jednej stacji w ciągu roku
 STR_AP_CONTRACT_SILK_ROAD_NAME_TRAIN                            :Jedwabny szlak (pociągi)
-STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :Jedwabny szlak (pojazdy drogowe)
+STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :Jedwabny szlak
 STR_AP_CONTRACT_SILK_ROAD_NAME_SHIP                             :Jedwabny szlak (statki)
 STR_AP_CONTRACT_SILK_ROAD_NAME_AIRCRAFT                         :Jedwabny szlak (samoloty)
 STR_AP_CONTRACT_SILK_ROAD_TRAIN                                 :Zarób tyle w ciągu miesiąca na jednej trasie kolejowej. Pojazdy ze wspólnymi poleceniami liczą się razem

@@ -6069,10 +6069,10 @@ STR_AP_CONTRACT_SERVICE_FROM                                    :Demande de serv
 STR_AP_CONTRACT_SERVICE_TO                                      :Demande de service (livraison){NBSP}: {STRING}
 STR_AP_CONTRACT_SERVICE_FROM_TEXT                               :Livrer depuis l'un de ces sites ({STRING}){NBSP}:
 STR_AP_CONTRACT_SERVICE_TO_TEXT                                 :Livrer à l'un de ces sites ({STRING}){NBSP}:
-STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :Livraison spécialisée (trains){NBSP}: {STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :Livraison spécialisée (véhicules routiers){NBSP}: {STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :Livraison spécialisée (navires){NBSP}: {STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :Livraison spécialisée (avions){NBSP}: {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :Livraison (trains){NBSP}: {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :Livraison (véhicules routiers){NBSP}: {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :Livraison (navires){NBSP}: {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :Livraison (avions){NBSP}: {STRING}
 STR_AP_CONTRACT_SPECIALIZED_TRAIN                               :Livrer par train{NBSP}: {STRING}
 STR_AP_CONTRACT_SPECIALIZED_ROAD                                :Livrer par véhicule routier{NBSP}: {STRING}
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :Livrer par navire{NBSP}: {STRING}
@@ -6108,7 +6108,7 @@ STR_AP_CONTRACT_TRANSIT_HUB_ROAD                                :Faire s'arrête
 STR_AP_CONTRACT_TRANSIT_HUB_SHIP                                :Faire s'arrêter des navires autant de fois à une même station en un an
 STR_AP_CONTRACT_TRANSIT_HUB_AIRCRAFT                            :Faire s'arrêter des avions autant de fois à une même station en un an
 STR_AP_CONTRACT_SILK_ROAD_NAME_TRAIN                            :Route de la soie (trains)
-STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :Route de la soie (véhicules routiers)
+STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :Route de la soie
 STR_AP_CONTRACT_SILK_ROAD_NAME_SHIP                             :Route de la soie (navires)
 STR_AP_CONTRACT_SILK_ROAD_NAME_AIRCRAFT                         :Route de la soie (avions)
 STR_AP_CONTRACT_SILK_ROAD_TRAIN                                 :Gagner autant en un mois avec une seule ligne ferroviaire. Les véhicules aux ordres partagés comptent ensemble

@@ -6069,10 +6069,10 @@ STR_AP_CONTRACT_SERVICE_FROM                                    :{RAW_STRING} Se
 STR_AP_CONTRACT_SERVICE_TO                                      :{RAW_STRING} Service Request (Drop-off)
 STR_AP_CONTRACT_SERVICE_FROM_TEXT                               :Deliver {RAW_STRING} picked up from any of these:
 STR_AP_CONTRACT_SERVICE_TO_TEXT                                 :Deliver {RAW_STRING} to any of these:
-STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :Specialized {RAW_STRING} Delivery by Rail
-STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :Specialized {RAW_STRING} Delivery by Road
-STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :Specialized {RAW_STRING} Delivery by Sea
-STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :Specialized {RAW_STRING} Delivery by Air
+STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :{RAW_STRING} Delivery by Railroad
+STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :{RAW_STRING} Delivery by Road
+STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :{RAW_STRING} Delivery by Sea
+STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :{RAW_STRING} Delivery by Air
 STR_AP_CONTRACT_SPECIALIZED_TRAIN                               :Deliver {RAW_STRING} by train
 STR_AP_CONTRACT_SPECIALIZED_ROAD                                :Deliver {RAW_STRING} by road vehicle
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :Deliver {RAW_STRING} by ship
@@ -6099,7 +6099,7 @@ STR_AP_CONTRACT_EMPIRE_BUS                                      :Have this many 
 STR_AP_CONTRACT_EMPIRE_TRUCK                                    :Have this many lorry stations in service
 STR_AP_CONTRACT_EMPIRE_DOCK                                     :Have this many docks in service
 STR_AP_CONTRACT_EMPIRE_AIRPORT                                  :Have this many airports in service
-STR_AP_CONTRACT_TRANSIT_HUB_NAME_TRAIN                          :Rail Transit Hub
+STR_AP_CONTRACT_TRANSIT_HUB_NAME_TRAIN                          :Railroad Transit Hub
 STR_AP_CONTRACT_TRANSIT_HUB_NAME_ROAD                           :Road Transit Hub
 STR_AP_CONTRACT_TRANSIT_HUB_NAME_SHIP                           :Sea Transit Hub
 STR_AP_CONTRACT_TRANSIT_HUB_NAME_AIRCRAFT                       :Air Transit Hub
@@ -6107,10 +6107,10 @@ STR_AP_CONTRACT_TRANSIT_HUB_TRAIN                               :Have trains sto
 STR_AP_CONTRACT_TRANSIT_HUB_ROAD                                :Have road vehicles stop this often at a single station within a year
 STR_AP_CONTRACT_TRANSIT_HUB_SHIP                                :Have ships stop this often at a single station within a year
 STR_AP_CONTRACT_TRANSIT_HUB_AIRCRAFT                            :Have aircraft stop this often at a single station within a year
-STR_AP_CONTRACT_SILK_ROAD_NAME_TRAIN                            :Silk Road (Rail)
-STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :Silk Road (Road)
-STR_AP_CONTRACT_SILK_ROAD_NAME_SHIP                             :Silk Road (Sea)
-STR_AP_CONTRACT_SILK_ROAD_NAME_AIRCRAFT                         :Silk Road (Air)
+STR_AP_CONTRACT_SILK_ROAD_NAME_TRAIN                            :Silk Railroad
+STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :Silk Road
+STR_AP_CONTRACT_SILK_ROAD_NAME_SHIP                             :Silk Sea
+STR_AP_CONTRACT_SILK_ROAD_NAME_AIRCRAFT                         :Silk Air
 STR_AP_CONTRACT_SILK_ROAD_TRAIN                                 :Earn this much within a month with a single train route. Trains sharing orders count together
 STR_AP_CONTRACT_SILK_ROAD_ROAD                                  :Earn this much within a month with a single road route. Vehicles sharing orders count together
 STR_AP_CONTRACT_SILK_ROAD_SHIP                                  :Earn this much within a month with a single ship route. Ships sharing orders count together

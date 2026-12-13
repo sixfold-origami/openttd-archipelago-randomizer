@@ -6013,10 +6013,10 @@ STR_AP_CONTRACT_SERVICE_FROM                                    :Richiesta di se
 STR_AP_CONTRACT_SERVICE_TO                                      :Richiesta di servizio (consegna): {STRING}
 STR_AP_CONTRACT_SERVICE_FROM_TEXT                               :Consegnare {STRING} da uno qualsiasi di questi luoghi:
 STR_AP_CONTRACT_SERVICE_TO_TEXT                                 :Consegnare {STRING} a uno qualsiasi di questi luoghi:
-STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :Consegna specializzata (treni): {STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :Consegna specializzata (veicoli stradali): {STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :Consegna specializzata (navi): {STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :Consegna specializzata (aerei): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :Consegna (treni): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :Consegna (veicoli stradali): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :Consegna (navi): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :Consegna (aerei): {STRING}
 STR_AP_CONTRACT_SPECIALIZED_TRAIN                               :Consegnare {STRING} con treni
 STR_AP_CONTRACT_SPECIALIZED_ROAD                                :Consegnare {STRING} con veicoli stradali
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :Consegnare {STRING} con navi
@@ -6052,7 +6052,7 @@ STR_AP_CONTRACT_TRANSIT_HUB_ROAD                                :Far fermare i v
 STR_AP_CONTRACT_TRANSIT_HUB_SHIP                                :Far fermare le navi tante volte in una sola stazione in un anno
 STR_AP_CONTRACT_TRANSIT_HUB_AIRCRAFT                            :Far fermare gli aerei tante volte in una sola stazione in un anno
 STR_AP_CONTRACT_SILK_ROAD_NAME_TRAIN                            :Via della seta (treni)
-STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :Via della seta (veicoli stradali)
+STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :Via della seta
 STR_AP_CONTRACT_SILK_ROAD_NAME_SHIP                             :Via della seta (navi)
 STR_AP_CONTRACT_SILK_ROAD_NAME_AIRCRAFT                         :Via della seta (aerei)
 STR_AP_CONTRACT_SILK_ROAD_TRAIN                                 :Guadagnare questa cifra in un mese con una sola rotta ferroviaria. I veicoli con ordini condivisi contano insieme

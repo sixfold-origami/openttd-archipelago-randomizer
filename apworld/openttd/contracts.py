@@ -42,7 +42,7 @@ STATION_NOUNS: Dict[str, str] = {"train": "train stations", "bus": "bus stations
                                  "dock": "docks", "airport": "airports"}
 
 # What contract names call each vehicle class and station kind, as the game does.
-CLASS_WORDS: Dict[str, str] = {"train": "Rail", "road": "Road", "ship": "Sea", "aircraft": "Air"}
+CLASS_WORDS: Dict[str, str] = {"train": "Railroad", "road": "Road", "ship": "Sea", "aircraft": "Air"}
 EMPIRE_WORDS: Dict[str, str] = {"train": "Railroad", "bus": "Bus", "truck": "Lorry", "dock": "Sea", "airport": "Air"}
 
 Amounts = Tuple[int, int, int]
@@ -159,7 +159,7 @@ def all_contracts(logic: "OpenTTDLogic", max_towns: int, fund_roads: bool, indus
                     delivering, cargo=label, map_dependent=True, needs_big_town=big_town)
         for vehicle_type in VEHICLE_TYPES:
             add("specialized", "cargo", _scaled(SPECIALIZED_AMOUNTS[vehicle_type], label),
-                f"Specialized {cargo.name} Delivery by {CLASS_WORDS[vehicle_type]}: deliver {{}} {cargo.name} by {VEHICLE_NOUNS[vehicle_type]}",
+                f"{cargo.name} Delivery by {CLASS_WORDS[vehicle_type]}: deliver {{}} {cargo.name} by {VEHICLE_NOUNS[vehicle_type]}",
                 logic.deliver_alternatives(label, vehicle_type), cargo=label, vehicle_type=vehicle_type,
                 map_dependent=not cargo.town_produced, needs_big_town=big_town)
 
@@ -172,7 +172,7 @@ def all_contracts(logic: "OpenTTDLogic", max_towns: int, fund_roads: bool, indus
         add("transit_hub", "vehicle", TRANSIT_HUB_AMOUNTS[vehicle_type],
             f"{CLASS_WORDS[vehicle_type]} Transit Hub: have {{}} {noun} stops at one station in a year", usable, vehicle_type=vehicle_type)
         add("silk_road", "vehicle", SILK_ROAD_AMOUNTS[vehicle_type],
-            f"Silk Road ({CLASS_WORDS[vehicle_type]}): earn £{{}} with one {noun} route in a month", usable, vehicle_type=vehicle_type)
+            f"Silk {CLASS_WORDS[vehicle_type]}: earn £{{}} with one {noun} route in a month", usable, vehicle_type=vehicle_type)
 
     for station, usable in {
         "train": logic.usable_alternatives("train"), "bus": logic.deliver_alternatives("PASS", "road"),

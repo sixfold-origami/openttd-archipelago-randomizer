@@ -6068,10 +6068,10 @@ STR_AP_CONTRACT_SERVICE_FROM                                    :服务请求（
 STR_AP_CONTRACT_SERVICE_TO                                      :服务请求（送货）：{STRING}
 STR_AP_CONTRACT_SERVICE_FROM_TEXT                               :运送从以下任一地点装载的{STRING}：
 STR_AP_CONTRACT_SERVICE_TO_TEXT                                 :将{STRING}运送到以下任一地点：
-STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :专项运输（列车）：{STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :专项运输（汽车）：{STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :专项运输（船只）：{STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :专项运输（飞机）：{STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :运输（列车）：{STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :运输（汽车）：{STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :运输（船只）：{STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :运输（飞机）：{STRING}
 STR_AP_CONTRACT_SPECIALIZED_TRAIN                               :用列车运送{STRING}
 STR_AP_CONTRACT_SPECIALIZED_ROAD                                :用汽车运送{STRING}
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :用船只运送{STRING}
@@ -6107,7 +6107,7 @@ STR_AP_CONTRACT_TRANSIT_HUB_ROAD                                :一年内让汽
 STR_AP_CONTRACT_TRANSIT_HUB_SHIP                                :一年内让船只在同一车站停靠这么多次
 STR_AP_CONTRACT_TRANSIT_HUB_AIRCRAFT                            :一年内让飞机在同一车站停靠这么多次
 STR_AP_CONTRACT_SILK_ROAD_NAME_TRAIN                            :丝绸之路（列车）
-STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :丝绸之路（汽车）
+STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :丝绸之路
 STR_AP_CONTRACT_SILK_ROAD_NAME_SHIP                             :丝绸之路（船只）
 STR_AP_CONTRACT_SILK_ROAD_NAME_AIRCRAFT                         :丝绸之路（飞机）
 STR_AP_CONTRACT_SILK_ROAD_TRAIN                                 :一个月内用一条列车线路赚取这么多。共享调度计划的载具合并计算

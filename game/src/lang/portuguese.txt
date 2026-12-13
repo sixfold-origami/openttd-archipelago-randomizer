@@ -6069,10 +6069,10 @@ STR_AP_CONTRACT_SERVICE_FROM                                    :Pedido de servi
 STR_AP_CONTRACT_SERVICE_TO                                      :Pedido de serviço (entrega): {STRING}
 STR_AP_CONTRACT_SERVICE_FROM_TEXT                               :Entregar {STRING} a partir de qualquer um destes locais:
 STR_AP_CONTRACT_SERVICE_TO_TEXT                                 :Entregar {STRING} em qualquer um destes locais:
-STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :Entrega especializada (comboios): {STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :Entrega especializada (veículos rodoviários): {STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :Entrega especializada (navios): {STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :Entrega especializada (aviões): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :Entrega (comboios): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :Entrega (veículos rodoviários): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :Entrega (navios): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :Entrega (aviões): {STRING}
 STR_AP_CONTRACT_SPECIALIZED_TRAIN                               :Entregar {STRING} por comboio
 STR_AP_CONTRACT_SPECIALIZED_ROAD                                :Entregar {STRING} por veículo rodoviário
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :Entregar {STRING} por navio
@@ -6108,7 +6108,7 @@ STR_AP_CONTRACT_TRANSIT_HUB_ROAD                                :Fazer veículos
 STR_AP_CONTRACT_TRANSIT_HUB_SHIP                                :Fazer navios parar este número de vezes numa única estação num ano
 STR_AP_CONTRACT_TRANSIT_HUB_AIRCRAFT                            :Fazer aviões parar este número de vezes numa única estação num ano
 STR_AP_CONTRACT_SILK_ROAD_NAME_TRAIN                            :Rota da Seda (comboios)
-STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :Rota da Seda (veículos rodoviários)
+STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :Rota da Seda
 STR_AP_CONTRACT_SILK_ROAD_NAME_SHIP                             :Rota da Seda (navios)
 STR_AP_CONTRACT_SILK_ROAD_NAME_AIRCRAFT                         :Rota da Seda (aviões)
 STR_AP_CONTRACT_SILK_ROAD_TRAIN                                 :Ganhar este valor num mês com uma única rota ferroviária. Veículos com ordens partilhadas contam em conjunto

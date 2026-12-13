@@ -6068,10 +6068,10 @@ STR_AP_CONTRACT_SERVICE_FROM                                    :Dienstverzoek (
 STR_AP_CONTRACT_SERVICE_TO                                      :Dienstverzoek (afleveren): {STRING}
 STR_AP_CONTRACT_SERVICE_FROM_TEXT                               :{STRING} afleveren, opgehaald bij een van deze:
 STR_AP_CONTRACT_SERVICE_TO_TEXT                                 :{STRING} afleveren bij een van deze:
-STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :Speciale levering (treinen): {STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :Speciale levering (wegvoertuigen): {STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :Speciale levering (schepen): {STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :Speciale levering (vliegtuigen): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :Levering (treinen): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :Levering (wegvoertuigen): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :Levering (schepen): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :Levering (vliegtuigen): {STRING}
 STR_AP_CONTRACT_SPECIALIZED_TRAIN                               :{STRING} afleveren per trein
 STR_AP_CONTRACT_SPECIALIZED_ROAD                                :{STRING} afleveren per wegvoertuig
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :{STRING} afleveren per schip
@@ -6107,7 +6107,7 @@ STR_AP_CONTRACT_TRANSIT_HUB_ROAD                                :Wegvoertuigen b
 STR_AP_CONTRACT_TRANSIT_HUB_SHIP                                :Schepen binnen een jaar zo vaak bij één station laten stoppen
 STR_AP_CONTRACT_TRANSIT_HUB_AIRCRAFT                            :Vliegtuigen binnen een jaar zo vaak bij één station laten stoppen
 STR_AP_CONTRACT_SILK_ROAD_NAME_TRAIN                            :Zijderoute (treinen)
-STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :Zijderoute (wegvoertuigen)
+STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :Zijderoute
 STR_AP_CONTRACT_SILK_ROAD_NAME_SHIP                             :Zijderoute (schepen)
 STR_AP_CONTRACT_SILK_ROAD_NAME_AIRCRAFT                         :Zijderoute (vliegtuigen)
 STR_AP_CONTRACT_SILK_ROAD_TRAIN                                 :Zoveel verdienen in een maand met één treinroute. Voertuigen met gedeelde orders tellen samen

@@ -5648,10 +5648,10 @@ STR_AP_CONTRACT_SERVICE_FROM                                    :輸送依頼（
 STR_AP_CONTRACT_SERVICE_TO                                      :輸送依頼（配達）：{STRING}
 STR_AP_CONTRACT_SERVICE_FROM_TEXT                               :次のいずれかで積んだ{STRING}を届ける:
 STR_AP_CONTRACT_SERVICE_TO_TEXT                                 :次のいずれかに{STRING}を届ける:
-STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :専門輸送（列車）：{STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :専門輸送（道路車両）：{STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :専門輸送（船舶）：{STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :専門輸送（航空機）：{STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :輸送（列車）：{STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :輸送（道路車両）：{STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :輸送（船舶）：{STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :輸送（航空機）：{STRING}
 STR_AP_CONTRACT_SPECIALIZED_TRAIN                               :列車で{STRING}を届ける
 STR_AP_CONTRACT_SPECIALIZED_ROAD                                :道路車両で{STRING}を届ける
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :船舶で{STRING}を届ける
@@ -5687,7 +5687,7 @@ STR_AP_CONTRACT_TRANSIT_HUB_ROAD                                :1年間に1つ�
 STR_AP_CONTRACT_TRANSIT_HUB_SHIP                                :1年間に1つの駅へ船舶をこの回数停車させる
 STR_AP_CONTRACT_TRANSIT_HUB_AIRCRAFT                            :1年間に1つの駅へ航空機をこの回数停車させる
 STR_AP_CONTRACT_SILK_ROAD_NAME_TRAIN                            :シルクロード（列車）
-STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :シルクロード（道路車両）
+STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :シルクロード
 STR_AP_CONTRACT_SILK_ROAD_NAME_SHIP                             :シルクロード（船舶）
 STR_AP_CONTRACT_SILK_ROAD_NAME_AIRCRAFT                         :シルクロード（航空機）
 STR_AP_CONTRACT_SILK_ROAD_TRAIN                                 :1つの列車路線で1か月にこの額を稼ぐ。指令を共有する車両は合算されます

@@ -6069,10 +6069,10 @@ STR_AP_CONTRACT_SERVICE_FROM                                    :운송 의뢰 (
 STR_AP_CONTRACT_SERVICE_TO                                      :운송 의뢰 (배달): {STRING}
 STR_AP_CONTRACT_SERVICE_FROM_TEXT                               :다음 중 한 곳에서 실은 {STRING} 배달하기:
 STR_AP_CONTRACT_SERVICE_TO_TEXT                                 :다음 중 한 곳으로 {STRING} 배달하기:
-STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :전문 배송 (열차): {STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :전문 배송 (자동차): {STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :전문 배송 (선박): {STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :전문 배송 (항공기): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :배송 (열차): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :배송 (자동차): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :배송 (선박): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :배송 (항공기): {STRING}
 STR_AP_CONTRACT_SPECIALIZED_TRAIN                               :열차로 {STRING} 배달하기
 STR_AP_CONTRACT_SPECIALIZED_ROAD                                :자동차로 {STRING} 배달하기
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :선박으로 {STRING} 배달하기
@@ -6108,7 +6108,7 @@ STR_AP_CONTRACT_TRANSIT_HUB_ROAD                                :1년 안에 한
 STR_AP_CONTRACT_TRANSIT_HUB_SHIP                                :1년 안에 한 역에 선박을 이 횟수만큼 정차시키기
 STR_AP_CONTRACT_TRANSIT_HUB_AIRCRAFT                            :1년 안에 한 역에 항공기를 이 횟수만큼 정차시키기
 STR_AP_CONTRACT_SILK_ROAD_NAME_TRAIN                            :비단길 (열차)
-STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :비단길 (자동차)
+STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :비단길
 STR_AP_CONTRACT_SILK_ROAD_NAME_SHIP                             :비단길 (선박)
 STR_AP_CONTRACT_SILK_ROAD_NAME_AIRCRAFT                         :비단길 (항공기)
 STR_AP_CONTRACT_SILK_ROAD_TRAIN                                 :한 달 안에 열차 노선 하나로 이만큼 벌기. 경로를 공유하는 차량은 함께 집계됩니다

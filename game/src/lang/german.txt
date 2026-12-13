@@ -6069,10 +6069,10 @@ STR_AP_CONTRACT_SERVICE_FROM                                    :Dienstanfrage (
 STR_AP_CONTRACT_SERVICE_TO                                      :Dienstanfrage (Lieferung): {STRING}
 STR_AP_CONTRACT_SERVICE_FROM_TEXT                               :{STRING} liefern, abgeholt bei einem dieser Betriebe:
 STR_AP_CONTRACT_SERVICE_TO_TEXT                                 :{STRING} an einen dieser Betriebe liefern:
-STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :Speziallieferung (Züge): {STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :Speziallieferung (Straßenfahrzeuge): {STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :Speziallieferung (Schiffe): {STRING}
-STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :Speziallieferung (Flugzeuge): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_TRAIN                          :Lieferung (Züge): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_ROAD                           :Lieferung (Straßenfahrzeuge): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_SHIP                           :Lieferung (Schiffe): {STRING}
+STR_AP_CONTRACT_SPECIALIZED_NAME_AIRCRAFT                       :Lieferung (Flugzeuge): {STRING}
 STR_AP_CONTRACT_SPECIALIZED_TRAIN                               :{STRING} per Zug liefern
 STR_AP_CONTRACT_SPECIALIZED_ROAD                                :{STRING} per Straßenfahrzeug liefern
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :{STRING} per Schiff liefern
@@ -6108,7 +6108,7 @@ STR_AP_CONTRACT_TRANSIT_HUB_ROAD                                :Straßenfahrzeu
 STR_AP_CONTRACT_TRANSIT_HUB_SHIP                                :Schiffe innerhalb eines Jahres so oft an einer einzigen Station halten lassen
 STR_AP_CONTRACT_TRANSIT_HUB_AIRCRAFT                            :Flugzeuge innerhalb eines Jahres so oft an einer einzigen Station halten lassen
 STR_AP_CONTRACT_SILK_ROAD_NAME_TRAIN                            :Seidenstraße (Züge)
-STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :Seidenstraße (Straßenfahrzeuge)
+STR_AP_CONTRACT_SILK_ROAD_NAME_ROAD                             :Seidenstraße
 STR_AP_CONTRACT_SILK_ROAD_NAME_SHIP                             :Seidenstraße (Schiffe)
 STR_AP_CONTRACT_SILK_ROAD_NAME_AIRCRAFT                         :Seidenstraße (Flugzeuge)
 STR_AP_CONTRACT_SILK_ROAD_TRAIN                                 :So viel in einem Monat mit einer einzigen Zugstrecke einnehmen. Fahrzeuge mit geteilten Aufträgen zählen zusammen
