@@ -56,7 +56,7 @@ class StarCount(Range):
     display_name = "Star Count"
     range_start = 5
     range_end = 500
-    default = 50
+    default = 30
 
 
 class MaxActiveStars(Range):
@@ -377,7 +377,7 @@ class MonumentCost(Range):
     display_name = "Monument Cost"
     range_start = 100_000
     range_end = 20_000_000
-    default = 5_000_000
+    default = 4_000_000
 
 
 class ShopPriceMin(Range):
