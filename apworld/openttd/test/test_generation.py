@@ -63,10 +63,12 @@ class TestShopPriceRange(OpenTTDTestBase):
 
 
 class TestRandomGoal(OpenTTDTestBase):
-    options = {"monument_cost": "random-high", "goal_company_value": "random-low", "goal_town_population": "off",
-               "goal_vehicle_count": "random-middle", "goal_cargo_delivered": "off", "goal_yearly_profit": 500_000,
-               "goal_contract_tiers": "random-high", "goal_miniature_figurines": "random",
+    options = {"monument_cost": "random-high", "goal_cargo_types": "random-low", "goal_miniature_figurines": "random",
                "miniature_figurine_count": 40}
+
+
+class TestHardestGoal(OpenTTDTestBase):
+    options = {"goal_cargo_types": 30, "goal_miniature_figurines": 100}
 
 
 class TestRuins(OpenTTDTestBase):

@@ -6017,12 +6017,9 @@ STR_AP_CHAT_CAPTION                                             :[Archipelago] :
 STR_AP_CANNOT_BUY                                               :{WHITE}No se puede comprar este espacio de la tienda
 STR_AP_MONEY                                                    :{CURRENCY_LONG}
 STR_AP_NUMBER                                                   :{COMMA}
-STR_AP_GOAL_COMPANY_VALUE                                       :Valor de la empresa
-STR_AP_GOAL_TOWN_POPULATION                                     :Población de todas las ciudades
-STR_AP_GOAL_VEHICLES                                            :Vehículos en servicio
-STR_AP_GOAL_CARGO                                               :Carga entregada
-STR_AP_GOAL_YEARLY_PROFIT                                       :Beneficio del último año
 STR_AP_GOAL_CONTRACT_TIERS                                      :Niveles de contrato completados
+STR_AP_GOAL_FINAL_TIERS                                         :Terceros niveles de contrato completados
+STR_AP_GOAL_CARGO_TYPES                                         :Tipos de carga entregados
 STR_AP_GOAL_FIGURINES                                           :Figuritas de tren en miniatura encontradas
 STR_AP_MONUMENT_BUILT                                           :¡Se ha construido en {TOWN} el monumento a la Mejor empresa de transporte del mundo!
 STR_AP_MONUMENT_ACTION                                          :Construir el monumento a la Mejor empresa de transporte del mundo

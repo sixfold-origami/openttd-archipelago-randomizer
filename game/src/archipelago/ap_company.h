@@ -5,7 +5,7 @@
  * See the GNU General Public License for more details. You should have received a copy of the GNU General Public License along with OpenTTD. If not, see <https://www.gnu.org/licenses/old-licenses/gpl-2.0>.
  */
 
-/** @file ap_company.h The shop, the goal and the statistics it is measured by, and Death Link. */
+/** @file ap_company.h The shop, the goal and the deliveries it counts, and Death Link. */
 
 #ifndef ARCHIPELAGO_AP_COMPANY_H
 #define ARCHIPELAGO_AP_COMPANY_H
@@ -62,7 +62,7 @@ std::string ApBuyShopSlot(size_t index);
 struct ApGoalPart {
 	std::string name;
 	ApProgress progress;
-	bool is_money = false; ///< Whether the amounts are money rather than counts.
+	std::string details; ///< What has been counted so far, where that is worth listing.
 };
 
 std::vector<ApGoalPart> ApGoalProgress();

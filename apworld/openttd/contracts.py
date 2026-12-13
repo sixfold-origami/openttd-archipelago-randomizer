@@ -19,6 +19,8 @@ PICKS_PER_ROUND = 5
 TIERS_PER_CONTRACT = 3
 # Completed tiers, from any round, that open each further round.
 TIERS_PER_ROUND_OPENING = 10
+# The goal needs as many tiers as would open a round after the last, and one third tier for every so many of those.
+GOAL_TIERS_PER_FINAL_TIER = 6
 BACKUPS_PER_ROUND = 3
 # Offers per round that a map without big towns has no place for, which has to leave some backups for other trouble.
 MAX_BIG_TOWN_OFFERS = 2

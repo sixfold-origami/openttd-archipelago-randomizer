@@ -119,11 +119,8 @@ std::string ApParseSlotData(const std::string &text, ApSlotData &out)
 		}
 		data.ruins.max_active = ruins.at("max_active").get<int>();
 		const json &goal = j.at("goal");
-		data.goal.company_value = goal.at("company_value").get<int64_t>();
-		data.goal.town_population = goal.at("town_population").get<int64_t>();
-		data.goal.vehicle_count = goal.at("vehicle_count").get<int64_t>();
-		data.goal.cargo_delivered = goal.at("cargo_delivered").get<int64_t>();
-		data.goal.yearly_profit = goal.at("yearly_profit").get<int64_t>();
+		data.goal.final_tiers = goal.at("final_tiers").get<int64_t>();
+		data.goal.cargo_types = goal.at("cargo_types").get<int64_t>();
 		data.goal.contract_tiers = goal.at("contract_tiers").get<int64_t>();
 		data.goal.figurines = goal.value("figurines", int64_t{0});
 		data.goal.figurine_item = goal.value("figurine_item", int64_t{0});

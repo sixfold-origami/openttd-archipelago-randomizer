@@ -17,19 +17,6 @@
 #include <set>
 #include <string>
 
-/** What a delivery statistic is counted against. */
-enum class ApStatScope : uint8_t {
-	Total, ///< Everything the company delivered.
-};
-
-/** Running totals that the goal is measured against. */
-struct ApStats {
-	std::map<uint64_t, uint64_t> deliveries; ///< Keyed by #ApStatKey.
-};
-
-/** Build the key under which a delivery statistic is stored. */
-uint64_t ApStatKey(ApStatScope scope, uint32_t cargo_label, uint32_t id);
-
 /** What a scouted location holds, for showing in the shop. */
 struct ApScoutInfo {
 	std::string item_name;
@@ -114,7 +101,7 @@ struct ApGameState {
 	std::set<int64_t> hidden; ///< Contracts, by their first tier, and shop slots the player has hidden from the lists, by location.
 	int shop_slots_announced = -1; ///< Open shop slots the player has been told about, or -1 before the first count.
 	bool goal_reached = false;
-	ApStats stats;
+	std::set<uint32_t> delivered_cargoes; ///< Labels of every kind of cargo that has been delivered.
 	std::map<int64_t, ApScoutInfo> scouts; ///< Kept so the shop can be shown before the server answers.
 	ApTimedEffects timed;
 	std::vector<ApStar> stars; ///< Stars on the map right now.

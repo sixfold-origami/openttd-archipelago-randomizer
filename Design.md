@@ -61,7 +61,9 @@ All placement goes through AP's normal fill with real access rules. No `place_lo
   how things are right now (vehicles running, stations, towns served), which existing vehicles and stations count for.
 - **Shop**: slots open in even steps with completed tiers, and all are open when the last round opens.
 - **Stars**: star locations require `Progressive Star Visibility ≥ 1`.
-- **Victory**: requires the last round's share of unlocks, the goal's share of contract tiers, and the figurines.
+- **Victory**: the monument needs 10 contract tiers per round (as if to open one more round), a sixth as many third tiers,
+  `goal_cargo_types` kinds of cargo delivered, and optionally figurines. Logic also asks for the last round's share of
+  unlocks, so it can be paid for. Cargo that needs a bank is not counted on, as the map may not have one.
 
 ## Locations
 

@@ -1,6 +1,7 @@
 """Rules that encode specific design decisions."""
 
 from . import OpenTTDTestBase
+from ..rules import FINAL_TIER_DONE, TIER_DONE
 from ..vehicles import CLASS_ITEM_NAMES
 
 
@@ -99,7 +100,7 @@ class TestFillerWeights(OpenTTDTestBase):
 
 
 class TestFigurineGoal(OpenTTDTestBase):
-    options = {"goal_miniature_figurines": 60, "miniature_figurine_count": 20, "goal_contract_tiers": "off"}
+    options = {"goal_miniature_figurines": 60, "miniature_figurine_count": 20}
 
     def test_figurines_in_pool_and_needed(self) -> None:
         figurines = [i for i in self.multiworld.itempool if i.player == self.player and i.name == "Miniature Train Figurine"]
@@ -110,12 +111,44 @@ class TestFigurineGoal(OpenTTDTestBase):
         self.assertFalse(self.multiworld.get_location("Victory", self.player).can_reach(state))
 
 
-class TestGoalPercentages(OpenTTDTestBase):
-    options = {"goal_contract_tiers": 25, "goal_miniature_figurines": 100, "miniature_figurine_count": 10,
-               "goal_vehicle_count": "off"}
+class TestGoalAmounts(OpenTTDTestBase):
+    options = {"goal_cargo_types": 30, "goal_miniature_figurines": "off", "landscape": "temperate"}
 
-    def test_percentages_resolve(self) -> None:
-        goal = self.world.goal
-        self.assertEqual(goal["contract_tiers"], round(self.world.contract_tier_count() * 0.25))
-        self.assertEqual(goal["figurines"], 10)
-        self.assertEqual(goal["vehicle_count"], 0)
+    def test_amounts(self) -> None:
+        for rounds, final_tiers in ((1, 2), (2, 3), (3, 5), (4, 7), (5, 8)):
+            self.options = {**type(self).options, "contract_rounds": rounds}
+            self.world_setup()
+            goal = self.world.goal
+            self.assertEqual((goal["contract_tiers"], goal["final_tiers"]), (10 * rounds, final_tiers))
+            # Temperate has 11 cargoes, of which Valuables need a bank.
+            self.assertEqual(goal["cargo_types"], 10)
+            self.assertEqual((goal["figurines"], goal["figurine_count"]), (0, 0))
+
+
+class TestGoalLogic(OpenTTDTestBase):
+    options = {"landscape": "temperate", "starting_vehicle_type": "train"}
+
+    def test_every_part_is_needed(self) -> None:
+        victory = self.multiworld.get_location("Victory", self.player)
+        self.assertTrue(victory.can_reach(self.multiworld.get_all_state()))
+        for name, needed in ((TIER_DONE, 30), (FINAL_TIER_DONE, 5), ("Miniature Train Figurine", 15)):
+            state = self.multiworld.get_all_state()
+            state.prog_items[self.player][name] = needed - 1
+            self.assertFalse(victory.can_reach(state), name)
+            state.prog_items[self.player][name] = needed
+            self.assertTrue(victory.can_reach(state), name)
+
+    def test_cargo_types_are_needed(self) -> None:
+        """Six kinds by default, not counting the one that needs a bank."""
+        victory = self.multiworld.get_location("Victory", self.player)
+        state = self.multiworld.get_all_state()
+        permits = state.prog_items[self.player]
+        for name in self.world.cargo_items:
+            permits[name] = 0
+        for name in ("Passengers", "Mail", "Coal", "Wood", "Oil", "Valuables"):
+            permits[f"{name} Transportation Permit"] = 1
+        # Plenty of unlocks in total, so that only the sixth kind of cargo is missing.
+        permits[CLASS_ITEM_NAMES["train"]] = 20
+        self.assertFalse(victory.can_reach(state))
+        permits["Goods Transportation Permit"] = 1
+        self.assertTrue(victory.can_reach(state))

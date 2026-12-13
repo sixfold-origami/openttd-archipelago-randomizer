@@ -6017,12 +6017,9 @@ STR_AP_CHAT_CAPTION                                             :[Archipelago] :
 STR_AP_CANNOT_BUY                                               :{WHITE}Cannot buy this shop slot
 STR_AP_MONEY                                                    :{CURRENCY_LONG}
 STR_AP_NUMBER                                                   :{COMMA}
-STR_AP_GOAL_COMPANY_VALUE                                       :Company value
-STR_AP_GOAL_TOWN_POPULATION                                     :Population of all towns
-STR_AP_GOAL_VEHICLES                                            :Vehicles running
-STR_AP_GOAL_CARGO                                               :Cargo delivered
-STR_AP_GOAL_YEARLY_PROFIT                                       :Profit over the last year
 STR_AP_GOAL_CONTRACT_TIERS                                      :Contract tiers completed
+STR_AP_GOAL_FINAL_TIERS                                         :Third contract tiers completed
+STR_AP_GOAL_CARGO_TYPES                                         :Cargo types delivered
 STR_AP_GOAL_FIGURINES                                           :Miniature Train Figurines found
 STR_AP_MONUMENT_BUILT                                           :The Best Transport Company in the World monument was built in {TOWN}!
 STR_AP_MONUMENT_ACTION                                          :Build Best Transport Company in the World monument

@@ -103,6 +103,15 @@ int ApContractTiersDone()
 	return done;
 }
 
+int ApFinalTiersDone()
+{
+	int done = 0;
+	for (const ApContractRound &round : Data().rounds) {
+		for (const auto &tiers : round.locations) done += _ap_state.checked.contains(tiers.back());
+	}
+	return done;
+}
+
 int ApContractTiersTotal()
 {
 	int total = 0;

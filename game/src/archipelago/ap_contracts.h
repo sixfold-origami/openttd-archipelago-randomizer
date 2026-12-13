@@ -46,6 +46,9 @@ struct ApContractPlace {
 /** Contract tiers completed so far, in every round together. */
 int ApContractTiersDone();
 
+/** Contracts whose last tier is completed. */
+int ApFinalTiersDone();
+
 /** Contract tiers there are in the whole seed. */
 int ApContractTiersTotal();
 

@@ -17,11 +17,6 @@ using json = nlohmann::json;
 
 ApGameState _ap_state;
 
-uint64_t ApStatKey(ApStatScope scope, uint32_t cargo_label, uint32_t id)
-{
-	return (static_cast<uint64_t>(scope) << 56) | (static_cast<uint64_t>(cargo_label) << 24) | (id & 0xFFFFFF);
-}
-
 void ApResetState()
 {
 	_ap_state = ApGameState{};
@@ -30,12 +25,6 @@ void ApResetState()
 std::string ApStateToJson()
 {
 	if (!_ap_state.active) return {};
-
-	const ApStats &s = _ap_state.stats;
-	json stats = {
-		{"deliveries", json::array()},
-	};
-	for (const auto &[key, value] : s.deliveries) stats["deliveries"].push_back({key, value});
 
 	json item_counts = json::array();
 	for (const auto &[item, count] : _ap_state.item_counts) item_counts.push_back({item, count});
@@ -69,7 +58,7 @@ std::string ApStateToJson()
 		{"hidden", _ap_state.hidden},
 		{"shop_slots_announced", _ap_state.shop_slots_announced},
 		{"goal_reached", _ap_state.goal_reached},
-		{"stats", stats},
+		{"delivered_cargoes", _ap_state.delivered_cargoes},
 		{"scouts", scouts},
 		{"ruins", [] {
 			json ruins = json::array();
@@ -168,8 +157,7 @@ std::string ApStateFromJson(const std::string &text)
 			state.timed.recalled = t.value("recalled", std::vector<uint16_t>{});
 		}
 
-		const json &stats = j.at("stats");
-		for (const json &pair : stats.at("deliveries")) state.stats.deliveries[pair.at(0).get<uint64_t>()] = pair.at(1).get<uint64_t>();
+		state.delivered_cargoes = j.at("delivered_cargoes").get<std::set<uint32_t>>();
 		_ap_state = std::move(state);
 		return {};
 	} catch (const std::exception &e) {

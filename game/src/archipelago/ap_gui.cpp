@@ -852,8 +852,8 @@ struct ApWindow : Window {
 		for (const ApGoalPart &part : ApGoalProgress()) {
 			bool met = part.progress.current >= part.progress.target;
 			ApLine line = TextLine(part.name, met ? DoneColour() : TC_BLACK);
-			line.right = part.is_money ? FormatMoney(part.progress.current) + " / " + FormatMoney(part.progress.target)
-					: FormatNumber(part.progress.current) + " / " + FormatNumber(part.progress.target);
+			line.right = FormatNumber(part.progress.current) + " / " + FormatNumber(part.progress.target);
+			line.tooltip = part.details;
 			line.right_colour = met ? DoneColour() : TC_BLACK;
 			line.progress = Permille(part.progress.current, part.progress.target);
 			line.bar_colour = met ? COLOUR_GREEN : COLOUR_ORANGE;

@@ -10,18 +10,18 @@ from BaseClasses import Item, ItemClassification, Location, LocationProgressType
 from Options import OptionError
 from worlds.AutoWorld import WebWorld, World
 
-from .contracts import (PICKS_PER_ROUND, TIERS_PER_CONTRACT, TIERS_PER_ROUND_OPENING, Round, all_contracts,
-                        generate_rounds, max_towns_on_map)
+from .contracts import (GOAL_TIERS_PER_FINAL_TIER, PICKS_PER_ROUND, TIERS_PER_CONTRACT, TIERS_PER_ROUND_OPENING, Round,
+                        all_contracts, generate_rounds, max_towns_on_map)
 from .data import LANDSCAPES, VEHICLE_TYPES, Engine, data_name, load_climate
 from .infrastructure import InfraPlan
 from .items import (EFFECT_ITEMS, FIGURINE, FIGURINE_ITEM_ID, GAME_NAME, ITEM_NAME_GROUPS, ITEM_NAME_TO_ID, MONEY_ITEMS, STAR_VISIBILITY, STAR_VISIBILITY_LEVELS,
                     TRAP_ITEMS, UTILITY_ITEMS, EffectItem, OpenTTDItem, classification_of)
 from .locations import LOCATION_NAME_TO_ID, contract_location_name, ruin_location_name, shop_location_name, star_location_name
 from .options import OpenTTDOptions, option_groups
-from .rules import TIER_DONE, OpenTTDLogic, all_of, round_rule, tiers_done_rule, victory_rule
+from .rules import FINAL_TIER_DONE, TIER_DONE, OpenTTDLogic, all_of, round_rule, tiers_done_rule, victory_rule
 from .vehicles import VehicleUnlocks, build_vehicle_unlocks
 
-SLOT_DATA_VERSION = 5
+SLOT_DATA_VERSION = 6
 
 # Option value of StartingVehicleType mapped to a vehicle class; 0 ("any") picks at random.
 STARTING_VEHICLE_TYPES = {1: "train", 2: "road", 3: "aircraft", 4: "ship"}
@@ -88,6 +88,7 @@ class OpenTTDWorld(World):
     world_seed: int
     ruins: List[List[Tuple[str, int]]]
     goal: Dict[str, int]
+    goal_cargoes: List[str]
 
     def generate_early(self) -> None:
         landscape = LANDSCAPES[self.options.landscape.value]
@@ -268,20 +269,21 @@ class OpenTTDWorld(World):
         return full
 
     def _choose_goal(self) -> Dict[str, int]:
-        """The goal requirements for this seed, where 0 means a requirement is off, and the monument's cost."""
+        """What the goal asks for in this seed, where 0 figurines means none are needed, and the monument's cost."""
         o = self.options
-        goal = {
-            "company_value": o.goal_company_value.resolve(),
-            "town_population": o.goal_town_population.resolve(),
-            "vehicle_count": o.goal_vehicle_count.resolve(),
-            "cargo_delivered": o.goal_cargo_delivered.resolve(),
-            "yearly_profit": o.goal_yearly_profit.resolve(),
-            "contract_tiers": o.goal_contract_tiers.resolve(self.contract_tier_count()),
-            "figurines": o.goal_miniature_figurines.resolve(o.miniature_figurine_count.value),
+        # A new map may not have the banks that some cargo needs, so the goal does not count on it.
+        self.goal_cargoes = sorted(label for label in self.logic.deliverable_cargoes if not self.logic.needs_big_town(label))
+        tiers = len(self.rounds) * TIERS_PER_ROUND_OPENING
+        figurine_count = o.miniature_figurine_count.value if o.goal_miniature_figurines.value > 0 else 0
+        figurines = max(1, round(figurine_count * o.goal_miniature_figurines.value / 100)) if figurine_count > 0 else 0
+        return {
+            "contract_tiers": tiers,
+            "final_tiers": round(tiers / GOAL_TIERS_PER_FINAL_TIER),
+            "cargo_types": min(o.goal_cargo_types.value, len(self.goal_cargoes)),
+            "figurines": figurines,
+            "figurine_count": figurine_count,
             "monument_cost": o.monument_cost.value,
         }
-        goal["figurine_count"] = o.miniature_figurine_count.value if goal["figurines"] > 0 else 0
-        return goal
 
     def create_regions(self) -> None:
         menu = Region("Menu", self.player, self.multiworld)
@@ -300,7 +302,10 @@ class OpenTTDWorld(World):
                     menu.locations.append(location)
 
                     # Twin events let other rules count completed tiers and tell which ones are done.
-                    for event_name, item_name in ((f"{name} Completed", f"{name} Completed"), (f"{name} Counted", TIER_DONE)):
+                    events = [(f"{name} Completed", f"{name} Completed"), (f"{name} Counted", TIER_DONE)]
+                    if tier == TIERS_PER_CONTRACT:
+                        events.append((f"{name} Finished", FINAL_TIER_DONE))
+                    for event_name, item_name in events:
                         event = OpenTTDLocation(self.player, event_name, None, menu)
                         event.access_rule = location.access_rule
                         event.place_locked_item(self._create_event(item_name))

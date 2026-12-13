@@ -5596,12 +5596,9 @@ STR_AP_CHAT_CAPTION                                             :[Archipelago] :
 STR_AP_CANNOT_BUY                                               :{WHITE}このショップ枠は購入できません
 STR_AP_MONEY                                                    :{CURRENCY_LONG}
 STR_AP_NUMBER                                                   :{COMMA}
-STR_AP_GOAL_COMPANY_VALUE                                       :総資産
-STR_AP_GOAL_TOWN_POPULATION                                     :全町の人口
-STR_AP_GOAL_VEHICLES                                            :運行中の車両
-STR_AP_GOAL_CARGO                                               :輸送した貨物
-STR_AP_GOAL_YEARLY_PROFIT                                       :直近1年間の利益
 STR_AP_GOAL_CONTRACT_TIERS                                      :達成した契約の段階
+STR_AP_GOAL_FINAL_TIERS                                         :達成した契約の第3段階
+STR_AP_GOAL_CARGO_TYPES                                         :届けた貨物の種類
 STR_AP_GOAL_FIGURINES                                           :見つけたミニチュア列車フィギュア
 STR_AP_MONUMENT_BUILT                                           :{TOWN}に「世界最高の輸送会社」記念碑が建てられました！
 STR_AP_MONUMENT_ACTION                                          :「世界最高の輸送会社」記念碑を建てる

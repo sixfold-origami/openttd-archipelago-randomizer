@@ -11,7 +11,8 @@ class ContractRounds(Range):
     """How many rounds of contracts there are, which sets how long the game is.
 
     Each round offers 15 contracts, of which you accept 5. A contract has 3 tiers, and every tier is a check. The
-    next round opens for every 10 tiers you complete, from any round."""
+    next round opens for every 10 tiers you complete, from any round. The goal takes 10 tiers for every round there
+    is, and a sixth as many third tiers."""
     display_name = "Contract Rounds"
     range_start = 1
     range_end = 5
@@ -339,80 +340,26 @@ class StartingVehiclePacks(Range):
     default     = 1
 
 
-class GoalAmount(NamedRange):
-    """An amount the goal asks for, or off.
+class GoalCargoTypes(Range):
+    """How many different kinds of cargo you must have delivered before you can build the monument.
 
-    With `percent` set, the value is a percentage of a total that the world supplies, such as the number of
-    contract tiers."""
-    special_range_names = {"off": 0}
+    Any amount of a cargo counts. The number is lowered when the climate has fewer kinds of cargo that you can be
+    sure to deliver, which leaves out cargo that needs a bank."""
+    display_name = "Goal: Cargo Types"
     range_start = 1
-    percent = False
-
-    def resolve(self, total: int = 0) -> int:
-        """The amount for this seed; 0 means the requirement is off."""
-        if self.value > 0 and self.percent:
-            return max(1, round(total * self.value / 100))
-        return self.value
+    range_end = 30
+    default = 6
 
 
-class GoalCompanyValue(GoalAmount):
-    """The company value, in pounds, you must have when you build the monument. Off removes this requirement."""
-    display_name = "Goal: Company Value"
-    range_start = 1_000_000
-    range_end = 50_000_000
-    default = 10_000_000
-
-
-class GoalTownPopulation(GoalAmount):
-    """The total population of all towns on the map when you build the monument.
-
-    The game lowers it to 10,000 per town on the map, so a small map can still reach it."""
-    display_name = "Goal: Town Population"
-    range_start = 10_000
-    range_end = 500_000
-    default = 150_000
-
-
-class GoalVehicleCount(GoalAmount):
-    """How many vehicles you must have running when you build the monument."""
-    display_name = "Goal: Vehicle Count"
-    range_start = 10
-    range_end = 280
-    default = 120
-
-
-class GoalCargoDelivered(GoalAmount):
-    """How many units of cargo you must have delivered in total before you build the monument."""
-    display_name = "Goal: Cargo Delivered"
-    range_start = 100_000
-    range_end = 20_000_000
-    default = 6_000_000
-
-
-class GoalYearlyProfit(GoalAmount):
-    """The profit, in pounds, you must have made over the last four quarters when you build the monument."""
-    display_name = "Goal: Yearly Profit"
-    range_start = 100_000
-    range_end = 30_000_000
-    default = 10_000_000
-
-
-class GoalContractTiers(GoalAmount):
-    """The percentage of all contract tiers you must complete before you can build the monument."""
-    display_name = "Goal: Contract Tiers Completed Percentage"
-    range_end = 100
-    default = 60
-    percent = True
-
-
-class GoalMiniatureFigurines(GoalAmount):
+class GoalMiniatureFigurines(NamedRange):
     """The percentage of the Miniature Train Figurines you must find before you can build the monument.
 
-    Figurines do nothing else, and are spread throughout the multiworld."""
+    Figurines do nothing else, and are spread throughout the multiworld. Off removes them from the game."""
     display_name = "Goal: Miniature Train Figurines Percentage"
+    special_range_names = {"off": 0}
+    range_start = 1
     range_end = 100
     default = 50
-    percent = True
 
 
 class MiniatureFigurineCount(Range):
@@ -881,12 +828,7 @@ class OpenTTDOptions(PerGameCommonOptions):
     starting_cargo_type: StartingCargoType
     starting_vehicle_packs: StartingVehiclePacks
     monument_cost: MonumentCost
-    goal_company_value: GoalCompanyValue
-    goal_town_population: GoalTownPopulation
-    goal_vehicle_count: GoalVehicleCount
-    goal_cargo_delivered: GoalCargoDelivered
-    goal_yearly_profit: GoalYearlyProfit
-    goal_contract_tiers: GoalContractTiers
+    goal_cargo_types: GoalCargoTypes
     goal_miniature_figurines: GoalMiniatureFigurines
     miniature_figurine_count: MiniatureFigurineCount
     shop_price_min: ShopPriceMin
@@ -943,8 +885,7 @@ option_groups = [
         StartingVehicleType, StartingCargoType, StartingVehiclePacks, StartingCashBonus,
     ]),
     OptionGroup("Goal", [
-        MonumentCost, GoalCompanyValue, GoalTownPopulation, GoalVehicleCount, GoalCargoDelivered, GoalYearlyProfit,
-        GoalContractTiers, GoalMiniatureFigurines, MiniatureFigurineCount,
+        MonumentCost, GoalCargoTypes, GoalMiniatureFigurines, MiniatureFigurineCount,
     ]),
     OptionGroup("Items", [FillerWeights, HighDemandMonths, HighDemandPaymentPercent, IndustryBoostMonths]),
     OptionGroup("Infrastructure", [

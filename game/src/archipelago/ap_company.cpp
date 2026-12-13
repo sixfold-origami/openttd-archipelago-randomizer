@@ -5,7 +5,7 @@
  * See the GNU General Public License for more details. You should have received a copy of the GNU General Public License along with OpenTTD. If not, see <https://www.gnu.org/licenses/old-licenses/gpl-2.0>.
  */
 
-/** @file ap_company.cpp The shop, the goal and the statistics it is measured by, and Death Link. */
+/** @file ap_company.cpp The shop, the goal and the deliveries it counts, and Death Link. */
 
 #include "../stdafx.h"
 #include "ap_company.h"
@@ -35,20 +35,15 @@ bool BuildMonumentForArchipelago(Town *t, CompanyID company);
 
 #include "../safeguards.h"
 
-static void AddStat(ApStatScope scope, uint32_t label, uint32_t id, uint amount)
-{
-	_ap_state.stats.deliveries[ApStatKey(scope, label, id)] += amount;
-}
-
 /* -------------------------------------------------------------------------------- */
-/* Statistics                                                                        */
+/* Deliveries                                                                        */
 /* -------------------------------------------------------------------------------- */
 
 void ApOnCargoDelivered(CompanyID company, CargoType cargo, uint amount, const Station *st, Source source, VehicleType vehicle_type)
 {
 	if (!ApIsActive() || company != _local_company || amount == 0) return;
 
-	AddStat(ApStatScope::Total, CargoSpec::Get(cargo)->label.base(), 0, amount);
+	_ap_state.delivered_cargoes.insert(CargoSpec::Get(cargo)->label.base());
 	ApContractsOnDelivery(cargo, amount, source, vehicle_type);
 	ApOnRuinDelivery(cargo, amount, st);
 }
@@ -59,18 +54,6 @@ void ApOnCargoDeliveredToIndustry(CompanyID company, CargoType cargo, uint amoun
 	ApContractsOnIndustryDelivery(cargo, amount, industry);
 }
 
-static int CountRunningVehicles(VehicleType type = VEH_INVALID)
-{
-	int count = 0;
-	for (const Vehicle *v : Vehicle::Iterate()) {
-		if (v->owner != _local_company || !v->IsPrimaryVehicle()) continue;
-		if (type != VEH_INVALID && v->type != type) continue;
-		if (v->vehstatus.Any({VehState::Crashed, VehState::Stopped})) continue;
-		count++;
-	}
-	return count;
-}
-
 /* -------------------------------------------------------------------------------- */
 /* Goal                                                                              */
 /* -------------------------------------------------------------------------------- */
@@ -78,35 +61,16 @@ static int CountRunningVehicles(VehicleType type = VEH_INVALID)
 std::vector<ApGoalPart> ApGoalProgress()
 {
 	const ApGoal &goal = _ap_state.slot_data.goal;
-	const Company *c = Company::GetIfValid(_local_company);
-
-	int64_t population = 0;
-	int towns = 0;
-	for (const Town *t : Town::Iterate()) {
-		population += t->cache.population;
-		towns++;
-	}
-	/* A small map cannot hold a big map's population, so the target is capped by the towns that exist. */
-	int64_t population_target = std::min<int64_t>(goal.town_population, std::max(1, towns) * 10000);
-
-	uint64_t delivered = 0;
-	for (const auto &[key, amount] : _ap_state.stats.deliveries) {
-		if ((key >> 56) == static_cast<uint64_t>(ApStatScope::Total)) delivered += amount;
-	}
-
-	int64_t yearly_profit = 0;
-	if (c != nullptr) {
-		for (size_t i = 0; i < 4 && i < c->num_valid_stat_ent; i++) yearly_profit += (c->old_economy[i].income + c->old_economy[i].expenses).base();
+	std::string cargoes;
+	for (const CargoSpec *cs : CargoSpec::Iterate()) {
+		if (_ap_state.delivered_cargoes.contains(cs->label.base())) cargoes += (cargoes.empty() ? "" : ", ") + GetString(cs->name);
 	}
 
 	std::vector<ApGoalPart> parts = {
-		{GetString(STR_AP_GOAL_COMPANY_VALUE), {c == nullptr ? 0 : CalculateCompanyValue(c).base(), goal.company_value}, true},
-		{GetString(STR_AP_GOAL_TOWN_POPULATION), {population, goal.town_population == 0 ? 0 : population_target}, false},
-		{GetString(STR_AP_GOAL_VEHICLES), {CountRunningVehicles(), goal.vehicle_count}, false},
-		{GetString(STR_AP_GOAL_CARGO), {static_cast<int64_t>(delivered), goal.cargo_delivered}, false},
-		{GetString(STR_AP_GOAL_YEARLY_PROFIT), {yearly_profit, goal.yearly_profit}, true},
-		{GetString(STR_AP_GOAL_CONTRACT_TIERS), {ApContractTiersDone(), goal.contract_tiers}, false},
-		{GetString(STR_AP_GOAL_FIGURINES), {goal.figurine_item == 0 ? 0 : ApItemCount(goal.figurine_item), goal.figurines}, false},
+		{GetString(STR_AP_GOAL_CONTRACT_TIERS), {ApContractTiersDone(), goal.contract_tiers}, {}},
+		{GetString(STR_AP_GOAL_FINAL_TIERS), {ApFinalTiersDone(), goal.final_tiers}, {}},
+		{GetString(STR_AP_GOAL_CARGO_TYPES), {static_cast<int64_t>(_ap_state.delivered_cargoes.size()), goal.cargo_types}, cargoes},
+		{GetString(STR_AP_GOAL_FIGURINES), {goal.figurine_item == 0 ? 0 : ApItemCount(goal.figurine_item), goal.figurines}, {}},
 	};
 	/* A target of 0 means the requirement is turned off. */
 	std::erase_if(parts, [](const ApGoalPart &part) { return part.progress.target <= 0; });

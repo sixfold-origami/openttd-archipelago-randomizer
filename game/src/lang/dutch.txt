@@ -6016,12 +6016,9 @@ STR_AP_CHAT_CAPTION                                             :[Archipelago] :
 STR_AP_CANNOT_BUY                                               :{WHITE}Deze winkelplek kan niet gekocht worden
 STR_AP_MONEY                                                    :{CURRENCY_LONG}
 STR_AP_NUMBER                                                   :{COMMA}
-STR_AP_GOAL_COMPANY_VALUE                                       :Bedrijfswaarde
-STR_AP_GOAL_TOWN_POPULATION                                     :Inwoners van alle plaatsen
-STR_AP_GOAL_VEHICLES                                            :Voertuigen in bedrijf
-STR_AP_GOAL_CARGO                                               :Afgeleverde vracht
-STR_AP_GOAL_YEARLY_PROFIT                                       :Winst over het afgelopen jaar
 STR_AP_GOAL_CONTRACT_TIERS                                      :Voltooide contractniveaus
+STR_AP_GOAL_FINAL_TIERS                                         :Voltooide derde contractniveaus
+STR_AP_GOAL_CARGO_TYPES                                         :Afgeleverde vrachtsoorten
 STR_AP_GOAL_FIGURINES                                           :Gevonden miniatuurtreinfiguurtjes
 STR_AP_MONUMENT_BUILT                                           :Het monument voor het beste transportbedrijf ter wereld is gebouwd in {TOWN}!
 STR_AP_MONUMENT_ACTION                                          :Monument voor het beste transportbedrijf ter wereld bouwen

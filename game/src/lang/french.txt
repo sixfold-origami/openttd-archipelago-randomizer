@@ -6017,12 +6017,9 @@ STR_AP_CHAT_CAPTION                                             :[Archipelago] :
 STR_AP_CANNOT_BUY                                               :{WHITE}Impossible d'acheter cet emplacement
 STR_AP_MONEY                                                    :{CURRENCY_LONG}
 STR_AP_NUMBER                                                   :{COMMA}
-STR_AP_GOAL_COMPANY_VALUE                                       :Valeur de la compagnie
-STR_AP_GOAL_TOWN_POPULATION                                     :Population de toutes les villes
-STR_AP_GOAL_VEHICLES                                            :Véhicules en service
-STR_AP_GOAL_CARGO                                               :Fret livré
-STR_AP_GOAL_YEARLY_PROFIT                                       :Bénéfice sur la dernière année
 STR_AP_GOAL_CONTRACT_TIERS                                      :Paliers de contrat terminés
+STR_AP_GOAL_FINAL_TIERS                                         :Troisièmes paliers de contrat terminés
+STR_AP_GOAL_CARGO_TYPES                                         :Types de marchandises livrés
 STR_AP_GOAL_FIGURINES                                           :Figurines de train miniatures trouvées
 STR_AP_MONUMENT_BUILT                                           :Le monument de la Meilleure compagnie de transport du monde a été construit à {TOWN}{NBSP}!
 STR_AP_MONUMENT_ACTION                                          :Construire le monument de la Meilleure compagnie de transport du monde

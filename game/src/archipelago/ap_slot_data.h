@@ -68,12 +68,9 @@ struct ApShopSlot {
 
 /** Targets that must all be met at once before the monument that wins the game can be built; 0 turns one off. */
 struct ApGoal {
-	int64_t company_value = 0;
-	int64_t town_population = 0;
-	int64_t vehicle_count = 0;
-	int64_t cargo_delivered = 0;
-	int64_t yearly_profit = 0;
-	int64_t contract_tiers = 0;
+	int64_t contract_tiers = 0; ///< Contract tiers that must be completed, whichever they are.
+	int64_t final_tiers = 0; ///< Contracts whose last tier must be completed.
+	int64_t cargo_types = 0; ///< Kinds of cargo that must have been delivered.
 	int64_t figurines = 0; ///< Miniature Train Figurines that must have been found.
 	int64_t figurine_item = 0;
 	int64_t monument_cost = 0;
@@ -141,7 +138,7 @@ struct ApSlotData {
 };
 
 /** The slot data version this build understands. */
-static constexpr int AP_SLOT_DATA_VERSION = 5;
+static constexpr int AP_SLOT_DATA_VERSION = 6;
 
 /**
  * Parse slot data as sent by the server.

@@ -6457,12 +6457,9 @@ STR_AP_CHAT_CAPTION                                             :[Archipelago] :
 STR_AP_CANNOT_BUY                                               :{WHITE}Nie można kupić tego miejsca w sklepie
 STR_AP_MONEY                                                    :{CURRENCY_LONG}
 STR_AP_NUMBER                                                   :{COMMA}
-STR_AP_GOAL_COMPANY_VALUE                                       :Wartość firmy
-STR_AP_GOAL_TOWN_POPULATION                                     :Ludność wszystkich miast
-STR_AP_GOAL_VEHICLES                                            :Pojazdy w ruchu
-STR_AP_GOAL_CARGO                                               :Dostarczone ładunki
-STR_AP_GOAL_YEARLY_PROFIT                                       :Zysk z ostatniego roku
 STR_AP_GOAL_CONTRACT_TIERS                                      :Ukończone poziomy kontraktów
+STR_AP_GOAL_FINAL_TIERS                                         :Ukończone trzecie poziomy kontraktów
+STR_AP_GOAL_CARGO_TYPES                                         :Dostarczone rodzaje ładunków
 STR_AP_GOAL_FIGURINES                                           :Znalezione miniaturowe figurki pociągów
 STR_AP_MONUMENT_BUILT                                           :Pomnik Najlepszej Firmy Transportowej Świata stanął w mieście {TOWN}!
 STR_AP_MONUMENT_ACTION                                          :Zbuduj pomnik Najlepszej Firmy Transportowej Świata

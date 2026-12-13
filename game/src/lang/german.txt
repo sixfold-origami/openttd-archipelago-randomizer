@@ -6017,12 +6017,9 @@ STR_AP_CHAT_CAPTION                                             :[Archipelago] :
 STR_AP_CANNOT_BUY                                               :{WHITE}Dieser Ladenplatz kann nicht gekauft werden
 STR_AP_MONEY                                                    :{CURRENCY_LONG}
 STR_AP_NUMBER                                                   :{COMMA}
-STR_AP_GOAL_COMPANY_VALUE                                       :Firmenwert
-STR_AP_GOAL_TOWN_POPULATION                                     :Einwohner aller Städte
-STR_AP_GOAL_VEHICLES                                            :Fahrzeuge in Betrieb
-STR_AP_GOAL_CARGO                                               :Gelieferte Fracht
-STR_AP_GOAL_YEARLY_PROFIT                                       :Gewinn im letzten Jahr
 STR_AP_GOAL_CONTRACT_TIERS                                      :Erledigte Auftragsstufen
+STR_AP_GOAL_FINAL_TIERS                                         :Erledigte dritte Auftragsstufen
+STR_AP_GOAL_CARGO_TYPES                                         :Gelieferte Frachtarten
 STR_AP_GOAL_FIGURINES                                           :Gefundene Miniatur-Zugfiguren
 STR_AP_MONUMENT_BUILT                                           :Das Denkmal für das beste Transportunternehmen der Welt wurde in {TOWN} errichtet!
 STR_AP_MONUMENT_ACTION                                          :Denkmal für das beste Transportunternehmen der Welt bauen

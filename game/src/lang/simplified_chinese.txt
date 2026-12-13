@@ -6016,12 +6016,9 @@ STR_AP_CHAT_CAPTION                                             :[Archipelago] :
 STR_AP_CANNOT_BUY                                               :{WHITE}无法购买此商店格子
 STR_AP_MONEY                                                    :{CURRENCY_LONG}
 STR_AP_NUMBER                                                   :{COMMA}
-STR_AP_GOAL_COMPANY_VALUE                                       :公司市值
-STR_AP_GOAL_TOWN_POPULATION                                     :所有城镇的人口
-STR_AP_GOAL_VEHICLES                                            :运营中的载具
-STR_AP_GOAL_CARGO                                               :已运送货物
-STR_AP_GOAL_YEARLY_PROFIT                                       :过去一年的利润
 STR_AP_GOAL_CONTRACT_TIERS                                      :已完成的合同等级
+STR_AP_GOAL_FINAL_TIERS                                         :已完成的第三级合同
+STR_AP_GOAL_CARGO_TYPES                                         :已运送的货物种类
 STR_AP_GOAL_FIGURINES                                           :已找到的迷你火车手办
 STR_AP_MONUMENT_BUILT                                           :“世界最佳运输公司”纪念碑已在{TOWN}落成！
 STR_AP_MONUMENT_ACTION                                          :建造“世界最佳运输公司”纪念碑

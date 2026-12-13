@@ -27,6 +27,8 @@ BIG_TOWN_INDUSTRIES = frozenset({"Bank"})
 
 # The event item for every completed contract tier.
 TIER_DONE = "Contract Tier Completed"
+# The event item for every contract whose last tier is completed.
+FINAL_TIER_DONE = "Third Contract Tier Completed"
 
 
 def _merge(*parts: Dict[str, int]) -> Dict[str, int]:
@@ -292,9 +294,17 @@ def figurine_rule(player: int, count: int) -> Optional[Rule]:
     return lambda state: state.has(FIGURINE, player, count)
 
 
+def cargo_types_rule(logic: OpenTTDLogic, labels: Sequence[str], count: int) -> Rule:
+    """At least `count` of the cargoes must be deliverable."""
+    rules = [logic.alternatives_rule(logic.deliver_alternatives(label)) for label in labels]
+    return lambda state: sum(rule(state) for rule in rules) >= count
+
+
 def victory_rule(world: "OpenTTDWorld") -> Rule:
     return all_of(
         unlocks_rule(world, len(world.rounds) - 1),
         tiers_done_rule(world.player, world.goal["contract_tiers"]),
+        lambda state: state.has(FINAL_TIER_DONE, world.player, world.goal["final_tiers"]),
+        cargo_types_rule(world.logic, world.goal_cargoes, world.goal["cargo_types"]),
         figurine_rule(world.player, world.goal["figurines"]),
     )
