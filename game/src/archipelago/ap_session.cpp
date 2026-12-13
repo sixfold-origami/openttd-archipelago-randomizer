@@ -54,6 +54,7 @@ struct ApPendingGame {
 	std::string slot_data_json;
 	ApSlotData slot_data;
 	bool create = false; ///< Create a new world rather than load the saved one.
+	std::set<int64_t> checked; ///< Locations the server says are completed already, for example from another computer.
 };
 
 static ApConnectionSettings _ap_settings;
@@ -263,6 +264,8 @@ static void SyncWithServer()
 
 void ApOnStartGame()
 {
+	std::set<int64_t> checked;
+	if (_ap_pending.has_value()) checked = std::move(_ap_pending->checked);
 	if (_ap_pending.has_value() && _ap_pending->create && _game_mode == GM_NORMAL) {
 		ApPendingGame pending = std::move(*_ap_pending);
 		_ap_pending.reset();
@@ -280,6 +283,7 @@ void ApOnStartGame()
 
 	if (!ApIsActive()) return;
 
+	if (ApIsLinkedToGame()) _ap_state.checked.insert(checked.begin(), checked.end());
 	ApEnforceGameSettings();
 	ApRefreshEngineAvailability();
 	if (_ap_slot_connected && !ApIsLinkedToGame()) {
@@ -344,6 +348,7 @@ static void OnSlotConnected(const std::string &slot_data_json, const std::set<in
 		_ap_state.checked.insert(checked.begin(), checked.end());
 		SyncWithServer();
 	} else {
+		pending.checked = checked;
 		StartSlotGame(std::move(pending));
 	}
 	ApInvalidateWindows();
