@@ -32,7 +32,9 @@ STAR_LOOKS = [
     ((252, 60, 252), (176, 32, 176)), # Level 2: bright magenta with a darker edge.
 ]
 STAR_VARIANTS = [(10, 4, 0.0, False), (9, 4, 18.0, False), (8, 3, -10.0, True)]  # outer, inner, rotation, sparkles
-STAR_CENTRE = (31, 18)
+# Per look: how much bigger than the first one it is, and the centre on the tile that leaves room for it.
+STAR_SCALES = [1, 1, 2]
+STAR_CENTRES = [(31, 18), (31, 18), (31, 16)]
 SPARKLES = [(-14, -4), (14, -2), (-12, 6), (13, 7), (0, -12), (-6, -10), (7, -9), (-3, 10), (5, 10)]
 
 ZOOMS = [("ZOOM_LEVEL_NORMAL", 1), ("ZOOM_LEVEL_IN_2X", 2), ("ZOOM_LEVEL_IN_4X", 4)]
@@ -68,8 +70,8 @@ def nearest(palette, rgb):
     return min(candidates, key=lambda i: sum((a - b) ** 2 for a, b in zip(palette[i], rgb)))
 
 
-def star_points(outer, inner, rotation):
-    cx, cy = STAR_CENTRE
+def star_points(centre, outer, inner, rotation):
+    cx, cy = centre
     points = []
     for k in range(10):
         radius = outer if k % 2 == 0 else inner
@@ -83,6 +85,7 @@ def draw_star(palette, look, variant) -> Image.Image:
     from PIL import ImageDraw
     fill_rgb, edge_rgb = STAR_LOOKS[look]
     outer, inner, rotation, sparkles = STAR_VARIANTS[variant]
+    scale, (cx, cy) = STAR_SCALES[look], STAR_CENTRES[look]
     image = Image.new("P", (TILE_W, TILE_H), 0)
     flat = []
     for colour in palette:
@@ -91,11 +94,11 @@ def draw_star(palette, look, variant) -> Image.Image:
     draw = ImageDraw.Draw(image)
     edge = nearest(palette, edge_rgb)
     fill = nearest(palette, fill_rgb) if fill_rgb is not None else None
-    draw.polygon(star_points(outer, inner, rotation), fill=fill, outline=edge)
+    draw.polygon(star_points((cx, cy), outer * scale, inner * scale, rotation), fill=fill, outline=edge)
     if sparkles:
-        cx, cy = STAR_CENTRE
         for dx, dy in SPARKLES:
-            image.putpixel((cx + dx, cy + dy // 2 + (dy > 0)), fill if fill is not None else edge)
+            x, y = cx + dx * scale, cy + (dy // 2 + (dy > 0)) * scale
+            draw.rectangle([x, y, x + scale - 1, y + scale - 1], fill=fill if fill is not None else edge)
     return image
 
 
