@@ -34,6 +34,17 @@
 	- Slowly grows over time
 - Through the Wood: Have a road vehicle travel at least X km through a tunnel or over a bridge
 	- Slowly grows over time
+- Smooth Brained: Have a train make a delivery without going through a single signal
+	- Scale with amount delivered
+- Puddle Hopper: Make a large number of short distance flights
+	- The distance here should be somewhere around the average distance between adjacent towns
+	- The idea is that you can set up two airports in most pairs of adjacent towns on the map and it will work
+	- Scale with total number of flights done. This number can be kinda high tbh.
+- Across the Lake: Make a large number of short boat trips
+	- Basically same design as Puddle Hopper
+	- Probably need the distance to be a bit longer to make this possible
+- Rainbow: Have a trip where the cargo transfers between each class of transportation at least once (rail, road, sea, air)
+	- Scale with amount delivered this way
 
 ## Make money lmao
 
@@ -60,6 +71,10 @@
 	- Tier 1 should be achievable with a single campaign of any size
 	- Tier 2 is a few campaigns of medium or bigger
 	- Teir 3 is a handful of big campaigns on top of that
+- Nepotism: Build a statue of the company owner in towns
+	- Tier 1: 1 town
+	- Tier 2: 50% of towns
+	- Tier 3: 100% of towns
 
 ## Other
 
@@ -76,4 +91,8 @@
 	- For trains, the tracks must be adjacent
 - Footgun: Fund road resurfacing in a town/city where you have at least one bus or truck station
 - Bucket Brigade: Transfer at least X total cargo to a station
-	- This uses the "transfer" drop off option 
+	- This uses the "transfer" drop off option
+- Hot Potato: Have a journey with at least 6 transfers
+	- Scale with the amount of cargo that goes through the route
+- Coast to Coast: Make a delivery that's a distance of at least 80% of the side length of the map away from its origin
+	- Scale with amount of cargo delivered at this distance
