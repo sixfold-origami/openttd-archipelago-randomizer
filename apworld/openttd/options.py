@@ -321,8 +321,7 @@ class StartingVehicleType(Choice):
 class StartingCargoType(TextChoice):
     """Which cargo your starting vehicles carry, by its name as it appears in game, such as Coal.
 
-    Random picks one, preferring passengers when they are about as cheap to start with as anything else. The
-    cargo must be produced without other cargo, so goods and the like cannot be chosen. You start with
+    Random picks any cargo that suits your starting vehicles. The cargo must be produced without other cargo, so goods and the like cannot be chosen. You start with
     this cargo's item."""
     display_name = "Starting Cargo Type"
     option_random_cargo = 0

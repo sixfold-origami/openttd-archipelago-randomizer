@@ -32,9 +32,6 @@ MONEY_ITEM_MAX_SHARE = 0.5
 # Units of each cargo a ruin asks for, before rounding.
 RUIN_AMOUNT_RANGE = (300, 2_000)
 
-# Starting passenger service is preferred, unless it costs more than this many extra items compared to any cargo.
-STARTING_PASSENGER_MAX_EXTRA_COST = 1
-
 # Options that the game applies to its settings when it creates the world; the keys are the option names.
 WORLD_SETTING_OPTIONS = (
     "start_year", "map_size_x", "map_size_y", "landscape", "land_generator", "terrain_type", "sea_level", "rivers",
@@ -136,7 +133,7 @@ class OpenTTDWorld(World):
         o = self.options
         max_towns = max_towns_on_map(o.map_size_x.map_bits, o.map_size_y.map_bits, o.number_towns.value)
         contracts = all_contracts(self.logic, max_towns, fund_roads=bool(o.fund_roads.value),
-                                  industries=o.industry_density.value != o.industry_density.option_fund_only)
+                                  industries=self._map_has_industries())
         unlocks = Counter(self.unlocks.item_counts())
         unlocks.update(self.cargo_items)
         unlocks.update({name: count for name, count in self.infra.counts.items()
@@ -172,15 +169,20 @@ class OpenTTDWorld(World):
                               "because it is only made from other cargo or nothing can carry it")
         return label
 
+    def _map_has_industries(self) -> bool:
+        """Whether the map starts with industries, rather than only with those the player pays for."""
+        return self.options.industry_density.value != self.options.industry_density.option_fund_only
+
     def _choose_starting_items(self) -> List[str]:
-        """Pick items that give the player `starting_vehicle_packs` vehicle packs, preferring passenger service."""
+        """Pick items that give the player `starting_vehicle_packs` vehicle packs and something to carry."""
         owned: Counter = Counter()
         chosen: List[str] = []
         fixed_type = STARTING_VEHICLE_TYPES.get(self.options.starting_vehicle_type.value)
         climate = self.logic.climate
         cargo = self.starting_cargo
+        industries = self._map_has_industries()
         if cargo is None:
-            usable_types = [t for t in VEHICLE_TYPES if self.logic.starter_alternatives(t)]
+            usable_types = [t for t in VEHICLE_TYPES if self.logic.starter_alternatives(t, industries)]
         else:
             usable_types = [t for t in VEHICLE_TYPES if self.logic.carry_alternatives(t, cargo)]
         if fixed_type is not None and fixed_type not in usable_types:
@@ -198,16 +200,9 @@ class OpenTTDWorld(World):
             if pick == 0 and cargo is not None:
                 candidates = [a for a in self.logic.carry_alternatives(vehicle_type, cargo) if extra_cost(a) > 0]
             elif pick == 0:
-                candidates = [a for a in self.logic.starter_alternatives(vehicle_type) if extra_cost(a) > 0]
+                candidates = [a for a in self.logic.starter_alternatives(vehicle_type, industries) if extra_cost(a) > 0]
             else:
                 candidates = [a for a in self.logic.engine_alternatives(vehicle_type) if extra_cost(a) > 0]
-            if pick == 0 and cargo is None and "PASS" in self.logic.primary_cargoes:
-                passenger = [a for a in self.logic.carry_alternatives(vehicle_type, "PASS") if extra_cost(a) > 0]
-                cheapest_any = min((extra_cost(a) for a in candidates), default=0)
-                cheapest_passenger = [a for a in passenger
-                                      if extra_cost(a) <= cheapest_any + STARTING_PASSENGER_MAX_EXTRA_COST]
-                if cheapest_passenger:
-                    candidates = cheapest_passenger
             if not candidates:
                 continue
             lowest = min(extra_cost(a) for a in candidates)

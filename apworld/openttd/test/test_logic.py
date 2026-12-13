@@ -55,6 +55,29 @@ class TestShopSchedule(OpenTTDTestBase):
         self.assertEqual(needed, sorted(needed))
 
 
+class TestRandomStartingCargo(OpenTTDTestBase):
+    options = {"starting_vehicle_type": "train"}
+
+    def starting_permits(self, seeds: int) -> set:
+        permits = set()
+        for seed in range(seeds):
+            self.world_setup(seed)
+            permits.update(set(self.world.starting_items) & set(self.world.cargo_items))
+        return permits
+
+    def test_any_primary_cargo_can_be_first(self) -> None:
+        expected = {self.world.logic.cargo_item(label) for label in self.world.logic.primary_cargoes}
+        self.assertEqual(self.starting_permits(150), expected)
+
+
+class TestStartingCargoWithoutIndustries(TestRandomStartingCargo):
+    options = {"starting_vehicle_type": "train", "industry_density": "fund_only"}
+
+    def test_any_primary_cargo_can_be_first(self) -> None:
+        """Only what towns produce can be carried on a map without industries."""
+        self.assertEqual(self.starting_permits(50), {"Passengers Transportation Permit", "Mail Transportation Permit"})
+
+
 class TestStartingCargo(OpenTTDTestBase):
     options = {"starting_cargo_type": "coal", "starting_vehicle_type": "road_vehicle"}
 

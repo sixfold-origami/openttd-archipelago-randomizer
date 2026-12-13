@@ -139,9 +139,13 @@ class OpenTTDLogic:
         item = self.cargo_item(cargo)
         return tuple(frozenset(_merge(dict(a), {item: 1}).items()) for a in alternatives)
 
-    def starter_alternatives(self, vehicle_type: str) -> Tuple[Alternative, ...]:
-        """Ways to start carrying something with a vehicle of `vehicle_type`, without needing any other cargo."""
+    def starter_alternatives(self, vehicle_type: str, industries: bool = True) -> Tuple[Alternative, ...]:
+        """Ways to start carrying something with a vehicle of `vehicle_type`, without needing any other cargo.
+
+        Without `industries`, only cargo that towns produce is considered.
+        """
         alts = [dict(a) for label in sorted(self.primary_cargoes & self.deliverable_cargoes)
+                if industries or self.climate.cargoes[label].town_produced
                 for a in self.carry_alternatives(vehicle_type, label)]
         return tuple(_prune(alts))
 
