@@ -2288,6 +2288,192 @@
 			"type": "aircraft"
 		}
 	],
-	"industries": [],
+	"industries": [
+		{
+			"accepts": [
+				"FMSP"
+			],
+			"name": "Arable Farm",
+			"processing": false,
+			"produces": [
+				"GRAI",
+				"BEAN"
+			]
+		},
+		{
+			"accepts": [
+				"COPR",
+				"JAVA",
+				"WOOL",
+				"BEER",
+				"CHEM",
+				"FOOD"
+			],
+			"name": "Port",
+			"processing": false,
+			"produces": [
+				"ENSP",
+				"GOOD",
+				"FMSP"
+			]
+		},
+		{
+			"accepts": [
+				"ENSP"
+			],
+			"name": "Oil Wells",
+			"processing": false,
+			"produces": [
+				"OIL_"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Fishing Grounds",
+			"processing": false,
+			"produces": [
+				"FISH"
+			]
+		},
+		{
+			"accepts": [
+				"GRAI"
+			],
+			"name": "Flour Mill",
+			"processing": true,
+			"produces": [
+				"FOOD"
+			]
+		},
+		{
+			"accepts": [
+				"LVST"
+			],
+			"name": "Stockyard",
+			"processing": true,
+			"produces": [
+				"FOOD"
+			]
+		},
+		{
+			"accepts": [
+				"FMSP"
+			],
+			"name": "Vineyard",
+			"processing": false,
+			"produces": [
+				"BEER",
+				"FRUT"
+			]
+		},
+		{
+			"accepts": [
+				"FMSP"
+			],
+			"name": "Ranch",
+			"processing": false,
+			"produces": [
+				"LVST",
+				"WOOL"
+			]
+		},
+		{
+			"accepts": [
+				"OIL_",
+				"NITR"
+			],
+			"name": "Chemical Plant",
+			"processing": true,
+			"produces": [
+				"CHEM"
+			]
+		},
+		{
+			"accepts": [
+				"FMSP"
+			],
+			"name": "Coffee Estate",
+			"processing": false,
+			"produces": [
+				"JAVA",
+				"FRUT"
+			]
+		},
+		{
+			"accepts": [
+				"BEAN",
+				"FRUT"
+			],
+			"name": "Food Processing Plant",
+			"processing": true,
+			"produces": [
+				"FOOD"
+			]
+		},
+		{
+			"accepts": [
+				"FOOD",
+				"BEER",
+				"PASS"
+			],
+			"name": "Hotel",
+			"processing": false,
+			"produces": [
+				"PASS"
+			]
+		},
+		{
+			"accepts": [
+				"FOOD",
+				"GOOD",
+				"BEER"
+			],
+			"name": "General Store",
+			"processing": false,
+			"produces": []
+		},
+		{
+			"accepts": [
+				"ENSP"
+			],
+			"name": "Copper Ore Mine",
+			"processing": false,
+			"produces": [
+				"CORE"
+			]
+		},
+		{
+			"accepts": [
+				"ENSP"
+			],
+			"name": "Nitrate Mine",
+			"processing": false,
+			"produces": [
+				"FMSP",
+				"NITR"
+			]
+		},
+		{
+			"accepts": [
+				"CORE",
+				"CHEM"
+			],
+			"name": "Copper Smelter",
+			"processing": true,
+			"produces": [
+				"COPR"
+			]
+		},
+		{
+			"accepts": [
+				"FISH"
+			],
+			"name": "Fishing Harbour",
+			"processing": true,
+			"produces": [
+				"FOOD"
+			]
+		}
+	],
 	"landscape": "tropic"
 }

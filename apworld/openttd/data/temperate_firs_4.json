@@ -2926,6 +2926,16 @@
 		},
 		{
 			"accepts": [
+				"ENSP"
+			],
+			"name": "Diamond Mine",
+			"processing": false,
+			"produces": [
+				"DIAM"
+			]
+		},
+		{
+			"accepts": [
 				"DIAM",
 				"JAVA",
 				"RUBR"

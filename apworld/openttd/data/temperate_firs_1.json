@@ -2328,6 +2328,18 @@
 		},
 		{
 			"accepts": [
+				"KAOL",
+				"WOOD",
+				"SULP"
+			],
+			"name": "Paper Mill",
+			"processing": true,
+			"produces": [
+				"PAPR"
+			]
+		},
+		{
+			"accepts": [
 				"FMSP"
 			],
 			"name": "Herding Co-op",

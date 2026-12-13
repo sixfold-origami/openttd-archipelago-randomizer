@@ -2304,6 +2304,24 @@
 		},
 		{
 			"accepts": [
+				"FMSP"
+			],
+			"name": "Fish Farm",
+			"processing": false,
+			"produces": [
+				"FISH"
+			]
+		},
+		{
+			"accepts": [],
+			"name": "Fishing Grounds",
+			"processing": false,
+			"produces": [
+				"FISH"
+			]
+		},
+		{
+			"accepts": [
 				"FOOD",
 				"PASS"
 			],

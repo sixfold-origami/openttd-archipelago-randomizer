@@ -129,7 +129,8 @@ std::string ApDumpGameData(const std::string &path)
 	nlohmann::json industries = nlohmann::json::array();
 	for (IndustryType type = 0; type < NUM_INDUSTRYTYPES; type++) {
 		const IndustrySpec *indsp = GetIndustrySpec(type);
-		if (!indsp->enabled || !indsp->climate_availability.Test(_settings_game.game_creation.landscape)) continue;
+		/* This already covers the climate; NewGRF industries still carry the climates of the ones they replace. */
+		if (!indsp->enabled) continue;
 		nlohmann::json ind;
 		ind["name"] = GetString(indsp->name);
 		nlohmann::json produces = nlohmann::json::array();

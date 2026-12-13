@@ -2328,6 +2328,14 @@
 			]
 		},
 		{
+			"accepts": [],
+			"name": "Fishing Grounds",
+			"processing": false,
+			"produces": [
+				"FISH"
+			]
+		},
+		{
 			"accepts": [
 				"GRAI"
 			],

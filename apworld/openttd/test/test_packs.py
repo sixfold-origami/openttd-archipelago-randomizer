@@ -51,3 +51,14 @@ class TestPacks(unittest.TestCase):
 
     def test_every_bridge_is_in_one_pack(self) -> None:
         self.assertEqual(sorted(bridge for pack in BRIDGE_PACKS for bridge in pack), list(range(13)))
+
+
+class TestExportedData(unittest.TestCase):
+    def test_every_cargo_can_be_moved(self) -> None:
+        """Every cargo of every climate comes from somewhere and is wanted somewhere."""
+        for climate in all_climates():
+            produced = {label for industry in climate.industries for label in industry.produces}
+            accepted = {label for industry in climate.industries for label in industry.accepts}
+            for label, cargo in climate.cargoes.items():
+                self.assertTrue(cargo.town_produced or label in produced, (climate.landscape, label))
+                self.assertTrue(cargo.town_effect != 0 or label in accepted, (climate.landscape, label))

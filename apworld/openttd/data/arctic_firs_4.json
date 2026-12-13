@@ -2713,6 +2713,17 @@
 		},
 		{
 			"accepts": [
+				"ENSP"
+			],
+			"name": "Oil Rig",
+			"processing": false,
+			"produces": [
+				"OIL_",
+				"PASS"
+			]
+		},
+		{
+			"accepts": [
 				"WOOD"
 			],
 			"name": "Sawmill",
@@ -2827,6 +2838,16 @@
 			"produces": [
 				"JAVA",
 				"FRUT"
+			]
+		},
+		{
+			"accepts": [
+				"ENSP"
+			],
+			"name": "Diamond Mine",
+			"processing": false,
+			"produces": [
+				"DIAM"
 			]
 		},
 		{
