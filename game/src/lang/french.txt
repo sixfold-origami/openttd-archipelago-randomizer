@@ -6157,8 +6157,8 @@ STR_AP_CONTRACT_ACROSS_LAKE                                     :De l'autre côt
 STR_AP_CONTRACT_ACROSS_LAKE_TEXT                                :Effectuer des trajets en bateau entre des ports distants d'au plus {COMMA} cases
 STR_AP_CONTRACT_RAINBOW                                         :Arc-en-ciel
 STR_AP_CONTRACT_RAINBOW_TEXT                                    :Livrer des marchandises ayant voyagé en train, en véhicule routier, en navire et en avion
-STR_AP_CONTRACT_NEPOTISM                                        :Népotisme
-STR_AP_CONTRACT_NEPOTISM_TEXT                                   :Avoir une statue du propriétaire de la compagnie dans autant de villes
+STR_AP_CONTRACT_NARCISSISM                                      :Narcissisme
+STR_AP_CONTRACT_NARCISSISM_TEXT                                 :Avoir une statue du propriétaire de la compagnie dans autant de villes
 STR_AP_CONTRACT_HOT_POTATO                                      :Patate chaude
 STR_AP_CONTRACT_HOT_POTATO_TEXT                                 :Livrer des marchandises transférées au moins {COMMA} fois en chemin
 STR_AP_CONTRACT_COAST_TO_COAST                                  :D'une côte à l'autre

@@ -5736,8 +5736,8 @@ STR_AP_CONTRACT_ACROSS_LAKE                                     :湖の向こう
 STR_AP_CONTRACT_ACROSS_LAKE_TEXT                                :{COMMA}タイル以内の船着場間を航行する
 STR_AP_CONTRACT_RAINBOW                                         :虹
 STR_AP_CONTRACT_RAINBOW_TEXT                                    :列車、道路車両、船舶、航空機のすべてで運ばれた貨物を届ける
-STR_AP_CONTRACT_NEPOTISM                                        :身内びいき
-STR_AP_CONTRACT_NEPOTISM_TEXT                                   :この数の町に社長の像を建てる
+STR_AP_CONTRACT_NARCISSISM                                      :ナルシシズム
+STR_AP_CONTRACT_NARCISSISM_TEXT                                 :この数の町に社長の像を建てる
 STR_AP_CONTRACT_HOT_POTATO                                      :たらい回し
 STR_AP_CONTRACT_HOT_POTATO_TEXT                                 :途中で{COMMA}回以上積み替えられた貨物を届ける
 STR_AP_CONTRACT_COAST_TO_COAST                                  :海岸から海岸へ

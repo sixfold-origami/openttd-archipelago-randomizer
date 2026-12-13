@@ -6157,8 +6157,8 @@ STR_AP_CONTRACT_ACROSS_LAKE                                     :호수 건너�
 STR_AP_CONTRACT_ACROSS_LAKE_TEXT                                :{COMMA}칸 이내로 떨어진 항구 사이를 선박으로 운항하기
 STR_AP_CONTRACT_RAINBOW                                         :무지개
 STR_AP_CONTRACT_RAINBOW_TEXT                                    :열차, 자동차, 선박, 항공기를 모두 거친 화물 배달하기
-STR_AP_CONTRACT_NEPOTISM                                        :족벌주의
-STR_AP_CONTRACT_NEPOTISM_TEXT                                   :이만큼의 도시에 회사 소유주의 동상 세우기
+STR_AP_CONTRACT_NARCISSISM                                      :나르시시즘
+STR_AP_CONTRACT_NARCISSISM_TEXT                                 :이만큼의 도시에 회사 소유주의 동상 세우기
 STR_AP_CONTRACT_HOT_POTATO                                      :뜨거운 감자
 STR_AP_CONTRACT_HOT_POTATO_TEXT                                 :도중에 {COMMA}번 이상 환승한 화물 배달하기
 STR_AP_CONTRACT_COAST_TO_COAST                                  :해안에서 해안까지

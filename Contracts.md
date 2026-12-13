@@ -71,10 +71,11 @@
 	- Tier 1 should be achievable with a single campaign of any size
 	- Tier 2 is a few campaigns of medium or bigger
 	- Teir 3 is a handful of big campaigns on top of that
-- Nepotism: Build a statue of the company owner in towns
+- Narcissism: Build a statue of the company owner in towns
 	- Tier 1: 1 town
-	- Tier 2: 50% of towns
-	- Tier 3: 100% of towns
+	- Tier 2: 5 towns
+	- Tier 3: 15 towns
+	- Having tier 3 be every town is extremely funny, but ungodly expensive. It also causes this to change difficulty based on map size, which is a bit awkward.
 
 ## Other
 

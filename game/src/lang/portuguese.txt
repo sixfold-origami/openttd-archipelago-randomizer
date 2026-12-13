@@ -6157,8 +6157,8 @@ STR_AP_CONTRACT_ACROSS_LAKE                                     :Do outro lado d
 STR_AP_CONTRACT_ACROSS_LAKE_TEXT                                :Fazer viagens de navio entre docas a uma distância máxima de {COMMA} quadrados
 STR_AP_CONTRACT_RAINBOW                                         :Arco-íris
 STR_AP_CONTRACT_RAINBOW_TEXT                                    :Entregar carga que viajou de comboio, veículo rodoviário, navio e avião no caminho
-STR_AP_CONTRACT_NEPOTISM                                        :Nepotismo
-STR_AP_CONTRACT_NEPOTISM_TEXT                                   :Ter uma estátua do dono da empresa neste número de localidades
+STR_AP_CONTRACT_NARCISSISM                                      :Narcisismo
+STR_AP_CONTRACT_NARCISSISM_TEXT                                 :Ter uma estátua do dono da empresa neste número de localidades
 STR_AP_CONTRACT_HOT_POTATO                                      :Batata quente
 STR_AP_CONTRACT_HOT_POTATO_TEXT                                 :Entregar carga que foi transferida pelo menos {COMMA} vezes no caminho
 STR_AP_CONTRACT_COAST_TO_COAST                                  :De costa a costa

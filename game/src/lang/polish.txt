@@ -6597,8 +6597,8 @@ STR_AP_CONTRACT_ACROSS_LAKE                                     :Na drugi brzeg
 STR_AP_CONTRACT_ACROSS_LAKE_TEXT                                :Wykonuj rejsy między portami oddalonymi o co najwyżej {COMMA} pól
 STR_AP_CONTRACT_RAINBOW                                         :Tęcza
 STR_AP_CONTRACT_RAINBOW_TEXT                                    :Dostarcz ładunek, który po drodze jechał pociągiem i pojazdem drogowym, płynął statkiem i leciał samolotem
-STR_AP_CONTRACT_NEPOTISM                                        :Nepotyzm
-STR_AP_CONTRACT_NEPOTISM_TEXT                                   :Miej pomnik właściciela firmy w tylu miastach
+STR_AP_CONTRACT_NARCISSISM                                      :Narcyzm
+STR_AP_CONTRACT_NARCISSISM_TEXT                                 :Miej pomnik właściciela firmy w tylu miastach
 STR_AP_CONTRACT_HOT_POTATO                                      :Gorący ziemniak
 STR_AP_CONTRACT_HOT_POTATO_TEXT                                 :Dostarcz ładunek przeładowany po drodze co najmniej {COMMA} razy
 STR_AP_CONTRACT_COAST_TO_COAST                                  :Od wybrzeża do wybrzeża

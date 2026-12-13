@@ -6156,8 +6156,8 @@ STR_AP_CONTRACT_ACROSS_LAKE                                     :湖的对岸
 STR_AP_CONTRACT_ACROSS_LAKE_TEXT                                :在相距不超过{COMMA}格的码头之间航行
 STR_AP_CONTRACT_RAINBOW                                         :彩虹
 STR_AP_CONTRACT_RAINBOW_TEXT                                    :运送途中使用过列车、汽车、船只和飞机的货物
-STR_AP_CONTRACT_NEPOTISM                                        :任人唯亲
-STR_AP_CONTRACT_NEPOTISM_TEXT                                   :在这么多城镇拥有公司老板的雕像
+STR_AP_CONTRACT_NARCISSISM                                      :自恋
+STR_AP_CONTRACT_NARCISSISM_TEXT                                 :在这么多城镇拥有公司老板的雕像
 STR_AP_CONTRACT_HOT_POTATO                                      :烫手山芋
 STR_AP_CONTRACT_HOT_POTATO_TEXT                                 :运送途中至少中转过{COMMA}次的货物
 STR_AP_CONTRACT_COAST_TO_COAST                                  :横贯东西

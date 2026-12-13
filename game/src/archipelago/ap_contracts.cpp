@@ -841,7 +841,7 @@ static int LargestCaravan()
 /** Whether a contract is measured by how things are right now, rather than by counting what happens. */
 static bool IsMeasuredLive(const ApContract &contract)
 {
-	static const std::set<std::string> kinds = {"opinionated", "empire", "household_name", "caravan", "boom_town", "nepotism"};
+	static const std::set<std::string> kinds = {"opinionated", "empire", "household_name", "caravan", "boom_town", "narcissism"};
 	return kinds.contains(contract.kind);
 }
 
@@ -851,7 +851,7 @@ static int64_t MeasureLive(const ApContract &contract, const ApOffer &offer)
 	if (contract.kind == "empire") return CountStations(contract.station);
 	if (contract.kind == "household_name") return CountTownsServed();
 	if (contract.kind == "caravan") return LargestCaravan();
-	if (contract.kind == "nepotism") return CountStatues();
+	if (contract.kind == "narcissism") return CountStatues();
 	if (contract.kind == "boom_town" && !offer.targets.empty() && Town::IsValidID(offer.targets[0])) return Town::Get(offer.targets[0])->cache.population;
 	return 0;
 }
@@ -1031,7 +1031,7 @@ std::string ApContractName(const ApContract &contract)
 		{"footgun", STR_AP_CONTRACT_FOOTGUN}, {"bucket_brigade", STR_AP_CONTRACT_BUCKET_BRIGADE},
 		{"smooth_brained", STR_AP_CONTRACT_SMOOTH_BRAINED}, {"puddle_hopper", STR_AP_CONTRACT_PUDDLE_HOPPER},
 		{"across_lake", STR_AP_CONTRACT_ACROSS_LAKE}, {"rainbow", STR_AP_CONTRACT_RAINBOW},
-		{"nepotism", STR_AP_CONTRACT_NEPOTISM}, {"hot_potato", STR_AP_CONTRACT_HOT_POTATO},
+		{"narcissism", STR_AP_CONTRACT_NARCISSISM}, {"hot_potato", STR_AP_CONTRACT_HOT_POTATO},
 		{"coast_to_coast", STR_AP_CONTRACT_COAST_TO_COAST},
 	};
 	const std::string &k = contract.kind;
@@ -1094,7 +1094,7 @@ std::string ApContractDescription(size_t round, size_t offer)
 		{"earthshattering", STR_AP_CONTRACT_EARTHSHATTERING_TEXT}, {"high_five", STR_AP_CONTRACT_HIGH_FIVE_TEXT},
 		{"footgun", STR_AP_CONTRACT_FOOTGUN_TEXT}, {"bucket_brigade", STR_AP_CONTRACT_BUCKET_BRIGADE_TEXT},
 		{"smooth_brained", STR_AP_CONTRACT_SMOOTH_BRAINED_TEXT}, {"rainbow", STR_AP_CONTRACT_RAINBOW_TEXT},
-		{"nepotism", STR_AP_CONTRACT_NEPOTISM_TEXT},
+		{"narcissism", STR_AP_CONTRACT_NARCISSISM_TEXT},
 	};
 	auto text = texts.find(k);
 	return text == texts.end() ? std::string{} : GetString(text->second);

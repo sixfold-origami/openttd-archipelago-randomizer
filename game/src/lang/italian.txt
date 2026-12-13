@@ -6101,8 +6101,8 @@ STR_AP_CONTRACT_ACROSS_LAKE                                     :Dall'altra part
 STR_AP_CONTRACT_ACROSS_LAKE_TEXT                                :Effettuare viaggi in nave tra porti distanti al massimo {COMMA} caselle
 STR_AP_CONTRACT_RAINBOW                                         :Arcobaleno
 STR_AP_CONTRACT_RAINBOW_TEXT                                    :Consegnare merci che hanno viaggiato in treno, su strada, in nave e in aereo
-STR_AP_CONTRACT_NEPOTISM                                        :Nepotismo
-STR_AP_CONTRACT_NEPOTISM_TEXT                                   :Avere una statua del proprietario della compagnia in questo numero di città
+STR_AP_CONTRACT_NARCISSISM                                      :Narcisismo
+STR_AP_CONTRACT_NARCISSISM_TEXT                                 :Avere una statua del proprietario della compagnia in questo numero di città
 STR_AP_CONTRACT_HOT_POTATO                                      :Patata bollente
 STR_AP_CONTRACT_HOT_POTATO_TEXT                                 :Consegnare merci trasferite almeno {COMMA} volte lungo il percorso
 STR_AP_CONTRACT_COAST_TO_COAST                                  :Da costa a costa

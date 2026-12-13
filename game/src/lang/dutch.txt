@@ -6156,8 +6156,8 @@ STR_AP_CONTRACT_ACROSS_LAKE                                     :Naar de overkan
 STR_AP_CONTRACT_ACROSS_LAKE_TEXT                                :Boottochten maken tussen havens die hoogstens {COMMA} tegels uit elkaar liggen
 STR_AP_CONTRACT_RAINBOW                                         :Regenboog
 STR_AP_CONTRACT_RAINBOW_TEXT                                    :Vracht afleveren die onderweg per trein, wegvoertuig, schip en vliegtuig is vervoerd
-STR_AP_CONTRACT_NEPOTISM                                        :Nepotisme
-STR_AP_CONTRACT_NEPOTISM_TEXT                                   :In zoveel plaatsen een standbeeld van de bedrijfseigenaar hebben
+STR_AP_CONTRACT_NARCISSISM                                      :Narcisme
+STR_AP_CONTRACT_NARCISSISM_TEXT                                 :In zoveel plaatsen een standbeeld van de bedrijfseigenaar hebben
 STR_AP_CONTRACT_HOT_POTATO                                      :Hete aardappel
 STR_AP_CONTRACT_HOT_POTATO_TEXT                                 :Vracht afleveren die onderweg minstens {COMMA} keer is overgeslagen
 STR_AP_CONTRACT_COAST_TO_COAST                                  :Van kust tot kust

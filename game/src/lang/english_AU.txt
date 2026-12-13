@@ -6157,8 +6157,8 @@ STR_AP_CONTRACT_ACROSS_LAKE                                     :Across the Lake
 STR_AP_CONTRACT_ACROSS_LAKE_TEXT                                :Make boat trips between docks at most {COMMA} tiles apart
 STR_AP_CONTRACT_RAINBOW                                         :Rainbow
 STR_AP_CONTRACT_RAINBOW_TEXT                                    :Deliver cargo that has travelled by train, road vehicle, ship and aircraft on its way
-STR_AP_CONTRACT_NEPOTISM                                        :Nepotism
-STR_AP_CONTRACT_NEPOTISM_TEXT                                   :Have a statue of the company owner in this many towns
+STR_AP_CONTRACT_NARCISSISM                                      :Narcissism
+STR_AP_CONTRACT_NARCISSISM_TEXT                                 :Have a statue of the company owner in this many towns
 STR_AP_CONTRACT_HOT_POTATO                                      :Hot Potato
 STR_AP_CONTRACT_HOT_POTATO_TEXT                                 :Deliver cargo that has been transferred at least {COMMA} times on its way
 STR_AP_CONTRACT_COAST_TO_COAST                                  :Coast to Coast

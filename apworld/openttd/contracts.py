@@ -219,7 +219,7 @@ def all_contracts(logic: "OpenTTDLogic", max_towns: int, fund_roads: bool, indus
     add("michelin_star", "general", (1_000, 50_000, 200_000), "Michelin Star: spend £{} on advertising")
     add("high_five", "general", (1, 2, 3), "High Five: have vehicles pass each other {} times")
     add("bucket_brigade", "general", (20, 2_000, 6_000), "Bucket Brigade: transfer {} units of cargo at stations")
-    add("nepotism", "general", (1, min(5, max_towns), min(15, max_towns)), "Nepotism: have statues in {} towns")
+    add("narcissism", "general", (1, min(5, max_towns), min(15, max_towns)), "Narcissism: have statues in {} towns")
     add("hot_potato", "general", (10, 300, 900),
         f"Hot Potato: deliver {{}} cargo that was transferred at least {HOT_POTATO_TRANSFERS} times")
     add("coast_to_coast", "general", (10, 500, 1_500), "Coast to Coast: deliver {} cargo across 80% of the map")

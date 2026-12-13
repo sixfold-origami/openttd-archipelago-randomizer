@@ -6157,8 +6157,8 @@ STR_AP_CONTRACT_ACROSS_LAKE                                     :Über den See
 STR_AP_CONTRACT_ACROSS_LAKE_TEXT                                :Schiffsfahrten zwischen Häfen durchführen, die höchstens {COMMA} Felder voneinander entfernt sind
 STR_AP_CONTRACT_RAINBOW                                         :Regenbogen
 STR_AP_CONTRACT_RAINBOW_TEXT                                    :Fracht liefern, die unterwegs per Zug, Straßenfahrzeug, Schiff und Flugzeug befördert wurde
-STR_AP_CONTRACT_NEPOTISM                                        :Vetternwirtschaft
-STR_AP_CONTRACT_NEPOTISM_TEXT                                   :In so vielen Städten eine Statue des Firmeninhabers haben
+STR_AP_CONTRACT_NARCISSISM                                      :Narzissmus
+STR_AP_CONTRACT_NARCISSISM_TEXT                                 :In so vielen Städten eine Statue des Firmeninhabers haben
 STR_AP_CONTRACT_HOT_POTATO                                      :Heiße Kartoffel
 STR_AP_CONTRACT_HOT_POTATO_TEXT                                 :Fracht liefern, die unterwegs mindestens {COMMA}-mal umgeladen wurde
 STR_AP_CONTRACT_COAST_TO_COAST                                  :Von Küste zu Küste
