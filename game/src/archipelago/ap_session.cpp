@@ -246,10 +246,9 @@ static void SyncWithServer()
 {
 	if (!ApIsLinkedToGame()) return;
 
-	if (!_ap_state.unsent.empty()) {
-		_ap_client->LocationChecks({_ap_state.unsent.begin(), _ap_state.unsent.end()});
-		_ap_state.unsent.clear();
-	}
+	/* A check sent just before a connection broke may never have arrived, and the server ignores the ones it already knows. */
+	if (!_ap_state.checked.empty()) _ap_client->LocationChecks({_ap_state.checked.begin(), _ap_state.checked.end()});
+	_ap_state.unsent.clear();
 	if (_ap_state.goal_reached) _ap_client->StatusGoal();
 
 	std::vector<std::string> tags;
