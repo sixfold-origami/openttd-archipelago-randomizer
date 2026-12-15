@@ -6077,7 +6077,7 @@ STR_AP_CONTRACT_SPECIALIZED_ROAD                                :{STRING} afleve
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :{STRING} afleveren per schip
 STR_AP_CONTRACT_SPECIALIZED_AIRCRAFT                            :{STRING} afleveren per vliegtuig
 STR_AP_CONTRACT_LONGHAUL                                        :Lange afstand
-STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Vervoer vracht over lange afstanden. Elke eenheid telt één keer per tegel tussen haar stations
+STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Vervoer vracht over lange afstanden. Eén eenheid over 100 tegels telt als 100, en de dubbele afstand telt vier keer zoveel
 STR_AP_CONTRACT_CARAVAN                                         :Karavaan
 STR_AP_CONTRACT_CARAVAN_TEXT                                    :Zoveel voertuigen tegelijk onderweg hebben van hetzelfde station naar hetzelfde volgende station
 STR_AP_CONTRACT_OPINIONATED_NAME_TRAIN                          :Eigenzinnig (treinen)

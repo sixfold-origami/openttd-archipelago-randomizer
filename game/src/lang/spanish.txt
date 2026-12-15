@@ -6078,7 +6078,7 @@ STR_AP_CONTRACT_SPECIALIZED_ROAD                                :Entregar {STRIN
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :Entregar {STRING} en barco
 STR_AP_CONTRACT_SPECIALIZED_AIRCRAFT                            :Entregar {STRING} en avión
 STR_AP_CONTRACT_LONGHAUL                                        :Larga distancia
-STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Transporta carga a largas distancias. Cada unidad cuenta una vez por casilla entre sus estaciones
+STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Transporta carga a largas distancias. Una unidad llevada a 100 casillas cuenta como 100, y el doble de distancia cuenta cuatro veces más
 STR_AP_CONTRACT_CARAVAN                                         :Caravana
 STR_AP_CONTRACT_CARAVAN_TEXT                                    :Tener esta cantidad de vehículos viajando a la vez desde la misma estación hasta la misma estación siguiente
 STR_AP_CONTRACT_OPINIONATED_NAME_TRAIN                          :Con criterio propio (trenes)

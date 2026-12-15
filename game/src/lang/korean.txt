@@ -6078,7 +6078,7 @@ STR_AP_CONTRACT_SPECIALIZED_ROAD                                :자동차로 {S
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :선박으로 {STRING} 배달하기
 STR_AP_CONTRACT_SPECIALIZED_AIRCRAFT                            :항공기로 {STRING} 배달하기
 STR_AP_CONTRACT_LONGHAUL                                        :장거리 운송
-STR_AP_CONTRACT_LONGHAUL_TEXT                                   :화물을 먼 거리로 나릅니다. 화물 하나마다 두 역 사이의 칸 수만큼 집계됩니다
+STR_AP_CONTRACT_LONGHAUL_TEXT                                   :화물을 먼 거리로 나릅니다. 화물 하나를 100칸 나르면 100으로 집계되고, 거리가 두 배가 되면 네 배로 집계됩니다
 STR_AP_CONTRACT_CARAVAN                                         :대상 행렬
 STR_AP_CONTRACT_CARAVAN_TEXT                                    :같은 역에서 같은 다음 역으로 가는 차량을 동시에 이만큼 운행하기
 STR_AP_CONTRACT_OPINIONATED_NAME_TRAIN                          :확고한 취향 (열차)

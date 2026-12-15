@@ -6078,7 +6078,7 @@ STR_AP_CONTRACT_SPECIALIZED_ROAD                                :Livrer par véh
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :Livrer par navire{NBSP}: {STRING}
 STR_AP_CONTRACT_SPECIALIZED_AIRCRAFT                            :Livrer par avion{NBSP}: {STRING}
 STR_AP_CONTRACT_LONGHAUL                                        :Long-courrier
-STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Transporter des marchandises sur de longues distances. Chaque unité compte une fois par case entre ses stations
+STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Transporter des marchandises sur de longues distances. Une unité transportée sur 100 cases compte pour 100, et une distance double compte quatre fois plus
 STR_AP_CONTRACT_CARAVAN                                         :Caravane
 STR_AP_CONTRACT_CARAVAN_TEXT                                    :Avoir autant de véhicules en route en même temps de la même station vers la même station suivante
 STR_AP_CONTRACT_OPINIONATED_NAME_TRAIN                          :Idées arrêtées (trains)

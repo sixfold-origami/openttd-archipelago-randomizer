@@ -6078,7 +6078,7 @@ STR_AP_CONTRACT_SPECIALIZED_ROAD                                :{STRING} per St
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :{STRING} per Schiff liefern
 STR_AP_CONTRACT_SPECIALIZED_AIRCRAFT                            :{STRING} per Flugzeug liefern
 STR_AP_CONTRACT_LONGHAUL                                        :Langstrecke
-STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Fracht über weite Strecken befördern. Jede Einheit zählt einmal pro Feld zwischen ihren Stationen
+STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Fracht über weite Strecken befördern. Eine Einheit über 100 Felder zählt als 100, und die doppelte Strecke zählt viermal so viel
 STR_AP_CONTRACT_CARAVAN                                         :Karawane
 STR_AP_CONTRACT_CARAVAN_TEXT                                    :So viele Fahrzeuge gleichzeitig von derselben Station zur selben nächsten Station unterwegs haben
 STR_AP_CONTRACT_OPINIONATED_NAME_TRAIN                          :Eigensinnig (Züge)

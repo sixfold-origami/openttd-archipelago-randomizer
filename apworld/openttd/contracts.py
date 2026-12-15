@@ -204,7 +204,7 @@ def all_contracts(logic: "OpenTTDLogic", max_towns: int, fund_roads: bool, indus
         "Rainbow: deliver {} cargo that has travelled by train, road vehicle, ship and aircraft",
         logic.every_vehicle_alternatives())
 
-    add("longhaul", "general", (5_000, 300_000, 900_000), "Longhaul: haul cargo for {} unit-kilometres")
+    add("longhaul", "general", (7_500, 400_000, 1_200_000), "Longhaul: earn {} points by hauling cargo far")
     add("caravan", "general", (2, 5, 10), "Caravan: have {} vehicles on the way from one station to the same next one")
     add("in_the_black", "general", (20_000, 200_000, 600_000), "In the Black: make £{} operating profit in a year")
     add("good_returns", "general", (10, 30, 50), "Good Returns: finish a year with an operating profit margin of {}%")

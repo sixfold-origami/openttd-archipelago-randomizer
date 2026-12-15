@@ -6078,7 +6078,7 @@ STR_AP_CONTRACT_SPECIALIZED_ROAD                                :Entregar {STRIN
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :Entregar {STRING} por navio
 STR_AP_CONTRACT_SPECIALIZED_AIRCRAFT                            :Entregar {STRING} por avião
 STR_AP_CONTRACT_LONGHAUL                                        :Longo curso
-STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Transportar carga a longas distâncias. Cada unidade conta uma vez por cada quadrado entre as suas estações
+STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Transportar carga a longas distâncias. Uma unidade transportada por 100 quadrados conta como 100, e o dobro da distância conta quatro vezes mais
 STR_AP_CONTRACT_CARAVAN                                         :Caravana
 STR_AP_CONTRACT_CARAVAN_TEXT                                    :Ter este número de veículos a viajar ao mesmo tempo da mesma estação para a mesma estação seguinte
 STR_AP_CONTRACT_OPINIONATED_NAME_TRAIN                          :De ideias fixas (comboios)

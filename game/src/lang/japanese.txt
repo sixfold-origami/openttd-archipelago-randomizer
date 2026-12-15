@@ -5657,7 +5657,7 @@ STR_AP_CONTRACT_SPECIALIZED_ROAD                                :道路車両で
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :船舶で{STRING}を届ける
 STR_AP_CONTRACT_SPECIALIZED_AIRCRAFT                            :航空機で{STRING}を届ける
 STR_AP_CONTRACT_LONGHAUL                                        :長距離輸送
-STR_AP_CONTRACT_LONGHAUL_TEXT                                   :貨物を遠くまで運ぶ。1単位につき、駅間のタイル数だけ数えられます
+STR_AP_CONTRACT_LONGHAUL_TEXT                                   :貨物を遠くまで運ぶ。1単位を100タイル運ぶと100と数えられ、距離が2倍になると4倍に数えられます
 STR_AP_CONTRACT_CARAVAN                                         :キャラバン
 STR_AP_CONTRACT_CARAVAN_TEXT                                    :同じ駅から同じ次の駅へ向かう車両を、同時にこの数だけ走らせる
 STR_AP_CONTRACT_OPINIONATED_NAME_TRAIN                          :こだわり派（列車）

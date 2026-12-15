@@ -422,7 +422,8 @@ void ApOnVehicleIncome(const Vehicle *front, uint amount, uint distance, Money i
 {
 	if (!IsOwn(front)) return;
 	ForEachRunning("longhaul", [&](const ApContract &, const ApOffer &, ApAcceptedContract &accepted) {
-		accepted.progress += static_cast<int64_t>(amount) * distance;
+		/* Distance is squared so that it outweighs volume, and scaled so that a unit hauled 100 tiles counts as 100. */
+		accepted.progress += static_cast<int64_t>(amount) * distance * distance / 100;
 	});
 	auto count_delivery = [amount](std::string_view kind) {
 		ForEachRunning(kind, [amount](const ApContract &, const ApOffer &, ApAcceptedContract &accepted) { accepted.progress += amount; });

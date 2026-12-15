@@ -6518,7 +6518,7 @@ STR_AP_CONTRACT_SPECIALIZED_ROAD                                :Dostarcz pojazd
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :Dostarcz statkiem: {STRING}
 STR_AP_CONTRACT_SPECIALIZED_AIRCRAFT                            :Dostarcz samolotem: {STRING}
 STR_AP_CONTRACT_LONGHAUL                                        :Daleki zasięg
-STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Przewoź ładunki na duże odległości. Każda jednostka liczy się raz za każde pole między jej stacjami
+STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Przewoź ładunki na duże odległości. Jedna jednostka przewieziona o 100 pól liczy się jako 100, a dwa razy większa odległość liczy się cztery razy bardziej
 STR_AP_CONTRACT_CARAVAN                                         :Karawana
 STR_AP_CONTRACT_CARAVAN_TEXT                                    :Miej tyle pojazdów jednocześnie w drodze z tej samej stacji do tej samej następnej stacji
 STR_AP_CONTRACT_OPINIONATED_NAME_TRAIN                          :Uparciuch (pociągi)

@@ -6022,7 +6022,7 @@ STR_AP_CONTRACT_SPECIALIZED_ROAD                                :Consegnare {STR
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :Consegnare {STRING} con navi
 STR_AP_CONTRACT_SPECIALIZED_AIRCRAFT                            :Consegnare {STRING} con aerei
 STR_AP_CONTRACT_LONGHAUL                                        :Lungo raggio
-STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Trasportare merci su lunghe distanze. Ogni unità conta una volta per ogni casella tra le sue stazioni
+STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Trasportare merci su lunghe distanze. Un'unità trasportata per 100 caselle conta come 100, e il doppio della distanza conta quattro volte tanto
 STR_AP_CONTRACT_CARAVAN                                         :Carovana
 STR_AP_CONTRACT_CARAVAN_TEXT                                    :Avere questo numero di veicoli in viaggio insieme dalla stessa stazione alla stessa stazione successiva
 STR_AP_CONTRACT_OPINIONATED_NAME_TRAIN                          :Di parte (treni)

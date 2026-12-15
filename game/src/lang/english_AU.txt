@@ -6078,7 +6078,7 @@ STR_AP_CONTRACT_SPECIALIZED_ROAD                                :Deliver {STRING
 STR_AP_CONTRACT_SPECIALIZED_SHIP                                :Deliver {STRING} by ship
 STR_AP_CONTRACT_SPECIALIZED_AIRCRAFT                            :Deliver {STRING} by aircraft
 STR_AP_CONTRACT_LONGHAUL                                        :Longhaul
-STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Haul cargo over long distances. Every unit counts once for each tile between its stations
+STR_AP_CONTRACT_LONGHAUL_TEXT                                   :Haul cargo over long distances. One unit hauled 100 tiles counts as 100, and twice the distance counts four times as much
 STR_AP_CONTRACT_CARAVAN                                         :Caravan
 STR_AP_CONTRACT_CARAVAN_TEXT                                    :Have this many vehicles travelling from the same station to the same next station at once
 STR_AP_CONTRACT_OPINIONATED_NAME_TRAIN                          :Opinionated about Trains
