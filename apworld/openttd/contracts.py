@@ -37,6 +37,14 @@ SHINKANSEN_SPEED = 150
 # Cargoes that come in much smaller amounts than others, with the share of the usual amounts asked for.
 CARGO_SCALE: Dict[str, float] = {"VALU": 0.1, "GOLD": 0.1, "DIAM": 0.1, "MAIL": 0.5}
 
+# Share of the usual amounts for cargoes of the original industries, from how much one industry that makes the cargo
+# produces at the start compared with a coal mine. Cargoes made from others come out at about what goes in.
+VANILLA_CARGO_SCALE: Dict[str, float] = {
+    "WOOD": 0.85, "OIL_": 0.8, "GRAI": 0.65, "LVST": 0.65, "IORE": 0.65, "STEL": 0.65, "WHEA": 0.65, "PAPR": 0.85,
+    "CORE": 0.65, "FRUT": 0.65, "RUBR": 0.65, "WATR": 0.8, "MAIZ": 0.75, "CTCD": 0.85, "BATT": 0.75, "COLA": 0.8,
+    "PLST": 0.95, "BUBL": 0.85, "TOFF": 0.65, "SUGR": 0.75,
+}
+
 VEHICLE_NOUNS: Dict[str, str] = {"train": "train", "road": "road vehicle", "ship": "ship", "aircraft": "aircraft"}
 STATION_NOUNS: Dict[str, str] = {"train": "train stations", "bus": "bus stations", "truck": "lorry stations",
                                  "dock": "docks", "airport": "airports"}
@@ -136,8 +144,12 @@ def max_towns_on_map(map_bits_x: int, map_bits_y: int, town_density: int) -> int
     return max(4, int(scaled * 0.6))
 
 
-def _scaled(amounts: Amounts, cargo: str) -> Amounts:
-    factor = CARGO_SCALE.get(cargo, 1.0)
+def _scaled(amounts: Amounts, cargo: str, firs: bool) -> Amounts:
+    """Scale the amounts of a contract about a cargo by how much of that cargo industries produce.
+
+    FIRS sets its own production, so only the rarest cargoes are scaled when `firs` is set.
+    """
+    factor = CARGO_SCALE.get(cargo, 1.0 if firs else VANILLA_CARGO_SCALE.get(cargo, 1.0))
     first, second, third = (max(1, round(amount * factor)) for amount in amounts)
     return (first, second, third)
 
@@ -165,11 +177,12 @@ def _lengthened(amounts: Amounts, exponent: float, length: float) -> Amounts:
 
 
 def all_contracts(logic: "OpenTTDLogic", max_towns: int, fund_roads: bool, industries: bool,
-                  length: float = 1.0) -> List[Contract]:
+                  length: float = 1.0, firs: bool = False) -> List[Contract]:
     """Every contract that can be completed in a seed once all of its items have been found.
 
     `fund_roads` says whether the player may pay for road works, and `industries` whether the map starts with any.
-    `length` is how many times longer than usual the game is meant to take, which raises the later tiers.
+    `length` is how many times longer than usual the game is meant to take, which raises the later tiers, and `firs`
+    says whether FIRS replaces the industries.
     """
     climate: ClimateData = logic.climate
     contracts: List[Contract] = []
@@ -190,10 +203,10 @@ def all_contracts(logic: "OpenTTDLogic", max_towns: int, fund_roads: bool, indus
         cargo = climate.cargoes[label]
         delivering = logic.deliver_alternatives(label)
         big_town = logic.needs_big_town(label)
-        add("courier", "cargo", _scaled(COURIER_AMOUNTS, label), f"{cargo.name} Courier: deliver {{}} {cargo.name}",
+        add("courier", "cargo", _scaled(COURIER_AMOUNTS, label, firs), f"{cargo.name} Courier: deliver {{}} {cargo.name}",
             delivering, cargo=label, map_dependent=not cargo.town_produced, needs_big_town=big_town)
         if industries and cargo.is_freight:
-            amounts = _scaled(SERVICE_AMOUNTS, label)
+            amounts = _scaled(SERVICE_AMOUNTS, label, firs)
             if label in produced:
                 add("service_from", "cargo", amounts,
                     f"{cargo.name} Service Request (Pickup): deliver {{}} {cargo.name} from specific industries", delivering, cargo=label,
@@ -202,7 +215,7 @@ def all_contracts(logic: "OpenTTDLogic", max_towns: int, fund_roads: bool, indus
                 add("service_to", "cargo", amounts, f"{cargo.name} Service Request (Drop-off): deliver {{}} {cargo.name} to specific industries",
                     delivering, cargo=label, map_dependent=True, needs_big_town=big_town)
         for vehicle_type in VEHICLE_TYPES:
-            add("specialized", "cargo", _scaled(SPECIALIZED_AMOUNTS[vehicle_type], label),
+            add("specialized", "cargo", _scaled(SPECIALIZED_AMOUNTS[vehicle_type], label, firs),
                 f"{cargo.name} Delivery by {CLASS_WORDS[vehicle_type]}: deliver {{}} {cargo.name} by {VEHICLE_NOUNS[vehicle_type]}",
                 logic.deliver_alternatives(label, vehicle_type), cargo=label, vehicle_type=vehicle_type,
                 map_dependent=not cargo.town_produced, needs_big_town=big_town)
