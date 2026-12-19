@@ -462,7 +462,8 @@ void ApOnStationStop(const Vehicle *front)
 {
 	if (!IsOwn(front)) return;
 	const Station *st = Station::GetIfValid(front->last_station_visited);
-	if (st == nullptr || st->owner != _local_company) return;
+	/* Stations without an owner, such as oil rigs, count like the company's own. */
+	if (st == nullptr || (st->owner != _local_company && st->owner != OWNER_NONE)) return;
 	ForEachRunning("transit_hub", [&](const ApContract &contract, const ApOffer &, ApAcceptedContract &accepted) {
 		if (ContractVehicleType(contract) != front->type) return;
 		accepted.progress = std::max(accepted.progress, ++accepted.counts[st->index.base()]);
@@ -793,6 +794,19 @@ static int CountRunningVehicles(VehicleType type)
 	return count;
 }
 
+/** Whether a station without an owner, such as an oil rig, is in the orders of one of the company's vehicles. */
+static bool IsServedNeutralStation(const Station *st)
+{
+	if (st->owner != OWNER_NONE) return false;
+	for (const Vehicle *v : Vehicle::Iterate()) {
+		if (v->owner != _local_company || !v->IsPrimaryVehicle()) continue;
+		for (const Order &o : v->Orders()) {
+			if (o.IsType(OT_GOTO_STATION) && o.GetDestination().ToStationID() == st->index) return true;
+		}
+	}
+	return false;
+}
+
 static int CountStations(const std::string &kind)
 {
 	static const std::map<std::string, StationFacility> facilities = {
@@ -803,7 +817,8 @@ static int CountStations(const std::string &kind)
 	if (facility == facilities.end()) return 0;
 	int count = 0;
 	for (const Station *st : Station::Iterate()) {
-		if (st->owner == _local_company && st->facilities.Test(facility->second) && IsStationInService(st)) count++;
+		if (!st->facilities.Test(facility->second) || !IsStationInService(st)) continue;
+		if (st->owner == _local_company || IsServedNeutralStation(st)) count++;
 	}
 	return count;
 }
