@@ -246,6 +246,19 @@ static void ApplyPendingItems()
 	if (changed) ApInvalidateWindows();
 }
 
+/**
+ * Record locations that the server reports as checked.
+ *
+ * Once the goal is reached the server may release every remaining location at once, and those are left open so that
+ * the player can still complete them.
+ */
+template <typename Locations>
+static void TakeServerChecks(const Locations &locations)
+{
+	if (_ap_state.goal_reached) return;
+	_ap_state.checked.insert(locations.begin(), locations.end());
+}
+
 /** Tell the server everything that happened while it could not be reached. */
 static void SyncWithServer()
 {
@@ -288,7 +301,7 @@ void ApOnStartGame()
 
 	if (!ApIsActive()) return;
 
-	if (ApIsLinkedToGame()) _ap_state.checked.insert(checked.begin(), checked.end());
+	if (ApIsLinkedToGame()) TakeServerChecks(checked);
 	ApEnforceGameSettings();
 	ApRefreshEngineAvailability();
 	if (_ap_slot_connected && !ApIsLinkedToGame()) {
@@ -351,7 +364,7 @@ static void OnSlotConnected(const std::string &slot_data_json, const std::set<in
 
 	if (ApIsActive() && _ap_state.seed == pending.seed && _ap_state.slot == pending.slot) {
 		/* Reconnecting to the game that is already running. */
-		_ap_state.checked.insert(checked.begin(), checked.end());
+		TakeServerChecks(checked);
 		SyncWithServer();
 	} else {
 		pending.checked = checked;
@@ -387,7 +400,7 @@ static void OnLocationInfo(const std::vector<apnet::NetworkItem> &items)
 static void OnLocationsChecked(const std::vector<int64_t> &locations)
 {
 	if (!ApIsLinkedToGame()) return;
-	_ap_state.checked.insert(locations.begin(), locations.end());
+	TakeServerChecks(locations);
 	ApTopUpStars();
 	ApTopUpRuins();
 	ApInvalidateWindows();
