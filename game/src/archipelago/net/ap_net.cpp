@@ -77,6 +77,8 @@ struct Client::Impl {
 	APClient client;
 	/** Set while the first attempt of an address without a scheme is running; the library retries the other scheme if it fails. */
 	bool scheme_retry_pending;
+	/** Set while the server has introduced itself but the names of items and locations have not arrived yet. */
+	bool room_info_waiting = false;
 
 	Impl(const std::string &uuid, const std::string &game, const std::string &uri, Callbacks cbs)
 		: callbacks(std::move(cbs)), client(uuid, game, ConnectionUri(uri), FindCaBundle()),
@@ -84,6 +86,17 @@ struct Client::Impl {
 	{
 		this->client.set_room_info_handler([this]() {
 			this->scheme_retry_pending = false;
+			/* Items received before the names arrive would be shown as "Unknown", so logging in waits for them. */
+			if (this->client.is_data_package_valid()) {
+				this->room_info_waiting = false;
+				if (this->callbacks.on_room_info) this->callbacks.on_room_info();
+			} else {
+				this->room_info_waiting = true;
+			}
+		});
+		this->client.set_data_package_changed_handler([this](const nlohmann::json &) {
+			if (!this->room_info_waiting) return;
+			this->room_info_waiting = false;
 			if (this->callbacks.on_room_info) this->callbacks.on_room_info();
 		});
 		this->client.set_slot_connected_handler([this](const nlohmann::json &slot_data) {
