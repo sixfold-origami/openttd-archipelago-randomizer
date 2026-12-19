@@ -15,7 +15,7 @@ class ContractRounds(Range):
     is, and a sixth as many third tiers."""
     display_name = "Contract Rounds"
     range_start = 1
-    range_end = 5
+    range_end = 6
     default = 3
 
 

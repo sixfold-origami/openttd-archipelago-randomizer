@@ -121,7 +121,7 @@ class TestOffersToyland(TestOffers):
 
 
 class TestOffersLongGame(TestOffers):
-    options = {"contract_rounds": 5}
+    options = {"contract_rounds": 6}
     seeds = range(10)
 
     def test_no_category_takes_over(self) -> None:
@@ -217,3 +217,7 @@ class TestSlotData(ContractTestBase):
             for contract, tiers in enumerate(contract_round["locations"], start=1):
                 for tier, location in enumerate(tiers, start=1):
                     self.assertEqual(location, self.world.location_name_to_id[contract_location_name(number, contract, tier)])
+
+
+class TestOffersLongGameToyland(TestOffersLongGame):
+    options = {"contract_rounds": 6, "landscape": "toyland", "starting_vehicle_type": "ship"}

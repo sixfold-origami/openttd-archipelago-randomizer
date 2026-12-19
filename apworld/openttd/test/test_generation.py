@@ -53,7 +53,7 @@ class TestAlmostEverythingExpected(OpenTTDTestBase):
 
 
 class TestLongGame(OpenTTDTestBase):
-    options = {"contract_rounds": 5}
+    options = {"contract_rounds": 6}
 
 
 class TestStartingCoal(OpenTTDTestBase):

@@ -13,7 +13,7 @@ from .vehicles import CLASS_ITEM_NAMES
 if TYPE_CHECKING:
     from .rules import Alternative, OpenTTDLogic
 
-MAX_ROUNDS = 5
+MAX_ROUNDS = 6
 OFFERS_PER_ROUND = 15
 PICKS_PER_ROUND = 5
 TIERS_PER_CONTRACT = 3
