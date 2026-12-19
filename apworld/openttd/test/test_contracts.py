@@ -6,7 +6,7 @@ from BaseClasses import CollectionState
 
 from . import OpenTTDTestBase
 from ..contracts import (BACKUPS_PER_ROUND, CATEGORY_LIMITS, OFFERS_PER_ROUND, PICKS_PER_ROUND, TIERS_PER_CONTRACT,
-                         all_contracts)
+                         LENGTH_EXPONENTS, all_contracts)
 from ..locations import contract_location_name
 from ..rules import TIER_DONE
 from ..vehicles import CLASS_ITEM_NAMES
@@ -98,6 +98,18 @@ class TestCatalogue(ContractTestBase):
             needed = {name for name, _ in alternative}
             self.assertLessEqual(set(CLASS_ITEM_NAMES.values()), needed)
             self.assertTrue(any(name.endswith("Transportation Permit") for name in needed))
+
+    def test_length_raises_only_later_tiers(self) -> None:
+        """Every contract keeps its first tier at any Contract Length, and its tiers keep rising."""
+        usual = {c.key: c.amounts for c in all_contracts(self.world.logic, 1_000, fund_roads=True, industries=True)}
+        for length in (0.5, 3.0, 5.0):
+            for contract in all_contracts(self.world.logic, 1_000, fund_roads=True, industries=True, length=length):
+                first, second, third = contract.amounts
+                self.assertEqual(first, usual[contract.key][0], contract.kind)
+                self.assertLess(first, second, contract.kind)
+                self.assertLess(second, third, contract.kind)
+                if LENGTH_EXPONENTS[contract.kind] and length > 1:
+                    self.assertGreater(third, usual[contract.key][2], contract.kind)
 
 
 class TestCatalogueFIRS(TestCatalogue):

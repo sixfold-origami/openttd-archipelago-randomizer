@@ -134,7 +134,7 @@ class OpenTTDWorld(World):
         o = self.options
         max_towns = max_towns_on_map(o.map_size_x.map_bits, o.map_size_y.map_bits, o.number_towns.value)
         contracts = all_contracts(self.logic, max_towns, fund_roads=bool(o.fund_roads.value),
-                                  industries=self._map_has_industries())
+                                  industries=self._map_has_industries(), length=o.contract_length.value / 100)
         unlocks = Counter(self.unlocks.item_counts())
         unlocks.update(self.cargo_items)
         unlocks.update({name: count for name, count in self.infra.counts.items()

@@ -47,6 +47,18 @@ EMPIRE_WORDS: Dict[str, str] = {"train": "Railroad", "bus": "Bus", "truck": "Lor
 
 Amounts = Tuple[int, int, int]
 
+# How fast each kind's later tiers grow with Contract Length: running totals grow faster than the game is long,
+# because the network keeps growing while it adds to them; rates, holdings and durations grow as fast; percentages
+# and small counts stay put.
+LENGTH_EXPONENTS: Dict[str, float] = {
+    **dict.fromkeys(("courier", "service_from", "service_to", "specialized", "longhaul", "odyssey", "over_river",
+                     "through_wood", "shinkansen", "smooth_brained", "puddle_hopper", "across_lake", "rainbow",
+                     "michelin_star", "bucket_brigade", "hot_potato", "coast_to_coast", "earthshattering"), 1.5),
+    **dict.fromkeys(("opinionated", "empire", "transit_hub", "silk_road", "in_the_black", "big_spender",
+                     "household_name", "efficient_service", "beloved", "narcissism", "footgun"), 1.0),
+    **dict.fromkeys(("caravan", "good_returns", "boom_town", "vilified", "high_five"), 0.0),
+}
+
 COURIER_AMOUNTS: Amounts = (10, 2_000, 6_000)
 SERVICE_AMOUNTS: Amounts = (10, 1_500, 4_500)
 SPECIALIZED_AMOUNTS: Dict[str, Amounts] = {
@@ -128,16 +140,46 @@ def _scaled(amounts: Amounts, cargo: str) -> Amounts:
     return (first, second, third)
 
 
-def all_contracts(logic: "OpenTTDLogic", max_towns: int, fund_roads: bool, industries: bool) -> List[Contract]:
+def _round_figures(amount: float) -> int:
+    """Round an amount to two significant figures, so that it reads as a round number."""
+    if amount < 100:
+        return round(amount)
+    unit = 10 ** (math.floor(math.log10(amount)) - 1)
+    return round(amount / unit) * unit
+
+
+def _lengthened(amounts: Amounts, exponent: float, length: float) -> Amounts:
+    """Scale the later tiers of a contract for a game `length` times as long as usual.
+
+    The first tier only shows that the player can do it at all, so it stays as it is.
+    """
+    if exponent == 0 or length == 1:
+        return amounts
+    factor = length ** exponent
+    first, second, third = amounts
+    second = max(first + 1, _round_figures(second * factor))
+    third = max(second + 1, _round_figures(third * factor))
+    return (first, second, third)
+
+
+def all_contracts(logic: "OpenTTDLogic", max_towns: int, fund_roads: bool, industries: bool,
+                  length: float = 1.0) -> List[Contract]:
     """Every contract that can be completed in a seed once all of its items have been found.
 
     `fund_roads` says whether the player may pay for road works, and `industries` whether the map starts with any.
+    `length` is how many times longer than usual the game is meant to take, which raises the later tiers.
     """
     climate: ClimateData = logic.climate
     contracts: List[Contract] = []
 
-    def add(kind: str, category: str, amounts: Amounts, text: str, requires=(frozenset(),), **details) -> None:
+    def add(kind: str, category: str, amounts: Amounts, text: str, requires=(frozenset(),), most: int = 0,
+            **details) -> None:
+        """Add a contract unless nothing makes it possible, capping its amounts at `most` if that is given."""
         if requires:
+            amounts = _lengthened(amounts, LENGTH_EXPONENTS[kind], length)
+            if most:
+                first, second, third = (min(amount, most) for amount in amounts)
+                amounts = (first, second, third)
             contracts.append(Contract(kind, category, amounts, text, tuple(requires), **details))
 
     produced = {label for industry in climate.industries for label in industry.produces}
@@ -209,8 +251,7 @@ def all_contracts(logic: "OpenTTDLogic", max_towns: int, fund_roads: bool, indus
     add("in_the_black", "general", (20_000, 200_000, 600_000), "In the Black: make £{} operating profit in a year")
     add("good_returns", "general", (10, 30, 50), "Good Returns: finish a year with an operating profit margin of {}%")
     add("big_spender", "general", (50_000, 200_000, 1_000_000), "Big Spender: make £{} revenue in a year")
-    add("household_name", "general",
-        (min(3, max_towns), min(10, max_towns), min(20, max_towns)), "Household Name: serve {} towns")
+    add("household_name", "general", (3, 10, 20), "Household Name: serve {} towns", most=max_towns)
     add("boom_town", "general", (115, 140, 180), "Boom Town: grow a specific town to {}% of its population",
         map_dependent=True)
     add("efficient_service", "general", (30, 180, 540), "Efficient Service: have a station rated 70% or better for {} days")
@@ -219,7 +260,7 @@ def all_contracts(logic: "OpenTTDLogic", max_towns: int, fund_roads: bool, indus
     add("michelin_star", "general", (1_000, 50_000, 200_000), "Michelin Star: spend £{} on advertising")
     add("high_five", "general", (1, 2, 3), "High Five: have vehicles pass each other {} times")
     add("bucket_brigade", "general", (20, 2_000, 6_000), "Bucket Brigade: transfer {} units of cargo at stations")
-    add("narcissism", "general", (1, min(5, max_towns), min(15, max_towns)), "Narcissism: have statues in {} towns")
+    add("narcissism", "general", (1, 5, 15), "Narcissism: have statues in {} towns", most=max_towns)
     add("hot_potato", "general", (10, 300, 900),
         f"Hot Potato: deliver {{}} cargo that was transferred at least {HOT_POTATO_TRANSFERS} times")
     add("coast_to_coast", "general", (10, 500, 1_500), "Coast to Coast: deliver {} cargo across 80% of the map")

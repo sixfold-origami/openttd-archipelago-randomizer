@@ -19,6 +19,18 @@ class ContractRounds(Range):
     default = 3
 
 
+class ContractLength(Range):
+    """How long contracts take, as a percentage of the usual, which suits a game of about two hours.
+
+    Only the second and third tiers grow. Totals, like cargo delivered or distance travelled, grow faster than this
+    percentage, because a growing network adds to them faster over time; percentages and small counts stay the same.
+    For a longer game, also consider raising Contract Rounds and Monument Cost."""
+    display_name = "Contract Length"
+    range_start = 50
+    range_end = 500
+    default = 100
+
+
 class ExpectedUnlocks(Range):
     """The percentage of your vehicle packs, transportation permits and locked infrastructure you are expected to
     have found before the last round of contracts is in logic.
@@ -790,6 +802,7 @@ class VehicleBreakdowns(Choice):
 @dataclass
 class OpenTTDOptions(PerGameCommonOptions):
     contract_rounds: ContractRounds
+    contract_length: ContractLength
     expected_unlocks: ExpectedUnlocks
     shop_slots: ShopSlots
     enable_stars: EnableStars
@@ -881,7 +894,7 @@ class OpenTTDOptions(PerGameCommonOptions):
 
 option_groups = [
     OptionGroup("Randomizer", [
-        ContractRounds, ExpectedUnlocks, ShopSlots, ShopPriceMin, ShopPriceMax,
+        ContractRounds, ContractLength, ExpectedUnlocks, ShopSlots, ShopPriceMin, ShopPriceMax,
         StartingVehicleType, StartingCargoType, StartingVehiclePacks, StartingCashBonus,
     ]),
     OptionGroup("Goal", [
