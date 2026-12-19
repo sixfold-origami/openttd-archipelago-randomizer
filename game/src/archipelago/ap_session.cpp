@@ -100,6 +100,10 @@ static void LoadConnectionSettings()
 		std::string only_own_messages;
 		read("only_own_messages", only_own_messages);
 		if (!only_own_messages.empty()) _ap_settings.only_own_messages = only_own_messages != "false";
+
+		std::string show_done;
+		read("show_done", show_done);
+		if (!show_done.empty()) _ap_settings.show_done = show_done != "false";
 	}
 
 	if (_ap_uuid.empty()) {
@@ -124,6 +128,7 @@ void ApSaveConnectionSettings()
 	group.GetOrCreateItem("slot").SetValue(_ap_settings.slot);
 	group.GetOrCreateItem("password").SetValue(_ap_settings.password);
 	group.GetOrCreateItem("only_own_messages").SetValue(_ap_settings.only_own_messages ? "true" : "false");
+	group.GetOrCreateItem("show_done").SetValue(_ap_settings.show_done ? "true" : "false");
 	group.GetOrCreateItem("uuid").SetValue(_ap_uuid);
 	ini.SaveToDisk(_personal_dir + AP_CONFIG_FILE);
 }

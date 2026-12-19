@@ -476,7 +476,6 @@ static const Colours TIER_BAR_COLOURS[] = {COLOUR_GREEN, COLOUR_YELLOW, COLOUR_R
 struct ApWindow : Window {
 	ApTab tab = ApTab::Contracts;
 	QueryString filter_editbox{256, 64};
-	bool show_done = true;
 	Scrollbar *vscroll = nullptr;
 	std::vector<ApRow> rows;
 	int layout_width = 0;
@@ -495,7 +494,7 @@ struct ApWindow : Window {
 		this->FinishInitNested(number);
 		this->querystrings[WID_APW_FILTER] = &this->filter_editbox;
 		this->filter_editbox.cancel_button = QueryString::ACTION_CLEAR;
-		this->SetWidgetLoweredState(WID_APW_SHOW_DONE, this->show_done);
+		this->SetWidgetLoweredState(WID_APW_SHOW_DONE, ApGetConnectionSettings().show_done);
 		this->SetTab(ApTab::Contracts);
 	}
 
@@ -613,7 +612,7 @@ struct ApWindow : Window {
 			size_t tier = 0;
 			while (tier < 3 && ApIsTierDone(round, pick, tier)) tier++;
 			bool done = tier == 3;
-			if (done && !this->show_done) continue;
+			if (done && !ApGetConnectionSettings().show_done) continue;
 			int64_t location = _ap_state.slot_data.contracts.rounds[round].locations[pick][0];
 			bool hidden = _ap_state.hidden.contains(location);
 			if (hidden && !this->show_hidden_contracts) continue;
@@ -1089,11 +1088,14 @@ struct ApWindow : Window {
 			case WID_APW_TAB_GOAL: this->SetTab(ApTab::Goal); break;
 			case WID_APW_TAB_CONNECTION: ShowApConnectWindow(); break;
 
-			case WID_APW_SHOW_DONE:
-				this->show_done = !this->show_done;
-				this->SetWidgetLoweredState(WID_APW_SHOW_DONE, this->show_done);
+			case WID_APW_SHOW_DONE: {
+				ApConnectionSettings &settings = ApGetConnectionSettings();
+				settings.show_done = !settings.show_done;
+				ApSaveConnectionSettings();
+				this->SetWidgetLoweredState(WID_APW_SHOW_DONE, settings.show_done);
 				this->Rebuild();
 				break;
+			}
 
 			case WID_APW_LIST: {
 				auto it = this->vscroll->GetScrolledItemFromWidget(this->rows, pt.y, this, WID_APW_LIST, WidgetDimensions::scaled.framerect.top);

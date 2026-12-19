@@ -26,12 +26,13 @@ enum class ApConnectionStatus {
 	Connected,
 };
 
-/** What the player typed into the connect window, remembered between sessions. */
+/** What the player typed into the connect window, and other choices remembered between sessions. */
 struct ApConnectionSettings {
 	std::string server = "archipelago.gg:38281";
 	std::string slot;
 	std::string password;
 	bool only_own_messages = true; ///< Keep server messages that are only about other players out of the chat box.
+	bool show_done = true; ///< List completed contracts in the Archipelago window.
 };
 
 /** One message from the server, split into coloured parts. */
