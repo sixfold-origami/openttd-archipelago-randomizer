@@ -135,6 +135,12 @@ class OpenTTDWorld(World):
         max_towns = max_towns_on_map(o.map_size_x.map_bits, o.map_size_y.map_bits, o.number_towns.value)
         contracts = all_contracts(self.logic, max_towns, fund_roads=bool(o.fund_roads.value),
                                   industries=self._map_has_industries(), length=o.contract_length.value / 100)
+        limits = {"train": o.max_trains, "road": o.max_roadveh, "ship": o.max_ships, "aircraft": o.max_aircraft}
+        for contract in contracts:
+            if contract.kind == "opinionated" and contract.amounts[-1] > limits[contract.vehicle_type].value:
+                limit = limits[contract.vehicle_type]
+                raise OptionError(f"{self.player_name}: {limit.display_name} is {limit.value}, but Opinionated contracts "
+                                  f"can ask for {contract.amounts[-1]}; raise it or lower Contract Length")
         unlocks = Counter(self.unlocks.item_counts())
         unlocks.update(self.cargo_items)
         unlocks.update({name: count for name, count in self.infra.counts.items()

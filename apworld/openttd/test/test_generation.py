@@ -1,5 +1,7 @@
 """Generation across the options that change the shape of the item pool and the logic."""
 
+from Options import OptionError
+
 from . import OpenTTDTestBase
 from ..items import FIGURINE, MONEY_ITEMS
 from ..locations import shop_location_name
@@ -94,3 +96,15 @@ class TestMoneyFitsOutsideTheShop(OpenTTDTestBase):
     def test_money_items_are_limited(self) -> None:
         money = [item for item in self.multiworld.itempool if item.name in MONEY_ITEMS]
         self.assertLessEqual(len(money), self.world.contract_tier_count() // 2)
+
+
+class TestVehicleLimitBelowContracts(OpenTTDTestBase):
+    """A vehicle limit lower than an Opinionated contract can ask for is refused rather than generating a seed."""
+    options = {"max_trains": 100, "contract_length": 500, "starting_vehicle_type": "train"}
+
+    def setUp(self) -> None:
+        pass
+
+    def test_refused(self) -> None:
+        with self.assertRaises(OptionError):
+            self.world_setup()
