@@ -131,7 +131,7 @@ class TestGoalLogic(OpenTTDTestBase):
     def test_every_part_is_needed(self) -> None:
         victory = self.multiworld.get_location("Victory", self.player)
         self.assertTrue(victory.can_reach(self.multiworld.get_all_state()))
-        for name, needed in ((TIER_DONE, 30), (FINAL_TIER_DONE, 5), ("Miniature Train Figurine", 20)):
+        for name, needed in ((TIER_DONE, 40), (FINAL_TIER_DONE, 7), ("Miniature Train Figurine", 20)):
             state = self.multiworld.get_all_state()
             state.prog_items[self.player][name] = needed - 1
             self.assertFalse(victory.can_reach(state), name)
@@ -139,15 +139,15 @@ class TestGoalLogic(OpenTTDTestBase):
             self.assertTrue(victory.can_reach(state), name)
 
     def test_cargo_types_are_needed(self) -> None:
-        """Six kinds by default, not counting the one that needs a bank."""
+        """Eight kinds by default, not counting the one that needs a bank."""
         victory = self.multiworld.get_location("Victory", self.player)
         state = self.multiworld.get_all_state()
         permits = state.prog_items[self.player]
         for name in self.world.cargo_items:
             permits[name] = 0
-        for name in ("Passengers", "Mail", "Coal", "Wood", "Oil", "Valuables"):
+        for name in ("Passengers", "Mail", "Coal", "Wood", "Oil", "Livestock", "Grain", "Valuables"):
             permits[f"{name} Transportation Permit"] = 1
-        # Plenty of unlocks in total, so that only the sixth kind of cargo is missing.
+        # Plenty of unlocks in total, so that only the eighth kind of cargo is missing.
         permits[CLASS_ITEM_NAMES["train"]] = 20
         self.assertFalse(victory.can_reach(state))
         permits["Goods Transportation Permit"] = 1

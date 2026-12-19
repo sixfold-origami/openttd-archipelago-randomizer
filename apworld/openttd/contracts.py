@@ -54,24 +54,26 @@ LENGTH_EXPONENTS: Dict[str, float] = {
     **dict.fromkeys(("courier", "service_from", "service_to", "specialized", "longhaul", "odyssey", "over_river",
                      "through_wood", "shinkansen", "smooth_brained", "puddle_hopper", "across_lake", "rainbow",
                      "michelin_star", "bucket_brigade", "hot_potato", "coast_to_coast", "earthshattering"), 1.5),
-    **dict.fromkeys(("opinionated", "empire", "transit_hub", "silk_road", "in_the_black", "big_spender",
-                     "household_name", "efficient_service", "beloved", "narcissism", "footgun"), 1.0),
-    **dict.fromkeys(("caravan", "good_returns", "boom_town", "vilified", "high_five"), 0.0),
+    **dict.fromkeys(("opinionated", "empire", "transit_hub", "in_the_black", "big_spender", "household_name",
+                     "efficient_service", "beloved", "narcissism", "footgun", "high_five"), 1.0),
+    # One route earns no more than its industries produce, however long the game.
+    "silk_road": 0.5,
+    **dict.fromkeys(("caravan", "good_returns", "boom_town", "vilified"), 0.0),
 }
 
-COURIER_AMOUNTS: Amounts = (10, 2_000, 6_000)
-SERVICE_AMOUNTS: Amounts = (10, 1_500, 4_500)
+COURIER_AMOUNTS: Amounts = (10, 3_700, 11_000)
+SERVICE_AMOUNTS: Amounts = (10, 2_800, 8_300)
 SPECIALIZED_AMOUNTS: Dict[str, Amounts] = {
-    "train": (10, 1_500, 4_500), "road": (10, 600, 1_800), "ship": (10, 1_200, 3_600), "aircraft": (10, 400, 1_200)}
+    "train": (10, 2_800, 8_300), "road": (10, 1_100, 3_300), "ship": (10, 2_200, 6_600), "aircraft": (10, 750, 2_200)}
 OPINIONATED_AMOUNTS: Dict[str, Amounts] = {
-    "train": (3, 10, 25), "road": (5, 20, 50), "ship": (3, 8, 16), "aircraft": (3, 8, 20)}
+    "train": (3, 15, 40), "road": (5, 30, 75), "ship": (3, 12, 24), "aircraft": (3, 12, 30)}
 EMPIRE_AMOUNTS: Dict[str, Amounts] = {
-    "train": (3, 8, 16), "bus": (3, 10, 20), "truck": (3, 8, 16), "dock": (2, 5, 10), "airport": (2, 5, 10)}
+    "train": (3, 12, 24), "bus": (3, 15, 30), "truck": (3, 12, 24), "dock": (2, 8, 15), "airport": (2, 8, 15)}
 TRANSIT_HUB_AMOUNTS: Dict[str, Amounts] = {
-    "train": (20, 100, 300), "road": (50, 250, 750), "ship": (10, 40, 120), "aircraft": (30, 150, 400)}
+    "train": (20, 150, 450), "road": (50, 380, 1_100), "ship": (10, 60, 180), "aircraft": (30, 220, 600)}
 SILK_ROAD_AMOUNTS: Dict[str, Amounts] = {
-    "train": (5_000, 30_000, 90_000), "road": (2_000, 10_000, 30_000), "ship": (5_000, 20_000, 60_000),
-    "aircraft": (5_000, 30_000, 90_000)}
+    "train": (5_000, 25_000, 60_000), "road": (2_000, 8_000, 20_000), "ship": (5_000, 15_000, 40_000),
+    "aircraft": (5_000, 25_000, 60_000)}
 
 
 @dataclass(frozen=True)
@@ -225,49 +227,49 @@ def all_contracts(logic: "OpenTTDLogic", max_towns: int, fund_roads: bool, indus
             station=station)
 
     crossing = logic.crossing_alternatives()
-    add("odyssey", "vehicle", (10, 150, 450), "Odyssey: have ships travel {} km on canals",
+    add("odyssey", "vehicle", (10, 280, 830), "Odyssey: have ships travel {} km on canals",
         logic.combine(logic.usable_alternatives("ship"), logic.canal_alternatives()))
-    add("over_river", "vehicle", (20, 400, 1_200), "Over the River: have trains travel {} km over bridges or through tunnels",
+    add("over_river", "vehicle", (20, 730, 2_200), "Over the River: have trains travel {} km over bridges or through tunnels",
         logic.combine(logic.usable_alternatives("train"), crossing))
-    add("through_wood", "vehicle", (20, 300, 900),
+    add("through_wood", "vehicle", (20, 550, 1_700),
         "Through the Wood: have road vehicles travel {} km over bridges or through tunnels",
         logic.combine(logic.usable_alternatives("road"), crossing))
-    add("shinkansen", "vehicle", (20, 600, 1_800),
+    add("shinkansen", "vehicle", (20, 1_100, 3_300),
         f"Shinkansen: have passenger trains travel {{}} km at {SHINKANSEN_SPEED} km/h or more",
         logic.fast_passenger_train_alternatives(SHINKANSEN_SPEED))
 
-    add("smooth_brained", "vehicle", (10, 1_000, 3_000),
+    add("smooth_brained", "vehicle", (10, 1_800, 5_500),
         "Smooth Brained: deliver {} cargo by train without passing a signal", logic.usable_alternatives("train"))
-    add("puddle_hopper", "vehicle", (20, 250, 750), "Puddle Hopper: make {} short flights",
+    add("puddle_hopper", "vehicle", (20, 460, 1_400), "Puddle Hopper: make {} short flights",
         logic.usable_alternatives("aircraft"))
-    add("across_lake", "vehicle", (10, 100, 300), "Across the Lake: make {} short boat trips",
+    add("across_lake", "vehicle", (10, 180, 550), "Across the Lake: make {} short boat trips",
         logic.usable_alternatives("ship"))
-    add("rainbow", "vehicle", (10, 200, 600),
+    add("rainbow", "vehicle", (10, 370, 1_100),
         "Rainbow: deliver {} cargo that has travelled by train, road vehicle, ship and aircraft",
         logic.every_vehicle_alternatives())
 
-    add("longhaul", "general", (7_500, 400_000, 1_200_000), "Longhaul: earn {} points by hauling cargo far")
+    add("longhaul", "general", (7_500, 730_000, 2_200_000), "Longhaul: earn {} points by hauling cargo far")
     add("caravan", "general", (2, 5, 10), "Caravan: have {} vehicles on the way from one station to the same next one")
-    add("in_the_black", "general", (20_000, 200_000, 600_000), "In the Black: make £{} operating profit in a year")
+    add("in_the_black", "general", (20_000, 300_000, 900_000), "In the Black: make £{} operating profit in a year")
     add("good_returns", "general", (10, 30, 50), "Good Returns: finish a year with an operating profit margin of {}%")
-    add("big_spender", "general", (50_000, 200_000, 1_000_000), "Big Spender: make £{} revenue in a year")
-    add("household_name", "general", (3, 10, 20), "Household Name: serve {} towns", most=max_towns)
+    add("big_spender", "general", (50_000, 300_000, 1_500_000), "Big Spender: make £{} revenue in a year")
+    add("household_name", "general", (3, 15, 30), "Household Name: serve {} towns", most=max_towns)
     add("boom_town", "general", (115, 140, 180), "Boom Town: grow a specific town to {}% of its population",
         map_dependent=True)
-    add("efficient_service", "general", (30, 180, 540), "Efficient Service: have a station rated 70% or better for {} days")
-    add("beloved", "general", (30, 180, 540), "Beloved: have an excellent rating with a local authority for {} days")
+    add("efficient_service", "general", (30, 270, 810), "Efficient Service: have a station rated 70% or better for {} days")
+    add("beloved", "general", (30, 270, 810), "Beloved: have an excellent rating with a local authority for {} days")
     add("vilified", "general", (1, 2, 3), "Vilified: have {} towns hate you for 6 months each")
-    add("michelin_star", "general", (1_000, 50_000, 200_000), "Michelin Star: spend £{} on advertising")
-    add("high_five", "general", (1, 2, 3), "High Five: have vehicles pass each other {} times")
-    add("bucket_brigade", "general", (20, 2_000, 6_000), "Bucket Brigade: transfer {} units of cargo at stations")
-    add("narcissism", "general", (1, 5, 15), "Narcissism: have statues in {} towns", most=max_towns)
-    add("hot_potato", "general", (10, 300, 900),
+    add("michelin_star", "general", (1_000, 90_000, 370_000), "Michelin Star: spend £{} on advertising")
+    add("high_five", "general", (1, 3, 8), "High Five: have vehicles pass each other {} times")
+    add("bucket_brigade", "general", (20, 3_700, 11_000), "Bucket Brigade: transfer {} units of cargo at stations")
+    add("narcissism", "general", (1, 8, 20), "Narcissism: have statues in {} towns", most=max_towns)
+    add("hot_potato", "general", (10, 550, 1_700),
         f"Hot Potato: deliver {{}} cargo that was transferred at least {HOT_POTATO_TRANSFERS} times")
-    add("coast_to_coast", "general", (10, 500, 1_500), "Coast to Coast: deliver {} cargo across 80% of the map")
-    add("earthshattering", "general", (10, 250, 750), "Earthshattering: move {} cubic kilometres of earth",
+    add("coast_to_coast", "general", (10, 920, 2_800), "Coast to Coast: deliver {} cargo across 80% of the map")
+    add("earthshattering", "general", (10, 460, 1_400), "Earthshattering: move {} cubic kilometres of earth",
         logic.terraform_alternatives())
     if fund_roads:
-        add("footgun", "general", (1, 6, 12), "Footgun: fund road works for {} months in towns where you have road stations",
+        add("footgun", "general", (1, 9, 18), "Footgun: fund road works for {} months in towns where you have road stations",
             logic.usable_alternatives("road"))
     return contracts
 

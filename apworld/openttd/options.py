@@ -16,15 +16,15 @@ class ContractRounds(Range):
     display_name = "Contract Rounds"
     range_start = 1
     range_end = 6
-    default = 3
+    default = 4
 
 
 class ContractLength(Range):
-    """How long contracts take, as a percentage of the usual, which suits a game of about two hours.
+    """How long contracts take, as a percentage of the usual, which suits the default number of Contract Rounds.
 
     Only the second and third tiers grow. Totals, like cargo delivered or distance travelled, grow faster than this
     percentage, because a growing network adds to them faster over time; percentages and small counts stay the same.
-    For a longer game, also consider raising Contract Rounds and Monument Cost."""
+    For a longer game, also consider raising Contract Rounds, Monument Cost, Goal: Cargo Types and the shop prices."""
     display_name = "Contract Length"
     range_start = 50
     range_end = 500
@@ -360,7 +360,7 @@ class GoalCargoTypes(Range):
     display_name = "Goal: Cargo Types"
     range_start = 1
     range_end = 30
-    default = 6
+    default = 8
 
 
 class GoalMiniatureFigurines(NamedRange):
@@ -389,7 +389,7 @@ class MonumentCost(Range):
     display_name = "Monument Cost"
     range_start = 100_000
     range_end = 20_000_000
-    default = 4_000_000
+    default = 6_000_000
 
 
 class ShopPriceMin(Range):
