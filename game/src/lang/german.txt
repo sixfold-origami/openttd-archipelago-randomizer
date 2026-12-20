@@ -6058,7 +6058,6 @@ STR_AP_CONTRACTS_ACCEPT                                         :{BLACK}Aufträg
 STR_AP_CONTRACTS_ACCEPT_TOOLTIP                                 :{BLACK}Die gewählten Aufträge annehmen. Das lässt sich nicht rückgängig machen
 STR_AP_CANNOT_ACCEPT                                            :{WHITE}Diese Aufträge können nicht angenommen werden
 STR_AP_CONTRACT_DONE                                            :erledigt
-STR_AP_PERCENT                                                  :{COMMA}%
 STR_AP_KILOMETRES                                               :{COMMA} km
 STR_AP_CUBIC_KILOMETRES                                         :{COMMA} km³
 STR_AP_DAYS                                                     :{COMMA} Tag{P "" e}
@@ -6123,8 +6122,6 @@ STR_AP_CONTRACT_THROUGH_WOOD                                    :Durch den Wald
 STR_AP_CONTRACT_THROUGH_WOOD_TEXT                               :Straßenfahrzeuge so weit über Brücken oder durch Tunnel fahren lassen
 STR_AP_CONTRACT_IN_THE_BLACK                                    :Schwarze Zahlen
 STR_AP_CONTRACT_IN_THE_BLACK_TEXT                               :So viel Betriebsgewinn in einem Jahr erzielen
-STR_AP_CONTRACT_GOOD_RETURNS                                    :Gute Rendite
-STR_AP_CONTRACT_GOOD_RETURNS_TEXT                               :Ein Jahr mit dieser Betriebsgewinnspanne abschließen, bei mindestens {CURRENCY_LONG} Einnahmen
 STR_AP_CONTRACT_BIG_SPENDER                                     :Großverdiener
 STR_AP_CONTRACT_BIG_SPENDER_TEXT                                :So viel Einnahmen in einem Jahr erzielen
 STR_AP_CONTRACT_HOUSEHOLD_NAME                                  :In aller Munde

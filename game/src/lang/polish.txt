@@ -6498,7 +6498,6 @@ STR_AP_CONTRACTS_ACCEPT                                         :{BLACK}Przyjmij
 STR_AP_CONTRACTS_ACCEPT_TOOLTIP                                 :{BLACK}Przyjmij wybrane kontrakty. Tego nie można cofnąć
 STR_AP_CANNOT_ACCEPT                                            :{WHITE}Nie można przyjąć tych kontraktów
 STR_AP_CONTRACT_DONE                                            :ukończony
-STR_AP_PERCENT                                                  :{COMMA}%
 STR_AP_KILOMETRES                                               :{COMMA} km
 STR_AP_CUBIC_KILOMETRES                                         :{COMMA} km³
 STR_AP_DAYS                                                     :{COMMA} d{P zień ni ni}
@@ -6563,8 +6562,6 @@ STR_AP_CONTRACT_THROUGH_WOOD                                    :Przez las
 STR_AP_CONTRACT_THROUGH_WOOD_TEXT                               :Niech pojazdy drogowe przejadą taką odległość po mostach lub w tunelach
 STR_AP_CONTRACT_IN_THE_BLACK                                    :Na plusie
 STR_AP_CONTRACT_IN_THE_BLACK_TEXT                               :Osiągnij taki zysk operacyjny w ciągu roku
-STR_AP_CONTRACT_GOOD_RETURNS                                    :Dobry zwrot
-STR_AP_CONTRACT_GOOD_RETURNS_TEXT                               :Zakończ rok z taką marżą zysku operacyjnego, przy przychodach co najmniej {CURRENCY_LONG}
 STR_AP_CONTRACT_BIG_SPENDER                                     :Gruba ryba
 STR_AP_CONTRACT_BIG_SPENDER_TEXT                                :Osiągnij takie przychody w ciągu roku
 STR_AP_CONTRACT_HOUSEHOLD_NAME                                  :Znana marka

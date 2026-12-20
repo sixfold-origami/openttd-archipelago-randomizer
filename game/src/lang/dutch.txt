@@ -6057,7 +6057,6 @@ STR_AP_CONTRACTS_ACCEPT                                         :{BLACK}Contract
 STR_AP_CONTRACTS_ACCEPT_TOOLTIP                                 :{BLACK}Neem de gekozen contracten aan. Dit kan niet ongedaan worden gemaakt
 STR_AP_CANNOT_ACCEPT                                            :{WHITE}Kan deze contracten niet aannemen
 STR_AP_CONTRACT_DONE                                            :voltooid
-STR_AP_PERCENT                                                  :{COMMA}%
 STR_AP_KILOMETRES                                               :{COMMA} km
 STR_AP_CUBIC_KILOMETRES                                         :{COMMA} km³
 STR_AP_DAYS                                                     :{COMMA} dag{P "" en}
@@ -6122,8 +6121,6 @@ STR_AP_CONTRACT_THROUGH_WOOD                                    :Door het bos
 STR_AP_CONTRACT_THROUGH_WOOD_TEXT                               :Wegvoertuigen zo ver over bruggen of door tunnels laten rijden
 STR_AP_CONTRACT_IN_THE_BLACK                                    :Zwarte cijfers
 STR_AP_CONTRACT_IN_THE_BLACK_TEXT                               :Zoveel bedrijfswinst maken in een jaar
-STR_AP_CONTRACT_GOOD_RETURNS                                    :Mooi rendement
-STR_AP_CONTRACT_GOOD_RETURNS_TEXT                               :Een jaar afsluiten met deze bedrijfswinstmarge, op minstens {CURRENCY_LONG} inkomsten
 STR_AP_CONTRACT_BIG_SPENDER                                     :Grootverdiener
 STR_AP_CONTRACT_BIG_SPENDER_TEXT                                :Zoveel inkomsten halen in een jaar
 STR_AP_CONTRACT_HOUSEHOLD_NAME                                  :Een begrip

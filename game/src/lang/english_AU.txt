@@ -6058,7 +6058,6 @@ STR_AP_CONTRACTS_ACCEPT                                         :{BLACK}Accept c
 STR_AP_CONTRACTS_ACCEPT_TOOLTIP                                 :{BLACK}Accept the chosen contracts. This cannot be undone
 STR_AP_CANNOT_ACCEPT                                            :{WHITE}Cannot accept these contracts
 STR_AP_CONTRACT_DONE                                            :done
-STR_AP_PERCENT                                                  :{COMMA}%
 STR_AP_KILOMETRES                                               :{COMMA} km
 STR_AP_CUBIC_KILOMETRES                                         :{COMMA} km³
 STR_AP_DAYS                                                     :{COMMA} day{P "" s}
@@ -6123,8 +6122,6 @@ STR_AP_CONTRACT_THROUGH_WOOD                                    :Through the Woo
 STR_AP_CONTRACT_THROUGH_WOOD_TEXT                               :Have road vehicles travel this far over bridges or through tunnels
 STR_AP_CONTRACT_IN_THE_BLACK                                    :In the Black
 STR_AP_CONTRACT_IN_THE_BLACK_TEXT                               :Make this much operating profit within a year
-STR_AP_CONTRACT_GOOD_RETURNS                                    :Good Returns
-STR_AP_CONTRACT_GOOD_RETURNS_TEXT                               :Finish a year with this operating profit margin, on at least {CURRENCY_LONG} of revenue
 STR_AP_CONTRACT_BIG_SPENDER                                     :Big Spender
 STR_AP_CONTRACT_BIG_SPENDER_TEXT                                :Make this much revenue within a year
 STR_AP_CONTRACT_HOUSEHOLD_NAME                                  :Household Name

@@ -6058,7 +6058,6 @@ STR_AP_CONTRACTS_ACCEPT                                         :{BLACK}Aceitar 
 STR_AP_CONTRACTS_ACCEPT_TOOLTIP                                 :{BLACK}Aceitar os contratos escolhidos. Não é possível desfazer
 STR_AP_CANNOT_ACCEPT                                            :{WHITE}Não é possível aceitar estes contratos
 STR_AP_CONTRACT_DONE                                            :concluído
-STR_AP_PERCENT                                                  :{COMMA}%
 STR_AP_KILOMETRES                                               :{COMMA} km
 STR_AP_CUBIC_KILOMETRES                                         :{COMMA} km³
 STR_AP_DAYS                                                     :{COMMA} dia{P "" s}
@@ -6123,8 +6122,6 @@ STR_AP_CONTRACT_THROUGH_WOOD                                    :Pela floresta
 STR_AP_CONTRACT_THROUGH_WOOD_TEXT                               :Fazer veículos rodoviários percorrerem esta distância em pontes ou túneis
 STR_AP_CONTRACT_IN_THE_BLACK                                    :No azul
 STR_AP_CONTRACT_IN_THE_BLACK_TEXT                               :Obter este lucro operacional em um ano
-STR_AP_CONTRACT_GOOD_RETURNS                                    :Bom retorno
-STR_AP_CONTRACT_GOOD_RETURNS_TEXT                               :Terminar um ano com esta margem de lucro operacional, com pelo menos {CURRENCY_LONG} de receita
 STR_AP_CONTRACT_BIG_SPENDER                                     :Peixe grande
 STR_AP_CONTRACT_BIG_SPENDER_TEXT                                :Obter esta receita em um ano
 STR_AP_CONTRACT_HOUSEHOLD_NAME                                  :Na boca do povo

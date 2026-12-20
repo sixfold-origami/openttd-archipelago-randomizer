@@ -6058,7 +6058,6 @@ STR_AP_CONTRACTS_ACCEPT                                         :{BLACK}계약 �
 STR_AP_CONTRACTS_ACCEPT_TOOLTIP                                 :{BLACK}선택한 계약을 수락합니다. 되돌릴 수 없습니다
 STR_AP_CANNOT_ACCEPT                                            :{WHITE}이 계약들을 수락할 수 없습니다
 STR_AP_CONTRACT_DONE                                            :완료
-STR_AP_PERCENT                                                  :{COMMA}%
 STR_AP_KILOMETRES                                               :{COMMA}km
 STR_AP_CUBIC_KILOMETRES                                         :{COMMA}km³
 STR_AP_DAYS                                                     :{COMMA}일
@@ -6123,8 +6122,6 @@ STR_AP_CONTRACT_THROUGH_WOOD                                    :숲을 지나
 STR_AP_CONTRACT_THROUGH_WOOD_TEXT                               :자동차로 다리나 터널을 이 거리만큼 달리기
 STR_AP_CONTRACT_IN_THE_BLACK                                    :흑자 경영
 STR_AP_CONTRACT_IN_THE_BLACK_TEXT                               :1년 안에 이만큼 영업 이익 내기
-STR_AP_CONTRACT_GOOD_RETURNS                                    :높은 수익률
-STR_AP_CONTRACT_GOOD_RETURNS_TEXT                               :수입 {CURRENCY_LONG} 이상에서 이 영업 이익률로 한 해 마치기
 STR_AP_CONTRACT_BIG_SPENDER                                     :큰손
 STR_AP_CONTRACT_BIG_SPENDER_TEXT                                :1년 안에 이만큼 수입 올리기
 STR_AP_CONTRACT_HOUSEHOLD_NAME                                  :유명 기업

@@ -6057,7 +6057,6 @@ STR_AP_CONTRACTS_ACCEPT                                         :{BLACK}接受�
 STR_AP_CONTRACTS_ACCEPT_TOOLTIP                                 :{BLACK}接受所选合同。此操作无法撤销
 STR_AP_CANNOT_ACCEPT                                            :{WHITE}无法接受这些合同
 STR_AP_CONTRACT_DONE                                            :已完成
-STR_AP_PERCENT                                                  :{COMMA}%
 STR_AP_KILOMETRES                                               :{COMMA} 千米
 STR_AP_CUBIC_KILOMETRES                                         :{COMMA} 立方千米
 STR_AP_DAYS                                                     :{COMMA} 天
@@ -6122,8 +6121,6 @@ STR_AP_CONTRACT_THROUGH_WOOD                                    :穿过树林
 STR_AP_CONTRACT_THROUGH_WOOD_TEXT                               :让汽车在桥梁或隧道中行驶这么远
 STR_AP_CONTRACT_IN_THE_BLACK                                    :扭亏为盈
 STR_AP_CONTRACT_IN_THE_BLACK_TEXT                               :一年内获得这么多营业利润
-STR_AP_CONTRACT_GOOD_RETURNS                                    :丰厚回报
-STR_AP_CONTRACT_GOOD_RETURNS_TEXT                               :以此营业利润率结束一年，且收入至少为 {CURRENCY_LONG}
 STR_AP_CONTRACT_BIG_SPENDER                                     :财大气粗
 STR_AP_CONTRACT_BIG_SPENDER_TEXT                                :一年内获得这么多收入
 STR_AP_CONTRACT_HOUSEHOLD_NAME                                  :家喻户晓

@@ -5637,7 +5637,6 @@ STR_AP_CONTRACTS_ACCEPT                                         :{BLACK}契約�
 STR_AP_CONTRACTS_ACCEPT_TOOLTIP                                 :{BLACK}選択した契約を受けます。後から取り消すことはできません
 STR_AP_CANNOT_ACCEPT                                            :{WHITE}これらの契約は受けられません
 STR_AP_CONTRACT_DONE                                            :達成
-STR_AP_PERCENT                                                  :{COMMA}%
 STR_AP_KILOMETRES                                               :{COMMA} km
 STR_AP_CUBIC_KILOMETRES                                         :{COMMA} km³
 STR_AP_DAYS                                                     :{COMMA}日
@@ -5702,8 +5701,6 @@ STR_AP_CONTRACT_THROUGH_WOOD                                    :森を抜けて
 STR_AP_CONTRACT_THROUGH_WOOD_TEXT                               :道路車両に橋やトンネルをこの距離だけ走らせる
 STR_AP_CONTRACT_IN_THE_BLACK                                    :黒字経営
 STR_AP_CONTRACT_IN_THE_BLACK_TEXT                               :1年間にこの額の営業利益を上げる
-STR_AP_CONTRACT_GOOD_RETURNS                                    :高収益
-STR_AP_CONTRACT_GOOD_RETURNS_TEXT                               :{CURRENCY_LONG}以上の収入で、この営業利益率で1年を終える
 STR_AP_CONTRACT_BIG_SPENDER                                     :大金持ち
 STR_AP_CONTRACT_BIG_SPENDER_TEXT                                :1年間にこの額の収入を上げる
 STR_AP_CONTRACT_HOUSEHOLD_NAME                                  :知名度抜群

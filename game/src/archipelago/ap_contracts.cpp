@@ -48,8 +48,6 @@ static constexpr int SHINKANSEN_SPEED = 150;
 static constexpr int EFFICIENT_SERVICE_RATING = 70;
 /** Days a town has to hate the company before it counts for Vilified, about half a year. */
 static constexpr int VILIFIED_DAYS = 180;
-/** Revenue a year needs before its profit margin counts for Good Returns. */
-static constexpr int64_t GOOD_RETURNS_MIN_REVENUE = 20'000;
 /** Towns smaller than this are not chosen for Boom Town when there are others. */
 static constexpr uint32_t BOOM_TOWN_MIN_POPULATION = 200;
 
@@ -703,7 +701,7 @@ enum ApMoneyBaseline : int64_t { BASE_REVENUE, BASE_PROFIT };
 
 static bool IsMoneyContract(const ApContract &contract)
 {
-	return contract.kind == "in_the_black" || contract.kind == "good_returns" || contract.kind == "big_spender";
+	return contract.kind == "in_the_black" || contract.kind == "big_spender";
 }
 
 /** Remember what the company had already made this year, which does not count for newly accepted contracts. */
@@ -717,11 +715,6 @@ static void StartMoneyContracts(ApRoundState &state, size_t round)
 		accepted.counts[BASE_REVENUE] = now.revenue;
 		accepted.counts[BASE_PROFIT] = now.profit;
 	}
-}
-
-static int64_t Margin(const ApYearResult &result)
-{
-	return result.revenue <= 0 ? 0 : result.profit * 100 / result.revenue;
 }
 
 /** Subtract what had already been made when the contract was accepted. */
@@ -743,7 +736,7 @@ static void UpdateMoneyContracts()
 	TimerGameEconomy::YearMonthDay today = TimerGameEconomy::ConvertDateToYMD(TimerGameEconomy::date);
 	if (today.month == 0 && today.day == 1) return;
 
-	for (const char *kind : {"in_the_black", "good_returns", "big_spender"}) {
+	for (const char *kind : {"in_the_black", "big_spender"}) {
 		ForEachRunning(kind, [&](const ApContract &contract, const ApOffer &, ApAcceptedContract &accepted) {
 			auto count = [&](const ApYearResult &result) {
 				if (contract.kind == "in_the_black") accepted.progress = std::max(accepted.progress, result.profit);
@@ -752,9 +745,6 @@ static void UpdateMoneyContracts()
 			if (accepted.year != TimerGameEconomy::year.base()) {
 				ApYearResult finished = SinceAccepted(YearResult(c->yearly_expenses[1]), accepted);
 				count(finished);
-				if (contract.kind == "good_returns" && finished.revenue >= GOOD_RETURNS_MIN_REVENUE) {
-					accepted.progress = std::max(accepted.progress, Margin(finished));
-				}
 				accepted.counts.clear();
 				accepted.year = TimerGameEconomy::year.base();
 			}
@@ -1038,7 +1028,7 @@ std::string ApContractName(const ApContract &contract)
 	static const std::map<std::string, StringID> names = {
 		{"longhaul", STR_AP_CONTRACT_LONGHAUL}, {"caravan", STR_AP_CONTRACT_CARAVAN}, {"odyssey", STR_AP_CONTRACT_ODYSSEY},
 		{"over_river", STR_AP_CONTRACT_OVER_RIVER}, {"through_wood", STR_AP_CONTRACT_THROUGH_WOOD},
-		{"in_the_black", STR_AP_CONTRACT_IN_THE_BLACK}, {"good_returns", STR_AP_CONTRACT_GOOD_RETURNS},
+		{"in_the_black", STR_AP_CONTRACT_IN_THE_BLACK},
 		{"big_spender", STR_AP_CONTRACT_BIG_SPENDER}, {"household_name", STR_AP_CONTRACT_HOUSEHOLD_NAME},
 		{"boom_town", STR_AP_CONTRACT_BOOM_TOWN}, {"efficient_service", STR_AP_CONTRACT_EFFICIENT_SERVICE},
 		{"beloved", STR_AP_CONTRACT_BELOVED}, {"vilified", STR_AP_CONTRACT_VILIFIED},
@@ -1092,7 +1082,6 @@ std::string ApContractDescription(size_t round, size_t offer)
 		if (contract.station == "dock") return GetString(STR_AP_CONTRACT_EMPIRE_DOCK);
 		return GetString(STR_AP_CONTRACT_EMPIRE_AIRPORT);
 	}
-	if (k == "good_returns") return GetString(STR_AP_CONTRACT_GOOD_RETURNS_TEXT, Money(GOOD_RETURNS_MIN_REVENUE));
 	if (k == "shinkansen") return GetString(STR_AP_CONTRACT_SHINKANSEN_TEXT, PackVelocity(SHINKANSEN_SPEED, VEH_TRAIN));
 	if (k == "puddle_hopper") return GetString(STR_AP_CONTRACT_PUDDLE_HOPPER_TEXT, base);
 	if (k == "across_lake") return GetString(STR_AP_CONTRACT_ACROSS_LAKE_TEXT, base);
@@ -1120,7 +1109,7 @@ std::string ApContractAmountText(const ApContract &contract, int64_t amount)
 {
 	static const std::map<std::string, StringID> units = {
 		{"silk_road", STR_AP_MONEY}, {"in_the_black", STR_AP_MONEY}, {"big_spender", STR_AP_MONEY}, {"michelin_star", STR_AP_MONEY},
-		{"good_returns", STR_AP_PERCENT}, {"odyssey", STR_AP_KILOMETRES}, {"over_river", STR_AP_KILOMETRES},
+		{"odyssey", STR_AP_KILOMETRES}, {"over_river", STR_AP_KILOMETRES},
 		{"through_wood", STR_AP_KILOMETRES}, {"shinkansen", STR_AP_KILOMETRES}, {"earthshattering", STR_AP_CUBIC_KILOMETRES},
 		{"efficient_service", STR_AP_DAYS}, {"beloved", STR_AP_DAYS}, {"footgun", STR_AP_MONTHS},
 	};
