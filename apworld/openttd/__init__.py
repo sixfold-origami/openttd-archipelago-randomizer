@@ -10,8 +10,8 @@ from BaseClasses import Item, ItemClassification, Location, LocationProgressType
 from Options import OptionError
 from worlds.AutoWorld import WebWorld, World
 
-from .contracts import (GOAL_TIERS_PER_FINAL_TIER, PICKS_PER_ROUND, TIERS_PER_CONTRACT, TIERS_PER_ROUND_OPENING, Round,
-                        all_contracts, generate_rounds, max_towns_on_map)
+from .contracts import (GOAL_TIERS_PER_FINAL_TIER, GOAL_TIERS_PER_ROUND, PICKS_PER_ROUND, TIERS_PER_CONTRACT,
+                        TIERS_PER_ROUND_OPENING, Round, all_contracts, generate_rounds, max_towns_on_map)
 from .data import LANDSCAPES, VEHICLE_TYPES, Engine, data_name, load_climate
 from .infrastructure import InfraPlan
 from .items import (EFFECT_ITEMS, FIGURINE, FIGURINE_ITEM_ID, GAME_NAME, ITEM_NAME_GROUPS, ITEM_NAME_TO_ID, MONEY_ITEMS, STAR_VISIBILITY, STAR_VISIBILITY_LEVELS,
@@ -280,12 +280,12 @@ class OpenTTDWorld(World):
         o = self.options
         # A new map may not have the banks that some cargo needs, so the goal does not count on it.
         self.goal_cargoes = sorted(label for label in self.logic.deliverable_cargoes if not self.logic.needs_big_town(label))
-        tiers = len(self.rounds) * TIERS_PER_ROUND_OPENING
+        opening = len(self.rounds) * TIERS_PER_ROUND_OPENING
         figurine_count = o.miniature_figurine_count.value if o.goal_miniature_figurines.value > 0 else 0
         figurines = max(1, round(figurine_count * o.goal_miniature_figurines.value / 100)) if figurine_count > 0 else 0
         return {
-            "contract_tiers": tiers,
-            "final_tiers": round(tiers / GOAL_TIERS_PER_FINAL_TIER),
+            "contract_tiers": len(self.rounds) * GOAL_TIERS_PER_ROUND,
+            "final_tiers": round(opening / GOAL_TIERS_PER_FINAL_TIER),
             "cargo_types": min(o.goal_cargo_types.value, len(self.goal_cargoes)),
             "figurines": figurines,
             "figurine_count": figurine_count,

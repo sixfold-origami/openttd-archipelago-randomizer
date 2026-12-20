@@ -49,7 +49,6 @@
 ## Make money lmao
 
 - In the Black: Gross operational profit in a year
-- Good Returns: Operational profit margin in a year
 - Big Spender: Gross revenue in a year
 - Household Name: Service at least X towns
 

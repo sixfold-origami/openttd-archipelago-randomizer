@@ -19,7 +19,9 @@ PICKS_PER_ROUND = 5
 TIERS_PER_CONTRACT = 3
 # Completed tiers, from any round, that open each further round.
 TIERS_PER_ROUND_OPENING = 10
-# The goal needs as many tiers as would open a round after the last, and one third tier for every so many of those.
+# Completed tiers, from any round, that the goal needs for each round.
+GOAL_TIERS_PER_ROUND = 11
+# The goal needs one third tier for every so many of the tiers that would open a round after the last.
 GOAL_TIERS_PER_FINAL_TIER = 6
 BACKUPS_PER_ROUND = 3
 # Offers per round that a map without big towns has no place for, which has to leave some backups for other trouble.
@@ -66,7 +68,7 @@ LENGTH_EXPONENTS: Dict[str, float] = {
                      "efficient_service", "beloved", "narcissism", "footgun", "high_five"), 1.0),
     # One route earns no more than its industries produce, however long the game.
     "silk_road": 0.5,
-    **dict.fromkeys(("caravan", "good_returns", "boom_town", "vilified"), 0.0),
+    **dict.fromkeys(("caravan", "boom_town", "vilified"), 0.0),
 }
 
 COURIER_AMOUNTS: Amounts = (10, 3_700, 11_000)
@@ -240,7 +242,7 @@ def all_contracts(logic: "OpenTTDLogic", max_towns: int, fund_roads: bool, indus
             station=station)
 
     crossing = logic.crossing_alternatives()
-    add("odyssey", "vehicle", (10, 280, 830), "Odyssey: have ships travel {} km on canals",
+    add("odyssey", "vehicle", (10, 830, 2_500), "Odyssey: have ships travel {} km on canals",
         logic.combine(logic.usable_alternatives("ship"), logic.canal_alternatives()))
     add("over_river", "vehicle", (20, 730, 2_200), "Over the River: have trains travel {} km over bridges or through tunnels",
         logic.combine(logic.usable_alternatives("train"), crossing))
@@ -264,7 +266,6 @@ def all_contracts(logic: "OpenTTDLogic", max_towns: int, fund_roads: bool, indus
     add("longhaul", "general", (7_500, 730_000, 2_200_000), "Longhaul: earn {} points by hauling cargo far")
     add("caravan", "general", (2, 5, 10), "Caravan: have {} vehicles on the way from one station to the same next one")
     add("in_the_black", "general", (20_000, 300_000, 900_000), "In the Black: make £{} operating profit in a year")
-    add("good_returns", "general", (10, 30, 50), "Good Returns: finish a year with an operating profit margin of {}%")
     add("big_spender", "general", (50_000, 300_000, 1_500_000), "Big Spender: make £{} revenue in a year")
     add("household_name", "general", (3, 15, 30), "Household Name: serve {} towns", most=max_towns)
     add("boom_town", "general", (115, 140, 180), "Boom Town: grow a specific town to {}% of its population",

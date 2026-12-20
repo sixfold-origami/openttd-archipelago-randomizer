@@ -119,7 +119,7 @@ class TestGoalAmounts(OpenTTDTestBase):
             self.options = {**type(self).options, "contract_rounds": rounds}
             self.world_setup()
             goal = self.world.goal
-            self.assertEqual((goal["contract_tiers"], goal["final_tiers"]), (10 * rounds, final_tiers))
+            self.assertEqual((goal["contract_tiers"], goal["final_tiers"]), (11 * rounds, final_tiers))
             # Temperate has 11 cargoes, of which Valuables need a bank.
             self.assertEqual(goal["cargo_types"], 10)
             self.assertEqual((goal["figurines"], goal["figurine_count"]), (0, 0))
@@ -131,7 +131,7 @@ class TestGoalLogic(OpenTTDTestBase):
     def test_every_part_is_needed(self) -> None:
         victory = self.multiworld.get_location("Victory", self.player)
         self.assertTrue(victory.can_reach(self.multiworld.get_all_state()))
-        for name, needed in ((TIER_DONE, 40), (FINAL_TIER_DONE, 7), ("Miniature Train Figurine", 20)):
+        for name, needed in ((TIER_DONE, 44), (FINAL_TIER_DONE, 7), ("Miniature Train Figurine", 20)):
             state = self.multiworld.get_all_state()
             state.prog_items[self.player][name] = needed - 1
             self.assertFalse(victory.can_reach(state), name)
